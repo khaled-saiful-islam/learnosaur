@@ -320,7 +320,7 @@ async def test_child_needs_the_parents_password_to_leave(child_client, parent):
 - [x] **Step 4:** Install the PWA on a phone-sized screen and take screenshots of every page. Done: pictures of every page at 390 and 1366 px, and a test that the browser offers to install it. Not done: installing it on a real phone, which needs https (Phase 7).
 - [x] **Step 5:** QA runs the test steps for every Phase 1 entry in `docs/features.json`. Set `"passes": true` only for those that pass. Update `docs/progress.md`. Commit `feat: add PWA install and full journeys`.
 - [x] **Step 6:** Stop building, and review all the code of the phase (D-19). Two `reviewer` subagents work side by side: one reads the server, one reads the screens and browser tests. The lead sorts what they find and fixes what must be fixed, `qa` re-checks it, and the lead commits. Changed in the API: signing up, signing in and `POST /api/parent-session` now reply with `{key}`, the page's half of the parent's key (D-21).
-- [ ] **Step 7:** Tell the owner what the review found and what was fixed. Phase 2 starts only after that, once they've approved its steps.
+- [x] **Step 7:** Tell the owner what the review found and what was fixed. Phase 2 starts only after that, once they've approved its steps.
 
 ---
 
