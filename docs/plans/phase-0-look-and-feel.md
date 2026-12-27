@@ -21,4 +21,4 @@ The owner reviews the mockup, so the `qa` subagent starts with Phase 1. Mockup c
 
 - [x] **Step 1:** Record the approved look (colours, type, drawing rules, movement) in `docs/design.md` and as a decision.
 - [x] **Step 2:** Create `docs/features.json`: one entry per requirement, with its phase, test steps and `"passes": false`.
-- [ ] **Step 3:** Ask the owner to approve the detailed Phase 1 steps.
+- [x] **Step 3:** Ask the owner to approve the detailed Phase 1 steps.

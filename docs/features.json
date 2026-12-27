@@ -3,18 +3,9 @@
     "id": "ACC-1",
     "phase": 1,
     "steps": [
-      "Open the app on a new device and create an account with an email, a password and consent.",
-      "Confirm the email, then sign in. The parent's own home screen opens."
-    ],
-    "passes": false
-  },
-  {
-    "id": "ACC-2",
-    "phase": 1,
-    "steps": [
-      "Sign up. A confirmation email arrives, and its link works once.",
-      "Try to add a child before confirming the email. The app asks for confirmation first.",
-      "Use 'Forgot password'. The emailed link sets a new password, the new one works and the old one doesn't."
+      "Open the app on a new device and create an account with an email, a password and consent. The parent's own home screen opens.",
+      "Sign out and sign in again with the same email and password. It works, even with capitals or a space around the email.",
+      "Try to sign up again with that email. The app says it already has an account."
     ],
     "passes": false
   },
@@ -568,6 +559,15 @@
       "Check that objectives such as speaking, handwriting and experiments are marked 'do together' in every subject.",
       "Try to make a game from one. It isn't offered.",
       "Look at the syllabus map. They're never shown as covered."
+    ],
+    "passes": false
+  },
+  {
+    "id": "ACC-2",
+    "phase": 7,
+    "steps": [
+      "Sign up. A confirmation email arrives, and its link works once.",
+      "Use 'Forgot password'. The emailed link sets a new password, the new one works and the old one doesn't."
     ],
     "passes": false
   },

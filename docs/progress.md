@@ -4,11 +4,11 @@ What a new session needs that the files and git can't show. For the next step, r
 
 ## Now
 
-The look is approved (D-17, [design.md](design.md)) and the feature list is ready. Phase 1, family accounts, hasn't started.
+The look is approved (D-17, [design.md](design.md)) and the feature list is ready. Phase 1, family accounts, is being built.
 
 ## Waiting for the owner
 
-- Approve the detailed [Phase 1 steps](plans/phase-1-family-accounts.md), including the choices listed under "My calls". When they say yes, change its `**Approved:**` line and tick the last step of the [Phase 0 plan](plans/phase-0-look-and-feel.md).
+- Nothing right now. Task 7, Step 4 of the [Phase 1 plan](plans/phase-1-family-accounts.md) needs them to look at the parent screens.
 
 ## Good to know
 
@@ -33,3 +33,4 @@ The look is approved (D-17, [design.md](design.md)) and the feature list is read
 | 2026-12-27 | Mockup of four screens built in a cut-paper folk-art style and sent to the owner. The full journey was tested at 390, 768, 1024 and 1440 px. |
 | 2026-12-27 | Owner found the pink colours hard on the eyes. Replaced with three calm versions to choose from. |
 | 2026-12-27 | Owner approved the look with the Meadow colours. Design rules and the list of 66 features written. |
+| 2026-12-27 | Owner approved the Phase 1 steps, without emails for now (D-18). Phase 1 started. |

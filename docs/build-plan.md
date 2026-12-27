@@ -18,8 +18,8 @@ Eight small phases. Each one ends with something you can open and test, and the 
 
 - **You get:** parent sign-up, up to 2 children, PINs, and an empty dashboard for each child, installable as a PWA.
 - **You test:** sign up, add two children, enter as a child on your phone, then try to get into the parent area without the password.
-- **Starts:** ACC-11 (changing the year).
-- **Covers:** ACC-1, ACC-2, ACC-3, ACC-4, ACC-5, ACC-6, ACC-7, ACC-8, ACC-9, ACC-10, CHILD-1, CHILD-5, QUAL-1, QUAL-3, QUAL-4, QUAL-5, SAFE-1, SAFE-2, SAFE-3.
+- **Starts:** ACC-2 (email and password, but no emails sent), ACC-11 (changing the year).
+- **Covers:** ACC-1, ACC-3, ACC-4, ACC-5, ACC-6, ACC-7, ACC-8, ACC-9, ACC-10, CHILD-1, CHILD-5, QUAL-1, QUAL-3, QUAL-4, QUAL-5, SAFE-1, SAFE-2, SAFE-3.
 - **Detailed steps:** [plans/phase-1-family-accounts.md](plans/phase-1-family-accounts.md)
 
 ## Phase 2: Play and share
@@ -59,9 +59,9 @@ Eight small phases. Each one ends with something you can open and test, and the 
 
 ## Phase 7: Ready to launch
 
-- **You get:** a security review, backups, a wrong-answer check across every subject and year, and a tested deployment.
-- **You decide:** the name check, Cambridge permission, the children's privacy legal check, and where to host it.
-- **Covers:** QUAL-2, SAFE-5.
+- **You get:** the email check and password reset, a security review, backups, a wrong-answer check across every subject and year, and a tested deployment.
+- **You decide:** the email service, the name check, Cambridge permission, the children's privacy legal check, and where to host it.
+- **Covers:** ACC-2, QUAL-2, SAFE-5.
 
 ## How each phase runs
 

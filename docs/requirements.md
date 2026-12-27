@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Version | 1.1 |
+| Version | 1.2 |
 | Date | 2026-12-27 |
-| Approved by owner | 1.1 on 2026-12-27 |
+| Approved by owner | 1.2 on 2026-12-27 |
 
 **Status of each requirement**
 
@@ -48,7 +48,7 @@ Version 1 is deliberately simple: parents can make games, and nothing else. More
 | ID | Requirement | Status |
 |---|---|---|
 | ACC-1 | A parent can sign up and create a profile. | Confirmed |
-| ACC-2 | Sign-up uses email and password, with an email check and password reset. | Confirmed |
+| ACC-2 | Sign-up uses email and password. An email check and password reset are added before public launch, not now. | Confirmed |
 | ACC-3 | A parent can add up to 2 children. | Confirmed |
 | ACC-4 | Each child has a year (1–6) and a curriculum. Only Cambridge Primary is offered in version 1. | Confirmed |
 | ACC-5 | Each child has a nickname and a dinosaur avatar. | Confirmed |
@@ -199,3 +199,4 @@ Version 1 is deliberately simple: parents can make games, and nothing else. More
 | 2026-12-27 | 0.1 | First draft |
 | 2026-12-27 | 1.0 | Owner approved every Proposed item and chose first-language English |
 | 2026-12-27 | 1.1 | Owner added optional learning objectives before making a game, used later to check progress |
+| 2026-12-27 | 1.2 | Owner said email isn't needed now, so the email check and password reset wait until before launch |

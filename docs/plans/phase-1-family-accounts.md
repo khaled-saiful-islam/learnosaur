@@ -2,7 +2,7 @@
 
 > **For agentic workers:** the lead builds the tasks in order, one at a time (`superpowers:executing-plans`), and ticks each `- [ ]` step when it's finished. Before each task's commit, the `qa` subagent checks the task. Add its result to the QA log at the end of this file.
 
-**Approved:** no
+**Approved:** yes, 2026-12-27
 
 **Goal:** a parent can sign up and add up to 2 children, and each child can enter with a PIN and see their own empty dashboard.
 
@@ -20,13 +20,13 @@
 - Passwords and PINs are hashed with Argon2id. Cookies are HttpOnly, Secure and SameSite=Lax, and only a hash of each token is stored.
 - Every screen follows `design.md`. Only its drawings and colour values come from the mockup, not its code.
 - English only. No cut-off text at 390, 768, 1024 and 1440 px.
-- Ports: web 8600, API 8601, Postgres 8602, test mailbox 8603.
+- Ports: web 8600, API 8601, Postgres 8602.
 - Tests use their own database, `learnosaur_test`, never the development one.
 - Local commits only.
 
-**My calls, change any you don't like**
+**Choices the owner approved**
 
-- A parent must confirm their email before adding a child.
+- The app sends no emails yet. The email check and password reset wait until Phase 7 (D-18).
 - The parent area locks after 30 minutes without use. A child stays signed in for 12 hours.
 - **Sign out** also unlinks the device, so no child's name stays on a borrowed computer. **Children's area** hands the device over without unlinking it.
 - After 10 wrong passwords in 15 minutes for one email, sign-in pauses for 15 minutes.
@@ -48,7 +48,7 @@ Likely to catch real people out. Each has a test in the task shown.
 ```
 docker-compose.yml  Makefile  .env.example
 backend/app/main.py config.py db.py
-backend/app/accounts/   models, schemas, service, routes, passwords, emails
+backend/app/accounts/   models, schemas, service, routes, passwords
 backend/app/access/     models, service, cookies, deps, routes
 backend/app/children/   models, schemas, service, routes
 backend/migrations/     backend/tests/
@@ -80,18 +80,18 @@ async def test_tests_use_their_own_database(db):
 ```
 
 - [ ] **Step 2:** Run `make test`. Expected: both fail.
-- [ ] **Step 3:** Add Docker Compose (web, api, db, mailbox), `GET /api/health`, the fixtures and a one-line web page that shows the health result. The server refuses to start if `SECRET_KEY` or `DATABASE_URL` is missing.
+- [ ] **Step 3:** Add Docker Compose (web, api, db), `GET /api/health`, the fixtures and a one-line web page that shows the health result. The server refuses to start if `SECRET_KEY` or `DATABASE_URL` is missing.
 - [ ] **Step 4:** Run `make up && make check`. Expected: all pass, and `http://localhost:8600` shows "ok". Then clone the repo into a temporary folder and run both again: a new session or developer must need nothing else. `make up` creates missing settings from `.env.example` and runs migrations every time.
 - [ ] **Step 5:** Put the real commands in `AGENTS.md` and `README.md`. Commit `chore: add running skeleton`.
 
-### Task 2: Sign up and confirm email (ACC-1, ACC-2, SAFE-2, SAFE-3)
+### Task 2: Sign up (ACC-1, SAFE-2, SAFE-3)
 
 **Files:** `backend/app/accounts/*`, first migration, `backend/tests/accounts/test_sign_up.py`
 
 **Interfaces**
-- Produces: tables `parents(id, email unique, password_hash, email_verified_at, consent_at, created_at)` and `email_tokens(id, parent_id, purpose, token_hash, expires_at, used_at)`
-- Produces: `hash_secret(value: str) -> str`, `verify_secret(value: str, hashed: str) -> bool`, `normalise_email(value: str) -> str`, `send_email(to: str, subject: str, body: str) -> None`
-- Produces: `POST /api/auth/sign-up {email, password, consent}` → 201; `POST /api/auth/verify-email {token}` → 204
+- Produces: table `parents(id, email unique, password_hash, consent_at, created_at)`
+- Produces: `hash_secret(value: str) -> str`, `verify_secret(value: str, hashed: str) -> bool`, `normalise_email(value: str) -> str`
+- Produces: `POST /api/auth/sign-up {email, password, consent}` → 201, or 409 if the email already has an account
 
 - [ ] **Step 1: Write the failing tests**
 
@@ -109,31 +109,28 @@ async def test_password_is_never_stored_readable(client, db):
     await sign_up(client, password="dino-eggs-42")
     assert "dino-eggs-42" not in (await only_parent(db)).password_hash
 
-async def test_same_email_gives_the_same_reply_but_no_second_account(client, db):
+async def test_same_email_cannot_have_a_second_account(client, db):
     first, second = await sign_up(client), await sign_up(client, email="MUM@mail.com")
-    assert first.status_code == second.status_code == 201
+    assert (first.status_code, second.status_code) == (201, 409)
     assert await count_parents(db) == 1
 
-async def test_verify_link_works_once_and_expires_after_24_hours(client, clock): ...
+async def test_signing_up_twice_at_the_same_moment_makes_one_account(client, db): ...
 ```
 
-The last test checks 204 on first use, then 400 on second use, and 400 for a fresh token after 24 hours.
-
 - [ ] **Step 2:** Run `make test`. Expected: the new tests fail.
-- [ ] **Step 3:** Implement. For an email already in use, send a "you already have an account" email instead, so strangers can't discover who has an account.
-- [ ] **Step 4:** Run `make check`. Expected: pass. Open `http://localhost:8603` and see the email.
-- [ ] **Step 5:** Commit `feat: add parent sign-up (ACC-1, ACC-2)`.
+- [ ] **Step 3:** Implement. For an email already in use, say "This email already has an account. Sign in instead." Without emails there's no private way to say it. Look at this again in Phase 7.
+- [ ] **Step 4:** Run `make check`. Expected: pass. Commit `feat: add parent sign-up (ACC-1)`.
 
-### Task 3: Sign in, sign out, reset password, link the device (ACC-2, ACC-9)
+### Task 3: Sign in, sign out, link the device (ACC-9)
 
 **Files:** `backend/app/access/*`, migration, `backend/tests/access/test_sign_in.py`
 
 **Interfaces**
-- Consumes: `verify_secret`, `normalise_email`, `email_tokens`
+- Consumes: `verify_secret`, `normalise_email`, the sign-up route
 - Produces: tables `devices(id, parent_id, token_hash, last_seen_at)`, `sessions(id, device_id, role, child_id, token_hash, last_used_at, expires_at)`, `sign_in_failures(email, happened_at)`
 - Produces: `Actor(role: Literal["guest", "device", "parent", "child"], parent_id: UUID | None, child_id: UUID | None, device_id: UUID | None)`, frozen
 - Produces: `current_actor() -> Actor`, `require_parent() -> Actor`, `require_child() -> Actor`, `require_device() -> Actor`, as FastAPI dependencies
-- Produces: `POST /api/auth/sign-in`, `/sign-out`, `/forgot-password`, `/reset-password`; `GET /api/me` → `{role, child}`
+- Produces: `POST /api/auth/sign-in`, `/sign-out`; `GET /api/me` → `{role, child}`. Signing up also signs the parent in.
 
 - [ ] **Step 1: Write the failing tests**
 
@@ -160,14 +157,15 @@ async def test_10_wrong_passwords_pause_sign_in(client, parent):
         assert (await sign_in(client, parent, password="wrong-one!")).status_code == 401
     assert (await sign_in(client, parent)).status_code == 429
 
-async def test_forgot_password_reply_is_the_same_for_unknown_emails(client, parent):
-    known, unknown = await forgot(client, parent.email), await forgot(client, "no@one.com")
-    assert (known.status_code, known.text) == (unknown.status_code, unknown.text)
+async def test_wrong_password_and_unknown_email_get_the_same_reply(client, parent):
+    wrong = await sign_in(client, parent, password="wrong-one!")
+    unknown = await sign_in(client, parent, email="no@one.com")
+    assert (wrong.status_code, wrong.text) == (unknown.status_code, unknown.text)
 
-async def test_reset_password_signs_out_every_device(client, other_client, parent): ...
+async def test_signing_up_signs_in(client):
+    await sign_up(client)
+    assert (await client.get("/api/me")).json()["role"] == "parent"
 ```
-
-The last test signs in on both clients, resets the password, and expects both to be `guest`.
 
 - [ ] **Step 2:** Run `make test`. Expected: the new tests fail.
 - [ ] **Step 3:** Implement. Reject any changing request whose `Origin` isn't the app's own address.
@@ -202,9 +200,6 @@ async def test_year_must_be_1_to_6(parent_client, year):
 @pytest.mark.parametrize("pin", ["123", "12345", "12a4", "١٢٣٤"])
 async def test_pin_must_be_4_digits_0_to_9(parent_client, pin):
     assert (await add_child(parent_client, pin=pin)).status_code == 422
-
-async def test_unconfirmed_email_cannot_add_a_child(unverified_client):
-    assert (await add_child(unverified_client)).status_code == 403
 
 async def test_another_familys_child_looks_missing(parent_client, other_family_child):
     url = f"/api/children/{other_family_child.id}"
@@ -262,7 +257,7 @@ async def test_child_needs_the_parents_password_to_leave(child_client, parent):
 - [ ] **Step 3:** Implement. Wrong passwords here count towards the same limit as sign-in.
 - [ ] **Step 4:** Run `make check`. Expected: pass. Commit `feat: add child PIN entry (ACC-7 to ACC-10)`.
 
-### Task 6: Parent account screens (ACC-1, ACC-2)
+### Task 6: Parent account screens (ACC-1)
 
 **Files:** `frontend/src/api/`, `frontend/src/ui/`, `frontend/src/features/accounts/`, tests beside each file
 
@@ -271,7 +266,7 @@ async def test_child_needs_the_parents_password_to_leave(child_client, parent):
 - Produces: `api<T>(path: string, options?: RequestInit): Promise<T>`, which throws `ApiError {status, message}`; `useMe(): {role, child}`; `<Button>`, `<Field>`, `<Land>` (a section with a curved top edge), and the design colours as Tailwind theme values
 
 - [ ] **Step 1:** Write failing Vitest tests: consent must be ticked before **Create account** works; a server error appears beside the form in plain words; what the parent typed is still there after an error; the button can't be pressed twice while saving.
-- [ ] **Step 2:** Build the sign-up, check-your-email, sign-in, forgot-password and reset-password screens. Serve Bagel Fat One and Andika from the app itself (`@fontsource/bagel-fat-one`, `@fontsource/andika`).
+- [ ] **Step 2:** Build the sign-up and sign-in screens. Serve Bagel Fat One and Andika from the app itself (`@fontsource/bagel-fat-one`, `@fontsource/andika`).
 - [ ] **Step 3:** Run `make check`. Expected: pass. Commit `feat: add account screens`.
 
 ### Task 7: Parent's children screens (ACC-3 to ACC-6, ACC-11)
@@ -308,7 +303,7 @@ async def test_child_needs_the_parents_password_to_leave(child_client, parent):
 - Consumes: everything above
 
 - [ ] **Step 1:** Write failing Playwright tests:
-  - `parent.spec.ts`: sign up, confirm by email, add two children, change a year, reset a PIN, delete a child, sign out.
+  - `parent.spec.ts`: sign up, add two children, change a year, reset a PIN, delete a child, sign out.
   - `child.spec.ts`: enter with a PIN, see the dashboard, fail to reach the parent area, press Back, then go offline and see the friendly message.
   - Both run at 390 and 1440 px. A shared check fails if any text is cut off or overlaps at 390, 768, 1024 or 1440 px.
 - [ ] **Step 2:** Add the manifest, icons and service worker. It stores the app's own files only, never family data.
@@ -320,7 +315,7 @@ async def test_child_needs_the_parents_password_to_leave(child_client, parent):
 
 ## How you'll test this phase
 
-1. Open `http://localhost:8600` and sign up. The confirmation email appears at `http://localhost:8603`.
+1. Open `http://localhost:8600` and sign up.
 2. Add two children with different years, and try to add a third.
 3. Tap **Children's area** and enter as one child.
 4. As the child, try to get into the parent area.

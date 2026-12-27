@@ -2,7 +2,7 @@
 
 A web app and installable PWA where parents make practice games with AI and share them with their children. Version 1 follows the Cambridge Primary curriculum, Years 1–6.
 
-**Status:** the look is approved, and the steps for Phase 1 (family accounts) are waiting for the owner's approval. There's no app code yet. See [docs/progress.md](docs/progress.md) for the latest.
+**Status:** the look is approved, and Phase 1 (family accounts) is being built. See [docs/progress.md](docs/progress.md) for the latest.
 
 ## How it will work
 

@@ -21,6 +21,7 @@ What was decided, by whom and why. Add new entries at the bottom. If a decision 
 | D-15 | 2026-12-27 | Any session can stop, and a new one can continue | Decided by owner |
 | D-16 | 2026-12-27 | A lead builds and a separate QA checks, using subagents | Decided by owner |
 | D-17 | 2026-12-27 | Cut-paper look, with games as eggs and children as nests, in the Meadow colours | Decided by owner |
+| D-18 | 2026-12-27 | The app sends no emails until just before launch | Decided by owner |
 
 ## D-1 Name
 
@@ -128,3 +129,9 @@ Cambridge has two separate subjects: English (0058) for first-language speakers,
 - **Glossy cartoon shapes with 3D buttons:** looked like an ordinary children's app.
 - **The same drawings on a strong pink sky:** hard on the eyes.
 - **Lagoon (soft blue) and Apricot (warm):** the other two calm versions. Their values are in git, in commit 3cbcf00.
+
+## D-18 No emails yet
+
+The owner's words, when asked about confirming a parent's email: "email: dont need now".
+**How it was read:** the email check and "forgot password" both need an email service, so both wait until Phase 7. If the owner meant only the email check, password reset can come back sooner.
+**What follows:** until then, a parent who forgets their password can't get back in, and sign-up has to say on screen when an email already has an account. Neither is acceptable for a public launch.
