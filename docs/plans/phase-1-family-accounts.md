@@ -8,7 +8,7 @@
 
 **Architecture:** a React app talks to a FastAPI server, which stores everything in Postgres. The server works out who is asking from two cookies: one links the device to a family, the other says who is using it now, a parent or one child. Every rule about who can see what is enforced on the server.
 
-**Tech stack:** React 19, TypeScript, Vite, Tailwind CSS 4, Motion; Python 3.12+, FastAPI, SQLAlchemy 2, Alembic; Postgres 17; Docker Compose; pytest, Vitest, Playwright. Pin exact versions in Task 1.
+**Tech stack:** React 19, TypeScript 6 (the lint tools don't support 7 yet), Vite, Tailwind CSS 4, Motion; Python 3.12+, FastAPI, SQLAlchemy 2, Alembic; Postgres 17; Docker Compose; pytest, Vitest, Playwright. Pin exact versions in Task 1.
 
 **Spec:** [requirements.md](../requirements.md), [design.md](../design.md), and the test steps in [features.json](../features.json)
 
@@ -20,7 +20,7 @@
 - Passwords and PINs are hashed with Argon2id. Cookies are HttpOnly, Secure and SameSite=Lax, and only a hash of each token is stored.
 - Every screen follows `design.md`. Only its drawings and colour values come from the mockup, not its code.
 - English only. No cut-off text at 390, 768, 1024 and 1440 px.
-- Ports: web 8600, API 8601, Postgres 8602.
+- Ports, chosen by the owner: web 1001, API 1002, Postgres 1003. They're set in `.env.example`.
 - Tests use their own database, `learnosaur_test`, never the development one.
 - Local commits only.
 
@@ -68,7 +68,7 @@ e2e/                    parent.spec.ts child.spec.ts
 - Produces: `make up`, `make test`, `make lint`, `make e2e`, and `make check` (docs, lint and tests)
 - Produces: `get_db() -> AsyncIterator[AsyncSession]`; `settings: Settings`; pytest fixtures `client: AsyncClient`, `db: AsyncSession`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 async def test_health(client):
@@ -79,10 +79,10 @@ async def test_tests_use_their_own_database(db):
     assert await db.scalar(text("select current_database()")) == "learnosaur_test"
 ```
 
-- [ ] **Step 2:** Run `make test`. Expected: both fail.
-- [ ] **Step 3:** Add Docker Compose (web, api, db), `GET /api/health`, the fixtures and a one-line web page that shows the health result. The server refuses to start if `SECRET_KEY` or `DATABASE_URL` is missing.
-- [ ] **Step 4:** Run `make up && make check`. Expected: all pass, and `http://localhost:8600` shows "ok". Then clone the repo into a temporary folder and run both again: a new session or developer must need nothing else. `make up` creates missing settings from `.env.example` and runs migrations every time.
-- [ ] **Step 5:** Put the real commands in `AGENTS.md` and `README.md`. Commit `chore: add running skeleton`.
+- [x] **Step 2:** Run `make test`. Expected: both fail.
+- [x] **Step 3:** Add Docker Compose (web, api, db), `GET /api/health`, the fixtures and a one-line web page that shows the health result. The server refuses to start if `SECRET_KEY` or `DATABASE_URL` is missing.
+- [x] **Step 4:** Run `make up && make check`. Expected: all pass, and `http://localhost:1001` shows "ok". Then clone the repo into a temporary folder and run both again: a new session or developer must need nothing else. `make up` creates missing settings from `.env.example` and runs migrations every time.
+- [x] **Step 5:** Put the real commands in `AGENTS.md` and `README.md`. Commit `chore: add running skeleton`.
 
 ### Task 2: Sign up (ACC-1, SAFE-2, SAFE-3)
 
@@ -315,7 +315,7 @@ async def test_child_needs_the_parents_password_to_leave(child_client, parent):
 
 ## How you'll test this phase
 
-1. Open `http://localhost:8600` and sign up.
+1. Open `http://localhost:1001` and sign up.
 2. Add two children with different years, and try to add a third.
 3. Tap **Children's area** and enter as one child.
 4. As the child, try to get into the parent area.
@@ -328,3 +328,4 @@ Used at the end of the phase to decide whether QA is worth its cost (D-16).
 
 | Task | Rounds | Real bugs found | Tokens used by QA |
 |---|---|---|---|
+| 1 | 1 | 4: unsafe start-up when a setting is missing, frozen database never reported, disk space never freed, wrong command in the docs. Plus 2 gaps in the tests. | 128,000 |

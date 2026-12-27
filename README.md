@@ -27,6 +27,8 @@ A web app and installable PWA where parents make practice games with AI and shar
 | [docs/features.json](docs/features.json) | Test steps for every requirement, and which ones pass |
 | [docs/progress.md](docs/progress.md) | Where we are and what's waiting for the owner |
 | [scripts/resume.py](scripts/resume.py) | Shows the next step and any unfinished work |
+| `backend/`, `frontend/`, `e2e/` | The server, the screens, and the browser tests |
+| `design/mockup/` | The approved mockup. Open `index.html` to see it. |
 | [AGENTS.md](AGENTS.md) | Working rules for AI agents. `CLAUDE.md` loads the same file. |
 | [scripts/check_docs.py](scripts/check_docs.py) | Checks links, IDs, plan coverage, the feature list and the length of `AGENTS.md` |
 
@@ -40,10 +42,15 @@ Open your AI tool **inside this folder**. Claude Code shows the current state by
 python3 scripts/resume.py
 ```
 
-## Check the docs
+## Run it
+
+You need [Docker](https://docs.docker.com/get-docker/), `make`, and Python 3.9 or later.
 
 ```bash
-python3 scripts/check_docs.py
+make up       # then open http://localhost:1001
+make check    # docs, lint, types and tests
+make e2e      # full journeys in a real browser
+make down     # stop. Your data is kept
 ```
 
-It needs Python 3.9 or later and nothing else. App setup steps go here once Task 1 of Phase 1 is done.
+The first start takes a few minutes, because it downloads the tools. If a port is taken, change it in `.env`.

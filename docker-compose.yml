@@ -1,0 +1,106 @@
+name: learnosaur
+
+x-api: &api
+  build: ./backend
+  volumes:
+    - ./backend:/srv
+  init: true
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://localhost:8000/api/health')"]
+    interval: 3s
+    timeout: 3s
+    retries: 20
+  depends_on:
+    db:
+      condition: service_healthy
+
+x-web: &web
+  build: ./frontend
+  volumes:
+    - ./frontend:/srv
+    - /srv/node_modules
+  init: true
+  healthcheck:
+    test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:5173/"]
+    interval: 3s
+    timeout: 3s
+    retries: 20
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: learnosaur
+      POSTGRES_PASSWORD: learnosaur
+      POSTGRES_DB: learnosaur
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./docker/create-databases.sql:/docker-entrypoint-initdb.d/create-databases.sql:ro
+    ports:
+      - "127.0.0.1:${DB_PORT:-1003}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U learnosaur -d learnosaur_e2e"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    <<: *api
+    env_file: .env
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --reload-dir app"
+    ports:
+      - "127.0.0.1:${API_PORT:-1002}:8000"
+
+  web:
+    <<: *web
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "${WEB_PORT:-1001}:5173"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  # The rest only run for `make test` and `make e2e`, each with its own database.
+  api-test:
+    <<: *api
+    profiles: [test]
+    environment: &test-settings
+      ENVIRONMENT: development
+      SECRET_KEY: only-for-tests-never-used-anywhere-else
+      DATABASE_URL: postgresql+asyncpg://learnosaur:learnosaur@db:5432/learnosaur_test
+    command: pytest
+
+  api-e2e:
+    <<: *api
+    profiles: [e2e]
+    environment:
+      <<: *test-settings
+      DATABASE_URL: postgresql+asyncpg://learnosaur:learnosaur@db:5432/learnosaur_e2e
+    command: sh -c "alembic downgrade base && alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+  web-e2e:
+    <<: *web
+    profiles: [e2e]
+    environment:
+      API_URL: http://api-e2e:8000
+    depends_on:
+      api-e2e:
+        condition: service_healthy
+
+  e2e:
+    build: ./e2e
+    profiles: [e2e]
+    # Shares web-e2e's network, so the browser sees "localhost" and treats it as a secure site.
+    network_mode: service:web-e2e
+    volumes:
+      - ./e2e:/tests
+      - /tests/node_modules
+    init: true
+    ipc: host
+    depends_on:
+      web-e2e:
+        condition: service_healthy
+
+volumes:
+  db-data:
