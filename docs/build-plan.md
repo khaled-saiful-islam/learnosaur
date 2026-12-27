@@ -4,53 +4,58 @@
 
 Eight small phases. Each one ends with something you can open and test, and the next starts only when you're happy. Detailed steps are written one phase at a time, so later phases can learn from earlier ones.
 
+**Covers** lists the requirements a phase finishes. **Starts** lists the ones it begins and a later phase finishes. [features.json](features.json) has the test steps for each one.
+
 ## Phase 0: Look and feel
 
 - **You get:** clickable mockups of four screens: parent home, make a game, the child's dashboard, and one game.
 - **You test:** open them on your phone and computer, then approve the look or ask for changes.
 - **Why first:** changing a mockup is cheap, and children judge the app by how it looks and moves.
-- **Covers:** the design side of QUAL-3.
+- **Starts:** QUAL-3 (the design).
 - **Detailed steps:** [plans/phase-0-look-and-feel.md](plans/phase-0-look-and-feel.md)
 
 ## Phase 1: Family accounts
 
 - **You get:** parent sign-up, up to 2 children, PINs, and an empty dashboard for each child, installable as a PWA.
 - **You test:** sign up, add two children, enter as a child on your phone, then try to get into the parent area without the password.
-- **Covers:** ACC-1, ACC-2, ACC-3, ACC-4, ACC-5, ACC-6, ACC-7, ACC-8, ACC-9, ACC-10, ACC-11, CHILD-1, CHILD-5, QUAL-1, QUAL-3, QUAL-4, QUAL-5, SAFE-1, SAFE-2, SAFE-3.
+- **Starts:** ACC-11 (changing the year).
+- **Covers:** ACC-1, ACC-2, ACC-3, ACC-4, ACC-5, ACC-6, ACC-7, ACC-8, ACC-9, ACC-10, CHILD-1, CHILD-5, QUAL-1, QUAL-3, QUAL-4, QUAL-5, SAFE-1, SAFE-2, SAFE-3.
 - **Detailed steps:** [plans/phase-1-family-accounts.md](plans/phase-1-family-accounts.md)
 
 ## Phase 2: Play and share
 
-- **You get:** all five game types, filled with sample Year 3 Maths content we write by hand. No AI yet.
+- **You get:** all five game types, filled with sample Year 3 Maths content we write by hand, plus a few Year 1 items to test playing by listening. No AI yet.
 - **You test:** play each one as a parent, share it with one child, then play it as that child. Is it fun? Would your child play it again?
 - **Why before AI:** if a game isn't fun with good content, AI can't fix it.
-- **Covers:** GAME-1, GAME-3, GAME-5, GAME-6, GAME-7, GAME-8, SHARE-1, SHARE-2, SHARE-3, SHARE-5, SHARE-6, CHILD-2, CHILD-3, CHILD-4.
+- **Starts:** SHARE-4 (unshare).
+- **Covers:** ACC-11, GAME-1, GAME-3, GAME-5, GAME-6, GAME-7, GAME-8, SHARE-1, SHARE-2, SHARE-3, SHARE-5, SHARE-6, CHILD-2, CHILD-3, CHILD-4.
 
 ## Phase 3: Maths and English syllabus
 
 - **You get:** every Maths and English objective for Years 1–6, in plain words, shown as a list a parent can pick from.
 - **You test:** compare a few years with the Cambridge document, and check the wording makes sense to a parent.
-- **Covers:** CURR-1, CURR-2, CURR-3, CURR-4, CURR-8, CURR-9, MAKE-10, MAKE-11.
+- **Starts:** CURR-1, CURR-2, CURR-4, CURR-8 (two of the five subjects), MAKE-10, MAKE-11 (the list, without making a game or progress).
+- **Covers:** CURR-3, CURR-9.
 
 ## Phase 4: Make games with AI
 
 - **You get:** the full flow: pick objectives or skip, write or suggest a prompt, set the level, watch it build, play, fix, share.
 - **You test:** make games for different years and subjects, and try to break it with silly or unsuitable prompts.
 - **Before choosing the AI model:** ILMU and at least one other model get the same test requests. We compare wrong answers, speed and cost.
-- **Covers:** MAKE-1, MAKE-2, MAKE-3, MAKE-4, MAKE-5, MAKE-6, MAKE-7, MAKE-8, MAKE-9, MAKE-12, MAKE-13, GAME-2, GAME-4, SHARE-4, CURR-6, CURR-10, SAFE-4, COST-1, QUAL-6.
+- **Covers:** MAKE-1, MAKE-2, MAKE-3, MAKE-4, MAKE-5, MAKE-6, MAKE-7, MAKE-8, MAKE-9, MAKE-10, MAKE-12, MAKE-13, GAME-2, GAME-4, SHARE-4, CURR-6, CURR-10, SAFE-4, COST-1, QUAL-6.
 
 ## Phase 5: Progress
 
 - **You get:** the syllabus map for each child: not practised yet, practising, or doing well. The same marks appear when picking objectives.
 - **You test:** play as a child, then check the parent's view matches what happened.
-- **Covers:** CURR-7, CURR-11.
+- **Covers:** CURR-7, CURR-11, MAKE-11.
 
 ## Phase 6: Science, Computing and Humanities
 
 - **You get:** the other three subjects, working everywhere.
 - **You test:** make and play a game in each one.
 - **Needs first:** the latest Science edition checked, and a readable Humanities document. If Humanities can't be found or doesn't suit games, I'll suggest a swap.
-- **Covers:** CURR-5.
+- **Covers:** CURR-1, CURR-2, CURR-4, CURR-5, CURR-8.
 
 ## Phase 7: Ready to launch
 

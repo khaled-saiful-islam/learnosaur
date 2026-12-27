@@ -10,7 +10,8 @@ For AI agents and people. `AGENTS.md` holds the short rules; this file holds the
 4. **Code:** just enough to pass.
 5. **Check:** run every check, then use the feature in a real browser.
 6. **QA:** the `qa` subagent, which didn't write the code, checks it against the requirement and tries to break it. The lead fixes what it finds, then QA checks again. After two failed rounds, stop and tell the owner.
-7. **Docs:** updated in the same change.
+7. **Feature list:** `docs/features.json` has the test steps for every requirement. Set `passes` to `true` only after QA has run them all, and back to `false` if the feature breaks later. Never change or remove a step to make it pass.
+8. **Docs:** updated in the same change.
 
 ## 2. What "done" means
 
@@ -18,7 +19,7 @@ For AI agents and people. `AGENTS.md` holds the short rules; this file holds the
 - [ ] Tests pass, and coverage is at least 80%.
 - [ ] It was tried in a browser as an ordinary parent or child, not as an admin.
 - [ ] Failures show a helpful message, and nothing is hidden or swallowed.
-- [ ] Screens work at 390, 768, 1024 and 1440 px, with no cut-off text.
+- [ ] Screens follow `design.md` and work at 390, 768, 1024 and 1440 px, with no cut-off text.
 - [ ] No secrets, debug output or real family data were left behind.
 - [ ] Docs and `progress.md` are up to date.
 

@@ -10,7 +10,7 @@
 
 **Tech stack:** React 19, TypeScript, Vite, Tailwind CSS 4, Motion; Python 3.12+, FastAPI, SQLAlchemy 2, Alembic; Postgres 17; Docker Compose; pytest, Vitest, Playwright. Pin exact versions in Task 1.
 
-**Spec:** [../requirements.md](../requirements.md)
+**Spec:** [requirements.md](../requirements.md), [design.md](../design.md), and the test steps in [features.json](../features.json)
 
 ## Global constraints
 
@@ -18,6 +18,7 @@
 - PIN: exactly 4 digits. After 5 wrong tries, entry pauses for 1 minute.
 - For each child, store only nickname, year, curriculum, avatar, PIN and play results.
 - Passwords and PINs are hashed with Argon2id. Cookies are HttpOnly, Secure and SameSite=Lax, and only a hash of each token is stored.
+- Every screen follows `design.md`. Only its drawings and colour values come from the mockup, not its code.
 - English only. No cut-off text at 390, 768, 1024 and 1440 px.
 - Ports: web 8600, API 8601, Postgres 8602, test mailbox 8603.
 - Tests use their own database, `learnosaur_test`, never the development one.
@@ -29,6 +30,8 @@
 - The parent area locks after 30 minutes without use. A child stays signed in for 12 hours.
 - **Sign out** also unlinks the device, so no child's name stays on a borrowed computer. **Children's area** hands the device over without unlinking it.
 - After 10 wrong passwords in 15 minutes for one email, sign-in pauses for 15 minutes.
+- Sign-up, the PIN pad and the other screens that weren't in the mockup use the same look. You see the parent screens in Task 7, Step 4, and the PIN pad after Task 8.
+- There's no **Make a game** egg on the home screen yet, because a button that does nothing is worse than none. It arrives in Phase 4.
 
 ## Review focus
 
@@ -51,7 +54,7 @@ backend/app/children/   models, schemas, service, routes
 backend/migrations/     backend/tests/
 frontend/src/api/       typed calls to the server
 frontend/src/features/  accounts/ children/ child-area/
-frontend/src/ui/        shared buttons, fields, avatars
+frontend/src/ui/        shared buttons, fields, dinosaurs, nests, theme colours
 e2e/                    parent.spec.ts child.spec.ts
 ```
 
@@ -264,11 +267,11 @@ async def test_child_needs_the_parents_password_to_leave(child_client, parent):
 **Files:** `frontend/src/api/`, `frontend/src/ui/`, `frontend/src/features/accounts/`, tests beside each file
 
 **Interfaces**
-- Consumes: the routes from Tasks 2 and 3; the look chosen in Phase 0
-- Produces: `api<T>(path: string, options?: RequestInit): Promise<T>`, which throws `ApiError {status, message}`; `useMe(): {role, child}`; `<Button>`, `<Field>`, `<Avatar>`
+- Consumes: the routes from Tasks 2 and 3; colours, type and controls from `docs/design.md`
+- Produces: `api<T>(path: string, options?: RequestInit): Promise<T>`, which throws `ApiError {status, message}`; `useMe(): {role, child}`; `<Button>`, `<Field>`, `<Land>` (a section with a curved top edge), and the design colours as Tailwind theme values
 
 - [ ] **Step 1:** Write failing Vitest tests: consent must be ticked before **Create account** works; a server error appears beside the form in plain words; what the parent typed is still there after an error; the button can't be pressed twice while saving.
-- [ ] **Step 2:** Build the sign-up, check-your-email, sign-in, forgot-password and reset-password screens.
+- [ ] **Step 2:** Build the sign-up, check-your-email, sign-in, forgot-password and reset-password screens. Serve Bagel Fat One and Andika from the app itself (`@fontsource/bagel-fat-one`, `@fontsource/andika`).
 - [ ] **Step 3:** Run `make check`. Expected: pass. Commit `feat: add account screens`.
 
 ### Task 7: Parent's children screens (ACC-3 to ACC-6, ACC-11)
@@ -277,18 +280,20 @@ async def test_child_needs_the_parents_password_to_leave(child_client, parent):
 
 **Interfaces**
 - Consumes: `api`, `useMe`, the routes from Task 4
-- Produces: `/parent` with a card for each child, **Add a child**, edit, new PIN, delete, **Children's area** and **Sign out**
+- Produces: `<Avatar name>` for all six dinosaurs, and `<Nest>`
+- Produces: `/parent` with a nest for each child, as in the mockup's home screen, **Add a child**, edit, new PIN, delete, **Children's area** and **Sign out**
 
 - [ ] **Step 1:** Write failing Vitest tests: **Add a child** disappears at 2 children; deleting asks first and names the child; the nicknames `Muhammad Danish Hakimi bin Azl`, `小明🦖` and `عائشة` all show in full.
-- [ ] **Step 2:** Build the screens, including one for deleting the account.
-- [ ] **Step 3:** Run `make check`. Expected: pass. Commit `feat: add children screens`.
+- [ ] **Step 2:** Bring over the mockup's `trike` and `rex`. Draw `stego`, `bronto`, `ptero` and `ankylo` in the same style.
+- [ ] **Step 3:** Build the screens, including one for deleting the account. Run `make check`. Expected: pass. Commit `feat: add children screens`.
+- [ ] **Step 4:** Show the owner the account screens, the home screen and the four new dinosaurs. Fix what they ask for before Task 8.
 
 ### Task 8: The child's area (ACC-7 to ACC-10, CHILD-1, CHILD-5)
 
 **Files:** `frontend/src/features/child-area/`, tests beside each file
 
 **Interfaces**
-- Consumes: `api`, `useMe`, `<Avatar>`, the routes from Task 5
+- Consumes: `api`, `useMe`, `<Avatar>`, `<Nest>`, the routes from Task 5
 - Produces: `/play` with "Who's playing?", a PIN pad, the dashboard, and **For parents**, which asks for the password
 
 - [ ] **Step 1:** Write failing Vitest tests: a guest device shows a "Ask your parent to sign in" page with no names; a wrong PIN says "Not quite. Try again." and clears the pad; a pause shows a countdown; the PIN pad works with a keyboard; after entering as a child, `/parent` shows the password page, and so does pressing Back.
@@ -309,7 +314,7 @@ async def test_child_needs_the_parents_password_to_leave(child_client, parent):
 - [ ] **Step 2:** Add the manifest, icons and service worker. It stores the app's own files only, never family data.
 - [ ] **Step 3:** Run `make check && make e2e`. Expected: all pass, coverage at least 80%.
 - [ ] **Step 4:** Install the PWA on a phone-sized screen and take screenshots of every page.
-- [ ] **Step 5:** Update `docs/progress.md` and mark the finished entries in `docs/features.json`. Commit `feat: add PWA install and full journeys`.
+- [ ] **Step 5:** QA runs the test steps for every Phase 1 entry in `docs/features.json`. Set `"passes": true` only for those that pass. Update `docs/progress.md`. Commit `feat: add PWA install and full journeys`.
 
 ---
 

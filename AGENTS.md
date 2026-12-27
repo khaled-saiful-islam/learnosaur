@@ -2,7 +2,7 @@
 
 Learnosaur lets parents make practice games with AI for their own children.
 
-**Stage: Phase 0, mockups.** Requirements 1.1, the tech stack (React, FastAPI, Postgres) and the build plan are approved. Don't start a phase until its plan in `docs/plans/` says `**Approved:** yes`.
+**Stage: Phase 0 is done, and Phase 1 waits for the owner's approval.** Requirements 1.1, the tech stack (React, FastAPI, Postgres), the build plan and the look are approved. Don't start a phase until its plan in `docs/plans/` says `**Approved:** yes`.
 
 ## Start here, every session
 
@@ -19,8 +19,9 @@ A session can end at any moment, and the next one remembers nothing. So:
 2. Take the next open step only. Find its ID in `docs/requirements.md`. If there's no ID, ask before building.
 3. Tick the step in the plan as soon as it's done and checked, not at the end.
 4. When a task is built, have the `qa` subagent check it (`.claude/agents/qa.md`). Never approve your own work. Without subagents, use a fresh session with that file as its instructions.
-5. Commit after every task, locally, with all checks and QA passing.
-6. Put anything the owner said, decided or still has to answer into the docs straight away. Chat is lost.
+5. Mark a feature as passing in `docs/features.json` only after QA has run its test steps. Never change a step to make it pass.
+6. Commit after every task, locally, with all checks and QA passing.
+7. Put anything the owner said, decided or still has to answer into the docs straight away. Chat is lost.
 
 ## Read when you need it
 

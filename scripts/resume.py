@@ -67,10 +67,15 @@ def plan_status() -> str:
 def feature_status() -> str:
     raw = read("docs/features.json")
     if not raw:
-        return "docs/features.json doesn't exist yet. It's created once the build plan is approved."
+        return "docs/features.json is missing. Restore it from git."
     features = json.loads(raw)
-    passing = sum(1 for feature in features if feature["passes"])
-    return f"{passing} of {len(features)} tested and passing"
+    phases = sorted({feature["phase"] for feature in features})
+    counts = {
+        phase: [feature["passes"] for feature in features if feature["phase"] == phase]
+        for phase in phases
+    }
+    lines = [f"Phase {phase}: {sum(done)} of {len(done)}" for phase, done in counts.items()]
+    return "Tested and passing\n" + "\n".join(lines)
 
 
 def git(*args: str) -> str:

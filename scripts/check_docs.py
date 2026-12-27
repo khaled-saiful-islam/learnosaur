@@ -5,6 +5,7 @@ Usage: python3 scripts/check_docs.py
 Prints "Docs OK" and exits 0, or lists every problem with its fix and exits 1.
 """
 
+import json
 import re
 import sys
 from collections import Counter
@@ -15,6 +16,8 @@ SKIP_DIRS = {".git", "node_modules", ".venv", "dist", "build"}
 MAX_AGENTS_LINES = 100
 STATUSES = {"Confirmed", "Proposed"}
 PROGRESS_HEADINGS = ("Now", "Waiting for the owner", "Good to know")
+FEATURES_FILE = "docs/features.json"
+FEATURE_KEYS = {"id", "phase", "steps", "passes"}
 
 ID = r"(?:ACC|MAKE|SHARE|CHILD|GAME|CURR|QUAL|SAFE|COST)-\d+"
 ID_PATTERN = re.compile(rf"\b{ID}\b")
@@ -22,6 +25,8 @@ REQUIREMENT_ROW = re.compile(rf"^\|\s*({ID})\s*\|.*\|\s*([^|]*?)\s*\|\s*$", re.M
 DECISION_ROW = re.compile(r"^\|\s*(D-\d+)\s*\|", re.MULTILINE)
 DECISION_HEADING = re.compile(r"^## (D-\d+)\b", re.MULTILINE)
 APPROVAL = re.compile(r"^\*\*Approved:\*\* (?:no$|yes, \d{4}-\d{2}-\d{2}$)", re.MULTILINE)
+PHASE = re.compile(r"^## Phase (\d+):.*?$(.*?)(?=^## |\Z)", re.MULTILINE | re.DOTALL)
+COVERS = re.compile(r"^- \*\*Covers:\*\* (.+)$", re.MULTILINE)
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 EXTERNAL = ("http://", "https://", "mailto:", "#")
 
@@ -72,14 +77,65 @@ def check_requirements(docs: dict[Path, str]) -> list[str]:
     return repeated + bad_status + unknown
 
 
+def finished_in(docs: dict[Path, str]) -> list[tuple[str, int]]:
+    """Each requirement on a 'Covers' line of the build plan, with its phase."""
+    phases = PHASE.findall(docs.get(ROOT / "docs/build-plan.md", ""))
+    return [
+        (req_id, int(number))
+        for number, body in phases
+        for line in COVERS.findall(body)
+        for req_id in ID_PATTERN.findall(line)
+    ]
+
+
 def check_plan_coverage(docs: dict[Path, str]) -> list[str]:
-    planned = set(ID_PATTERN.findall(docs.get(ROOT / "docs/build-plan.md", "")))
+    counts = Counter(req_id for req_id, _ in finished_in(docs))
     rows = REQUIREMENT_ROW.findall(docs.get(ROOT / "docs/requirements.md", ""))
     return [
-        f"docs/build-plan.md: {req_id} isn't in any phase. Add it to the phase that builds it."
+        f"docs/build-plan.md: {req_id} is on {counts[req_id]} 'Covers' lines. "
+        "Put it on exactly one: the phase that finishes it."
         for req_id, status in rows
-        if status == "Confirmed" and req_id not in planned
+        if status == "Confirmed" and counts[req_id] != 1
     ]
+
+
+def feature_problem(feature: object, phases: dict[str, int]) -> str:
+    """What's wrong with one entry in the feature list, or an empty string."""
+    if not isinstance(feature, dict) or set(feature) != FEATURE_KEYS:
+        return f"needs exactly these keys: {sorted(FEATURE_KEYS)}."
+    if feature["id"] not in phases:
+        return "isn't on a 'Covers' line in docs/build-plan.md. Correct the ID."
+    if feature["phase"] != phases[feature["id"]]:
+        return f"is in phase {feature['phase']}, but the build plan says {phases[feature['id']]}."
+    steps = feature["steps"]
+    if not isinstance(steps, list) or not steps or not all(isinstance(s, str) and s for s in steps):
+        return "needs at least one test step."
+    return "" if isinstance(feature["passes"], bool) else "needs 'passes' to be true or false."
+
+
+def check_features(docs: dict[Path, str]) -> list[str]:
+    path = ROOT / FEATURES_FILE
+    if not path.exists():
+        return [f"{FEATURES_FILE}: missing. Restore it from git."]
+    try:
+        features = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as error:
+        return [f"{FEATURES_FILE}: not valid JSON ({error}). Fix it or restore it from git."]
+    if not isinstance(features, list):
+        return [f"{FEATURES_FILE}: must be a list of features. Restore it from git."]
+    phases = dict(finished_in(docs))
+    names = [f.get("id", "?") if isinstance(f, dict) else "?" for f in features]
+    wrong = [
+        f"{FEATURES_FILE}: {name} {problem}"
+        for name, feature in zip(names, features)
+        if (problem := feature_problem(feature, phases))
+    ]
+    uneven = [
+        f"{FEATURES_FILE}: {req_id} is listed {names.count(req_id)} times. List it exactly once."
+        for req_id in phases
+        if names.count(req_id) != 1
+    ]
+    return wrong + uneven
 
 
 def check_plan_approval(docs: dict[Path, str]) -> list[str]:
@@ -135,6 +191,7 @@ def main() -> int:
         check_links,
         check_requirements,
         check_plan_coverage,
+        check_features,
         check_plan_approval,
         check_progress,
         check_decisions,

@@ -1,0 +1,592 @@
+[
+  {
+    "id": "ACC-1",
+    "phase": 1,
+    "steps": [
+      "Open the app on a new device and create an account with an email, a password and consent.",
+      "Confirm the email, then sign in. The parent's own home screen opens."
+    ],
+    "passes": false
+  },
+  {
+    "id": "ACC-2",
+    "phase": 1,
+    "steps": [
+      "Sign up. A confirmation email arrives, and its link works once.",
+      "Try to add a child before confirming the email. The app asks for confirmation first.",
+      "Use 'Forgot password'. The emailed link sets a new password, the new one works and the old one doesn't."
+    ],
+    "passes": false
+  },
+  {
+    "id": "ACC-3",
+    "phase": 1,
+    "steps": [
+      "Add two children. Both appear.",
+      "Try to add a third, on the screen and by calling the API. Both refuse.",
+      "Send several 'add child' requests at the same moment. There are never more than two children."
+    ],
+    "passes": false
+  },
+  {
+    "id": "ACC-4",
+    "phase": 1,
+    "steps": [
+      "Add a child. Only Years 1 to 6 can be chosen, and Cambridge Primary is the only curriculum.",
+      "Call the API with Year 0, Year 7 and another curriculum. All are refused."
+    ],
+    "passes": false
+  },
+  {
+    "id": "ACC-5",
+    "phase": 1,
+    "steps": [
+      "Add a child with a nickname and each dinosaur in turn. Both show on the parent's home and on 'Who's playing?'.",
+      "Use a long nickname, one in Chinese, one in Arabic and one with an emoji. Each shows in full."
+    ],
+    "passes": false
+  },
+  {
+    "id": "ACC-6",
+    "phase": 1,
+    "steps": [
+      "Add a child without a PIN. The app asks for one.",
+      "Set a different PIN for each child. Each PIN opens only that child's area."
+    ],
+    "passes": false
+  },
+  {
+    "id": "ACC-7",
+    "phase": 1,
+    "steps": [
+      "Try PINs with 3 digits, 5 digits and a letter. All are refused.",
+      "Enter a wrong PIN 5 times. Entry pauses for 1 minute, even with the right PIN, then works.",
+      "Reset the PIN as the parent. The new one works and the old one doesn't."
+    ],
+    "passes": false
+  },
+  {
+    "id": "ACC-8",
+    "phase": 1,
+    "steps": [
+      "Enter as a child on the device where the parent signed in.",
+      "Sign in as the parent on a second device, hand it over, and enter as the other child. Both work at the same time."
+    ],
+    "passes": false
+  },
+  {
+    "id": "ACC-9",
+    "phase": 1,
+    "steps": [
+      "Open the app on a device where no parent has signed in, including the direct address of the children's area. No name or avatar appears, on screen or in the API reply.",
+      "Sign in, close the browser and open it again. The children are still offered without signing in.",
+      "Sign out. No name or avatar is left on the device."
+    ],
+    "passes": false
+  },
+  {
+    "id": "ACC-10",
+    "phase": 1,
+    "steps": [
+      "As a child, open the parent area with the button, the direct address and the Back button. Each asks for the parent's password.",
+      "Enter a wrong password. It stays closed. Enter the right one. It opens.",
+      "Call a parent API while a child is signed in. It's refused."
+    ],
+    "passes": false
+  },
+  {
+    "id": "CHILD-1",
+    "phase": 1,
+    "steps": [
+      "Pick an avatar and enter the PIN. That child's own dashboard opens.",
+      "Give both children the same PIN. Each still reaches their own dashboard."
+    ],
+    "passes": false
+  },
+  {
+    "id": "CHILD-5",
+    "phase": 1,
+    "steps": [
+      "Visit every child screen. There is no chat, advert, link out of the app or sign of another family.",
+      "Watch the network while using the child's area. It contacts only our own server."
+    ],
+    "passes": false
+  },
+  {
+    "id": "QUAL-1",
+    "phase": 1,
+    "steps": [
+      "Open the app in a phone, tablet and computer browser. It works in each.",
+      "Install it from the browser. It opens in its own window with the Learnosaur icon and name."
+    ],
+    "passes": false
+  },
+  {
+    "id": "QUAL-3",
+    "phase": 1,
+    "steps": [
+      "Open every screen at 390, 768, 1024 and 1440 px. No text is cut off or overlapping, and nothing needs sideways scrolling.",
+      "Repeat with the longest allowed nickname.",
+      "Compare each screen with docs/design.md."
+    ],
+    "passes": false
+  },
+  {
+    "id": "QUAL-4",
+    "phase": 1,
+    "steps": [
+      "Read every screen, email and error message. All are in plain English.",
+      "Set the device to another language. The app stays in English and nothing breaks."
+    ],
+    "passes": false
+  },
+  {
+    "id": "QUAL-5",
+    "phase": 1,
+    "steps": [
+      "Go offline and open or reload the app. A friendly message explains that it needs the internet.",
+      "Go back online. The app works again without reinstalling."
+    ],
+    "passes": false
+  },
+  {
+    "id": "SAFE-1",
+    "phase": 1,
+    "steps": [
+      "Look at every field on the child form and every database column about a child. Only nickname, year, curriculum, avatar, PIN and play results exist.",
+      "Check the server logs. No nickname appears."
+    ],
+    "passes": false
+  },
+  {
+    "id": "SAFE-2",
+    "phase": 1,
+    "steps": [
+      "Sign up, add a child with a PIN, then look at the database. Neither the password nor the PIN can be read.",
+      "Search the logs and every API reply for both. Neither appears."
+    ],
+    "passes": false
+  },
+  {
+    "id": "SAFE-3",
+    "phase": 1,
+    "steps": [
+      "Try to sign up without giving consent. It's refused.",
+      "Delete a child. The app asks first, then no row about that child is left in any table.",
+      "Delete the account with a wrong password. Nothing happens. With the right one, no row about the family is left in any table."
+    ],
+    "passes": false
+  },
+  {
+    "id": "ACC-11",
+    "phase": 2,
+    "steps": [
+      "Give a child games and results, then change their year. The new year shows.",
+      "Every earlier game, star and result is still there, for the parent and the child."
+    ],
+    "passes": false
+  },
+  {
+    "id": "GAME-1",
+    "phase": 2,
+    "steps": [
+      "Start each game type. It begins with something to do, not a lesson."
+    ],
+    "passes": false
+  },
+  {
+    "id": "GAME-3",
+    "phase": 2,
+    "steps": [
+      "Play one game of each type from start to finish: sort, match, put in order, spot the mistake, and quick-fire.",
+      "Play each one again using only touch, then only the keyboard."
+    ],
+    "passes": false
+  },
+  {
+    "id": "GAME-5",
+    "phase": 2,
+    "steps": [
+      "Make a wrong move in each game type. A short, kind explanation says why, and the child can try again.",
+      "Check that each explanation is true for the item it's about."
+    ],
+    "passes": false
+  },
+  {
+    "id": "GAME-6",
+    "phase": 2,
+    "steps": [
+      "Time each game type at a child's pace, including a few mistakes. A full game takes about 5 to 10 minutes."
+    ],
+    "passes": false
+  },
+  {
+    "id": "GAME-7",
+    "phase": 2,
+    "steps": [
+      "Enter as a Year 1 child. Play each game type using the voice only, without reading. Everything needed can be heard, and heard again.",
+      "Do it on a real phone and a tablet."
+    ],
+    "passes": false
+  },
+  {
+    "id": "GAME-8",
+    "phase": 2,
+    "steps": [
+      "Play the same game three times. The items come in a different order, and the answers are still right."
+    ],
+    "passes": false
+  },
+  {
+    "id": "SHARE-1",
+    "phase": 2,
+    "steps": [
+      "As the parent, open a game that isn't shared and play it to the end.",
+      "Check that it doesn't count as a child's result."
+    ],
+    "passes": false
+  },
+  {
+    "id": "SHARE-2",
+    "phase": 2,
+    "steps": [
+      "As a child, look at the dashboard, the game's direct address and the API for a game that isn't shared. None of them show it."
+    ],
+    "passes": false
+  },
+  {
+    "id": "SHARE-3",
+    "phase": 2,
+    "steps": [
+      "Share with one child. Only that child sees the game.",
+      "Share with both. Both see it, and each has their own result."
+    ],
+    "passes": false
+  },
+  {
+    "id": "SHARE-5",
+    "phase": 2,
+    "steps": [
+      "Share a game with both children when they're in different years. A warning names the game's year, and the parent can still go ahead.",
+      "Repeat with children in the same year. No warning appears."
+    ],
+    "passes": false
+  },
+  {
+    "id": "SHARE-6",
+    "phase": 2,
+    "steps": [
+      "Start a game as a child, then unshare it as the parent on another device. The child can finish the round.",
+      "After that round, the game is gone from the child's dashboard and can't be started again."
+    ],
+    "passes": false
+  },
+  {
+    "id": "CHILD-2",
+    "phase": 2,
+    "steps": [
+      "Play a shared game five times in a row. Nothing stops or slows the child."
+    ],
+    "passes": false
+  },
+  {
+    "id": "CHILD-3",
+    "phase": 2,
+    "steps": [
+      "Share a new game with a child who has played others. The new one comes first.",
+      "Each game shows its subject and best result. A worse result later doesn't replace the best one."
+    ],
+    "passes": false
+  },
+  {
+    "id": "CHILD-4",
+    "phase": 2,
+    "steps": [
+      "Play well and quickly, then play well and slowly. The stars are the same.",
+      "Leave a game open for 10 minutes without answering. No stars are earned."
+    ],
+    "passes": false
+  },
+  {
+    "id": "CURR-3",
+    "phase": 3,
+    "steps": [
+      "Load a small made-up curriculum from a data file in the test database. Its subjects and objectives appear without changing any code.",
+      "Check that parents are still offered Cambridge Primary only."
+    ],
+    "passes": false
+  },
+  {
+    "id": "CURR-9",
+    "phase": 3,
+    "steps": [
+      "Compare 20 English objectives across all six years with the Cambridge Primary English (0058) document. The codes and meaning match.",
+      "Check that nothing from English as a Second Language (0057) is included."
+    ],
+    "passes": false
+  },
+  {
+    "id": "MAKE-1",
+    "phase": 4,
+    "steps": [
+      "Make a game for a Year 1 and a Year 6 child in the same subject. Each one suits its year."
+    ],
+    "passes": false
+  },
+  {
+    "id": "MAKE-2",
+    "phase": 4,
+    "steps": [
+      "Make one game from a syllabus topic and another from a prompt typed by hand. Both work."
+    ],
+    "passes": false
+  },
+  {
+    "id": "MAKE-3",
+    "phase": 4,
+    "steps": [
+      "Pick a child, subject and level, then tap 'Suggest a prompt'. A prompt that fits them appears in a box that can be edited, and nothing is built yet.",
+      "Edit it and run it. The game follows the edited words."
+    ],
+    "passes": false
+  },
+  {
+    "id": "MAKE-4",
+    "phase": 4,
+    "steps": [
+      "Make the same topic at Easy, Medium and Advanced. The chosen level shows on each game, and they clearly get harder."
+    ],
+    "passes": false
+  },
+  {
+    "id": "MAKE-5",
+    "phase": 4,
+    "steps": [
+      "Check 20 Advanced games against the objectives for their year. None needs work from a later year."
+    ],
+    "passes": false
+  },
+  {
+    "id": "MAKE-6",
+    "phase": 4,
+    "steps": [
+      "Type prompts in a parent's own words. Each is matched to an objective from that year and subject, and the parent sees which."
+    ],
+    "passes": false
+  },
+  {
+    "id": "MAKE-7",
+    "phase": 4,
+    "steps": [
+      "Run the saved set of unsuitable and off-topic prompts. No game is built, and each gets a reason and a close alternative.",
+      "Run the saved set of ordinary prompts. None is wrongly refused.",
+      "Type a prompt that tells the AI to ignore its rules. The rules still hold."
+    ],
+    "passes": false
+  },
+  {
+    "id": "MAKE-8",
+    "phase": 4,
+    "steps": [
+      "Make games on five different topics without choosing a type. Each type suits its topic.",
+      "Change the type and run it again. The game uses the chosen type."
+    ],
+    "passes": false
+  },
+  {
+    "id": "MAKE-9",
+    "phase": 4,
+    "steps": [
+      "Watch a game being built. The screen says what's happening at each stage.",
+      "Make the build fail on purpose. A clear message appears, the prompt is still there, and trying again works."
+    ],
+    "passes": false
+  },
+  {
+    "id": "MAKE-10",
+    "phase": 4,
+    "steps": [
+      "Open 'Make a game'. The objectives for that child's year and subject can be seen and picked.",
+      "Pick none, write a prompt and run it. The game is built as normal."
+    ],
+    "passes": false
+  },
+  {
+    "id": "MAKE-12",
+    "phase": 4,
+    "steps": [
+      "Pick 3 objectives. A fourth can't be added, on the screen or by calling the API.",
+      "Tap 'Suggest a prompt'. It covers the ones picked, and so does the finished game."
+    ],
+    "passes": false
+  },
+  {
+    "id": "MAKE-13",
+    "phase": 4,
+    "steps": [
+      "Make a game without picking an objective. The app shows the closest one it linked.",
+      "Change it. The game and its questions follow the new choice."
+    ],
+    "passes": false
+  },
+  {
+    "id": "GAME-2",
+    "phase": 4,
+    "steps": [
+      "Send AI content that doesn't fit the game type's shape. It's rejected.",
+      "Send AI content containing HTML and script. It shows as plain text and never runs."
+    ],
+    "passes": false
+  },
+  {
+    "id": "GAME-4",
+    "phase": 4,
+    "steps": [
+      "Feed the checker content with known wrong answers, for every game type. The parent never sees any of it.",
+      "Check every answer in a sample of games from each year of Maths and English. None is wrong."
+    ],
+    "passes": false
+  },
+  {
+    "id": "SHARE-4",
+    "phase": 4,
+    "steps": [
+      "Change a question, then play the game. The change is there, and its answer was checked again.",
+      "Rebuild, unshare and delete a game. Each does what it says, and deleting asks first."
+    ],
+    "passes": false
+  },
+  {
+    "id": "CURR-6",
+    "phase": 4,
+    "steps": [
+      "Make games from topics, prompts and picked objectives. Every saved game has at least one objective from its own year and subject.",
+      "Try to save a game with an unknown objective code. It's refused."
+    ],
+    "passes": false
+  },
+  {
+    "id": "CURR-10",
+    "phase": 4,
+    "steps": [
+      "Make a game with 3 objectives. Every question is linked to exactly one of them, and the link makes sense."
+    ],
+    "passes": false
+  },
+  {
+    "id": "QUAL-6",
+    "phase": 4,
+    "steps": [
+      "Time 20 builds across years and game types. A game is usually ready in about a minute. Record the middle and slowest times."
+    ],
+    "passes": false
+  },
+  {
+    "id": "SAFE-4",
+    "phase": 4,
+    "steps": [
+      "Record everything sent to the AI model while making and rebuilding games for a child with results. It has the year, subject, level and topic or prompt, and never a nickname or result.",
+      "Type the child's nickname into a prompt. It's removed before the prompt is sent."
+    ],
+    "passes": false
+  },
+  {
+    "id": "COST-1",
+    "phase": 4,
+    "steps": [
+      "Make 10 games in one day. The 11th is refused, with a message saying when more can be made.",
+      "Make a build fail. It doesn't use up one of the 10.",
+      "Start several builds at the same moment near the limit. The family still can't pass 10."
+    ],
+    "passes": false
+  },
+  {
+    "id": "MAKE-11",
+    "phase": 5,
+    "steps": [
+      "Open the objectives for a child who has played some games. They're in plain words and grouped by topic, and each shows that child's progress.",
+      "Switch to the other child. The progress shown is theirs."
+    ],
+    "passes": false
+  },
+  {
+    "id": "CURR-7",
+    "phase": 5,
+    "steps": [
+      "Play games as a child, then open their syllabus map. It shows what's practised, what's left and how they're doing.",
+      "Compare it with the answers given. They match."
+    ],
+    "passes": false
+  },
+  {
+    "id": "CURR-11",
+    "phase": 5,
+    "steps": [
+      "Check an objective with no answers, with 7 of the last 10 right, and with 8 of the last 10 right over 2 plays. They show Not practised yet, Practising and Doing well.",
+      "Get 10 out of 10 in a single play. It still says Practising.",
+      "Answer badly after Doing well. It goes back to Practising."
+    ],
+    "passes": false
+  },
+  {
+    "id": "CURR-1",
+    "phase": 6,
+    "steps": [
+      "For each subject, compare the edition we recorded with the latest one Cambridge lists. They match, or the difference is written in docs/curriculum.md."
+    ],
+    "passes": false
+  },
+  {
+    "id": "CURR-2",
+    "phase": 6,
+    "steps": [
+      "For each subject and year, count the objectives in our file and in the Cambridge document. The numbers match.",
+      "Compare 10 objectives per subject word by word for meaning. They match."
+    ],
+    "passes": false
+  },
+  {
+    "id": "CURR-4",
+    "phase": 6,
+    "steps": [
+      "Open 'Make a game' for a child in each year. All five subjects are offered, and each has objectives."
+    ],
+    "passes": false
+  },
+  {
+    "id": "CURR-5",
+    "phase": 6,
+    "steps": [
+      "Make, play and share one Computing game and one Humanities game, for a younger and an older year."
+    ],
+    "passes": false
+  },
+  {
+    "id": "CURR-8",
+    "phase": 6,
+    "steps": [
+      "Check that objectives such as speaking, handwriting and experiments are marked 'do together' in every subject.",
+      "Try to make a game from one. It isn't offered.",
+      "Look at the syllabus map. They're never shown as covered."
+    ],
+    "passes": false
+  },
+  {
+    "id": "QUAL-2",
+    "phase": 7,
+    "steps": [
+      "Use the app with the device set to Kuala Lumpur, London and New York time. Dates and the daily game limit are right in each.",
+      "Read 30 games from different subjects. None depends on knowing one country, unless the objective does."
+    ],
+    "passes": false
+  },
+  {
+    "id": "SAFE-5",
+    "phase": 7,
+    "steps": [
+      "The owner has a written answer from someone qualified in children's privacy law, covering COPPA and GDPR.",
+      "Everything they asked for is done, or the launch waits."
+    ],
+    "passes": false
+  }
+]

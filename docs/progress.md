@@ -4,14 +4,15 @@ What a new session needs that the files and git can't show. For the next step, r
 
 ## Now
 
-Phase 0: the mockup of four screens, in `design/mockup/`. The idea behind it is in the [Phase 0 plan](plans/phase-0-look-and-feel.md).
+The look is approved (D-17, [design.md](design.md)) and the feature list is ready. Phase 1, family accounts, hasn't started.
 
 ## Waiting for the owner
 
-- Choose a colour version (Meadow, Lagoon or Apricot), then approve the look or say what to change. Open `design/mockup/index.html`, or the private link in the [Phase 0 plan](plans/phase-0-look-and-feel.md). After changing the files, update the page behind that link too.
+- Approve the detailed [Phase 1 steps](plans/phase-1-family-accounts.md), including the choices listed under "My calls". When they say yes, change its `**Approved:**` line and tick the last step of the [Phase 0 plan](plans/phase-0-look-and-feel.md).
 
 ## Good to know
 
+- If the mockup changes, update the page behind the owner's private link too (the link is in [design.md](design.md)).
 - Humanities has no readable syllabus copy yet, and the latest Science edition isn't confirmed. Neither matters before Phase 6. See [curriculum.md](curriculum.md).
 - The owner prefers small steps they can test and plain language. Helper agents: `qa` checks every task. `backend` and `frontend` are ready, but used only when work can really be split (D-16). Agents use the session's model unless the owner chooses another.
 - Commits use the owner's personal GitHub identity, set for this folder only.
@@ -31,3 +32,4 @@ Phase 0: the mockup of four screens, in `design/mockup/`. The idea behind it is 
 | 2026-12-27 | Owner's design brief: not like other AI apps, a different design architecture, world-class, easy, with a wow factor. |
 | 2026-12-27 | Mockup of four screens built in a cut-paper folk-art style and sent to the owner. The full journey was tested at 390, 768, 1024 and 1440 px. |
 | 2026-12-27 | Owner found the pink colours hard on the eyes. Replaced with three calm versions to choose from. |
+| 2026-12-27 | Owner approved the look with the Meadow colours. Design rules and the list of 66 features written. |
