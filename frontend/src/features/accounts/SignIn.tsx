@@ -1,9 +1,9 @@
 import { useBecomeParent } from "../../api/useBecomeParent";
 import { useForm } from "../../api/useForm";
-import { Trike } from "../../ui/art/dinosaurs/Trike";
 import { Button } from "../../ui/Button";
 import { Field } from "../../ui/Field";
 import { Notice } from "../../ui/Notice";
+import { ChildrenSignIn } from "../child-area/ChildrenSignIn";
 import { AccountPage } from "./AccountPage";
 import { ASK_FOR_EMAIL, isEmail, passwordProblem } from "./answers";
 import { PasswordField } from "./PasswordField";
@@ -24,10 +24,12 @@ export function SignIn() {
     <AccountPage
       tab="Sign in"
       title="Welcome back"
-      lead="Sign in to see your children's nests."
+      lead="Children go in with a PIN, and parents with a password."
       other={{ to: "/sign-up", label: "Create account" }}
-      picture={<Trike />}
+      picture={<ChildrenSignIn />}
+      place="nests"
     >
+      <h2 className="mb-4 text-[clamp(1.625rem,3vw,2.25rem)]">Parents</h2>
       <form noValidate onSubmit={submit} className="grid gap-x-10 gap-y-6 lg:grid-cols-2">
         <Field
           label="Your email"

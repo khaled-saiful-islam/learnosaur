@@ -2,7 +2,7 @@
 
 Learnosaur lets parents make practice games with AI for their own children.
 
-**Stage: Phase 1, family accounts.** Requirements 1.2, the tech stack (React, FastAPI, Postgres), the build plan and the look are approved. Don't start a phase until its plan in `docs/plans/` says `**Approved:** yes`.
+**Stage: Phase 2, play and share.** Requirements 1.2, the tech stack (React, FastAPI, Postgres), the build plan and the look are approved. Don't start a phase until its plan in `docs/plans/` says `**Approved:** yes`.
 
 ## Your role: the lead
 
@@ -73,6 +73,7 @@ A session can end at any moment, and the next one remembers nothing. So:
 
 **Always**
 - Write the test before the code.
+- Try what you built in the owner's real Chrome, with the Claude in Chrome tools, at `localhost:1001`. Hidden test browsers are only for `make e2e`.
 - Show evidence when you say something works: the command and its output, or a screenshot.
 - Update the docs in the same change as the behaviour.
 

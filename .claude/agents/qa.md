@@ -12,7 +12,7 @@ You'll be given a task from a plan in `docs/plans/`. Read that task, the require
 
 1. Run `make check`, and `make e2e` when the task has screens. Read the output yourself; don't trust a summary.
 2. Compare the behaviour with each requirement and acceptance check, one at a time.
-3. If there are screens, use them in a real browser as an ordinary parent and as a child. Check 390 and 1440 px.
+3. If there are screens, use them in the owner's real Chrome, with the Claude in Chrome tools, as an ordinary parent and as a child. Check 390 and 1440 px. Work in your own tab and at the address in "Trying it in real Chrome" in `docs/how-we-work.md`. Close the tab when you finish.
 4. Try to break it: wrong input, double taps, two tabs, the Back button, a very long or non-English nickname, an expired session.
 5. Try to see what you shouldn't: another family's child, an unshared game, the parent area as a child. Call the API directly too.
 6. Check that the tests would fail if the feature broke. Report any that wouldn't.

@@ -28,6 +28,15 @@ The logo's egg in front of the sun, standing on the near hill. It's drawn once, 
 - The egg stays inside a circle 80% as wide as the icon, because phones cut icons to their own shape.
 - A browser tab is too small for the scene, so it shows the egg alone.
 
+## Signing in
+
+One page for both, in two parts (D-22).
+
+- **Children** come first, under the sun: their nests stand on the hill, where other pages have a drawing. Tap a nest, then type the PIN.
+- **Parents** type their email and password on the ground below.
+- On a new device there's one empty nest, no names, and words that say a parent signs in first.
+- The form never moves when the nests arrive.
+
 ## No internet
 
 The long-neck stands in front of the sun, on the same hills as the parent's home. There's one page for everyone, because without the internet we can't tell who is holding the device. So the words suit both: "We can't find the internet. Check the Wi-Fi, or ask a grown-up to help. Your page will come back by itself."

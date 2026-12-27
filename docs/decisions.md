@@ -25,6 +25,8 @@ What was decided, by whom and why. Add new entries at the bottom. If a decision 
 | D-19 | 2026-12-27 | A separate reviewer reads the code at set points | Decided by owner |
 | D-20 | 2026-12-28 | A saved password doesn't count: it has to be typed or pasted | Lead's choice, owner told |
 | D-21 | 2026-12-28 | The parent's key comes in two halves, and the page has to be there to take one | Lead's choice |
+| D-22 | 2026-12-28 | Children enter from the sign-in page too, with their PIN | Decided by owner |
+| D-23 | 2026-12-28 | ILMU is our AI, for the voice as well as for making games | Decided by owner |
 
 ## D-1 Name
 
@@ -176,3 +178,22 @@ The owner's words, when asked about confirming a parent's email: "email: dont ne
 **What counts as leaving:** another page, another site, or another tab or app for more than a minute (`ui/onLeave.ts`). A typed password is emptied then too.
 **Pages that come back:** browsers can keep a page alive after someone opens another site, and Back shows it exactly as it was, with a typed password or a family's names. Ours is hidden as they leave, and loads again from the start (`ui/startAgain.ts`).
 **Watch out:** anything new that opens the parent area must go through `useBecomeParent` and `open_for_parent`. A parent who leaves too early has to type the password again.
+
+## D-22 Children enter from the sign-in page too
+
+**In the owner's words:** the login has a section where children log in with their PIN. Children can't play in the parent's profile. Parents can play or view the games after they're made.
+**How:** the nests of the family's children stand on the sign-in page, in place of a drawing. Tapping one opens the same PIN page as **Who's playing?**
+**Limit:** a PIN has only 4 digits, so many families share the same one. The device has to know the family first, so a parent still signs in once on each device (ACC-9). Until then the section says so, and shows no names.
+
+## D-23 ILMU is our AI
+
+**What:** [ILMU](https://api.ilmu.ai/v1), reached the same way as OpenAI's API. The owner gave the key; it's only in `.env`, never in code or docs.
+
+| For | Model |
+|---|---|
+| Writing games (Phase 4) | `ilmu-v3.1` |
+| Quick, small jobs (Phase 4) | `ilmu-mini-v3.3` |
+| Reading aloud (Phase 2) | `ilmu-tts-v2.1`, with `voice_1`, a warm voice, slowed to 0.8 |
+
+**This replaces** the answer to question 1 of the Phase 2 plan, which was the device's own voice. That voice is now the spare, for when ILMU can't be reached.
+**Reading aloud:** the server asks for each piece of text once and keeps the sound, so playing again costs nothing. It only reads words from a game the person may play. ILMU never gets a child's name (SAFE-4).

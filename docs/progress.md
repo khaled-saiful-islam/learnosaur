@@ -4,15 +4,16 @@ What a new session needs that the files and git can't show. For the next step, r
 
 ## Now
 
-The look is approved (D-17, [design.md](design.md)). Phase 1, family accounts, is built, and all 18 of its features passed QA. Two reviewers then read all its code (D-19), and what they found is fixed. Nothing new is being built.
+The look is approved (D-17, [design.md](design.md)). Phase 1, family accounts, is built, and all 18 of its features passed QA. Two reviewers then read all its code (D-19), and what they found is fixed. The owner approved Phase 2 on 2026-12-28, with every suggestion in it.
 
-**Next:** the owner's answers below. Then Phase 2, Task 1.
+The owner asked for the whole phase to be finished before the next report. Our AI is ILMU, also for the voice (D-23).
+
+**Next:** Phase 2, in the order of [its plan](plans/phase-2-play-and-share.md).
 
 ## Waiting for the owner
 
-- **The Phase 2 steps:** approve [the plan](plans/phase-2-play-and-share.md) and answer the 5 questions at the top of it. Don't build any of it before that.
-- **Wrong passwords on a child's tablet:** ten of them now stop the parent signing in anywhere for 15 minutes, so a child can lock their parent out. Suggested: on a linked device, only that device pauses. It changes an approved rule and perhaps the database, so ask first. The code is `check_family_password` in `backend/app/access/service.py`, and `test_child_entry.py` expects the shared limit.
-- **Two test steps in `docs/features.json`** are worded too strictly. ACC-7 says 5 digits are refused, but the PIN box simply stops at 4. SAFE-1 lists what we store about a child, but leaves out the ID, the date added and the wrong-PIN count. Suggested: correct the words.
+- **Wrong passwords on a child's tablet:** asked on 2026-12-28. The owner answered how children should log in (D-22), but not this, so ask again in simpler words. Ten of them now stop the parent signing in anywhere for 15 minutes, so a child can lock their parent out. Suggested: on a linked device, only that device pauses. It changes an approved rule and perhaps the database, so ask first. The code is `check_family_password` in `backend/app/access/service.py`, and `test_child_entry.py` expects the shared limit.
+- **After Sign out, can children still enter on that device?** Now they can't: no names are left on it (ACC-9). A parent who only wants to hand over the device taps **Children's area** instead.
 - They've been told that a saved password doesn't count (D-20) and may want it changed.
 
 ## Good to know
@@ -22,6 +23,7 @@ The look is approved (D-17, [design.md](design.md)). Phase 1, family accounts, i
 - Humanities has no readable syllabus copy yet, and the latest Science edition isn't confirmed. Neither matters before Phase 6. See [curriculum.md](curriculum.md).
 - The owner prefers small steps they can test and plain language. Helper agents: `qa` checks every task. `reviewer` reads the code at set points (D-19). `backend` and `frontend` work in their own copy when two parts can go on side by side (D-16). The owner expects the lead to do this without being asked. Agents use the session's model unless the owner chooses another.
 - Known small things, left as they are after the review: a new PIN set during a pause doesn't stop the countdown on the child's tablet until they go back; if two families send the same new child ID at the same moment, one gets a server error; a child can sign the family's device out by creating an account of their own, which opens nothing. A parent who leaves during a slow sign-in has to sign in again, and a child who was inside retypes their PIN. With cookies blocked, signing in doesn't say why it can't work.
+- Two test steps are worded too strictly, and stay as they are: the owner didn't see the point of changing them. ACC-7 says 5 digits are refused; in fact the PIN box stops at 4. SAFE-1 leaves out the ID, the date added and the wrong-PIN count.
 - Commits use the owner's personal GitHub identity, set for this folder only.
 
 ## Log

@@ -2,7 +2,7 @@
 
 > **For agentic workers:** the lead runs this plan with the team ([how-we-work.md](../how-we-work.md#8-running-the-team)). Tick each `- [ ]` step when it's finished and checked. `qa` checks every task before its commit.
 
-**Approved:** no
+**Approved:** yes, 2026-12-28
 
 **Goal:** a parent can play five kinds of game, share each one with either child or both, and the child can play it again and again and collect stars.
 
@@ -12,7 +12,9 @@
 
 **Spec:** [requirements.md](../requirements.md), [design.md](../design.md), and the test steps in [features.json](../features.json)
 
-## What the owner decides
+## What the owner decided
+
+On 2026-12-28 the owner agreed to all five suggestions. Later that day they chose ILMU's voice instead of the device's (D-23), and asked for the whole phase to be finished before the next report.
 
 | # | Question | My suggestion |
 |---|---|---|
@@ -46,14 +48,24 @@ Likely to catch real people out. Each has a test in the task shown.
 
 | Step | Lead | `backend` | `frontend` 1 | `frontend` 2 |
 |---|---|---|---|---|
-| 1 | Task 1: shapes, API and sample games | | | |
+| 1 | Task 0, then Task 1: shapes, API and sample games | | | |
 | 2 | Reviews and merges | Task 2 | Task 3 | |
 | 3 | Fixes what QA finds | | Task 4 | Task 5 |
 | 4 | Task 8 | | Task 6 | Task 7 |
 
-`qa` checks each task when it's merged. `reviewer` reads the phase at the end of Task 8.
+`qa` checks each task when it's merged. Task 1 is checked together with Task 2, where it's first used. `reviewer` reads the phase at the end of Task 8.
 
 ---
+
+### Task 0: Children on the sign-in page (ACC-12)
+
+Asked for by the owner on 2026-12-28 (D-22).
+
+**Files:** `frontend/src/features/child-area/ChildrenSignIn.tsx`, `frontend/src/features/accounts/{AccountPage,SignIn}.tsx`, tests beside them, `e2e/`
+
+- [x] **Step 1:** Write failing tests: a family's device shows each child's nest, and tapping one opens their PIN page; a new device shows no names and says what to do first; a child who is already inside sees only their own nest; the parent's form works before the nests arrive and when they never do.
+- [x] **Step 2:** Build it. The nests stand where the drawing was, and nothing moves when they arrive.
+- [x] **Step 3:** Try it in the owner's Chrome, then run `make check && make e2e`. Expected: pass. Commit `feat: let children enter from the sign-in page (ACC-12)`.
 
 ### Task 1: The shapes everyone builds on (GAME-1, GAME-3)
 
@@ -73,9 +85,9 @@ Likely to catch real people out. Each has a test in the task shown.
 - Produces: `check_content(raw: dict) -> GameContent`, which refuses anything that doesn't fit
 - Produces: five Year 3 Maths samples, one of each type, and one Year 1 sample of each type with 10 short items
 
-- [ ] **Step 1: Write the failing tests:** a sort item in a group that doesn't exist, two equal right-hand sides in `match`, two equal cards in `order`, a `wrong` or `answer` outside the list, two equal choices, 9 or 16 items, and text over the limit are all refused. Each sample passes, and its answers are worked out again by the test, not copied.
-- [ ] **Step 2:** Write the models, the TypeScript types and the samples. A test compares the two sets of types, using one sample of each type.
-- [ ] **Step 3:** Agree the API in Task 2, then run `make check`. Expected: pass. Commit `feat: add game content shapes (GAME-3)`.
+- [x] **Step 1: Write the failing tests:** a sort item in a group that doesn't exist, two equal right-hand sides in `match`, two equal cards in `order`, a `wrong` or `answer` outside the list, two equal choices, 9 or 16 items, and text over the limit are all refused. Each sample passes, and its answers are worked out again by the test, not copied.
+- [x] **Step 2:** Write the models, the TypeScript types and the samples. A test compares the two sets of types, using one sample of each type.
+- [x] **Step 3:** Agree the API in Task 2, then run `make check`. Expected: pass. Commit `feat: add game content shapes (GAME-3)`.
 
 ### Task 2: Games, sharing and rounds on the server (SHARE-1 to SHARE-3, SHARE-6, CHILD-2 to CHILD-4, ACC-11)
 
@@ -108,14 +120,38 @@ async def test_a_game_cannot_be_shared_with_another_familys_child(parent_client,
 - [ ] **Step 2:** Implement. The server works out the stars from the tries, and refuses item IDs that aren't in the game. A round belongs to one child. Add every route to `test_who_can_do_what.py`.
 - [ ] **Step 3:** `make demo` gives the demo family all the samples, with two of them shared. Run `make check`. Expected: pass. Commit `feat: add games, sharing and rounds`.
 
+**The API, agreed on 2026-12-28.** Whatever isn't yours looks missing (404).
+
+| Who | Request | Reply |
+|---|---|---|
+| Parent | `GET /api/games` | `[{id, title, type, subject, year, level, shared_with: [child_id]}]`, newest first |
+| Parent | `GET /api/games/{id}` | the same, with `content` |
+| Parent | `PUT /api/games/{id}/shares {child_ids}` | the game, without `content`. An empty list unshares it |
+| Child | `GET /api/child/home` | `{nickname, avatar, games: [{id, title, type, subject, is_new, best_stars}]}`, new ones first. `is_new` means never finished; `best_stars` is then null |
+| Child | `POST /api/child/games/{id}/rounds {id}` | 201 `{id, title, type, subject, listen, content}`. The screen chooses the round's ID, so asking again is safe. `listen` is true if the child or the game is in Year 1 or 2 |
+| Child | `PUT /api/child/rounds/{id} {tries}` | `{stars, best_stars}`. `tries` has every item's ID and how many tries it took, 1 being right first time. Sending it again changes nothing |
+
+### Task 2b: The voice (GAME-7)
+
+**Files:** `backend/app/voice/{ilmu,routes,words}.py`, `backend/tests/voice/*`, `.env.example`, `docker-compose.yml`
+
+**Interfaces**
+- Produces: `GET /api/voice/{game_id}?text=...` → an MP3, for a parent who owns the game, or a child it's shared with or who has started a round of it. 404 if the text isn't in that game or isn't one of our own short phrases. 503 if there's no voice just now.
+- Produces: `aloud(text) -> str`, which turns `3 × 4 = 12` into "3 times 4 equals 12"
+
+- [ ] **Step 1:** Write failing tests: only words from a game this person may play; the same words are asked for once, also when two devices ask together; a slow, failing or missing ILMU gives 503 and nothing half-finished is kept; the key never appears in a reply or a log.
+- [ ] **Step 2:** Build it. Sounds are kept in files, named by what was said and how, on a Docker volume. No new table.
+- [ ] **Step 3:** Listen to it. Run `make check`. Expected: pass. Commit `feat: read games aloud with ILMU (GAME-7)`.
+
 ### Task 3: The game frame, and the sorting game (GAME-1, GAME-5 to GAME-8)
 
 **Files:** `frontend/src/features/games/{Game,useRound,useVoice,Finish}.tsx`, `boards/Sort.tsx`, tests beside each file
 
 **Interfaces**
 - Consumes: `content.ts` from Task 1. Until Task 2 is merged, the tests use the samples.
-- Produces: `<Game content listen onFinish(tries) onLeave>`, and `Board = (props: { content; order; onTry(itemId, isRight): void }) => JSX.Element`, which each game type fills in
-- Produces: `useVoice() -> { canSpeak, say(text), stop() }`
+- Produces: `<Game id content listen onFinish(tries) onLeave>`, where `id` is the game's, and `Board = (props: { content; order; onTry(itemId, isRight): void }) => JSX.Element`, which each game type fills in
+- Produces: `useVoice() -> { canSpeak, say(text), stop() }`. It plays the server's voice (Task 2b), and the device's own if that fails. Our own spoken phrases are listed once, in `features/games/phrases.ts`; the server's copy is `backend/app/voice/phrases.json`, and a test keeps them the same.
+- Produces: a page to try every sample at `/try/`, on the development server only. It never ships.
 
 - [ ] **Step 1:** Write failing Vitest tests: items come in a different order each time; a wrong move shows that item's `why` and the item can be tried again; only first tries count towards the result; every word needed can be heard and heard again when `listen` is on; a device without a voice says so; leaving stops the voice; finishing without a connection keeps the result and sends it once when it's back.
 - [ ] **Step 2:** Build the frame and the sorting board to match the approved mockup, with dragging, tapping and keyboard.
@@ -141,8 +177,8 @@ async def test_a_game_cannot_be_shared_with_another_familys_child(parent_client,
 
 **Files:** `frontend/src/features/parent-area/`, `frontend/src/features/games/Share.tsx`, tests beside each file
 
-- [ ] **Step 1:** Write failing Vitest tests: a parent can play any game to the end, and it says their play isn't counted; sharing offers each child and both; children in different years bring a warning that names the game's year, and the parent can still go ahead; unsharing asks first.
-- [ ] **Step 2:** Build the list of games on the parent's home, the play page and sharing.
+- [ ] **Step 1:** Write failing Vitest tests: a parent can look through a game's questions and answers without playing; a parent can play any game to the end, and it says their play isn't counted; sharing offers each child and both; children in different years bring a warning that names the game's year, and the parent can still go ahead; unsharing asks first.
+- [ ] **Step 2:** Build the list of games on the parent's home, the page to look through one, the play page and sharing.
 - [ ] **Step 3:** From the Phase 1 review: when a parent hands over the device or signs out, their other open tabs close straight away, instead of when the server next answers. Use the browser's `BroadcastChannel`. Write a browser test with two tabs first.
 - [ ] **Step 4:** Run `make check && make e2e`. Expected: pass. Commit `feat: add playing first and sharing (SHARE-1 to SHARE-5)`.
 
@@ -177,3 +213,4 @@ async def test_a_game_cannot_be_shared_with_another_familys_child(parent_client,
 
 | Task | Rounds | Real problems found | Tokens used |
 |---|---|---|---|
+| 0 | 1 | None. One small thing fixed: on a slow line it said "Tap your nest" before there was one. | 172,000 |

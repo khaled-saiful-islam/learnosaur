@@ -13,7 +13,7 @@ Before you start, read `AGENTS.md`, `docs/how-we-work.md`, your task in `docs/pl
 1. Write the tests first and see them fail. Then write just enough code to pass.
 2. Build against the agreed API, with test data in the same shape. If it needs to change, stop and tell the lead.
 3. Use the shared pieces in `frontend/src/ui/` before making new ones.
-4. Look at every screen in a real browser at 390, 768, 1024 and 1440 px. No text may be cut off or overlap.
+4. Look at every screen in the owner's real Chrome, with the Claude in Chrome tools, at 390, 768, 1024 and 1440 px. "Trying it in real Chrome" in `docs/how-we-work.md` says how. No text may be cut off or overlap.
 5. Handle loading, empty, error and offline states in words a parent or a six-year-old understands.
 6. On children's screens, touch targets are at least 64 px, everything works by touch and by keyboard, and animation calms down when the device asks for reduced motion.
 

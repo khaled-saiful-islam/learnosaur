@@ -58,6 +58,7 @@ Version 1 is deliberately simple: parents can make games, and nothing else. More
 | ACC-9 | The parent signs in once on each device. Before that, the device shows no child's name or avatar. | Confirmed |
 | ACC-10 | Leaving the child's area for the parent's area needs the parent's password. | Confirmed |
 | ACC-11 | The parent can change a child's year. Earlier games and results stay. | Confirmed |
+| ACC-12 | The sign-in page has a section for children, who enter there with their PIN. | Confirmed |
 
 ### Making a game
 
@@ -81,7 +82,7 @@ Version 1 is deliberately simple: parents can make games, and nothing else. More
 
 | ID | Requirement | Status |
 |---|---|---|
-| SHARE-1 | The parent can play a game before sharing it. | Confirmed |
+| SHARE-1 | The parent can look through a game or play it, before sharing it and after. Children can't play in the parent's area. | Confirmed |
 | SHARE-2 | A child can't see a game until the parent shares it. | Confirmed |
 | SHARE-3 | The parent can share with either child or both. | Confirmed |
 | SHARE-4 | The parent can edit a question, rebuild, unshare or delete a game. | Confirmed |

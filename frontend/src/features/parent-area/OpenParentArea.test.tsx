@@ -16,7 +16,8 @@ const password = () => screen.findByLabelText("Your password");
 
 function open(path: string, routes: Parameters<typeof fakeServer>[0]) {
   window.history.replaceState(null, "", path);
-  const sent = fakeServer(routes);
+  // The sign-in page shows the family's nests too.
+  const sent = fakeServer({ "GET /api/device/children": { body: [] }, ...routes });
   render(<App />);
   return { sent, user: userEvent.setup() };
 }

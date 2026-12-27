@@ -178,6 +178,16 @@
     "passes": false
   },
   {
+    "id": "ACC-12",
+    "phase": 2,
+    "steps": [
+      "Open the sign-in page on a device where the parent has signed in. Each child's nest is there. Tap one, type the PIN, and that child's area opens.",
+      "Open it on a device where no parent has signed in. The section is there without any name or avatar, and says what to do first.",
+      "Sign in as the parent on the same page. It works as before."
+    ],
+    "passes": true
+  },
+  {
     "id": "GAME-1",
     "phase": 2,
     "steps": [
@@ -233,7 +243,8 @@
     "phase": 2,
     "steps": [
       "As the parent, open a game that isn't shared and play it to the end.",
-      "Check that it doesn't count as a child's result."
+      "Check that it doesn't count as a child's result.",
+      "Look through a game as the parent without playing it. Every question and its answer is there."
     ],
     "passes": false
   },

@@ -18,7 +18,7 @@ For AI agents and people. `AGENTS.md` holds the short rules; this file holds the
 
 - [ ] It does what the requirement says, including its acceptance check.
 - [ ] Tests pass, and coverage is at least 80%.
-- [ ] It was tried in a browser as an ordinary parent or child, not as an admin.
+- [ ] It was tried in the owner's real Chrome as an ordinary parent or child, not as an admin ([how](#trying-it-in-real-chrome)).
 - [ ] Failures show a helpful message, and nothing is hidden or swallowed.
 - [ ] Screens follow `design.md` and work at 390, 768, 1024 and 1440 px, with no cut-off text.
 - [ ] No secrets, debug output or real family data were left behind.
@@ -64,6 +64,16 @@ Browsers allow this, and installing, only on https and on `localhost`. A phone t
 - **Unit:** scoring, levels and answer checks.
 - **API and database:** especially who can see what.
 - **Browser:** the two main journeys in the requirements, start to finish.
+
+### Trying it in real Chrome
+
+The owner wants what we build tried in a real browser, not a hidden one. Use the Claude in Chrome tools.
+
+- **The lead** uses `localhost:1001`, as the owner chose. Chrome keeps one sign-in per address, so this signs the owner in and out too. Use the demo family, and never touch the owner's own.
+- **An agent with its own copy** uses `127.0.0.1` with the copy's port. All `localhost` ports share one sign-in, so two people testing there would sign each other out.
+- **If taps do nothing:** Chrome has probably opened a pop-up of its own, such as "Save password?" or a warning about the simple demo password. Screenshots don't show it and we can't close it. Ask the owner to.
+- **Phone sizes:** Chrome's window doesn't get as narrow as a phone. Open the app in a frame 390 px wide, on a page of the app itself.
+- `make e2e` still runs before every commit. It repeats many cases, in three browsers, but doesn't replace looking.
 
 These access tests must always exist and pass:
 
@@ -162,6 +172,7 @@ The lead adds a line after a task when something went wrong or took too long. Ev
 | Three rounds of QA looked at the key to the parent area, and nobody looked at the typed password, which stayed in the box on a page the browser kept. | When you close a way in, list everything else that's left behind on the same page. The first fix emptied one box and broke Firefox. The one that worked was simpler: hide the page and load it again (`ui/startAgain.ts`). |
 | Playwright's usual Chromium never keeps a page alive after someone leaves, so the test for it would have passed wrongly. | Browser tests now use the Chromium people have, and Safari's and Firefox's engines for what matters most. When a test can't fail, find out why. |
 | The reviewers found a screens problem that five rounds of QA hadn't, by reading what happens between two steps. | Keep both: QA for what people do, a reviewer for what can happen in between. |
+| The PIN page went "one step back" when it closed, which was right until a second page led to it. Then a child with the right PIN landed on the sign-in page. | When a new page leads somewhere old, follow the whole path to its end, and Back again. |
 | A test robot taps faster than any person, and the app took it for a double tap. | Use `pause` from `e2e/family.ts` between two taps in the same place. |
 
 ## 10. Why the repo is set up this way
