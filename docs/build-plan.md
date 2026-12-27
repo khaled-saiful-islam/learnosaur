@@ -1,15 +1,16 @@
 # Learnosaur build plan
 
-**Status:** waiting for the owner's approval. Nothing is built before that.
+**Status:** approved by the owner on 2026-12-27. Each phase's detailed steps still need their own approval.
 
 Eight small phases. Each one ends with something you can open and test, and the next starts only when you're happy. Detailed steps are written one phase at a time, so later phases can learn from earlier ones.
 
 ## Phase 0: Look and feel
 
 - **You get:** clickable mockups of four screens: parent home, make a game, the child's dashboard, and one game.
-- **You test:** open them on your phone and computer, and choose the look.
+- **You test:** open them on your phone and computer, then approve the look or ask for changes.
 - **Why first:** changing a mockup is cheap, and children judge the app by how it looks and moves.
 - **Covers:** the design side of QUAL-3.
+- **Detailed steps:** [plans/phase-0-look-and-feel.md](plans/phase-0-look-and-feel.md)
 
 ## Phase 1: Family accounts
 

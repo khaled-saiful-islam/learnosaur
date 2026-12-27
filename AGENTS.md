@@ -2,7 +2,7 @@
 
 Learnosaur lets parents make practice games with AI for their own children.
 
-**Stage: planning.** Requirements 1.1 and the tech stack (React, FastAPI, Postgres) are approved. Don't write app code or install packages until the owner approves the build plan.
+**Stage: Phase 0, mockups.** Requirements 1.1, the tech stack (React, FastAPI, Postgres) and the build plan are approved. Don't start a phase until its plan in `docs/plans/` says `**Approved:** yes`.
 
 ## Start here, every session
 

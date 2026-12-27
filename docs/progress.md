@@ -4,18 +4,16 @@ What a new session needs that the files and git can't show. For the next step, r
 
 ## Now
 
-Planning. The [build plan](build-plan.md) and the [Phase 1 steps](plans/phase-1-family-accounts.md) are written but not approved, so no app code yet.
-
-After approval: create `docs/features.json` (one entry per requirement, with test steps and `"passes": false`), then start Phase 0, the mockups. `passes` changes only after testing for real.
+Phase 0: the mockup of four screens, in `design/mockup/`. The idea behind it is in the [Phase 0 plan](plans/phase-0-look-and-feel.md).
 
 ## Waiting for the owner
 
-- Approve or change the build plan.
+- Nothing until the mockup is ready to look at.
 
 ## Good to know
 
 - Humanities has no readable syllabus copy yet, and the latest Science edition isn't confirmed. Neither matters before Phase 6. See [curriculum.md](curriculum.md).
-- The owner prefers small steps they can test and plain language. The only helper agent they've approved so far is `qa` (D-16). Agents use the session's model unless the owner chooses another.
+- The owner prefers small steps they can test and plain language. Helper agents: `qa` checks every task. `backend` and `frontend` are ready, but used only when work can really be split (D-16). Agents use the session's model unless the owner chooses another.
 - Commits use the owner's personal GitHub identity, set for this folder only.
 
 ## Log
@@ -29,3 +27,5 @@ After approval: create `docs/features.json` (one entry per requirement, with tes
 | 2026-12-27 | Owner approved requirements 1.1, curriculum storage and the tech stack. Build plan and Phase 1 steps written. |
 | 2026-12-27 | Owner asked that any session can stop and a new one continue. Added `resume.py`, automatic start-up summary and git history (D-15). |
 | 2026-12-27 | Owner chose a lead and QA using subagents. QA role written, not used yet. |
+| 2026-12-27 | Owner approved the build plan and asked for backend and frontend agent files, to use when needed. Phase 0 started. |
+| 2026-12-27 | Owner's design brief: not like other AI apps, a different design architecture, world-class, easy, with a wow factor. |

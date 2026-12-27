@@ -113,4 +113,6 @@ Cambridge has two separate subjects: English (0058) for first-language speakers,
 - **Separate backend and frontend engineers from the start:** in Phase 1 the screens depend on the server, so one would mostly wait. We try this in Phase 4, where the AI work and the screens can be built side by side.
 - **Agent teams:** experimental, use more tokens, and teammates stop when a session ends.
 
+**Ready but idle:** `.claude/agents/backend.md` and `frontend.md`. The lead uses them only when both sides can be built at the same time, after fixing the API they share.
+
 **Review it:** note the bugs QA finds and the extra usage in Phase 1. If QA doesn't earn its cost, drop it.

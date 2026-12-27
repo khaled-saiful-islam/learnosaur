@@ -2,7 +2,7 @@
 
 A web app and installable PWA where parents make practice games with AI and share them with their children. Version 1 follows the Cambridge Primary curriculum, Years 1–6.
 
-**Status:** requirements approved, build plan waiting for approval. There's no app code yet. See [docs/progress.md](docs/progress.md) for the latest.
+**Status:** build plan approved. Phase 0, the mockups, is under way. There's no app code yet. See [docs/progress.md](docs/progress.md) for the latest.
 
 ## How it will work
 
@@ -21,6 +21,7 @@ A web app and installable PWA where parents make practice games with AI and shar
 | [docs/curriculum.md](docs/curriculum.md) | What we know about the Cambridge syllabus |
 | [docs/how-we-work.md](docs/how-we-work.md) | Standards for code, tests, AI and safety, and why the repo is set up this way |
 | [docs/build-plan.md](docs/build-plan.md) | The 8 phases, and what you can test after each |
+| [docs/plans/phase-0-look-and-feel.md](docs/plans/phase-0-look-and-feel.md) | Phase 0: the design idea and mockups |
 | [docs/plans/phase-1-family-accounts.md](docs/plans/phase-1-family-accounts.md) | Detailed steps for Phase 1 |
 | [docs/progress.md](docs/progress.md) | Where we are and what's waiting for the owner |
 | [scripts/resume.py](scripts/resume.py) | Shows the next step and any unfinished work |
