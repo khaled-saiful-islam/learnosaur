@@ -40,3 +40,6 @@ def require_parent(actor: CurrentActor) -> Actor:
 
 def require_child(actor: CurrentActor) -> Actor:
     return _require(actor, "child")
+
+
+SignedInParent = Annotated[Actor, Depends(require_parent)]

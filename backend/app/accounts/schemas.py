@@ -39,7 +39,7 @@ Email = Annotated[
     BeforeValidator(_tidy),
     Field(max_length=MAX_EMAIL, pattern=r"^[!-?A-~]+@[!-?A-~]+\.[!-?A-~]+$"),
 ]
-NewPassword = Annotated[str, Field(min_length=10, max_length=128)]
+NewPassword = Annotated[str, Field(min_length=8, max_length=128)]
 Consent = Annotated[bool, Field(strict=True), AfterValidator(_is_true)]
 
 
@@ -47,3 +47,7 @@ class SignUp(BaseModel):
     email: Email
     password: NewPassword
     consent: Consent
+
+
+class ConfirmPassword(BaseModel):
+    password: Annotated[str, Field(min_length=1, max_length=128)]

@@ -7,7 +7,7 @@ from typing import Literal
 from uuid import UUID
 
 from fastapi import Response
-from sqlalchemy import delete, select, text, update
+from sqlalchemy import and_, delete, select, text, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -44,23 +44,21 @@ async def find_actor(
 ) -> Actor | None:
     """None means a guest: no parent has signed in on this device."""
     now = clock.now()
-    device = await db.scalar(
-        select(Device).where(
-            Device.token_hash == hash_token(device_token or ""), Device.expires_at > now
-        )
+    is_current = and_(
+        Session.device_id == Device.id,
+        Session.token_hash == hash_token(session_token or ""),
+        Session.expires_at > now,
     )
+    found = await db.execute(
+        select(Device, Session)
+        .outerjoin(Session, is_current)
+        .where(Device.token_hash == hash_token(device_token or ""), Device.expires_at > now)
+    )
+    device, session = found.one_or_none() or (None, None)
     if device is None:
         return None
-    linked = Actor(role="device", parent_id=device.parent_id, device_id=device.id)
-    session = await db.scalar(
-        select(Session).where(
-            Session.device_id == device.id,
-            Session.token_hash == hash_token(session_token or ""),
-            Session.expires_at > now,
-        )
-    )
     if session is None:
-        return linked
+        return Actor(role="device", parent_id=device.parent_id, device_id=device.id)
     if session.role == "parent" and not await keep_parent_area_open(db, session):
         # Another tab signed out or handed over the device just now, so look again.
         return await find_actor(db, device_token, session_token)
@@ -83,10 +81,21 @@ async def keep_parent_area_open(db: AsyncSession, session: Session) -> bool:
     return still_open is not None
 
 
-async def check_password(db: AsyncSession, email: str, password: str) -> Parent:
-    """Return the parent if the password is right. Commits, so wrong tries are always counted."""
-    # One check at a time for each email, so many guesses sent at once can't slip past the limit.
+async def one_at_a_time(db: AsyncSession, email: str) -> None:
+    """Wait for anyone else signing in with this email or deleting its account.
+
+    Without this, many guesses sent at once could slip past the limit. It lasts until a commit.
+    """
     await db.execute(text("select pg_advisory_xact_lock(hashtext(:email))"), {"email": email})
+
+
+async def check_password(db: AsyncSession, email: str, password: str) -> Parent:
+    """Return the parent if the password is right. A wrong try is counted straight away.
+
+    Commit when you've done what the password was for. Until then, no one else can sign in with
+    this email or delete the account.
+    """
+    await one_at_a_time(db, email)
     wrong_tries = await db.scalars(
         select(SignInFailure.happened_at)
         .where(SignInFailure.email == email)
@@ -98,14 +107,13 @@ async def check_password(db: AsyncSession, email: str, password: str) -> Parent:
     parent = await db.scalar(select(Parent).where(Parent.email == email))
     hashed = parent.password_hash if parent else _NOBODYS_HASH
     right = await asyncio.to_thread(verify_secret, password, hashed)
+    too_old = clock.now() - limits.KEEP_WRONG_PASSWORDS
+    await db.execute(delete(SignInFailure).where(SignInFailure.happened_at <= too_old))
     if parent is None or not right:
-        too_old = clock.now() - limits.KEEP_WRONG_PASSWORDS
-        await db.execute(delete(SignInFailure).where(SignInFailure.happened_at <= too_old))
         db.add(SignInFailure(email=email, happened_at=clock.now()))
         await db.commit()
         raise WrongPasswordError
     await db.execute(delete(SignInFailure).where(SignInFailure.email == email))
-    await db.commit()
     return parent
 
 

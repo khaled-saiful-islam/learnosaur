@@ -48,6 +48,7 @@ You need [Docker](https://docs.docker.com/get-docker/), `make`, and Python 3.9 o
 
 ```bash
 make up       # then open http://localhost:1001
+make demo     # a family to test with. It prints the email, password and PINs
 make check    # docs, lint, types and tests
 make e2e      # full journeys in a real browser
 make down     # stop. Your data is kept

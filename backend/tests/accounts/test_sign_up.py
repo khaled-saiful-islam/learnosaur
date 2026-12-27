@@ -70,8 +70,8 @@ async def test_nothing_can_be_left_out(client: AsyncClient, missing: str) -> Non
     assert response.json()["fields"] == [missing]
 
 
-@pytest.mark.parametrize(("length", "expected"), [(9, 422), (10, 201), (128, 201), (129, 422)])
-async def test_password_needs_10_to_128_characters(
+@pytest.mark.parametrize(("length", "expected"), [(7, 422), (8, 201), (128, 201), (129, 422)])
+async def test_password_needs_8_to_128_characters(
     client: AsyncClient, length: int, expected: int
 ) -> None:
     assert (await sign_up(client, password="x" * length)).status_code == expected
@@ -121,8 +121,8 @@ async def test_password_is_never_stored_readable(client: AsyncClient, db: AsyncS
 
 
 async def test_a_refused_password_is_not_sent_back(client: AsyncClient) -> None:
-    response = await sign_up(client, password="short-one")
-    assert "short-one" not in response.text
+    response = await sign_up(client, password="too-few")
+    assert "too-few" not in response.text
     assert response.json() == {
         "detail": "Check what you entered and try again.",
         "fields": ["password"],

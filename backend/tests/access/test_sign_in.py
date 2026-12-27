@@ -1,6 +1,5 @@
 import asyncio
-import logging
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Callable
 from datetime import timedelta
 from unittest.mock import Mock
 
@@ -13,7 +12,7 @@ from app.access import service
 from app.access.models import Device, Session, SignInFailure
 from app.accounts.passwords import verify_secret
 from tests.conftest import Clock
-from tests.helpers import Family, role, sign_in, sign_up
+from tests.helpers import PASSWORD, Family, finish_first, role, sign_in, sign_up
 
 
 async def test_new_device_is_a_guest(client: AsyncClient) -> None:
@@ -192,19 +191,14 @@ async def test_mistakes_far_apart_do_not_pause_sign_in(
 
 
 async def test_emails_and_passwords_are_not_logged(
-    client: AsyncClient,
-    parent: Family,
-    caplog: pytest.LogCaptureFixture,
-    capfd: pytest.CaptureFixture[str],
+    client: AsyncClient, parent: Family, server_log: Callable[[], str]
 ) -> None:
-    caplog.set_level(logging.DEBUG)
     await sign_up(client, email="new@mail.com")
     await sign_up(client, email="new@mail.com")
     await sign_in(client, parent)
     for _ in range(11):
         await sign_in(client, parent, password="wrong-one!")
-    printed = capfd.readouterr()
-    logged = f"{caplog.text}{printed.out}{printed.err}"
+    logged = server_log()
     for secret in ("new@mail.com", parent.email, parent.password, "wrong-one!"):
         assert secret not in logged
 
@@ -290,13 +284,23 @@ async def test_replies_are_never_kept_by_the_browser(client: AsyncClient) -> Non
     assert (await client.get("/api/me")).headers["cache-control"] == "no-store"
 
 
+@pytest.mark.parametrize("password", [PASSWORD, "wrong!"])
 async def test_old_mistakes_are_not_kept(
-    client: AsyncClient, parent: Family, clock: Clock, db: AsyncSession
+    client: AsyncClient, parent: Family, clock: Clock, db: AsyncSession, password: str
 ) -> None:
+    """An email typed by mistake may be a stranger's, so it goes at the next sign-in by anyone."""
     await sign_in(client, parent, email="typo@one.com")
     clock.move(minutes=31)
-    await sign_in(client, parent, email="other@one.com")
-    assert (await db.scalars(select(SignInFailure.email))).all() == ["other@one.com"]
+    await sign_in(client, parent, password=password)
+    assert "typo@one.com" not in (await db.scalars(select(SignInFailure.email))).all()
+
+
+async def test_signing_in_while_the_account_is_being_deleted(
+    client: AsyncClient, parent: Family, db: AsyncSession
+) -> None:
+    await db.delete(await service.check_password(db, parent.email, PASSWORD))
+    await db.flush()
+    assert (await finish_first(db, sign_in(client, parent))).status_code == 401
 
 
 async def test_a_very_long_password_is_refused_before_any_work(

@@ -2,5 +2,6 @@
 
 from app.access.models import Device, Session, SignInFailure
 from app.accounts.models import Parent
+from app.children.models import Child
 
-__all__ = ["Device", "Parent", "Session", "SignInFailure"]
+__all__ = ["Child", "Device", "Parent", "Session", "SignInFailure"]

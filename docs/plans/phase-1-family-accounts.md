@@ -29,6 +29,7 @@
 - The app sends no emails yet. The email check and password reset wait until Phase 7 (D-18).
 - The parent area locks after 30 minutes without use. A child stays signed in for 12 hours.
 - **Sign out** also unlinks the device, so no child's name stays on a borrowed computer. **Children's area** hands the device over without unlinking it.
+- A parent's password needs at least 8 characters.
 - After 10 wrong passwords in 15 minutes for one email, sign-in pauses for 15 minutes.
 - Sign-up, the PIN pad and the other screens that weren't in the mockup use the same look. You see the parent screens in Task 7, Step 4, and the PIN pad after Task 8.
 - There's no **Make a game** egg on the home screen yet, because a button that does nothing is worse than none. It arrives in Phase 4.
@@ -102,8 +103,8 @@ def test_email_is_normalised():
 async def test_sign_up_needs_consent(client):
     assert (await sign_up(client, consent=False)).status_code == 422
 
-async def test_password_needs_10_characters(client):
-    assert (await sign_up(client, password="short-one")).status_code == 422
+async def test_password_needs_8_characters(client):
+    assert (await sign_up(client, password="too-few")).status_code == 422
 
 async def test_password_is_never_stored_readable(client, db):
     await sign_up(client, password="dino-eggs-42")
@@ -173,7 +174,7 @@ async def test_signing_up_signs_in(client):
 
 ### Task 4: Add and manage children (ACC-3, ACC-4, ACC-5, ACC-6, ACC-11, SAFE-1, SAFE-3)
 
-**Files:** `backend/app/children/*`, migration, `backend/tests/children/test_children.py`
+**Files:** `backend/app/children/*`, `backend/app/accounts/*` (deleting the account), `backend/app/tools/demo.py`, migration, `backend/tests/children/*`
 
 **Interfaces**
 - Consumes: `require_parent`, `hash_secret`
@@ -182,7 +183,7 @@ async def test_signing_up_signs_in(client):
 - Produces: `ChildOut {id, nickname, year, curriculum, avatar}`. It never includes the PIN.
 - Avatars: `rex`, `trike`, `stego`, `bronto`, `ptero`, `ankylo`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 async def test_two_children_is_the_limit(parent_client):
@@ -210,10 +211,10 @@ async def test_deleting_the_account_removes_everything(parent_client, db): ...
 
 The last test adds a child, deletes the account with the right password, and expects no rows for that family in any table. A wrong password returns 401 and deletes nothing.
 
-- [ ] **Step 2:** Run `make test`. Expected: the new tests fail.
-- [ ] **Step 3:** Implement. Lock the parent's row while counting children, so two requests can't both pass the limit. Nicknames are 1–30 characters after trimming, in any language.
-- [ ] **Step 4:** Add `make demo`, safe to run twice: parent `parent@demo.test` with password `demo-parent-1`, and children Aina (Year 3, PIN 1234) and Danish (Year 5, PIN 5678). It refuses to run in production. Any session can then test straight away.
-- [ ] **Step 5:** Run `make check`. Expected: pass. Commit `feat: add children (ACC-3 to ACC-6)`.
+- [x] **Step 2:** Run `make test`. Expected: the new tests fail.
+- [x] **Step 3:** Implement. Lock the parent's row while counting children, so two requests can't both pass the limit. Nicknames are 1–30 characters after trimming, in any language.
+- [x] **Step 4:** Add `make demo`, safe to run twice: parent `parent@demo.test` with password `demo1234`, and children Aina (Year 3, PIN 1234) and Danish (Year 5, PIN 5678). It refuses to run in production. Any session can then test straight away.
+- [x] **Step 5:** Run `make check`. Expected: pass. Commit `feat: add children (ACC-3 to ACC-6)`.
 
 ### Task 5: Enter with a PIN, and lock the parent area (ACC-7, ACC-8, ACC-9, ACC-10, CHILD-1)
 
@@ -333,3 +334,4 @@ Used at the end of the phase to decide whether QA (D-16) and the reviewer (D-19)
 | 1 | 1 | 4: unsafe start-up when a setting is missing, frozen database never reported, disk space never freed, wrong command in the docs. Plus 2 gaps in the tests. | 128,000 |
 | 2 | 2 | 5: emails in the database log, an odd email blamed on us, lookalike emails making a second account, part of the secret key printed when a start fails, a huge email freezing the server. Plus 4 gaps in the tests. | 132,000 |
 | 3 | 2 | 3: an error when another tab signs out at the same moment, a pause that could last seconds instead of 15 minutes, the parent area locking up to a minute early. Plus 6 gaps in the tests. | 145,000 |
+| 4 | 2 | 2: a double tap on "delete account" kept the parent's email, and blank-looking nicknames were accepted. Plus 4 gaps in the tests, two of which only caught a mistake by luck. | 161,000 |

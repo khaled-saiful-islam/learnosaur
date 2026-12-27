@@ -27,6 +27,7 @@ Everything runs in Docker, so there's nothing else to install:
 
 ```bash
 make up       # start the app at http://localhost:1001 (server 1002, database 1003)
+make demo     # a family to test with; run again to put it back to how it started
 make check    # docs, lint, types and tests: must pass before every commit
 make e2e      # full journeys in a real browser: must pass when a task has screens
 make format   # fix style

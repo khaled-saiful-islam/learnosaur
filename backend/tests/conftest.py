@@ -1,6 +1,7 @@
 """Shared test setup. Every test starts with empty tables in a database of its own."""
 
-from collections.abc import AsyncIterator
+import logging
+from collections.abc import AsyncIterator, Callable
 from datetime import UTC, datetime, timedelta
 
 import pytest
@@ -14,7 +15,7 @@ from app.accounts.service import create_parent
 from app.config import settings
 from app.db import Base, SessionFactory, engine
 from app.main import app
-from tests.helpers import PASSWORD, Family
+from tests.helpers import PASSWORD, Family, sign_in
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -94,3 +95,24 @@ async def parent() -> Family:
 @pytest.fixture
 async def other_parent() -> Family:
     return await make_family("dad@mail.com")
+
+
+@pytest.fixture
+async def parent_client(client: AsyncClient, parent: Family) -> AsyncClient:
+    """A device where the parent has just signed in."""
+    await sign_in(client, parent)
+    return client
+
+
+@pytest.fixture
+def server_log(
+    caplog: pytest.LogCaptureFixture, capfd: pytest.CaptureFixture[str]
+) -> Callable[[], str]:
+    """Call it to get everything the server has logged or printed."""
+    caplog.set_level(logging.DEBUG)
+
+    def read() -> str:
+        printed = capfd.readouterr()
+        return f"{caplog.text}{printed.out}{printed.err}"
+
+    return read
