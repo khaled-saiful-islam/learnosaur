@@ -4,7 +4,7 @@
 
 **Goal:** a clickable mockup of four screens, so the owner can approve the look before any app code is written.
 
-**The owner's brief:** it must not look like another AI app. A different design architecture, world-class, easy to use, with a wow factor. Unique colour and contrast, artistic and elegant.
+**The owner's brief:** it must not look like another AI app. A different design architecture, world-class, easy to use, with a wow factor. Unique colour and contrast, artistic and elegant, and comfortable for the eyes.
 
 ## The idea
 
@@ -20,14 +20,14 @@ The app is a place, not a set of pages.
 
 Cut paper and folk art, like a printed picture book.
 
-- **Colour:** pink sky, deep fern land and plum soil. Vermilion and yolk are the two bright inks, on a warm shell white.
+- **Colour:** calm and low-glare. Large areas are soft, and bright colour is only for small things such as eggs and ornament. Text contrast is at least 4.5 to 1. Three versions to choose from: Meadow (soft green), Lagoon (soft blue) and Apricot (warm).
 - **Dinosaurs:** dark, simple shapes with bright painted ornament.
 - **Eggs:** each subject has its own colour and painted motif, so colour is never the only clue. A higher level has more ornament.
 - **Type:** Bagel Fat One for headings. Andika for reading, because it was made for people learning to read.
 - **Controls:** flat pieces of cut paper. No gloss, no fake depth.
 - **Movement:** only when it answers a tap or shows something new.
 
-The first version used glossy cartoon shapes and 3D buttons. It looked like an ordinary children's app, so it was replaced.
+The first version used glossy cartoon shapes and 3D buttons. It looked like an ordinary children's app, so it was replaced. The second used a strong pink sky, which the owner found hard on the eyes.
 
 Left out on purpose: card grids, sidebars, chat boxes, sparkle icons, purple gradients and emoji.
 

@@ -50,8 +50,8 @@ const Game = (() => {
       <path d="M24 40H296" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
       ${ticks.map((v) => `<path d="M${at(v)} ${v % 50 ? 35 : 28}V${v % 50 ? 45 : 52}" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>`).join("")}
       ${[low, low + 50, low + 100].map((v) => `<text x="${at(v)}" y="72" text-anchor="middle">${v}</text>`).join("")}
-      <path class="hop" d="M${at(n)} 34Q${(at(n) + end) / 2} 0 ${end} 24" fill="none" stroke="#e8432e" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="${at(n)}" cy="40" r="9" fill="#e8432e"/></svg>`;
+      <path class="hop" d="M${at(n)} 34Q${(at(n) + end) / 2} 0 ${end} 24" fill="none" stroke="var(--verm)" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="${at(n)}" cy="40" r="9" fill="var(--verm)"/></svg>`;
   }
 
   const html = ({ title, note, exitLabel }) => `
@@ -161,7 +161,7 @@ const Game = (() => {
     }
 
     function burst(x, y) {
-      const bits = Array.from({ length: 10 }, (_, i) => `<path style="--a:${i * 36}deg" d="M0 0C6 -9 6 -14 0 -22C-6 -14 -6 -9 0 0Z" fill="${["#ffbf2f", "#fff6e3", "#e8432e"][i % 3]}"/>`);
+      const bits = Array.from({ length: 10 }, (_, i) => `<path style="--a:${i * 36}deg" d="M0 0C6 -9 6 -14 0 -22C-6 -14 -6 -9 0 0Z" fill="${["var(--yolk)", "var(--shell)", "var(--verm)"][i % 3]}"/>`);
       parts.burst.setAttribute("transform", `translate(${x} ${y})`);
       parts.burst.innerHTML = bits.join("");
     }

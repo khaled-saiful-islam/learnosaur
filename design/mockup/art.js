@@ -1,10 +1,9 @@
 /* Every drawing in the mockup, in a cut-paper folk-art style: flat shapes, few inks, rich ornament.
    Each function returns an SVG string. Everything is drawn here; nothing is downloaded. */
 const Art = (() => {
-  const C = {
-    ink: "#0b3a33", fern: "#1b6b57", mint: "#a6dcc2", pink: "#ff9db2", rose: "#f4748f", wine: "#7a2148",
-    plum: "#4a1a36", verm: "#e8432e", yolk: "#ffbf2f", shell: "#fff6e3", lilac: "#c3b5f2",
-  };
+  /* Colours live in style.css, so each colour version only changes in one place. */
+  const NAMES = ["ink", "mint", "pink", "rose", "wine", "plum", "verm", "yolk", "shell", "lilac", "hill", "far", "sun", "ray", "mark", "grass", "ink-deep", "verm-deep", "plum-deep"];
+  const C = Object.fromEntries(NAMES.map((name) => [name, `var(--${name})`]));
   const EGG = "M50 4C74 4 94 40 94 72C94 100 75 118 50 118C25 118 6 100 6 72C6 40 26 4 50 4Z";
   const CRACK = "M0 66L14 58L25 70L38 57L50 71L62 58L75 70L87 57L100 66";
 
@@ -100,7 +99,7 @@ const Art = (() => {
 
   /* ---------- Dinosaurs ---------- */
   const trike = () => `<svg class="dino" viewBox="0 0 260 190" aria-hidden="true">
-    <g fill="#072a25"><path d="M80 126h28v52q0 8-14 8t-14-8ZM152 126h28v52q0 8-14 8t-14-8Z"/></g>
+    <g fill="${C["ink-deep"]}"><path d="M80 126h28v52q0 8-14 8t-14-8ZM152 126h28v52q0 8-14 8t-14-8Z"/></g>
     <path d="M4 58C14 84 34 88 56 78C80 54 112 48 138 54C182 60 198 96 190 138C184 148 170 152 158 153V178Q158 187 142 187T126 178V155C112 157 98 157 86 155V178Q86 187 70 187T54 178V148C20 134 2 104 4 58Z" fill="${C.ink}"/>
     ${many([[74, 70, -30], [92, 62, -16], [111, 57, -6], [130, 58, 6]], ([x, y, a]) => leaf(x, y, a, 0.5, C.verm))}
     ${rosette(98, 106, 27, 10, C.mint, C.verm, C.yolk)}
@@ -118,7 +117,7 @@ const Art = (() => {
     <path d="M200 108C212 112 222 111 231 107" stroke="${C.pink}" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`;
 
   const rex = () => `<svg class="dino" viewBox="0 0 240 230" aria-hidden="true">
-    <path d="M112 176h26l6 38q16 0 20 12h-40l-16-34z" fill="#a92a1c"/>
+    <path d="M112 176h26l6 38q16 0 20 12h-40l-16-34z" fill="${C["verm-deep"]}"/>
     <path d="M150 86L214 80C212 98 186 108 154 104Z" fill="${C.plum}"/>
     <path d="M4 112C10 138 34 154 66 142C70 112 84 92 98 82C84 64 86 44 98 32C120 8 200 8 226 34C236 52 232 72 218 78L160 86C172 118 168 164 138 194C134 200 126 204 118 207V214Q136 214 138 226H86V204C48 200 4 168 4 112Z" fill="${C.verm}"/>
     <path d="M154 96C166 128 158 168 134 190C120 160 126 120 154 96Z" fill="${C.shell}"/>
@@ -132,7 +131,7 @@ const Art = (() => {
 
   /* The long-neck's body. The game draws its neck and head live. The shoulder is at (150, 52). */
   const longBody = () => `
-    <g fill="#2f0f22"><path d="M36 130h34v62q0 10-17 10t-17-10ZM126 126h34v66q0 10-17 10t-17-10Z"/></g>
+    <g fill="${C["plum-deep"]}"><path d="M36 130h34v62q0 10-17 10t-17-10ZM126 126h34v66q0 10-17 10t-17-10Z"/></g>
     <path d="M-170 34C-146 82 -96 98 -34 84C-6 40 34 18 84 16C146 14 186 44 184 98C182 132 158 152 126 158V192Q126 202 107 202T88 192V163C70 165 50 165 32 163V192Q32 202 13 202T-6 192V157C-80 160 -160 112 -170 34Z" fill="${C.plum}"/>
     ${many([[-18, 66, -44], [2, 44, -34], [26, 28, -22], [52, 19, -12], [80, 16, 0], [108, 18, 10]], ([x, y, a]) => leaf(x, y, a, 0.7, C.verm))}
     ${rosette(68, 92, 46, 12, C.yolk, C.verm, C.shell)}${many(range(12), (i) => leaf(68, 92, i * 30 + 15, 1, C.pink))}${rosette(68, 92, 24, 12, C.wine, C.verm, C.shell)}
@@ -161,7 +160,7 @@ const Art = (() => {
       ${many(range(8), (i) => { const p = at(0.17 + i * 0.1); return dot(p.x, p.y, 3, bead); })}</svg>`;
   }
 
-  const sun = (x, y, r) => `${many(range(28), (i) => leaf(x, y, i * 12.857, (r * 1.42) / 30, i % 2 ? "#ffd06a" : C.shell))}${dot(x, y, r, C.yolk)}
+  const sun = (x, y, r) => `${many(range(28), (i) => leaf(x, y, i * 12.857, (r * 1.42) / 30, i % 2 ? C.ray : C.shell))}${dot(x, y, r, C.sun)}
     <circle cx="${x}" cy="${y}" r="${r * 0.86}" fill="none" stroke="${C.shell}" stroke-width="3" stroke-dasharray="1 12" stroke-linecap="round"/>`;
 
   function volcano(x, top) {
@@ -182,11 +181,11 @@ const Art = (() => {
     const grass = uid();
     const nests = scene === "nests";
     return `<svg class="far" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>
-      <pattern id="${mark}" width="58" height="46" patternUnits="userSpaceOnUse">${leaf(14, 24, 0, 0.5, "#e85f7d")}${leaf(43, 46, 0, 0.5, "#e85f7d")}</pattern>
-      <pattern id="${grass}" width="44" height="34" patternUnits="userSpaceOnUse"><path d="M8 16q3 -8 0 -14M8 16q8 -4 10 -11M8 16q-7 -4 -9 -10M31 33q3 -8 0 -14M31 33q8 -4 10 -11M31 33q-7 -4 -9 -10" fill="none" stroke="#2b8a6f" stroke-width="2.4" stroke-linecap="round"/></pattern></defs>
+      <pattern id="${mark}" width="58" height="46" patternUnits="userSpaceOnUse">${leaf(14, 24, 0, 0.5, C.mark)}${leaf(43, 46, 0, 0.5, C.mark)}</pattern>
+      <pattern id="${grass}" width="44" height="34" patternUnits="userSpaceOnUse"><path d="M8 16q3 -8 0 -14M8 16q8 -4 10 -11M8 16q-7 -4 -9 -10M31 33q3 -8 0 -14M31 33q8 -4 10 -11M31 33q-7 -4 -9 -10" fill="none" stroke="${C.grass}" stroke-width="2.4" stroke-linecap="round"/></pattern></defs>
       ${{ nests: sun(720, 330, 190), valley: sun(905, 262, 118) + volcano(905, 300), game: volcano(880, 370) }[scene]}
-      ${many(nests ? ["M0 470C180 380 330 420 520 500C700 560 800 530 930 480C1110 400 1290 410 1440 460V700H0Z"] : ["M0 520C180 430 330 480 520 540C700 590 800 570 930 540C1110 460 1290 470 1440 510V700H0Z"], (d) => `<path d="${d}" fill="${C.rose}"/><path d="${d}" fill="url(#${mark})"/>`)}
-      ${many(nests ? ["M0 580C200 500 420 520 640 560C860 600 1120 510 1440 556V700H0Z"] : ["M0 610C200 540 420 560 640 600C860 640 1120 540 1440 590V700H0Z"], (d) => `<path d="${d}" fill="${C.plum}" opacity=".18" transform="translate(0 -9)"/><path d="${d}" fill="${C.fern}"/><path d="${d}" fill="url(#${grass})"/>`)}</svg>`;
+      ${many(nests ? ["M0 470C180 380 330 420 520 500C700 560 800 530 930 480C1110 400 1290 410 1440 460V700H0Z"] : ["M0 520C180 430 330 480 520 540C700 590 800 570 930 540C1110 460 1290 470 1440 510V700H0Z"], (d) => `<path d="${d}" fill="${C.far}"/><path d="${d}" fill="url(#${mark})"/>`)}
+      ${many(nests ? ["M0 580C200 500 420 520 640 560C860 600 1120 510 1440 556V700H0Z"] : ["M0 610C200 540 420 560 640 600C860 640 1120 540 1440 590V700H0Z"], (d) => `<path d="${d}" fill="${C.plum}" opacity=".18" transform="translate(0 -9)"/><path d="${d}" fill="${C.hill}"/><path d="${d}" fill="url(#${grass})"/>`)}</svg>`;
   }
 
   const EDGES = [

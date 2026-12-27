@@ -8,7 +8,7 @@ Phase 0: the mockup of four screens, in `design/mockup/`. The idea behind it is 
 
 ## Waiting for the owner
 
-- Approve the look, or say what to change. Open `design/mockup/index.html`, or the private link in the [Phase 0 plan](plans/phase-0-look-and-feel.md). After changing the files, update the page behind that link too.
+- Choose a colour version (Meadow, Lagoon or Apricot), then approve the look or say what to change. Open `design/mockup/index.html`, or the private link in the [Phase 0 plan](plans/phase-0-look-and-feel.md). After changing the files, update the page behind that link too.
 
 ## Good to know
 
@@ -30,3 +30,4 @@ Phase 0: the mockup of four screens, in `design/mockup/`. The idea behind it is 
 | 2026-12-27 | Owner approved the build plan and asked for backend and frontend agent files, to use when needed. Phase 0 started. |
 | 2026-12-27 | Owner's design brief: not like other AI apps, a different design architecture, world-class, easy, with a wow factor. |
 | 2026-12-27 | Mockup of four screens built in a cut-paper folk-art style and sent to the owner. The full journey was tested at 390, 768, 1024 and 1440 px. |
+| 2026-12-27 | Owner found the pink colours hard on the eyes. Replaced with three calm versions to choose from. |
