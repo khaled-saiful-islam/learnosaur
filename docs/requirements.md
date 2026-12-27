@@ -1,0 +1,201 @@
+# Learnosaur: version 1 requirements
+
+| | |
+|---|---|
+| Version | 1.1 |
+| Date | 2026-12-27 |
+| Approved by owner | 1.1 on 2026-12-27 |
+
+**Status of each requirement**
+
+- **Confirmed**: the owner asked for it or approved it.
+- **Proposed**: a new suggestion. It needs the owner's yes before it's built. There are none right now.
+
+## 1. Goal
+
+Help parents anywhere in the world practise the Cambridge Primary syllabus with their child, Years 1–6, through games they make with AI.
+
+Version 1 is deliberately simple: parents can make games, and nothing else. More activities and curricula come later, so the design must leave room for them.
+
+## 2. Who it's for
+
+| Person | What they need |
+|---|---|
+| **Parent** | Make a suitable game quickly, trust that it's correct, and know what their child has practised |
+| **Child**, Years 1–6 | Get in easily, find their games, and enjoy playing them again and again |
+
+## 3. Main journeys
+
+**Parent makes and shares a game**
+
+1. Signs in and picks a child and a subject.
+2. Sees the learning objectives for that year and subject, and picks some or skips this step.
+3. Writes a prompt, or uses **Suggest a prompt** and edits it. Then sets the level and runs it.
+4. Plays the finished game.
+5. Shares it with one child or both, or changes it first.
+6. Later, checks the child's progress against the learning objectives.
+
+**Child plays**
+
+1. Picks their avatar and enters their PIN.
+2. Sees their dashboard with the games shared with them.
+3. Plays, sees how they did, and can play again as often as they like.
+
+## 4. What the app must do
+
+### Accounts and children
+
+| ID | Requirement | Status |
+|---|---|---|
+| ACC-1 | A parent can sign up and create a profile. | Confirmed |
+| ACC-2 | Sign-up uses email and password, with an email check and password reset. | Confirmed |
+| ACC-3 | A parent can add up to 2 children. | Confirmed |
+| ACC-4 | Each child has a year (1–6) and a curriculum. Only Cambridge Primary is offered in version 1. | Confirmed |
+| ACC-5 | Each child has a nickname and a dinosaur avatar. | Confirmed |
+| ACC-6 | The parent sets a PIN for each child. | Confirmed |
+| ACC-7 | The PIN is 4 digits, and the parent can reset it. After 5 wrong tries, entry pauses for 1 minute. | Confirmed |
+| ACC-8 | Children can use the parent's device or their own. | Confirmed |
+| ACC-9 | The parent signs in once on each device. Before that, the device shows no child's name or avatar. | Confirmed |
+| ACC-10 | Leaving the child's area for the parent's area needs the parent's password. | Confirmed |
+| ACC-11 | The parent can change a child's year. Earlier games and results stay. | Confirmed |
+
+### Making a game
+
+| ID | Requirement | Status |
+|---|---|---|
+| MAKE-1 | The parent makes a game based on the child's year and a subject. | Confirmed |
+| MAKE-2 | The parent can start from a syllabus topic or write their own prompt. | Confirmed |
+| MAKE-3 | **Suggest a prompt** writes a prompt the parent can edit and then run. | Confirmed |
+| MAKE-4 | The parent sets the level: Easy, Medium or Advanced. | Confirmed |
+| MAKE-5 | Every level stays within the child's year. Advanced is harder, not next year's work. | Confirmed |
+| MAKE-6 | A parent's own prompt is matched to a syllabus objective for that year and subject. | Confirmed |
+| MAKE-7 | If a prompt is off-topic or unsuitable for children, the app says why and suggests a close alternative. | Confirmed |
+| MAKE-8 | AI picks the game type that fits the topic. The parent can change it. | Confirmed |
+| MAKE-9 | While the game is being built, the parent sees what's happening. If it fails, they can try again without losing their prompt. | Confirmed |
+| MAKE-10 | Before making a game, the parent can see the learning objectives for the child's year and subject, and pick from them. This is optional: they can go ahead without picking any. | Confirmed |
+| MAKE-11 | Objectives are shown in plain words, grouped by topic, each with the child's progress beside it. | Confirmed |
+| MAKE-12 | A parent can pick up to 3 objectives for one game. **Suggest a prompt** uses the ones they picked. | Confirmed |
+| MAKE-13 | If the parent picks none, the app links the game to the closest objective and shows which one. The parent can change it. | Confirmed |
+
+### Checking and sharing
+
+| ID | Requirement | Status |
+|---|---|---|
+| SHARE-1 | The parent can play a game before sharing it. | Confirmed |
+| SHARE-2 | A child can't see a game until the parent shares it. | Confirmed |
+| SHARE-3 | The parent can share with either child or both. | Confirmed |
+| SHARE-4 | The parent can edit a question, rebuild, unshare or delete a game. | Confirmed |
+| SHARE-5 | If the children are in different years, sharing with both shows a warning. | Confirmed |
+| SHARE-6 | If a game is unshared while a child is playing, they can finish that round. | Confirmed |
+
+### The child's area
+
+| ID | Requirement | Status |
+|---|---|---|
+| CHILD-1 | A child enters with their PIN and sees their own dashboard. | Confirmed |
+| CHILD-2 | A child can play a shared game as many times as they want. | Confirmed |
+| CHILD-3 | The dashboard shows new games first, with the subject and best result for each. | Confirmed |
+| CHILD-4 | Stars reward learning, never time spent. | Confirmed |
+| CHILD-5 | There is no chat, advert, outside link or contact with other families. | Confirmed |
+
+### The games
+
+| ID | Requirement | Status |
+|---|---|---|
+| GAME-1 | Games are for practice. They don't teach the topic first. | Confirmed |
+| GAME-2 | AI writes the content for game types we have built and tested. It doesn't write game code. | Confirmed |
+| GAME-3 | Version 1 has five game types: sort, match, put in order, spot the mistake, and a quick-fire challenge. | Confirmed |
+| GAME-4 | Answers are checked before the parent sees the game. A game that fails the check is fixed or rebuilt. | Confirmed |
+| GAME-5 | A wrong move gets a short, kind explanation of why. | Confirmed |
+| GAME-6 | A game takes about 5–10 minutes. | Confirmed |
+| GAME-7 | In Years 1–2, a child can play by listening. | Confirmed |
+| GAME-8 | Playing again changes the order of the items. | Confirmed |
+
+### Syllabus and progress
+
+| ID | Requirement | Status |
+|---|---|---|
+| CURR-1 | Version 1 follows Cambridge Primary, using the latest edition. | Confirmed |
+| CURR-2 | The syllabus is recorded exactly, so games can cover all of it. | Confirmed |
+| CURR-3 | The app is designed to support more curricula later, such as the Malaysian one. | Confirmed |
+| CURR-4 | There are five subjects, including Maths, Science and English. | Confirmed |
+| CURR-5 | The other two subjects are Computing and Humanities. | Confirmed |
+| CURR-9 | English means Cambridge Primary English (0058), for first-language speakers. English as a Second Language comes later. | Confirmed |
+| CURR-6 | Every game is linked to at least one syllabus objective. | Confirmed |
+| CURR-7 | The parent can check each child's progress by learning objective, on a syllabus map: what's practised, what's left and how they're doing. | Confirmed |
+| CURR-10 | Every question in a game is linked to one objective, so progress is right even when a game covers several. | Confirmed |
+| CURR-11 | Each objective shows one of three states: Not practised yet, Practising, or Doing well. Doing well means at least 8 of the last 10 answers were right, over 2 or more plays. | Confirmed |
+| CURR-8 | Objectives a game can't practise, such as speaking, handwriting and experiments, are marked "do together". They're never shown as covered. | Confirmed |
+
+## 5. Acceptance checks for the main rules
+
+- **SHARE-2:** Given a game that isn't shared, when a child opens their dashboard or the game's direct address, then they can't see it.
+- **SHARE-3:** Given two children, when the parent shares with one, then only that child sees the game.
+- **ACC-9:** Given a device where no parent has signed in, when anyone opens the app, then no child's name or avatar appears.
+- **ACC-10:** Given a child is playing on the parent's device, when they try to open the parent area, then they're asked for the parent's password.
+- **MAKE-3:** Given a child, subject and level, when the parent taps **Suggest a prompt**, then a prompt that fits them appears in an editable box, and nothing is built until they run it.
+- **MAKE-10:** Given a parent who picks no objective, when they write a prompt and run it, then the game is built as normal.
+- **MAKE-7:** Given an unsuitable prompt, when the parent runs it, then no game is built, and they see the reason and an alternative.
+- **GAME-4:** Given AI content with a wrong answer, when the check runs, then the parent never sees that version.
+
+## 6. Quality, safety and cost
+
+| ID | Requirement | Status |
+|---|---|---|
+| QUAL-1 | It's a web app and an installable PWA. | Confirmed |
+| QUAL-2 | It's designed for a global audience. | Confirmed |
+| QUAL-3 | It works on phones, tablets and computers, with no cut-off or overlapping text. | Confirmed |
+| QUAL-4 | It's in English only. | Confirmed |
+| QUAL-5 | Playing needs an internet connection. Offline, the app shows a friendly message. | Confirmed |
+| QUAL-6 | A game is ready in about a minute. | Confirmed |
+| SAFE-1 | For each child we store only a nickname, year, curriculum, avatar, PIN and play results. No surname, birthday, photo or school. | Confirmed |
+| SAFE-2 | PINs and passwords are stored hashed, never as readable text. | Confirmed |
+| SAFE-3 | The parent gives consent at sign-up, and can delete a child or the whole account with all its data. | Confirmed |
+| SAFE-4 | AI models receive only the year, subject, level and topic or prompt, never a child's name or results. | Confirmed |
+| SAFE-5 | Children's privacy laws get a legal check before public launch, including COPPA (US) and GDPR (EU and UK). | Confirmed |
+| COST-1 | Version 1 is free, with a limit of 10 new games per family per day. Failed builds don't count. | Confirmed |
+
+## 7. How we'll know version 1 works
+
+- A new parent shares a first game within 5 minutes of signing up.
+- A sample of games from every subject and year has no wrong answers.
+- A child is playing within 3 taps of entering their PIN.
+
+## 8. Not in version 1
+
+- Other curricula, and years outside 1–6
+- Activities other than games
+- More than 2 children in a family
+- English as a Second Language
+- Payments
+- App store apps, leaderboards, and accounts for teachers or schools
+
+## 9. Open questions and risks
+
+| # | Question or risk | Who settles it |
+|---|---|---|
+| 1 | Do the Computing and Humanities objectives suit practice games? If not, suggest a swap. | Checked while recording the syllabus |
+| 2 | Where do we get the latest official syllabus, and may we use it in a commercial app? See [curriculum.md](curriculum.md). | Owner, with Cambridge if needed |
+| 3 | Is the name Learnosaur free to use (domain, app stores, trademark)? Not checked. | Before launch or any branding work |
+| 4 | Which AI model? The stack is chosen (D-9). | Tested during the build |
+
+## 10. Words we use
+
+| Word | Meaning |
+|---|---|
+| **Year** | School year 1–6. Cambridge calls these Stages 1–6. |
+| **Subject** | For example, Maths |
+| **Topic** | A group of related objectives, for example fractions |
+| **Objective** | One thing the syllabus expects a child to learn |
+| **Level** | Easy, Medium or Advanced, within the child's year |
+| **Game type** | A way of playing that we built and tested, such as sort or match |
+| **Game** | One game type filled with content for a topic, year and level |
+| **Shared** | Visible to a particular child |
+
+## 11. Changes
+
+| Date | Version | Change |
+|---|---|---|
+| 2026-12-27 | 0.1 | First draft |
+| 2026-12-27 | 1.0 | Owner approved every Proposed item and chose first-language English |
+| 2026-12-27 | 1.1 | Owner added optional learning objectives before making a game, used later to check progress |

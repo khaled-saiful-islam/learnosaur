@@ -1,0 +1,13 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Personal agent settings
+CLAUDE.local.md
+.claude/settings.local.json
+
+# System files
+.DS_Store
+__pycache__/
+.ruff_cache/

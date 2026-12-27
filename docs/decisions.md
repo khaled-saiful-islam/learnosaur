@@ -1,0 +1,103 @@
+# Decisions
+
+What was decided, by whom and why. Add new entries at the bottom. If a decision changes, keep the old entry and mark it "Replaced by" with the new ID.
+
+| ID | Date | Decision | Status |
+|---|---|---|---|
+| D-1 | 2026-12-27 | The app is called Learnosaur | Decided by owner |
+| D-2 | 2026-12-27 | It's a new product, not built on Mentora | Decided by owner |
+| D-3 | 2026-12-27 | Cambridge Primary first, Years 1–6 | Decided by owner |
+| D-4 | 2026-12-27 | Five subjects | Decided by owner |
+| D-5 | 2026-12-27 | Games are practice only | Decided by owner |
+| D-6 | 2026-12-27 | Parents play before they share | Decided by owner |
+| D-7 | 2026-12-27 | Parents start from a topic or a prompt, and set the level | Decided by owner |
+| D-8 | 2026-12-27 | AI fills tested game types instead of writing game code | Decided by owner |
+| D-9 | 2026-12-27 | React, FastAPI and Postgres | Decided by owner |
+| D-10 | 2026-12-27 | The repo is set up so an AI agent or new developer can take over | Decided by owner |
+| D-11 | 2026-12-27 | First-language English first; second-language English later | Decided by owner |
+| D-12 | 2026-12-27 | Use the latest public copies of the syllabus | Decided by owner |
+| D-13 | 2026-12-27 | Parents can pick learning objectives, but don't have to | Decided by owner |
+| D-14 | 2026-12-27 | Curriculum is kept as checked data files, loaded into the database | Decided by owner |
+| D-15 | 2026-12-27 | Any session can stop, and a new one can continue | Decided by owner |
+
+## D-1 Name
+
+**Why:** the owner wanted a name that shows playing and learning together and works worldwide. It also gives the app a natural dinosaur mascot.
+**Watch out:** the domain, app stores and trademarks haven't been checked.
+
+## D-2 A new product
+
+Mentora is the owner's earlier teacher and student app, which has learning games. Use it for inspiration only: don't copy its code or depend on it.
+
+## D-3 Cambridge first
+
+**Why:** the app is for a global audience. The Malaysian curriculum was in the first idea and comes later, so curriculum data must stay separate from code.
+
+## D-4 Five subjects
+
+The owner agreed to Maths, Science and English and asked for two more. Computing and Humanities were suggested because their content should suit sorting, matching and ordering. The owner approved them on 2026-12-27, before anyone had read their objectives. If either doesn't suit games, suggest a swap.
+
+## D-5 Practice only
+
+**Alternative:** teach the topic first, then practise. The owner chose practice only for version 1.
+
+## D-6 Parents play first
+
+**Why:** the parent decides whether a game is playable and suitable before a child sees it.
+
+## D-7 Topic or prompt, plus level
+
+Parents can pick from the syllabus or write a prompt. **Suggest a prompt** helps those who don't know what to write. Levels are Easy, Medium and Advanced.
+
+## D-8 AI fills tested game types
+
+**Alternatives**
+
+- **AI writes each game's code:** more variety, but unreliable. When Mentora tried this, only about one build in three passed, after 4–6 minutes each.
+- **AI fills game types we built and tested:** fewer styles, but every game works, builds quickly and can be checked for wrong answers.
+
+**Choice:** the second. Variety grows as we add game types.
+
+## D-9 Tech stack
+
+**Choice:** React with TypeScript for the app, FastAPI (Python) for the server, Postgres for data, all run in Docker. Games are built in React with animation, not a game engine.
+**Why:** the owner's Starboard v2 already uses a similar stack, and Python can work out maths answers itself.
+
+**Alternatives**
+
+- **Next.js + Postgres:** one language, but new to the owner and weaker for long AI jobs.
+- **Flutter + FastAPI:** best for app stores, weaker on the web, which is version 1.
+
+The AI model stays easy to swap. ILMU and at least one other model get the same test requests, and the choice is made on accuracy, speed and cost.
+
+## D-10 Repo set up for agents and new developers
+
+The owner wants this to be an example project: everything documented, and following good agentic coding practice. How that was done, and why, is in [how-we-work.md](how-we-work.md).
+
+## D-11 First-language English
+
+Cambridge has two separate subjects: English (0058) for first-language speakers, and English as a Second Language (0057). Version 1 uses 0058. Many families worldwide will want 0057, so it's a strong candidate for the next subject.
+
+## D-12 Public copies of the syllabus
+
+**Alternative:** wait for official documents from Cambridge, which need a school login. The owner chose to use the latest copies found on the web.
+**Watch out:** the copies are unofficial, and permission for commercial use is still unconfirmed.
+
+## D-13 Optional learning objectives
+
+**Why:** parents should be able to aim a game at something their child needs, then check progress on it. Making it compulsory would slow down a parent who just wants a quick game.
+**What follows:** a game made without picking still needs an objective behind it, or the progress view would have gaps. The app links one itself (MAKE-13).
+
+## D-14 How the curriculum is stored
+
+- One data file per subject and edition is the master copy, reviewed like code. A loaded copy in the database links objectives to games and progress.
+- Each objective has a code, a list of years, an area, our own wording, "game" or "do together", and its source edition.
+- The app looks objectives up by year and subject. AI must choose from that list, and any code not on it is rejected.
+- A new edition is added beside the old one, with old codes matched to new ones, so games and progress are kept.
+
+**Alternative:** AI search over the full documents (RAG). It could pick the wrong objective, and each year of a subject has only about 30 to 105, so a plain lookup is enough.
+
+## D-15 Sessions can be switched at any time
+
+**How:** the project works out its own state. `scripts/resume.py` reads the ticked steps in the plans, the feature list and git, so it can't go out of date the way hand-written notes do. Claude Code runs it at the start of every session.
+**What it needs:** steps ticked as they're finished, a commit after every task, and every owner decision written down at once.

@@ -1,0 +1,68 @@
+# Learnosaur build plan
+
+**Status:** waiting for the owner's approval. Nothing is built before that.
+
+Eight small phases. Each one ends with something you can open and test, and the next starts only when you're happy. Detailed steps are written one phase at a time, so later phases can learn from earlier ones.
+
+## Phase 0: Look and feel
+
+- **You get:** clickable mockups of four screens: parent home, make a game, the child's dashboard, and one game.
+- **You test:** open them on your phone and computer, and choose the look.
+- **Why first:** changing a mockup is cheap, and children judge the app by how it looks and moves.
+- **Covers:** the design side of QUAL-3.
+
+## Phase 1: Family accounts
+
+- **You get:** parent sign-up, up to 2 children, PINs, and an empty dashboard for each child, installable as a PWA.
+- **You test:** sign up, add two children, enter as a child on your phone, then try to get into the parent area without the password.
+- **Covers:** ACC-1, ACC-2, ACC-3, ACC-4, ACC-5, ACC-6, ACC-7, ACC-8, ACC-9, ACC-10, ACC-11, CHILD-1, CHILD-5, QUAL-1, QUAL-3, QUAL-4, QUAL-5, SAFE-1, SAFE-2, SAFE-3.
+- **Detailed steps:** [plans/phase-1-family-accounts.md](plans/phase-1-family-accounts.md)
+
+## Phase 2: Play and share
+
+- **You get:** all five game types, filled with sample Year 3 Maths content we write by hand. No AI yet.
+- **You test:** play each one as a parent, share it with one child, then play it as that child. Is it fun? Would your child play it again?
+- **Why before AI:** if a game isn't fun with good content, AI can't fix it.
+- **Covers:** GAME-1, GAME-3, GAME-5, GAME-6, GAME-7, GAME-8, SHARE-1, SHARE-2, SHARE-3, SHARE-5, SHARE-6, CHILD-2, CHILD-3, CHILD-4.
+
+## Phase 3: Maths and English syllabus
+
+- **You get:** every Maths and English objective for Years 1–6, in plain words, shown as a list a parent can pick from.
+- **You test:** compare a few years with the Cambridge document, and check the wording makes sense to a parent.
+- **Covers:** CURR-1, CURR-2, CURR-3, CURR-4, CURR-8, CURR-9, MAKE-10, MAKE-11.
+
+## Phase 4: Make games with AI
+
+- **You get:** the full flow: pick objectives or skip, write or suggest a prompt, set the level, watch it build, play, fix, share.
+- **You test:** make games for different years and subjects, and try to break it with silly or unsuitable prompts.
+- **Before choosing the AI model:** ILMU and at least one other model get the same test requests. We compare wrong answers, speed and cost.
+- **Covers:** MAKE-1, MAKE-2, MAKE-3, MAKE-4, MAKE-5, MAKE-6, MAKE-7, MAKE-8, MAKE-9, MAKE-12, MAKE-13, GAME-2, GAME-4, SHARE-4, CURR-6, CURR-10, SAFE-4, COST-1, QUAL-6.
+
+## Phase 5: Progress
+
+- **You get:** the syllabus map for each child: not practised yet, practising, or doing well. The same marks appear when picking objectives.
+- **You test:** play as a child, then check the parent's view matches what happened.
+- **Covers:** CURR-7, CURR-11.
+
+## Phase 6: Science, Computing and Humanities
+
+- **You get:** the other three subjects, working everywhere.
+- **You test:** make and play a game in each one.
+- **Needs first:** the latest Science edition checked, and a readable Humanities document. If Humanities can't be found or doesn't suit games, I'll suggest a swap.
+- **Covers:** CURR-5.
+
+## Phase 7: Ready to launch
+
+- **You get:** a security review, backups, a wrong-answer check across every subject and year, and a tested deployment.
+- **You decide:** the name check, Cambridge permission, the children's privacy legal check, and where to host it.
+- **Covers:** QUAL-2, SAFE-5.
+
+## How each phase runs
+
+1. Write the detailed steps, and you approve them.
+2. Build with tests first, one step at a time.
+3. Run every check, then try it in a real browser as a parent and as a child.
+4. Tell you what was built, how to test it and anything that isn't perfect.
+5. You test. Fixes come before the next phase.
+
+Work is committed on this computer only. Nothing is pushed or deployed until you ask.

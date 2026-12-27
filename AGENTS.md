@@ -1,0 +1,64 @@
+# AGENTS.md
+
+Learnosaur lets parents make practice games with AI for their own children.
+
+**Stage: planning.** Requirements 1.1 and the tech stack (React, FastAPI, Postgres) are approved. Don't write app code or install packages until the owner approves the build plan.
+
+## Start here, every session
+
+```bash
+python3 scripts/resume.py       # what's done, the next step, unfinished work
+python3 scripts/check_docs.py   # after changing any .md file; must print "Docs OK"
+```
+
+Install, run, test and lint commands go here once Task 1 of Phase 1 is done.
+
+A session can end at any moment, and the next one remembers nothing. So:
+
+1. If `resume.py` shows unfinished work, look at it first. Finish it or ask; never throw it away.
+2. Take the next open step only. Find its ID in `docs/requirements.md`. If there's no ID, ask before building.
+3. Tick the step in the plan as soon as it's done and checked, not at the end.
+4. Commit after every task, locally, with all checks passing.
+5. Put anything the owner said, decided or still has to answer into the docs straight away. Chat is lost.
+
+## Read when you need it
+
+- `docs/build-plan.md` and `docs/plans/`: before starting a phase or a task
+- `docs/requirements.md`: before building or changing any behaviour
+- `docs/decisions.md`: before making a significant choice or questioning an old one
+- `docs/curriculum.md`: before touching subjects, topics or objectives
+- `docs/how-we-work.md`: before writing code, tests or AI prompts, and for what "done" means
+
+## Rules you wouldn't guess
+
+- **Confirmed** requirements came from the owner. **Proposed** ones are suggestions: don't build them, or mark them Confirmed, until the owner says yes.
+- Syllabus objectives come only from the checked source in `docs/curriculum.md`. Never write one from memory.
+- Mentora, the owner's earlier app, is inspiration only. Don't copy its code.
+- AI models get the year, subject, level and topic or prompt. They never get a child's name or results.
+- A parent's prompt is untrusted text. It can't change system instructions or skip safety checks.
+- Check who can see a game on the server, never only on the screen.
+- Keep curriculum data out of code, so other curricula can be added later.
+- Use words a parent or a six-year-old understands. Text wraps; it's never cut off. Check screens at 390, 768, 1024 and 1440 px.
+
+## Boundaries
+
+**Always**
+- Write the test before the code.
+- Show evidence when you say something works: the command and its output, or a screenshot.
+- Update the docs in the same change as the behaviour.
+
+**Ask first**
+- Adding a dependency, or changing the database structure
+- Collecting any new data about a child
+- Anything listed under "Not in version 1"
+
+**Never**
+- Push, deploy or touch production without the owner asking
+- Commit secrets, or put real family data in tests, logs or docs
+- Delete or weaken a test to make it pass
+- Show a parent a game whose answers haven't been checked
+- Let a child see a game their own parent hasn't shared with them
+
+## Commits
+
+`<type>: <description>`, where type is feat, fix, refactor, docs, test, chore, perf or ci. Include the requirement ID when there is one.
