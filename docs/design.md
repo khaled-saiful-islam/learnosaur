@@ -59,7 +59,7 @@ Colour is never the only clue. Add a shape, a motif or a word.
 
 ## Drawing
 
-Cut paper and folk art, like a printed picture book. `design/mockup/art.js` has every approved drawing.
+Cut paper and folk art, like a printed picture book. `design/mockup/art.js` has every approved drawing. The ones already in the app are in `frontend/src/ui/art/`.
 
 - Flat shapes with dark, simple outlines, decorated with small painted ornament: petals, dots, leaves and zigzags. No gradients, gloss or 3D.
 - One soft shadow where paper overlaps, and a very faint paper grain over everything.
@@ -76,7 +76,7 @@ Cut paper and folk art, like a printed picture book. `design/mockup/art.js` has 
 | Humanities | `pink` | Sunrise over mountains |
 
 - **Level:** Easy has one painted band, Medium has two, and Advanced also has dark painted ends.
-- **Not made yet:** a cream shell with thin outlines.
+- **Not made yet:** a cream shell with thin outlines. On the sign-up page, each answer paints more of the egg, and it hatches when the account is made.
 
 ## Controls
 

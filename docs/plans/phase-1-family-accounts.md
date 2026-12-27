@@ -261,15 +261,17 @@ async def test_child_needs_the_parents_password_to_leave(child_client, parent):
 
 ### Task 6: Parent account screens (ACC-1)
 
-**Files:** `frontend/src/api/`, `frontend/src/ui/`, `frontend/src/features/accounts/`, tests beside each file
+**Files:** `frontend/src/api/`, `frontend/src/ui/`, `frontend/src/features/accounts/`, tests beside each file; `e2e/account.spec.ts`, `e2e/looks.ts`
 
 **Interfaces**
 - Consumes: the routes from Tasks 2 and 3; colours, type and controls from `docs/design.md`
 - Produces: `api<T>(path: string, options?: RequestInit): Promise<T>`, which throws `ApiError {status, message}`; `useMe(): {role, child}`; `<Logo>`, `<Button>`, `<Field>`, `<Land>` (a section with a curved top edge), and the design colours as Tailwind theme values
+- Produces: `useRefreshMe()`, to call after signing in or out; `useSave()`, which sends something once at a time and keeps the error; `usePath`, `<Link>` and `<Redirect>` in `ui/route.tsx`, because a few pages don't need a routing library; `<Nest>`, `<Trike>` and `<Scenery>` in `ui/art/`; `expectNothingCutOff(page)` for browser tests
+- `/parent` only says the parent is signed in, until Task 7 builds it
 
-- [ ] **Step 1:** Write failing Vitest tests: consent must be ticked before **Create account** works; a server error appears beside the form in plain words; what the parent typed is still there after an error; the button can't be pressed twice while saving.
-- [ ] **Step 2:** Build the sign-up and sign-in screens. Serve Bagel Fat One and Andika from the app itself (`@fontsource/bagel-fat-one`, `@fontsource/andika`).
-- [ ] **Step 3:** Run `make check`. Expected: pass. Commit `feat: add account screens`.
+- [x] **Step 1:** Write failing Vitest tests: consent must be ticked before **Create account** works; a server error appears beside the form in plain words; what the parent typed is still there after an error; the button can't be pressed twice while saving.
+- [x] **Step 2:** Build the sign-up and sign-in screens. Serve Bagel Fat One and Andika from the app itself (`@fontsource/bagel-fat-one`, `@fontsource/andika`).
+- [x] **Step 3:** Run `make check`. Expected: pass. Commit `feat: add account screens`.
 
 ### Task 7: Parent's children screens (ACC-3 to ACC-6, ACC-11)
 
@@ -280,7 +282,7 @@ async def test_child_needs_the_parents_password_to_leave(child_client, parent):
 - Produces: `<Avatar name>` for all six dinosaurs, and `<Nest>`
 - Produces: `/parent` with a nest for each child, as in the mockup's home screen, **Add a child**, edit, new PIN, delete, **Children's area** and **Sign out**
 
-- [ ] **Step 1:** Write failing Vitest tests: **Add a child** disappears at 2 children; deleting asks first and names the child; the nicknames `Muhammad Danish Hakimi bin Azl`, `小明🦖` and `عائشة` all show in full.
+- [ ] **Step 1:** Write failing Vitest tests: after signing out in one tab, another tab stops showing names as soon as it's looked at again (ACC-9); **Add a child** disappears at 2 children; deleting asks first and names the child; the nicknames `Muhammad Danish Hakimi bin Azl`, `小明🦖` and `عائشة` all show in full.
 - [ ] **Step 2:** Bring over the mockup's `trike` and `rex`. Draw `stego`, `bronto`, `ptero` and `ankylo` in the same style.
 - [ ] **Step 3:** Build the screens, including one for deleting the account. Run `make check`. Expected: pass. Commit `feat: add children screens`.
 - [ ] **Step 4:** Show the owner the account screens, the home screen and the four new dinosaurs. Fix what they ask for before Task 8.
@@ -337,3 +339,4 @@ Used at the end of the phase to decide whether QA (D-16) and the reviewer (D-19)
 | 3 | 2 | 3: an error when another tab signs out at the same moment, a pause that could last seconds instead of 15 minutes, the parent area locking up to a minute early. Plus 6 gaps in the tests. | 145,000 |
 | 4 | 2 | 2: a double tap on "delete account" kept the parent's email, and blank-looking nicknames were accepted. Plus 4 gaps in the tests, two of which only caught a mistake by luck. | 161,000 |
 | 5 | 1 | None. | 139,000 |
+| 6 | 2 | 4: stuck on the logo when the server's reply is broken, larger text running off the page or onto a dark hill, **Try again** looking dead, a corrected field still marked wrong. Plus 10 gaps in the tests. | 271,000 |

@@ -4,7 +4,7 @@ What a new session needs that the files and git can't show. For the next step, r
 
 ## Now
 
-The look is approved (D-17, [design.md](design.md)) and the feature list is ready. Phase 1, family accounts, is being built.
+The look is approved (D-17, [design.md](design.md)) and the feature list is ready. Phase 1, family accounts, is being built. The server is finished, and parents can create an account and sign in on screen. The children's screens come next.
 
 ## Waiting for the owner
 
@@ -12,6 +12,8 @@ The look is approved (D-17, [design.md](design.md)) and the feature list is read
 
 ## Good to know
 
+- `pytest-xdist` would halve the server tests to about 18 s, but it's a new dependency and the owner hasn't been asked.
+- Resetting a child's PIN doesn't end a visit that's already open. It ends by itself within 12 hours. Ask the owner in Task 7 whether that's right.
 - If the mockup changes, update the page behind the owner's private link too (the link is in [design.md](design.md)).
 - Humanities has no readable syllabus copy yet, and the latest Science edition isn't confirmed. Neither matters before Phase 6. See [curriculum.md](curriculum.md).
 - The owner prefers small steps they can test and plain language. Helper agents: `qa` checks every task. `reviewer` reads the code at set points (D-19). `backend` and `frontend` are ready, but used only when work can really be split (D-16). Agents use the session's model unless the owner chooses another.

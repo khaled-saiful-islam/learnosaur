@@ -1,1 +1,131 @@
 @import "tailwindcss";
+@import "@fontsource/bagel-fat-one/latin-400.css";
+@import "@fontsource/bagel-fat-one/latin-ext-400.css";
+@import "@fontsource/andika/latin-400.css";
+@import "@fontsource/andika/latin-ext-400.css";
+@import "@fontsource/andika/latin-700.css";
+@import "@fontsource/andika/latin-ext-700.css";
+
+/* Meadow, the look the owner approved. What each colour is for: docs/design.md */
+@theme static {
+  --color-*: initial;
+  --color-sky: #d5e4d8;
+  --color-far: #b9d2bf;
+  --color-mark: #a3c1ab;
+  --color-hill: #447467;
+  --color-grass: #548678;
+  --color-land: #31594f;
+  --color-soil: #3d4055;
+  --color-ink: #21423d;
+  --color-shell: #fbf6ea;
+  --color-yolk: #efc06a;
+  --color-verm: #c9634a;
+  --color-mint: #b9dcc9;
+  --color-lilac: #c9c1e3;
+  --color-pink: #efc3b3;
+  --color-plum: #45364f;
+  --color-wine: #7b4d59;
+  --color-rose: #d99a8b;
+  --color-sun: #f6dda0;
+  --color-ray: #f3e3b4;
+  --color-ink-deep: #152d29;
+  --color-verm-deep: #96432f;
+  --color-plum-deep: #2e2336;
+
+  /* Names in other scripts, such as Chinese or Arabic, fall through to the device's own font. */
+  --font-display: "Bagel Fat One", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-read: Andika, Verdana, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    @apply bg-sky font-read text-ink;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+  /* A very faint paper grain over everything */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0.09;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .16 0 0 0 0 .2 0 0 0 1.4 -.4'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+  }
+  h1,
+  h2 {
+    @apply font-display;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  button,
+  label {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 4px;
+    border-radius: 12px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-yolk);
+  }
+  /* Headings only take focus so a screen reader starts at the new page. */
+  h1:focus {
+    outline: none;
+  }
+}
+
+/* The uneven corners of something cut out by hand */
+@utility cut {
+  border-radius: 26px 20px 28px 18px / 20px 28px 18px 26px;
+}
+@utility gutter {
+  padding-inline: max(20px, 5vw);
+}
+
+@utility animate-paint {
+  animation: paint 0.55s ease-out both;
+}
+/* Only for waits long enough to notice */
+@utility animate-late {
+  animation: late 0.3s 0.8s both;
+}
+@utility animate-bump {
+  animation: bump 0.6s 2;
+  transform-origin: 50% 90%;
+}
+@keyframes paint {
+  from {
+    clip-path: inset(-10% 100% -10% -10%);
+  }
+  to {
+    clip-path: inset(-10%);
+  }
+}
+@keyframes late {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes bump {
+  40% {
+    scale: 1.12 0.92;
+  }
+  70% {
+    scale: 0.95 1.06;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

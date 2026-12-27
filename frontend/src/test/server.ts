@@ -1,0 +1,35 @@
+import { vi } from "vitest";
+
+type Reply = { status?: number; body?: unknown };
+type Answer = Reply | (() => Reply | Promise<Reply>);
+
+/** What one request asked for, in a form that's easy to compare. */
+export type Sent = { route: string; body: unknown };
+
+/**
+ * Stand in for the server. Give each route its answers in order; the last one repeats.
+ * A route that isn't listed fails the test, so nothing is called by accident.
+ */
+export function fakeServer(routes: Record<string, Answer | Answer[]>): Sent[] {
+  const sent: Sent[] = [];
+  const queues = new Map(
+    Object.entries(routes).map(([route, answers]) => [route, [answers].flat()] as const),
+  );
+  vi.stubGlobal("fetch", async (path: string, options: RequestInit = {}) => {
+    const route = `${options.method ?? "GET"} ${path}`;
+    const queue = queues.get(route);
+    const next = queue && queue.length > 1 ? queue.shift() : queue?.[0];
+    if (!next) throw new Error(`The test didn't expect ${route}`);
+    sent.push({
+      route,
+      body: typeof options.body === "string" ? (JSON.parse(options.body) as unknown) : undefined,
+    });
+    const { status = 200, body } = typeof next === "function" ? await next() : next;
+    return body === undefined ? new Response(null, { status }) : Response.json(body, { status });
+  });
+  return sent;
+}
+
+export const me = (role: "guest" | "device" | "parent" | "child") => ({
+  body: { role, child: null },
+});
