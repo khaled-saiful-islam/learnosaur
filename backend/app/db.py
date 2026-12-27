@@ -1,7 +1,9 @@
 """The database connection, and the base class for every table."""
 
 from collections.abc import AsyncIterator
+from typing import Annotated
 
+from fastapi import Depends
 from sqlalchemy import MetaData
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.orm import DeclarativeBase
@@ -11,6 +13,7 @@ from app.config import settings
 engine = create_async_engine(
     settings.database_url,
     pool_pre_ping=True,
+    hide_parameters=True,  # Keeps emails and nicknames out of error logs.
     # Seconds. Without these, a frozen database would leave people waiting forever.
     connect_args={"timeout": 5, "command_timeout": 10},
 )
@@ -33,3 +36,6 @@ class Base(DeclarativeBase):
 async def get_db() -> AsyncIterator[AsyncSession]:
     async with SessionFactory() as session:
         yield session
+
+
+Database = Annotated[AsyncSession, Depends(get_db)]

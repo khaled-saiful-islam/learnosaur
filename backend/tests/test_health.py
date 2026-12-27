@@ -79,6 +79,19 @@ def test_server_refuses_to_start_without_a_setting(
         Settings()
 
 
+@pytest.mark.parametrize("key", [SECRET, "short-secret"])
+def test_a_failed_start_never_prints_the_secret_key(
+    monkeypatch: pytest.MonkeyPatch, key: str
+) -> None:
+    monkeypatch.setenv("SECRET_KEY", key)
+    monkeypatch.setenv("DATABASE_URL", DATABASE)
+    monkeypatch.delenv("ENVIRONMENT")
+    with pytest.raises(ValidationError) as error:
+        Settings()
+    assert key[-8:] not in str(error.value)
+    assert "password" not in str(error.value)
+
+
 def test_cookies_are_secure_unless_someone_turns_it_off(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("COOKIE_SECURE", raising=False)
     assert Settings().cookie_secure is True

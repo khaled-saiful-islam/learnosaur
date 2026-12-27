@@ -3,12 +3,15 @@
 from typing import Literal, Self
 
 from pydantic import Field, model_validator
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 DEVELOPMENT_KEY_PREFIX = "only-for-"
 
 
 class Settings(BaseSettings):
+    # Error messages would otherwise print the secret key.
+    model_config = SettingsConfigDict(hide_input_in_errors=True)
+
     # No default: forgetting it on a real server must not switch the safety rules off.
     environment: Literal["development", "production"]
     database_url: str

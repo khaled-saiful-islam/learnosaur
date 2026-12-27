@@ -36,7 +36,7 @@ lint: .env ## Check style and types
 	$(RUN) --no-deps web npm run lint
 
 format: .env ## Fix style automatically
-	$(RUN) --no-deps api-test sh -c "ruff check --fix . && ruff format ."
+	$(RUN) --no-deps api-test sh -c "ruff format . && ruff check --fix . && ruff format ."
 	$(RUN) --no-deps web npm run format
 
 docs: ## Check the docs

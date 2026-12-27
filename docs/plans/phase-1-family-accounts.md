@@ -93,7 +93,7 @@ async def test_tests_use_their_own_database(db):
 - Produces: `hash_secret(value: str) -> str`, `verify_secret(value: str, hashed: str) -> bool`, `normalise_email(value: str) -> str`
 - Produces: `POST /api/auth/sign-up {email, password, consent}` → 201, or 409 if the email already has an account
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 def test_email_is_normalised():
@@ -117,9 +117,9 @@ async def test_same_email_cannot_have_a_second_account(client, db):
 async def test_signing_up_twice_at_the_same_moment_makes_one_account(client, db): ...
 ```
 
-- [ ] **Step 2:** Run `make test`. Expected: the new tests fail.
-- [ ] **Step 3:** Implement. For an email already in use, say "This email already has an account. Sign in instead." Without emails there's no private way to say it. Look at this again in Phase 7.
-- [ ] **Step 4:** Run `make check`. Expected: pass. Commit `feat: add parent sign-up (ACC-1)`.
+- [x] **Step 2:** Run `make test`. Expected: the new tests fail.
+- [x] **Step 3:** Implement. For an email already in use, say "This email already has an account. Sign in instead." Without emails there's no private way to say it. Look at this again in Phase 7.
+- [x] **Step 4:** Run `make check`. Expected: pass. Commit `feat: add parent sign-up (ACC-1)`.
 
 ### Task 3: Sign in, sign out, link the device (ACC-9)
 
@@ -329,3 +329,4 @@ Used at the end of the phase to decide whether QA is worth its cost (D-16).
 | Task | Rounds | Real bugs found | Tokens used by QA |
 |---|---|---|---|
 | 1 | 1 | 4: unsafe start-up when a setting is missing, frozen database never reported, disk space never freed, wrong command in the docs. Plus 2 gaps in the tests. | 128,000 |
+| 2 | 2 | 5: emails in the database log, an odd email blamed on us, lookalike emails making a second account, part of the secret key printed when a start fails, a huge email freezing the server. Plus 4 gaps in the tests. | 132,000 |
