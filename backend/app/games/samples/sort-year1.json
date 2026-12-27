@@ -1,0 +1,81 @@
+{
+  "title": "Little nest, big nest",
+  "subject": "maths",
+  "year": 1,
+  "level": "easy",
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "less",
+        "label": "Less than 10"
+      },
+      {
+        "id": "more",
+        "label": "10 or more"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "text": "3",
+        "group": "less",
+        "why": "We say 3 before 10 when we count."
+      },
+      {
+        "id": "i2",
+        "text": "14",
+        "group": "more",
+        "why": "14 is 10 and 4 more."
+      },
+      {
+        "id": "i3",
+        "text": "7",
+        "group": "less",
+        "why": "We say 7 before 10 when we count."
+      },
+      {
+        "id": "i4",
+        "text": "19",
+        "group": "more",
+        "why": "19 is 10 and 9 more."
+      },
+      {
+        "id": "i5",
+        "text": "9",
+        "group": "less",
+        "why": "9 comes just before 10."
+      },
+      {
+        "id": "i6",
+        "text": "12",
+        "group": "more",
+        "why": "12 is 10 and 2 more."
+      },
+      {
+        "id": "i7",
+        "text": "1",
+        "group": "less",
+        "why": "1 is where we start to count."
+      },
+      {
+        "id": "i8",
+        "text": "16",
+        "group": "more",
+        "why": "16 is 10 and 6 more."
+      },
+      {
+        "id": "i9",
+        "text": "5",
+        "group": "less",
+        "why": "We say 5 before 10 when we count."
+      },
+      {
+        "id": "i10",
+        "text": "10",
+        "group": "more",
+        "why": "This nest is for 10 too."
+      }
+    ]
+  }
+}

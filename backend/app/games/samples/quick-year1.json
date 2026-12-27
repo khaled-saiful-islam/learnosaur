@@ -1,0 +1,121 @@
+{
+  "title": "Hop, hop, hop",
+  "subject": "maths",
+  "year": 1,
+  "level": "easy",
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "i1",
+        "ask": "1 + 2",
+        "say": "1 plus 2",
+        "choices": [
+          "3",
+          "2"
+        ],
+        "answer": 0,
+        "why": "Start at 1. Count on 2: 2, 3."
+      },
+      {
+        "id": "i2",
+        "ask": "2 + 3",
+        "say": "2 plus 3",
+        "choices": [
+          "4",
+          "5"
+        ],
+        "answer": 1,
+        "why": "Start at 2. Count on 3: 3, 4, 5."
+      },
+      {
+        "id": "i3",
+        "ask": "4 + 1",
+        "say": "4 plus 1",
+        "choices": [
+          "5",
+          "6"
+        ],
+        "answer": 0,
+        "why": "After 4 comes 5."
+      },
+      {
+        "id": "i4",
+        "ask": "3 − 1",
+        "say": "3 take away 1",
+        "choices": [
+          "4",
+          "2"
+        ],
+        "answer": 1,
+        "why": "Start at 3. Go back 1. You land on 2."
+      },
+      {
+        "id": "i5",
+        "ask": "3 + 3",
+        "say": "3 plus 3",
+        "choices": [
+          "6",
+          "7"
+        ],
+        "answer": 0,
+        "why": "Start at 3. Count on 3: 4, 5, 6."
+      },
+      {
+        "id": "i6",
+        "ask": "5 − 1",
+        "say": "5 take away 1",
+        "choices": [
+          "4",
+          "6"
+        ],
+        "answer": 0,
+        "why": "Just before 5 comes 4."
+      },
+      {
+        "id": "i7",
+        "ask": "5 + 2",
+        "say": "5 plus 2",
+        "choices": [
+          "8",
+          "7"
+        ],
+        "answer": 1,
+        "why": "Start at 5. Count on 2: 6, 7."
+      },
+      {
+        "id": "i8",
+        "ask": "0 + 4",
+        "say": "0 plus 4",
+        "choices": [
+          "0",
+          "4"
+        ],
+        "answer": 1,
+        "why": "None and 4 more is 4."
+      },
+      {
+        "id": "i9",
+        "ask": "4 + 4",
+        "say": "4 plus 4",
+        "choices": [
+          "8",
+          "9"
+        ],
+        "answer": 0,
+        "why": "Start at 4. Count on 4: 5, 6, 7, 8."
+      },
+      {
+        "id": "i10",
+        "ask": "6 − 2",
+        "say": "6 take away 2",
+        "choices": [
+          "5",
+          "4"
+        ],
+        "answer": 1,
+        "why": "Start at 6. Go back 2: 5, 4."
+      }
+    ]
+  }
+}

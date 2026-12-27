@@ -44,6 +44,8 @@ target-version = "py313"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "S", "N", "C4", "SIM", "RUF", "ASYNC", "PT", "RET"]
+# Sums use the proper signs for times and minus.
+allowed-confusables = ["×", "−"]
 
 [tool.ruff.lint.flake8-bugbear]
 extend-immutable-calls = ["fastapi.Depends"]

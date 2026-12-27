@@ -1,0 +1,139 @@
+{
+  "title": "Find the slip",
+  "subject": "maths",
+  "year": 3,
+  "level": "medium",
+  "content": {
+    "type": "spot",
+    "items": [
+      {
+        "id": "i1",
+        "ask": "34 + 25",
+        "say": "34 plus 25",
+        "lines": [
+          "30 + 20 = 50",
+          "4 + 5 = 8",
+          "50 + 9 = 59"
+        ],
+        "wrong": 1,
+        "fix": "4 + 5 = 9",
+        "why": "Start at 4 and count on 5: 5, 6, 7, 8, 9."
+      },
+      {
+        "id": "i2",
+        "ask": "36 + 27",
+        "say": "36 plus 27",
+        "lines": [
+          "30 + 20 = 50",
+          "6 + 7 = 13",
+          "50 + 13 = 53"
+        ],
+        "wrong": 2,
+        "fix": "50 + 13 = 63",
+        "why": "50 and 10 more is 60, then 3 more is 63."
+      },
+      {
+        "id": "i3",
+        "ask": "58 − 23",
+        "say": "58 take away 23",
+        "lines": [
+          "50 − 20 = 20",
+          "8 − 3 = 5",
+          "30 + 5 = 35"
+        ],
+        "wrong": 0,
+        "fix": "50 − 20 = 30",
+        "why": "5 tens take away 2 tens leaves 3 tens."
+      },
+      {
+        "id": "i4",
+        "ask": "6 × 7",
+        "say": "6 times 7",
+        "lines": [
+          "5 × 7 = 35",
+          "1 × 7 = 7",
+          "35 + 7 = 45"
+        ],
+        "wrong": 2,
+        "fix": "35 + 7 = 42",
+        "why": "35 and 5 more is 40, then 2 more is 42."
+      },
+      {
+        "id": "i5",
+        "ask": "4 × 15",
+        "say": "4 times 15",
+        "lines": [
+          "4 × 10 = 40",
+          "4 × 5 = 25",
+          "40 + 20 = 60"
+        ],
+        "wrong": 1,
+        "fix": "4 × 5 = 20",
+        "why": "Count in fives, 4 times: 5, 10, 15, 20."
+      },
+      {
+        "id": "i6",
+        "ask": "100 − 37",
+        "say": "100 take away 37",
+        "lines": [
+          "100 − 30 = 60",
+          "70 − 7 = 63"
+        ],
+        "wrong": 0,
+        "fix": "100 − 30 = 70",
+        "why": "10 tens take away 3 tens leaves 7 tens."
+      },
+      {
+        "id": "i7",
+        "ask": "120 + 65",
+        "say": "120 plus 65",
+        "lines": [
+          "100 + 0 = 100",
+          "20 + 60 = 90",
+          "80 + 5 = 85",
+          "100 + 85 = 185"
+        ],
+        "wrong": 1,
+        "fix": "20 + 60 = 80",
+        "why": "2 tens and 6 tens make 8 tens."
+      },
+      {
+        "id": "i8",
+        "ask": "3 × 12",
+        "say": "3 times 12",
+        "lines": [
+          "3 × 10 = 30",
+          "3 × 2 = 5",
+          "30 + 6 = 36"
+        ],
+        "wrong": 1,
+        "fix": "3 × 2 = 6",
+        "why": "3 × 2 means 2 + 2 + 2 = 6. It isn't 3 + 2."
+      },
+      {
+        "id": "i9",
+        "ask": "49 + 49",
+        "say": "49 plus 49",
+        "lines": [
+          "50 + 50 = 100",
+          "100 − 2 = 97"
+        ],
+        "wrong": 1,
+        "fix": "100 − 2 = 98",
+        "why": "Count back 2 from 100: 99, 98."
+      },
+      {
+        "id": "i10",
+        "ask": "81 − 19",
+        "say": "81 take away 19",
+        "lines": [
+          "81 − 20 = 61",
+          "61 + 1 = 60"
+        ],
+        "wrong": 1,
+        "fix": "61 + 1 = 62",
+        "why": "We took away 1 too many, so add 1 back: 62."
+      }
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "title": "Dino steps",
+  "subject": "maths",
+  "year": 1,
+  "level": "easy",
+  "content": {
+    "type": "order",
+    "items": [
+      {
+        "id": "i1",
+        "ask": "Smallest first",
+        "cards": [
+          "1",
+          "2",
+          "3"
+        ],
+        "why": "Count: 1, 2, 3."
+      },
+      {
+        "id": "i2",
+        "ask": "Smallest first",
+        "cards": [
+          "2",
+          "5",
+          "9"
+        ],
+        "why": "Count from 1. You say 2 first, then 5, then 9."
+      },
+      {
+        "id": "i3",
+        "ask": "Smallest first",
+        "cards": [
+          "4",
+          "6",
+          "8"
+        ],
+        "why": "Count from 1. You say 4 first, then 6, then 8."
+      },
+      {
+        "id": "i4",
+        "ask": "Smallest first",
+        "cards": [
+          "0",
+          "3",
+          "7"
+        ],
+        "why": "0 means none at all, so it's the smallest."
+      },
+      {
+        "id": "i5",
+        "ask": "Smallest first",
+        "cards": [
+          "5",
+          "6",
+          "7"
+        ],
+        "why": "Count on from 5: 5, 6, 7."
+      },
+      {
+        "id": "i6",
+        "ask": "Smallest first",
+        "cards": [
+          "1",
+          "8",
+          "10"
+        ],
+        "why": "Count from 1. 10 comes last."
+      },
+      {
+        "id": "i7",
+        "ask": "Smallest first",
+        "cards": [
+          "3",
+          "4",
+          "9"
+        ],
+        "why": "Count from 1. You say 3 first, then 4, then 9."
+      },
+      {
+        "id": "i8",
+        "ask": "Smallest first",
+        "cards": [
+          "9",
+          "10",
+          "11"
+        ],
+        "why": "Count on from 9: 9, 10, 11."
+      },
+      {
+        "id": "i9",
+        "ask": "Smallest first",
+        "cards": [
+          "2",
+          "10",
+          "12"
+        ],
+        "why": "2 comes first. 12 is 10 and 2 more, so it's last."
+      },
+      {
+        "id": "i10",
+        "ask": "Smallest first",
+        "cards": [
+          "6",
+          "13",
+          "15"
+        ],
+        "why": "6 comes first. 13 comes before 15."
+      }
+    ]
+  }
+}

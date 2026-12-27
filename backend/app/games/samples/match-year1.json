@@ -1,0 +1,71 @@
+{
+  "title": "One more egg",
+  "subject": "maths",
+  "year": 1,
+  "level": "easy",
+  "content": {
+    "type": "match",
+    "pairs": [
+      {
+        "id": "i1",
+        "left": "1 more than 1",
+        "right": "2",
+        "why": "Say 1, then count one more: 2."
+      },
+      {
+        "id": "i2",
+        "left": "1 more than 2",
+        "right": "3",
+        "why": "Say 2, then count one more: 3."
+      },
+      {
+        "id": "i3",
+        "left": "1 more than 3",
+        "right": "4",
+        "why": "Say 3, then count one more: 4."
+      },
+      {
+        "id": "i4",
+        "left": "1 more than 4",
+        "right": "5",
+        "why": "Say 4, then count one more: 5."
+      },
+      {
+        "id": "i5",
+        "left": "1 more than 5",
+        "right": "6",
+        "why": "Say 5, then count one more: 6."
+      },
+      {
+        "id": "i6",
+        "left": "1 more than 6",
+        "right": "7",
+        "why": "Say 6, then count one more: 7."
+      },
+      {
+        "id": "i7",
+        "left": "1 more than 7",
+        "right": "8",
+        "why": "Say 7, then count one more: 8."
+      },
+      {
+        "id": "i8",
+        "left": "1 more than 8",
+        "right": "9",
+        "why": "Say 8, then count one more: 9."
+      },
+      {
+        "id": "i9",
+        "left": "1 more than 9",
+        "right": "10",
+        "why": "Say 9, then count one more: 10."
+      },
+      {
+        "id": "i10",
+        "left": "1 more than 10",
+        "right": "11",
+        "why": "Say 10, then count one more: 11."
+      }
+    ]
+  }
+}

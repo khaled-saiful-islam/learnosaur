@@ -1,0 +1,191 @@
+{
+  "title": "Meadow sprint",
+  "subject": "maths",
+  "year": 3,
+  "level": "medium",
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "i1",
+        "ask": "7 + 8",
+        "say": "7 plus 8",
+        "choices": [
+          "14",
+          "15",
+          "16"
+        ],
+        "answer": 1,
+        "why": "Double 7 is 14, and one more is 15."
+      },
+      {
+        "id": "i2",
+        "ask": "20 − 6",
+        "say": "20 take away 6",
+        "choices": [
+          "14",
+          "16",
+          "24"
+        ],
+        "answer": 0,
+        "why": "Count back 6 from 20, and you land on 14."
+      },
+      {
+        "id": "i3",
+        "ask": "5 × 3",
+        "say": "5 times 3",
+        "choices": [
+          "8",
+          "15",
+          "20"
+        ],
+        "answer": 1,
+        "why": "Count in fives, 3 times: 5, 10, 15."
+      },
+      {
+        "id": "i4",
+        "ask": "40 + 30",
+        "say": "40 plus 30",
+        "choices": [
+          "70",
+          "43",
+          "80"
+        ],
+        "answer": 0,
+        "why": "4 tens and 3 tens make 7 tens."
+      },
+      {
+        "id": "i5",
+        "ask": "100 − 1",
+        "say": "100 take away 1",
+        "choices": [
+          "101",
+          "90",
+          "99"
+        ],
+        "answer": 2,
+        "why": "The number just before 100 is 99."
+      },
+      {
+        "id": "i6",
+        "ask": "2 × 8",
+        "say": "2 times 8",
+        "choices": [
+          "10",
+          "16",
+          "18"
+        ],
+        "answer": 1,
+        "why": "Double 8: 8 + 8 = 16."
+      },
+      {
+        "id": "i7",
+        "ask": "9 + 9",
+        "say": "9 plus 9",
+        "choices": [
+          "18",
+          "19",
+          "81"
+        ],
+        "answer": 0,
+        "why": "10 + 10 = 20. Take away 2, and it's 18."
+      },
+      {
+        "id": "i8",
+        "ask": "10 × 6",
+        "say": "10 times 6",
+        "choices": [
+          "16",
+          "60",
+          "66"
+        ],
+        "answer": 1,
+        "why": "6 tens are 60."
+      },
+      {
+        "id": "i9",
+        "ask": "35 + 10",
+        "say": "35 plus 10",
+        "choices": [
+          "36",
+          "45",
+          "135"
+        ],
+        "answer": 1,
+        "why": "One more ten: 3 tens become 4 tens."
+      },
+      {
+        "id": "i10",
+        "ask": "4 × 4",
+        "say": "4 times 4",
+        "choices": [
+          "8",
+          "12",
+          "16"
+        ],
+        "answer": 2,
+        "why": "Double 4 is 8, and double 8 is 16."
+      },
+      {
+        "id": "i11",
+        "ask": "50 − 25",
+        "say": "50 take away 25",
+        "choices": [
+          "25",
+          "35",
+          "30"
+        ],
+        "answer": 0,
+        "why": "25 + 25 = 50, so half of 50 is 25."
+      },
+      {
+        "id": "i12",
+        "ask": "6 × 3",
+        "say": "6 times 3",
+        "choices": [
+          "9",
+          "18",
+          "21"
+        ],
+        "answer": 1,
+        "why": "6 + 6 + 6 = 18."
+      },
+      {
+        "id": "i13",
+        "ask": "199 + 1",
+        "say": "199 plus 1",
+        "choices": [
+          "200",
+          "1991",
+          "190"
+        ],
+        "answer": 0,
+        "why": "The number just after 199 is 200."
+      },
+      {
+        "id": "i14",
+        "ask": "70 − 20",
+        "say": "70 take away 20",
+        "choices": [
+          "68",
+          "50",
+          "90"
+        ],
+        "answer": 1,
+        "why": "7 tens take away 2 tens leaves 5 tens."
+      },
+      {
+        "id": "i15",
+        "ask": "8 × 5",
+        "say": "8 times 5",
+        "choices": [
+          "13",
+          "45",
+          "40"
+        ],
+        "answer": 2,
+        "why": "Count in fives, 8 times. You land on 40."
+      }
+    ]
+  }
+}

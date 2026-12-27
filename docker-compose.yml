@@ -19,6 +19,8 @@ x-web: &web
   volumes:
     - ./frontend:/srv
     - /srv/node_modules
+    # For the screen tests only. The app gets its games from the server.
+    - ./backend/app/games/samples:/backend/app/games/samples:ro
   init: true
   healthcheck:
     test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:5173/"]

@@ -1,0 +1,97 @@
+{
+  "title": "Rounding nests",
+  "subject": "maths",
+  "year": 3,
+  "level": "medium",
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g30",
+        "label": "30"
+      },
+      {
+        "id": "g40",
+        "label": "40"
+      },
+      {
+        "id": "g50",
+        "label": "50"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "text": "32",
+        "group": "g30",
+        "why": "32 is only 2 away from 30, but 8 away from 40."
+      },
+      {
+        "id": "i2",
+        "text": "28",
+        "group": "g30",
+        "why": "28 is only 2 away from 30."
+      },
+      {
+        "id": "i3",
+        "text": "34",
+        "group": "g30",
+        "why": "34 is 4 away from 30, and 6 away from 40. So 30 is closer."
+      },
+      {
+        "id": "i4",
+        "text": "25",
+        "group": "g30",
+        "why": "25 is right in the middle of 20 and 30. In the middle, we round up."
+      },
+      {
+        "id": "i5",
+        "text": "37",
+        "group": "g40",
+        "why": "37 is only 3 away from 40, but 7 away from 30."
+      },
+      {
+        "id": "i6",
+        "text": "41",
+        "group": "g40",
+        "why": "41 is just 1 more than 40."
+      },
+      {
+        "id": "i7",
+        "text": "44",
+        "group": "g40",
+        "why": "44 is 4 away from 40, and 6 away from 50. So 40 is closer."
+      },
+      {
+        "id": "i8",
+        "text": "35",
+        "group": "g40",
+        "why": "35 is right in the middle of 30 and 40. In the middle, we round up."
+      },
+      {
+        "id": "i9",
+        "text": "46",
+        "group": "g50",
+        "why": "46 is 4 away from 50, and 6 away from 40. So 50 is closer."
+      },
+      {
+        "id": "i10",
+        "text": "52",
+        "group": "g50",
+        "why": "52 is only 2 more than 50."
+      },
+      {
+        "id": "i11",
+        "text": "45",
+        "group": "g50",
+        "why": "45 is right in the middle of 40 and 50. In the middle, we round up."
+      },
+      {
+        "id": "i12",
+        "text": "54",
+        "group": "g50",
+        "why": "54 is 4 away from 50, and 6 away from 60. So 50 is closer."
+      }
+    ]
+  }
+}
