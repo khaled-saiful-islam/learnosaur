@@ -67,8 +67,7 @@ test("says so when the server can't be reached", async () => {
 });
 
 test("gives up on a server that never answers", async () => {
-  const giveUp = new AbortController();
-  vi.spyOn(AbortSignal, "timeout").mockReturnValue(giveUp.signal);
+  vi.useFakeTimers();
   vi.stubGlobal(
     "fetch",
     (_: string, { signal }: RequestInit) =>
@@ -78,7 +77,10 @@ test("gives up on a server that never answers", async () => {
         });
       }),
   );
-  const reply = api("/api/thing");
-  giveUp.abort();
-  await expect(reply).rejects.toMatchObject({ status: 0 });
+  const late = expect(api("/api/thing")).rejects.toMatchObject({ status: 0 });
+  await vi.advanceTimersByTimeAsync(14_999);
+  expect(vi.getTimerCount()).toBe(1);
+  await vi.advanceTimersByTimeAsync(1);
+  await late;
+  vi.useRealTimers();
 });

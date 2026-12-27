@@ -24,6 +24,7 @@ What was decided, by whom and why. Add new entries at the bottom. If a decision 
 | D-18 | 2026-12-27 | The app sends no emails until just before launch | Decided by owner |
 | D-19 | 2026-12-27 | A separate reviewer reads the code at set points | Decided by owner |
 | D-20 | 2026-12-28 | A saved password doesn't count: it has to be typed or pasted | Lead's choice, owner told |
+| D-21 | 2026-12-28 | The parent's key comes in two halves, and the page has to be there to take one | Lead's choice |
 
 ## D-1 Name
 
@@ -147,7 +148,7 @@ The owner's words, when asked about confirming a parent's email: "email: dont ne
 
 **Alternative:** a review after every task. It would add about as much usage as QA already does, for code that's still changing.
 
-**Review it:** at the end of Phase 1, compare what the reviewer found with what it cost, as with QA (D-16).
+**Reviewed on 2026-12-28:** the two reviewers used about 530,000 tokens, against about 3.4 million for all of QA in Phase 1. They found a serious way into the parent area that QA had missed, and 10 improvements. The lead's advice: keep one review at the end of each phase.
 
 ## D-20 A saved password doesn't count
 
@@ -161,3 +162,17 @@ The owner's words, when asked about confirming a parent's email: "email: dont ne
 - **Turn it off with `autocomplete="off"`:** browsers ignore that for passwords.
 
 **Status:** the lead's choice, made on 2026-12-28 to keep a confirmed rule. The owner has been told and can change it.
+
+## D-21 The parent's key comes in two halves
+
+**How:** when a parent signs up, signs in or opens the parent area, the server makes a key in two halves. One is an ordinary cookie, which the browser stores by itself. The other comes in the reply, and `useBecomeParent` stores it only if the parent never left that page and it's in front. The server opens the parent area only for both. A child's key is one half, as before.
+**Why:** on a slow line a parent can tap **Open** and then go back, or to another site. The browser stores the cookie anyway, even for a page nobody is looking at, so the parent area opened later by itself, maybe in a child's hands (ACC-10).
+
+**Alternatives**
+
+- **Drop the request, or lock the area again, when someone leaves:** this was the first fix. QA found three ways round it, because the page can't stop the browser from storing a cookie.
+- **Ask the page to confirm before opening:** the reply to that question can be just as late.
+
+**What counts as leaving:** another page, another site, or another tab or app for more than a minute (`ui/onLeave.ts`). A typed password is emptied then too.
+**Pages that come back:** browsers can keep a page alive after someone opens another site, and Back shows it exactly as it was, with a typed password or a family's names. Ours is hidden as they leave, and loads again from the start (`ui/startAgain.ts`).
+**Watch out:** anything new that opens the parent area must go through `useBecomeParent` and `open_for_parent`. A parent who leaves too early has to type the password again.

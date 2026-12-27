@@ -8,6 +8,7 @@ import { WhosPlaying } from "./features/child-area/WhosPlaying";
 import { OpenParentArea } from "./features/parent-area/OpenParentArea";
 import { ParentHome } from "./features/parent-area/ParentHome";
 import { BusyProvider } from "./ui/Busy";
+import { CatchCrash } from "./ui/CatchCrash";
 import { Failed, Waiting } from "./ui/Moments";
 import { Redirect, usePath } from "./ui/route";
 
@@ -60,20 +61,24 @@ function CheckAgain() {
 }
 
 function CurrentPage() {
-  const { role } = useMe();
+  const { role, child } = useMe();
   const page = PAGES[usePath()]?.[role];
   if (!page) return <Redirect to={START[role]} />;
-  // A fresh page for each person, so nothing that one of them typed is left for the next.
-  return <Fragment key={role}>{page}</Fragment>;
+  // A fresh page for each person, so nothing that one of them typed is left for the next. On a new
+  // account's first page a guest's device becomes the family's, and the egg has to go on hatching.
+  const person = child?.id ?? (role === "guest" || role === "device" ? "nobody yet" : role);
+  return <Fragment key={person}>{page}</Fragment>;
 }
 
 export const App = () => (
-  <BusyProvider>
-    <MeProvider
-      waiting={<Waiting />}
-      failed={(problem, tryAgain) => <Failed problem={problem} tryAgain={tryAgain} />}
-    >
-      <CurrentPage />
-    </MeProvider>
-  </BusyProvider>
+  <CatchCrash>
+    <BusyProvider>
+      <MeProvider
+        waiting={<Waiting />}
+        failed={(problem, tryAgain) => <Failed problem={problem} tryAgain={tryAgain} />}
+      >
+        <CurrentPage />
+      </MeProvider>
+    </BusyProvider>
+  </CatchCrash>
 );

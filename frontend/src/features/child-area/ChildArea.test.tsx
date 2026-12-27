@@ -394,6 +394,38 @@ test("another player can take a turn", async () => {
 
 const NOT_FROM_HERE = { status: 403, body: { detail: "You can't open this from here." } };
 
+// The other one may have entered in another tab.
+test("nothing of one child's page is left for the other", async () => {
+  const at = (child: object) => ({ body: { role: "child", child } });
+  let slow = false;
+  openPlay({
+    "GET /api/me": [at(AINA), at(DANISH)],
+    "GET /api/child/home": () =>
+      slow
+        ? new Promise(() => undefined)
+        : { body: { nickname: "Aina", avatar: "trike", games: [] } },
+  });
+  await screen.findByRole("heading", { name: "Hi Aina!" });
+  slow = true;
+  lookAgain();
+  await waitFor(() => {
+    expect(screen.queryByRole("heading", { name: "Hi Aina!" })).not.toBeInTheDocument();
+  });
+});
+
+test("a page that can't be drawn says so, instead of staying empty", async () => {
+  const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  openPlay({
+    "GET /api/me": me("child"),
+    "GET /api/child/home": { body: { nickname: "Aina", avatar: "a new one", games: [] } },
+  });
+  expect(await screen.findByRole("alert")).toHaveTextContent(
+    "Something went wrong on our side. Try again in a minute.",
+  );
+  expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
+  expect(log).toHaveBeenCalled();
+});
+
 test("says so when changing players didn't work", async () => {
   const { user } = openPlay({
     "GET /api/me": me("child"),

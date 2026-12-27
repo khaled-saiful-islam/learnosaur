@@ -230,6 +230,16 @@ test("an answer that was changed back is sent too", async () => {
   expect(saves.map(({ body }) => body)).toEqual([{ year: 4 }, { year: 3 }]);
 });
 
+test("the first child added on another device doesn't take a parent away from typing", async () => {
+  const { user } = openHome([], { [LIST]: [{ body: [] }, { body: [DANISH] }] });
+  await user.type(await screen.findByLabelText("Nickname"), "Zar");
+  lookAgain();
+  await nest(/Danish/);
+  expect(screen.getByLabelText("Nickname")).toHaveFocus();
+  await user.keyboard("a");
+  expect(screen.getByLabelText("Nickname")).toHaveValue("Zara");
+});
+
 test("a parent sets a new PIN", async () => {
   const { sent, user } = openHome([AINA, DANISH], {
     "PUT /api/children/d2/pin": { status: 204 },

@@ -29,6 +29,11 @@ async def sign_in(client: AsyncClient, parent: Family, **changes: Any) -> Respon
     return await client.post("/api/auth/sign-in", json=body)
 
 
+def leave_page(client: AsyncClient) -> None:
+    """The parent went elsewhere before the reply came, so no page stored its half of the key."""
+    client.cookies.delete("learnosaur_page")
+
+
 async def role(client: AsyncClient) -> str:
     return str((await client.get("/api/me")).json()["role"])
 

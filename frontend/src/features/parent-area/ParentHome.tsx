@@ -180,7 +180,7 @@ function Family({ family, reload }: FamilyProps) {
           <AddChild
             id={view.at}
             first={first}
-            arriving={arriving && !(first && view.draft)}
+            arriving={arriving && !view.draft}
             onPreview={preview}
             onSaved={(message) => saved(message, { ...view, chosen: "child", draft: null })}
             onCancel={() => {
@@ -203,8 +203,12 @@ function ChildrensArea() {
     });
   return (
     <>
+      {problem && (
+        <div className="max-lg:order-last max-lg:basis-full">
+          <Notice>{problem.message}</Notice>
+        </div>
+      )}
       <Button onClick={() => void handOver()}>Children's area</Button>
-      {problem && <Notice>{problem.message}</Notice>}
     </>
   );
 }

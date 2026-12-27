@@ -1,4 +1,4 @@
-"""What a child sees after entering their PIN. Games arrive in Phase 4."""
+"""What a child sees after entering their PIN. Games arrive in Phase 2."""
 
 from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel

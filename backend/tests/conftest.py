@@ -7,7 +7,7 @@ from datetime import UTC, datetime, timedelta
 import pytest
 from alembic import command
 from alembic.config import Config
-from httpx import ASGITransport, AsyncClient
+from httpx import ASGITransport, AsyncClient, Response
 from sqlalchemy import make_url, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -38,7 +38,16 @@ async def empty_tables(migrated_database: None) -> AsyncIterator[None]:
 
 
 def new_client() -> AsyncClient:
-    return AsyncClient(transport=ASGITransport(app), base_url="https://test")
+    """A browser with our page open. It stores its half of the parent's key."""
+    client = AsyncClient(transport=ASGITransport(app), base_url="https://test")
+
+    async def store_pages_half(reply: Response) -> None:
+        await reply.aread()
+        if reply.is_success and "key" in reply.text:
+            client.cookies.set("learnosaur_page", reply.json()["key"], domain="test.local")
+
+    client.event_hooks = {"response": [store_pages_half]}
+    return client
 
 
 @pytest.fixture

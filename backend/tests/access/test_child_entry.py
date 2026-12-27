@@ -24,6 +24,7 @@ from tests.helpers import (
     enter,
     finish_first,
     hand_over,
+    leave_page,
     new_kid,
     role,
     sign_in,
@@ -206,8 +207,24 @@ async def test_the_parent_area_needs_the_password(child_client: AsyncClient) -> 
     wrong = await to_parent(child_client, "wrong-one!")
     assert (wrong.status_code, wrong.json()["detail"]) == (401, "That password isn't right.")
     assert await role(child_client) == "child"
-    assert (await to_parent(child_client, PASSWORD)).status_code == 204
+    assert (await to_parent(child_client, PASSWORD)).status_code == 200
     assert await role(child_client) == "parent"
+
+
+async def test_nothing_opens_if_the_parent_left_before_the_reply(child_client: AsyncClient) -> None:
+    """The browser stores its half of the key by itself, even for a page nobody is looking at."""
+    await to_parent(child_client, PASSWORD)
+    leave_page(child_client)
+    assert await role(child_client) == "device"
+    assert (await child_client.get("/api/children")).status_code == 403
+
+
+async def test_a_child_can_enter_where_a_page_still_has_an_old_half(
+    device_client: AsyncClient, kid: Kid
+) -> None:
+    assert device_client.cookies["learnosaur_page"]
+    await enter(device_client, kid)
+    assert await role(device_client) == "child"
 
 
 async def test_guessing_there_counts_towards_the_same_limit_as_sign_in(

@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { api } from "../../api/client";
-import { useRefreshMe } from "../../api/me";
+import { useBecomeParent } from "../../api/useBecomeParent";
 import { useForm } from "../../api/useForm";
 import { PaintedEgg } from "../../ui/art/Egg";
 import { Nest } from "../../ui/art/Nest";
@@ -17,10 +16,10 @@ const HATCHING_MS = 1300;
 
 /** Long enough to see the egg hatch, or no time at all if the device asks for less movement. */
 const watchItHatch = () =>
-  new Promise((resolve) => setTimeout(resolve, prefersStillness() ? 0 : HATCHING_MS));
+  new Promise<void>((resolve) => setTimeout(resolve, prefersStillness() ? 0 : HATCHING_MS));
 
 export function SignUp() {
-  const refresh = useRefreshMe();
+  const becomeParent = useBecomeParent();
   const [hatched, setHatched] = useState(false);
   const { answers, change, problems, problemWith, failure, saving, submit } = useForm({
     start: { email: "", password: "", consent: false },
@@ -29,12 +28,12 @@ export function SignUp() {
       password: newPasswordProblem(password),
       consent: consent ? undefined : "Tick this so we can create your account.",
     }),
-    send: async (json) => {
-      await api("/api/auth/sign-up", { method: "POST", json });
-      setHatched(true);
-      await watchItHatch();
-      await refresh();
-    },
+    secret: "password",
+    send: (json) =>
+      becomeParent("/api/auth/sign-up", json, () => {
+        setHatched(true);
+        return watchItHatch();
+      }),
   });
   const painted = Object.values(problems).filter((it) => !it).length;
 

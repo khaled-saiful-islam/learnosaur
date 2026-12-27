@@ -1,27 +1,23 @@
-import { api } from "../../api/client";
-import { useRefreshMe } from "../../api/me";
+import { useBecomeParent } from "../../api/useBecomeParent";
 import { useForm } from "../../api/useForm";
 import { Trike } from "../../ui/art/dinosaurs/Trike";
 import { Button } from "../../ui/Button";
 import { Field } from "../../ui/Field";
 import { Notice } from "../../ui/Notice";
 import { AccountPage } from "./AccountPage";
-import { ASK_FOR_EMAIL, isEmail } from "./answers";
+import { ASK_FOR_EMAIL, isEmail, passwordProblem } from "./answers";
 import { PasswordField } from "./PasswordField";
 
 export function SignIn() {
-  const refresh = useRefreshMe();
+  const becomeParent = useBecomeParent();
   const { answers, change, problemWith, failure, saving, submit } = useForm({
     start: { email: "", password: "" },
     check: ({ email, password }) => ({
       email: isEmail(email) ? undefined : ASK_FOR_EMAIL,
-      password: password ? undefined : "Type your password.",
+      password: passwordProblem(password),
     }),
     secret: "password",
-    send: async (json) => {
-      await api("/api/auth/sign-in", { method: "POST", json });
-      await refresh();
-    },
+    send: (json) => becomeParent("/api/auth/sign-in", json),
   });
 
   return (

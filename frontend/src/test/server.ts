@@ -33,12 +33,18 @@ export function fakeServer(routes: Record<string, Answer | Answer[]>): Sent[] {
       body: typeof options.body === "string" ? (JSON.parse(options.body) as unknown) : undefined,
     });
     const { status = 200, body, headers = {} } = typeof next === "function" ? await next() : next;
+    options.signal?.throwIfAborted();
     return body === undefined
       ? new Response(null, { status })
       : Response.json(body, { status, headers });
   });
   return sent;
 }
+
+/** The right password. The page gets its half of the parent's key. */
+export const LET_IN = { body: { key: "our-half" } };
+/** What the page has stored: its half of the key, or nothing. */
+export const storedKey = () => /learnosaur_page=([^;]*)/.exec(document.cookie)?.[1];
 
 export const me = (role: "guest" | "device" | "parent" | "child") => ({
   body: { role, child: null },

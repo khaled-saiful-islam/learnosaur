@@ -24,7 +24,7 @@ TABLE: list[tuple[str, str, Any, tuple[int, int, int, int, int]]] = [
     ("GET", "/api/health", None, (200, 200, 200, 200, 200)),
     ("GET", "/api/me", None, (200, 200, 200, 200, 200)),
     ("POST", "/api/auth/sign-up", NEW_PARENT, (201, 201, 201, 201, 201)),
-    ("POST", "/api/auth/sign-in", PARENT, (204, 204, 204, 204, 204)),
+    ("POST", "/api/auth/sign-in", PARENT, (200, 200, 200, 200, 200)),
     ("POST", "/api/auth/sign-out", None, (204, 204, 204, 204, 204)),
     ("DELETE", "/api/account", {"password": PASSWORD}, (401, 403, 403, 204, 204)),
     ("GET", "/api/children", None, (401, 403, 403, 200, 200)),
@@ -35,7 +35,7 @@ TABLE: list[tuple[str, str, Any, tuple[int, int, int, int, int]]] = [
     ("GET", "/api/device/children", None, (401, 200, 200, 200, 200)),
     ("POST", "/api/child-session", {"child_id": KID, "pin": "1234"}, (401, 204, 204, 204, 404)),
     ("DELETE", "/api/child-session", None, (401, 204, 204, 204, 204)),
-    ("POST", "/api/parent-session", {"password": PASSWORD}, (401, 204, 204, 204, 204)),
+    ("POST", "/api/parent-session", {"password": PASSWORD}, (401, 200, 200, 200, 200)),
     ("POST", "/api/handover", None, (401, 204, 204, 204, 204)),
     ("GET", "/api/child/home", None, (401, 403, 200, 403, 403)),
 ]

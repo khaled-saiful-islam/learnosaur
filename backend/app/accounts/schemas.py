@@ -49,5 +49,11 @@ class SignUp(BaseModel):
     consent: Consent
 
 
+class PagesHalf(BaseModel):
+    """The page stores this, if the parent is still there. Without it nothing opens (D-21)."""
+
+    key: str
+
+
 class ConfirmPassword(BaseModel):
     password: Annotated[str, Field(min_length=1, max_length=128)]

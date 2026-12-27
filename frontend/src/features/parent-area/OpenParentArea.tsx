@@ -1,24 +1,21 @@
-import { api } from "../../api/client";
-import { useRefreshMe } from "../../api/me";
+import { useBecomeParent } from "../../api/useBecomeParent";
 import { useForm } from "../../api/useForm";
 import { Trike } from "../../ui/art/dinosaurs/Trike";
 import { Button } from "../../ui/Button";
 import { Notice } from "../../ui/Notice";
 import { Link } from "../../ui/route";
 import { AccountPage } from "../accounts/AccountPage";
+import { passwordProblem } from "../accounts/answers";
 import { PasswordField } from "../accounts/PasswordField";
 
 /** The way back from the children's area. The device knows the family, so the password is enough. */
 export function OpenParentArea() {
-  const refresh = useRefreshMe();
+  const becomeParent = useBecomeParent();
   const { answers, change, problemWith, failure, saving, submit } = useForm({
     start: { password: "" },
-    check: ({ password }) => ({ password: password ? undefined : "Type your password." }),
+    check: ({ password }) => ({ password: passwordProblem(password) }),
     secret: "password",
-    send: async (json) => {
-      await api("/api/parent-session", { method: "POST", json });
-      await refresh();
-    },
+    send: (json) => becomeParent("/api/parent-session", json),
   });
   return (
     <AccountPage

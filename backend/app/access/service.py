@@ -45,13 +45,19 @@ class Actor:
 
 
 async def find_actor(
-    db: AsyncSession, device_token: str | None, session_token: str | None
+    db: AsyncSession,
+    device_token: str | None,
+    session_token: str | None,
+    page_token: str | None,
 ) -> Actor | None:
     """None means a guest: no parent has signed in on this device."""
     now = clock.now()
+    # A child's key is the first half alone. A parent's is both (open_for_parent).
+    first_half = session_token or ""
+    keys = [hash_token(first_half), hash_token(first_half + (page_token or ""))]
     is_current = and_(
         Session.device_id == Device.id,
-        Session.token_hash == hash_token(session_token or ""),
+        Session.token_hash.in_(keys),
         Session.expires_at > now,
     )
     found = await db.execute(
@@ -66,7 +72,7 @@ async def find_actor(
         return Actor(role="device", parent_id=device.parent_id, device_id=device.id)
     if session.role == "parent" and not await keep_parent_area_open(db, session):
         # Another tab signed out or handed over the device just now, so look again.
-        return await find_actor(db, device_token, session_token)
+        return await find_actor(db, device_token, session_token, page_token)
     return Actor(
         role=session.role,
         parent_id=device.parent_id,
@@ -149,8 +155,8 @@ async def _email_of(db: AsyncSession, parent_id: UUID) -> str | None:
 
 async def link_device(
     db: AsyncSession, response: Response, parent: Parent, old_token: str | None
-) -> None:
-    """Remember this browser as the family's, with the parent using it."""
+) -> str:
+    """Remember this browser as the family's. Returns the page's half of the parent's key."""
     await db.execute(delete(Device).where(Device.token_hash == hash_token(old_token or "")))
     token = new_token()
     device = Device(
@@ -160,9 +166,9 @@ async def link_device(
     )
     db.add(device)
     await db.flush()
-    await start_session(db, response, device.id, "parent", limits.PARENT_LOCKS_AFTER)
     max_age = int(limits.DEVICE_LASTS.total_seconds())
     cookies.set_cookie(response, cookies.DEVICE, token, max_age)
+    return await open_for_parent(db, response, device.id)
 
 
 async def hold_device(db: AsyncSession, device_id: UUID) -> None:
@@ -172,6 +178,19 @@ async def hold_device(db: AsyncSession, device_id: UUID) -> None:
         raise DeviceGoneError
 
 
+async def open_for_parent(db: AsyncSession, response: Response, device_id: UUID) -> str:
+    """Let the parent in, once the page that asked has stored the half of the key we return.
+
+    On a slow line the parent may have left that page before the reply comes, and a child may be
+    holding the device. The browser stores its half anyway, so that half alone opens nothing (D-21).
+    """
+    pages_half = new_token()
+    await start_session(
+        db, response, device_id, "parent", limits.PARENT_LOCKS_AFTER, pages_half=pages_half
+    )
+    return pages_half
+
+
 async def start_session(
     db: AsyncSession,
     response: Response,
@@ -179,13 +198,14 @@ async def start_session(
     role: SessionRole,
     lasts: timedelta,
     child_id: UUID | None = None,
+    pages_half: str = "",
 ) -> None:
     """Whoever used the device before is signed out: it has room for only one session."""
     token = new_token()
     values = {
         "role": role,
         "child_id": child_id,
-        "token_hash": hash_token(token),
+        "token_hash": hash_token(token + pages_half),
         "expires_at": clock.now() + lasts,
     }
     await db.execute(
@@ -205,13 +225,14 @@ async def end_session(db: AsyncSession, device_id: UUID, role: SessionRole) -> N
 
 async def open_parent_area(
     db: AsyncSession, response: Response, actor: Actor, password: str
-) -> None:
-    """The way from the children's area to the parent's."""
+) -> str:
+    """The way from the children's area to the parent's. Returns the page's half of the key."""
     if await check_family_password(db, actor.parent_id, password) is None:
         raise DeviceGoneError
     await hold_device(db, actor.device_id)
-    await start_session(db, response, actor.device_id, "parent", limits.PARENT_LOCKS_AFTER)
+    pages_half = await open_for_parent(db, response, actor.device_id)
     await db.commit()
+    return pages_half
 
 
 async def unlink_device(db: AsyncSession, response: Response, device_token: str | None) -> None:

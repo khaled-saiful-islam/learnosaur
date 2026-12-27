@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, test } from "vitest";
 import { App } from "../../App";
-import { fakeServer, me } from "../../test/server";
+import { fakeServer, LET_IN, me } from "../../test/server";
 
 const SIGN_IN = "POST /api/auth/sign-in";
 
@@ -21,7 +21,7 @@ test("opens the parent area", async () => {
   const sent = fakeServer({
     "GET /api/me": [me("guest"), me("parent")],
     "GET /api/children": { body: [] },
-    [SIGN_IN]: { status: 204 },
+    [SIGN_IN]: LET_IN,
   });
   render(<App />);
   await signIn("mum@mail.com", "dino-eggs-42");

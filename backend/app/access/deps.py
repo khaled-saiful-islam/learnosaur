@@ -18,12 +18,16 @@ from app.db import Database
 
 DeviceToken = Annotated[str | None, Cookie(alias=cookies.DEVICE)]
 SessionToken = Annotated[str | None, Cookie(alias=cookies.SESSION)]
+PageToken = Annotated[str | None, Cookie(alias=cookies.PAGE)]
 
 
 async def current_actor(
-    db: Database, device_token: DeviceToken = None, session_token: SessionToken = None
+    db: Database,
+    device_token: DeviceToken = None,
+    session_token: SessionToken = None,
+    page_token: PageToken = None,
 ) -> Actor | None:
-    return await find_actor(db, device_token, session_token)
+    return await find_actor(db, device_token, session_token, page_token)
 
 
 CurrentActor = Annotated[Actor | None, Depends(current_actor)]

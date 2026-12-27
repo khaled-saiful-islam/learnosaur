@@ -15,7 +15,7 @@ from app.access.deps import (
     password_replies,
     sign_in_first,
 )
-from app.accounts.schemas import ConfirmPassword, Email
+from app.accounts.schemas import ConfirmPassword, Email, PagesHalf
 from app.children.models import Child
 from app.children.schemas import ChildCard, Pin
 from app.children.service import ChildNotFoundError, list_children
@@ -57,14 +57,15 @@ async def me(actor: CurrentActor, db: Database) -> Me:
     return Me(role="child", child=ChildCard.model_validate(child))
 
 
-@router.post("/auth/sign-in", status_code=status.HTTP_204_NO_CONTENT)
+@router.post("/auth/sign-in")
 async def sign_in(
     details: SignIn, db: Database, response: Response, device_token: DeviceToken = None
-) -> None:
+) -> PagesHalf:
     with password_replies(wrong="That email and password don't match."):
         parent = await service.check_password(db, details.email, details.password)
-    await service.link_device(db, response, parent, device_token)
+    key = await service.link_device(db, response, parent, device_token)
     await db.commit()
+    return PagesHalf(key=key)
 
 
 @router.post("/auth/sign-out", status_code=status.HTTP_204_NO_CONTENT)
@@ -110,9 +111,9 @@ async def hand_over(device: LinkedDevice, db: Database) -> None:
     await service.end_session(db, device.device_id, "parent")
 
 
-@router.post("/parent-session", status_code=status.HTTP_204_NO_CONTENT)
+@router.post("/parent-session")
 async def open_parent_area(
     confirm: ConfirmPassword, device: LinkedDevice, db: Database, response: Response
-) -> None:
+) -> PagesHalf:
     with password_replies(wrong="That password isn't right."):
-        await service.open_parent_area(db, response, device, confirm.password)
+        return PagesHalf(key=await service.open_parent_area(db, response, device, confirm.password))

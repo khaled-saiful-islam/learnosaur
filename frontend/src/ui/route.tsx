@@ -1,7 +1,7 @@
 import { useEffect, useSyncExternalStore, type AnchorHTMLAttributes, type MouseEvent } from "react";
 
 /** The few pages we have don't need a routing library: this is the browser's own history. */
-function subscribe(onChange: () => void) {
+export function onMove(onChange: () => void) {
   window.addEventListener("popstate", onChange);
   return () => {
     window.removeEventListener("popstate", onChange);
@@ -27,11 +27,11 @@ export function goBack(path: string) {
   else go(path, "replaceState");
 }
 
-export const usePath = () => useSyncExternalStore(subscribe, () => window.location.pathname);
+export const usePath = () => useSyncExternalStore(onMove, () => window.location.pathname);
 
 /** The part of the address after the #, for a step within one page. */
 export const currentStep = () => window.location.hash.slice(1);
-export const useStep = () => useSyncExternalStore(subscribe, currentStep);
+export const useStep = () => useSyncExternalStore(onMove, currentStep);
 
 type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { to: string };
 

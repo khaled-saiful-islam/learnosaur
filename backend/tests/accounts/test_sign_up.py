@@ -13,7 +13,7 @@ from app.accounts.passwords import hash_secret, verify_secret
 from app.accounts.schemas import normalise_email
 from app.config import settings
 from app.db import engine
-from tests.helpers import PASSWORD, sign_up
+from tests.helpers import PASSWORD, leave_page, role, sign_up
 
 EMAIL = "mum@mail.com"
 
@@ -47,6 +47,12 @@ async def test_sign_up_makes_an_account(client: AsyncClient, db: AsyncSession) -
     parent = await only_parent(db)
     assert parent.email == "mum@mail.com"
     assert parent.consent_at is not None
+
+
+async def test_nothing_opens_if_they_left_before_the_reply(client: AsyncClient) -> None:
+    await sign_up(client)
+    leave_page(client)
+    assert await role(client) == "device"
 
 
 async def test_the_time_of_consent_is_kept(client: AsyncClient, db: AsyncSession) -> None:

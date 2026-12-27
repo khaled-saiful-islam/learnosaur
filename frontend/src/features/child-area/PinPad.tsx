@@ -11,10 +11,11 @@ import { Button } from "../../ui/Button";
 import { Notice } from "../../ui/Notice";
 import { currentStep, goBack } from "../../ui/route";
 import { Nickname } from "../children/ChildNest";
+import { isLongName } from "../children/isLongName";
+import { PIN_LENGTH } from "../children/pin";
 import { ChildPage } from "./ChildPage";
 import { useCountdown } from "./useCountdown";
 
-const PIN_LENGTH = 4;
 const RUB_OUT = "Backspace";
 const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"];
 
@@ -60,6 +61,7 @@ type PinPadProps = { child: Child; onBack: () => void };
 
 export function PinPad({ child, onBack }: PinPadProps) {
   const { typed, press, wait, sending, message } = usePin(child.id);
+  const long = isLongName(child.nickname);
 
   const onKey = useEffectEvent((event: KeyboardEvent) => {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
@@ -85,6 +87,7 @@ export function PinPad({ child, onBack }: PinPadProps) {
           Hi <Nickname>{child.nickname}</Nickname>!
         </>
       }
+      long={long}
       lead={<Lead wait={wait} sending={sending} message={message} />}
       left={
         <Button look="child" onClick={onBack}>
@@ -93,7 +96,9 @@ export function PinPad({ child, onBack }: PinPadProps) {
       }
     >
       <div className="gutter mx-auto mt-auto grid w-full max-w-[1000px] items-end justify-items-center gap-x-16 gap-y-4 pt-3 pb-[4vh] md:grid-cols-2">
-        <div className="w-[min(42vw,190px)] md:w-[min(100%,340px)] max-md:[@media(max-height:760px)]:hidden">
+        <div
+          className={`w-[min(42vw,190px)] md:w-[min(100%,340px)] ${long ? "max-md:hidden" : "max-md:[@media(max-height:760px)]:hidden"}`}
+        >
           <Nest wide>
             <span className="block h-[clamp(80px,15vh,120px)] md:h-[clamp(150px,19vw,230px)]">
               <Avatar name={child.avatar} />

@@ -20,12 +20,12 @@ async def test_new_device_is_a_guest(client: AsyncClient) -> None:
 
 
 async def test_sign_in_links_the_device(client: AsyncClient, parent: Family) -> None:
-    assert (await sign_in(client, parent)).status_code == 204
+    assert (await sign_in(client, parent)).status_code == 200
     assert await role(client) == "parent"
 
 
 async def test_email_can_be_typed_with_capitals(client: AsyncClient, parent: Family) -> None:
-    assert (await sign_in(client, parent, email=f" {parent.email.upper()} ")).status_code == 204
+    assert (await sign_in(client, parent, email=f" {parent.email.upper()} ")).status_code == 200
 
 
 async def test_signing_up_signs_in(client: AsyncClient) -> None:
@@ -155,7 +155,7 @@ async def test_10_wrong_passwords_pause_sign_in_for_15_minutes(
     clock.move(minutes=14, seconds=59)
     assert (await sign_in(client, parent, email=email)).status_code == 429
     clock.move(seconds=1)
-    expected = 204 if email == parent.email else 401
+    expected = 200 if email == parent.email else 401
     assert (await sign_in(client, parent, email=email)).status_code == expected
 
 
@@ -208,7 +208,7 @@ async def test_the_pause_does_not_affect_another_family(
 ) -> None:
     for _ in range(11):
         await sign_in(client, parent, password="wrong!")
-    assert (await sign_in(client, other_parent)).status_code == 204
+    assert (await sign_in(client, other_parent)).status_code == 200
 
 
 async def test_many_guesses_at_once_still_stop_at_10(client: AsyncClient, parent: Family) -> None:
@@ -226,7 +226,7 @@ async def test_a_right_password_clears_earlier_mistakes(
     for _ in range(2):
         for _ in range(9):
             await sign_in(client, parent, password="wrong!")
-        assert (await sign_in(client, parent)).status_code == 204
+        assert (await sign_in(client, parent)).status_code == 200
 
 
 async def test_only_hashes_of_tokens_are_stored(
@@ -250,6 +250,34 @@ async def test_cookies_cannot_be_read_by_scripts_or_sent_from_other_sites(
         assert all(part in cookie for part in ("HttpOnly", "Secure", "SameSite=lax", "Path=/"))
 
 
+async def test_neither_half_of_the_parents_key_works_alone(
+    client: AsyncClient, parent: Family
+) -> None:
+    await sign_in(client, parent)
+    halves = {name: client.cookies[name] for name in ("learnosaur_session", "learnosaur_page")}
+    for missing in halves:
+        client.cookies.delete(missing)
+        assert await role(client) == "device"
+        client.cookies.set(missing, halves[missing], domain="test.local")
+        assert await role(client) == "parent"
+
+
+async def test_a_half_from_an_earlier_visit_does_not_fit(
+    client: AsyncClient, parent: Family
+) -> None:
+    await sign_in(client, parent)
+    old_half = client.cookies["learnosaur_page"]
+    await sign_in(client, parent)
+    client.cookies.set("learnosaur_page", old_half, domain="test.local")
+    assert await role(client) == "device"
+
+
+async def test_signing_out_forgets_every_cookie(client: AsyncClient, parent: Family) -> None:
+    await sign_in(client, parent)
+    await client.post("/api/auth/sign-out")
+    assert not client.cookies
+
+
 async def test_made_up_cookies_do_not_work(client: AsyncClient) -> None:
     client.cookies.set("learnosaur_device", "guess")
     client.cookies.set("learnosaur_session", "guess")
@@ -261,7 +289,8 @@ async def test_a_session_does_not_work_on_another_device(
 ) -> None:
     await sign_in(client, parent)
     await sign_in(other_client, other_parent)
-    client.cookies.set("learnosaur_session", other_client.cookies["learnosaur_session"])
+    for name in ("learnosaur_session", "learnosaur_page"):
+        client.cookies.set(name, other_client.cookies[name], domain="test.local")
     assert await role(client) == "device"
 
 

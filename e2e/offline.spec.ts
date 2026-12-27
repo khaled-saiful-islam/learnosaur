@@ -1,4 +1,4 @@
-import { expect, test, type BrowserContext, type Page } from "@playwright/test";
+import { chromium, expect, test, type BrowserContext, type Page } from "@playwright/test";
 import { newParent } from "./family";
 import { expectNothingCutOff, setTextSize } from "./looks";
 
@@ -39,7 +39,7 @@ test.describe("installing", () => {
       return `${reply.headers.get("content-type") ?? ""} ${String(width)}x${String(height)}`;
     }, src);
 
-  test("the browser offers to install it, with our name and icons", async ({ page, context }) => {
+  test("the browser offers to install it, with our name and icons", async ({ page }) => {
     await page.goto("/");
     const address = await page.locator("link[rel=manifest]").getAttribute("href");
     const reply = await page.request.get(address ?? "");
@@ -61,9 +61,14 @@ test.describe("installing", () => {
     for (const { src, type, sizes } of manifest.icons)
       expect(await lookAt(page, src), src).toBe(`${type} ${sizes}`);
 
-    const browser = await context.newCDPSession(page);
+    // Tests use private windows, and nothing can be installed from those. So open a normal one.
+    const window = await chromium.launchPersistentContext("", { channel: "chromium" });
+    const normal = await window.newPage();
+    await normal.goto(page.url());
+    const browser = await window.newCDPSession(normal);
     const { installabilityErrors } = await browser.send("Page.getInstallabilityErrors");
     expect(installabilityErrors).toEqual([]);
+    await window.close();
   });
 
   test("the tab and an iPhone's home screen have icons too", async ({ page }) => {

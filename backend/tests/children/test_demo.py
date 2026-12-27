@@ -10,7 +10,7 @@ async def test_demo_family_can_be_made_twice(client: AsyncClient) -> None:
     for _ in range(2):
         await make_demo_family()
         reply = await client.post("/api/auth/sign-in", json={"email": EMAIL, "password": PASSWORD})
-        assert reply.status_code == 204
+        assert reply.status_code == 200
         children = (await client.get("/api/children")).json()
         assert [(child["nickname"], child["year"]) for child in children] == [
             ("Aina", 3),

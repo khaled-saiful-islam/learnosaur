@@ -62,11 +62,6 @@ test("whoever asks waits for the newest answer, even if someone asks after them"
 test.each([
   ["the screen wakes up", document, new Event("visibilitychange")],
   ["the internet comes back", window, new Event("online")],
-  [
-    "Back brings a page out of the browser's memory",
-    window,
-    Object.assign(new Event("pageshow"), { persisted: true }),
-  ],
 ])("looks again when %s", async (_, target, event) => {
   fakeServer({ "GET /api/thing": [{ body: "old" }, { body: "new" }] });
   render(<Show />);

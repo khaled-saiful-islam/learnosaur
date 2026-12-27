@@ -1,11 +1,14 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, expect, test } from "vitest";
+import { beforeEach, expect, test, vi } from "vitest";
 import { App } from "../../App";
+import { lookAgain } from "../../test/lookAgain";
 import { browserFillsIn } from "../../test/savedPassword";
-import { fakeServer, me } from "../../test/server";
+import { fakeServer, LET_IN, me } from "../../test/server";
 
 const SIGN_UP = "POST /api/auth/sign-up";
+/** The hatching takes more than a second. */
+const SLOW = { timeout: 3000 };
 const consentBox = () => screen.getByRole("checkbox", { name: /I'm their parent or guardian/ });
 const createButton = () => screen.getByRole("button", { name: "Create account" });
 
@@ -25,7 +28,7 @@ test("creates the account and opens the parent area", async () => {
   const sent = fakeServer({
     "GET /api/me": [me("guest"), me("parent")],
     "GET /api/children": { body: [] },
-    [SIGN_UP]: { status: 201, body: null },
+    [SIGN_UP]: LET_IN,
   });
   render(<App />);
   const user = await fillIn();
@@ -74,7 +77,7 @@ test.each([8, 128])("accepts a password of exactly %i characters", async (length
   const sent = fakeServer({
     "GET /api/me": [me("guest"), me("parent")],
     "GET /api/children": { body: [] },
-    [SIGN_UP]: { status: 201, body: null },
+    [SIGN_UP]: LET_IN,
   });
   render(<App />);
   const user = await fillIn({ password: "" });
@@ -132,23 +135,41 @@ test.each([
   expect(screen.getByLabelText(label)).toBeValid();
 });
 
+/** Without this, tests ask for less movement, so the hatching takes no time. */
+const withMovement = () => vi.stubGlobal("matchMedia", () => ({ matches: false }));
+
 test("the egg hatches once the account is made", async () => {
-  let openParentArea = () => {};
-  const opening = new Promise<void>((resolve) => {
-    openParentArea = resolve;
-  });
+  withMovement();
   fakeServer({
-    "GET /api/me": [me("guest"), () => opening.then(() => me("parent"))],
+    "GET /api/me": me("guest"),
     "GET /api/children": { body: [] },
-    [SIGN_UP]: { status: 201, body: null },
+    [SIGN_UP]: LET_IN,
   });
   render(<App />);
   const user = await fillIn();
   expect(screen.getByTestId("egg")).toHaveAttribute("data-hatched", "false");
   await user.click(createButton());
   await expect.poll(() => screen.getByTestId("egg")).toHaveAttribute("data-hatched", "true");
-  openParentArea();
-  expect(await screen.findByRole("button", { name: "Sign out" })).toBeInTheDocument();
+  expect(await screen.findByRole("button", { name: "Sign out" }, SLOW)).toBeInTheDocument();
+});
+
+test("coming back to the tab while the egg hatches doesn't stop it", async () => {
+  withMovement();
+  const sent = fakeServer({
+    "GET /api/me": [me("guest"), me("device")],
+    "GET /api/children": { body: [] },
+    [SIGN_UP]: LET_IN,
+  });
+  render(<App />);
+  const user = await fillIn();
+  await user.click(createButton());
+  await expect.poll(() => screen.getByTestId("egg")).toHaveAttribute("data-hatched", "true");
+  lookAgain();
+  await waitFor(() => {
+    expect(sent.filter(({ route }) => route === "GET /api/me")).toHaveLength(2);
+  });
+  expect(screen.getByTestId("egg")).toHaveAttribute("data-hatched", "true");
+  expect(await screen.findByRole("button", { name: "Sign out" }, SLOW)).toBeInTheDocument();
 });
 
 test("can't be sent twice while it's saving", async () => {
@@ -161,7 +182,7 @@ test("can't be sent twice while it's saving", async () => {
     "GET /api/children": { body: [] },
     [SIGN_UP]: async () => {
       await saving;
-      return { status: 201, body: null };
+      return LET_IN;
     },
   });
   render(<App />);

@@ -6,6 +6,7 @@ import { useSave } from "../../api/useSave";
 import { Button } from "../../ui/Button";
 import { LandHeading } from "../../ui/LandHeading";
 import { Notice } from "../../ui/Notice";
+import { passwordProblem } from "../accounts/answers";
 import { PasswordField } from "../accounts/PasswordField";
 
 export function YourAccount() {
@@ -48,7 +49,7 @@ function DeleteAccount({ onCancel }: { onCancel: () => void }) {
   const refresh = useRefreshMe();
   const { answers, change, problemWith, failure, saving, submit } = useForm({
     start: { password: "" },
-    check: ({ password }) => ({ password: password ? undefined : "Type your password." }),
+    check: ({ password }) => ({ password: passwordProblem(password) }),
     secret: "password",
     send: async (json) => {
       await api("/api/account", { method: "DELETE", json });

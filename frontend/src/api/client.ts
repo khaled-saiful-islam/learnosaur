@@ -1,5 +1,5 @@
 const NO_CONNECTION = "We can't reach Learnosaur. Check your internet and try again.";
-const OUR_FAULT = "Something went wrong on our side. Try again in a minute.";
+export const OUR_FAULT = "Something went wrong on our side. Try again in a minute.";
 const GIVE_UP_AFTER_MS = 15_000;
 const NOT_OURS = Symbol("not our server's reply");
 
@@ -29,17 +29,22 @@ export class ApiError extends Error {
   }
 }
 
-type Options = Omit<RequestInit, "body"> & { json?: unknown };
+type Options = {
+  method?: string;
+  json?: unknown;
+  /** Lets the caller drop the request before its reply comes. */
+  stop?: AbortController;
+};
 
 /** Call our server. The caller says what the reply looks like. */
-export async function api<T = void>(path: string, { json, ...options }: Options = {}): Promise<T> {
-  const { response, text } = await send(path, {
-    ...options,
+export async function api<T = void>(path: string, options: Options = {}): Promise<T> {
+  const { method = "GET", json, stop = new AbortController() } = options;
+  const { response, text } = await send(path, stop, {
+    method,
     ...(json !== undefined && {
       body: JSON.stringify(json),
       headers: { "Content-Type": "application/json" },
     }),
-    signal: AbortSignal.timeout(GIVE_UP_AFTER_MS),
   });
   if (response.status === 204) return undefined as T;
   const reply = parse(text);
@@ -52,12 +57,17 @@ export async function api<T = void>(path: string, { json, ...options }: Options 
 }
 
 /** The whole reply, because the connection can also break in the middle of one. */
-async function send(path: string, options: RequestInit) {
+async function send(path: string, stop: AbortController, options: RequestInit) {
+  const giveUp = setTimeout(() => {
+    stop.abort();
+  }, GIVE_UP_AFTER_MS);
   try {
-    const response = await fetch(path, options);
+    const response = await fetch(path, { ...options, signal: stop.signal });
     return { response, text: await response.text() };
   } catch {
     throw new ApiError(0, NO_CONNECTION);
+  } finally {
+    clearTimeout(giveUp);
   }
 }
 

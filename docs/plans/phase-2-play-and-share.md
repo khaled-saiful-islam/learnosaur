@@ -20,6 +20,7 @@
 | 2 | Does the quick-fire game have a clock? | No. Each right answer moves the dinosaur along a path. A clock would reward speed, and CHILD-4 says stars reward learning only. |
 | 3 | How are stars given? | 3 for everything right first time, 2 for at least 6 in 10 right first time, 1 for finishing. This is what the mockup does. |
 | 4 | May we add three database tables and Motion? | Yes. The tables hold games, who they're shared with, and rounds played. Nothing new about a child is stored except play results, which you've already agreed to. |
+| 5 | May the browser tests be checked for mistakes like the rest of the code? It means adding tools we already use (TypeScript and ESLint) to the `e2e` folder. | Yes. A test that forgets to wait can pass without testing anything, and nothing would tell us now. |
 
 ## Global constraints
 
@@ -142,7 +143,8 @@ async def test_a_game_cannot_be_shared_with_another_familys_child(parent_client,
 
 - [ ] **Step 1:** Write failing Vitest tests: a parent can play any game to the end, and it says their play isn't counted; sharing offers each child and both; children in different years bring a warning that names the game's year, and the parent can still go ahead; unsharing asks first.
 - [ ] **Step 2:** Build the list of games on the parent's home, the play page and sharing.
-- [ ] **Step 3:** Run `make check && make e2e`. Expected: pass. Commit `feat: add playing first and sharing (SHARE-1 to SHARE-5)`.
+- [ ] **Step 3:** From the Phase 1 review: when a parent hands over the device or signs out, their other open tabs close straight away, instead of when the server next answers. Use the browser's `BroadcastChannel`. Write a browser test with two tabs first.
+- [ ] **Step 4:** Run `make check && make e2e`. Expected: pass. Commit `feat: add playing first and sharing (SHARE-1 to SHARE-5)`.
 
 ### Task 7: The child's games (CHILD-2 to CHILD-4)
 

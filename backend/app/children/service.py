@@ -64,8 +64,11 @@ async def add_child(db: AsyncSession, parent_id: UUID, details: NewChild) -> Chi
     return child
 
 
-async def find_child(db: AsyncSession, parent_id: UUID, child_id: UUID) -> Child:
-    """Another family's child looks exactly like one that doesn't exist."""
+async def lock_child(db: AsyncSession, parent_id: UUID, child_id: UUID) -> Child:
+    """Find a child, and make anyone else who wants to change or delete them wait for a commit.
+
+    Another family's child looks exactly like one that doesn't exist.
+    """
     child = await db.scalar(
         select(Child).where(Child.id == child_id, Child.parent_id == parent_id).with_for_update()
     )
@@ -77,7 +80,7 @@ async def find_child(db: AsyncSession, parent_id: UUID, child_id: UUID) -> Child
 async def change_child(
     db: AsyncSession, parent_id: UUID, child_id: UUID, changes: ChildChanges
 ) -> Child:
-    child = await find_child(db, parent_id, child_id)
+    child = await lock_child(db, parent_id, child_id)
     for name, value in changes.model_dump(exclude_unset=True).items():
         setattr(child, name, value)
     await db.commit()
@@ -85,5 +88,5 @@ async def change_child(
 
 
 async def delete_child(db: AsyncSession, parent_id: UUID, child_id: UUID) -> None:
-    await db.delete(await find_child(db, parent_id, child_id))
+    await db.delete(await lock_child(db, parent_id, child_id))
     await db.commit()

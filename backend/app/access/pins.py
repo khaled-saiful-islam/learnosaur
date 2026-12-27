@@ -13,7 +13,7 @@ from app.access import limits
 from app.access.models import Session
 from app.access.service import Actor, hold_device, start_session
 from app.accounts.passwords import hash_secret, verify_secret
-from app.children.service import find_child
+from app.children.service import lock_child
 
 
 class PinError(Exception):
@@ -38,7 +38,7 @@ async def enter_as_child(
     """Hand the device to a child. Whoever was using it, such as the parent, is signed out."""
     await hold_device(db, actor.device_id)
     # This also locks the child, so many guesses sent at once can't slip past the limit.
-    child = await find_child(db, actor.parent_id, child_id)
+    child = await lock_child(db, actor.parent_id, child_id)
     now = clock.now()
     if child.pin_paused_until and child.pin_paused_until > now:
         raise PinPausedError(child.pin_paused_until - now)
@@ -61,7 +61,7 @@ async def set_pin(db: AsyncSession, parent_id: UUID, child_id: UUID, pin: str) -
     pin_hash = await asyncio.to_thread(hash_secret, pin)
     # Lock the child first. Anyone entering at this moment either finishes, and is then sent out,
     # or waits and needs the new PIN.
-    child = await find_child(db, parent_id, child_id)
+    child = await lock_child(db, parent_id, child_id)
     child.pin_hash = pin_hash
     child.wrong_pins = 0
     child.pin_paused_until = None

@@ -8,6 +8,8 @@ type Loading<T> = Loaded<T> & {
   reload: (how?: { quietly?: boolean }) => Promise<void>;
   /** After a problem: go back to waiting, and ask again. */
   tryAgain: () => void;
+  /** We know the answer without asking. Whatever is still on its way no longer counts. */
+  replace: (data: T) => void;
 };
 
 const NOTHING_YET = { data: null, problem: null };
@@ -51,19 +53,13 @@ export function useLoad<T>(path: string): Loading<T> {
     const lookAgain = () => {
       if (document.visibilityState === "visible") void load({ quietly: true });
     };
-    // Going Back to a page the browser kept in memory
-    const restored = (event: PageTransitionEvent) => {
-      if (event.persisted) lookAgain();
-    };
     void load();
     window.addEventListener("focus", lookAgain);
     window.addEventListener("online", lookAgain);
-    window.addEventListener("pageshow", restored);
     document.addEventListener("visibilitychange", lookAgain);
     return () => {
       window.removeEventListener("focus", lookAgain);
       window.removeEventListener("online", lookAgain);
-      window.removeEventListener("pageshow", restored);
       document.removeEventListener("visibilitychange", lookAgain);
     };
   }, [load]);
@@ -73,5 +69,10 @@ export function useLoad<T>(path: string): Loading<T> {
     void load();
   }, [load]);
 
-  return { ...state, reload: load, tryAgain };
+  const replace = useCallback((data: T) => {
+    newest.current = Promise.resolve();
+    setState({ data, problem: null });
+  }, []);
+
+  return { ...state, reload: load, tryAgain, replace };
 }

@@ -13,4 +13,5 @@ afterEach(() => {
   cleanup();
   expect(takeSurprises(), "requests the test didn't expect").toEqual([]);
   window.history.replaceState(null, "", "/");
+  document.cookie = "learnosaur_page=; Path=/; Max-Age=0";
 });

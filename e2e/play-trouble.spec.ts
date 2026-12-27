@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { AINA, DANISH, enterAs, openChildrensArea, tap } from "./family";
+import { expectNothingCutOff } from "./looks";
 
 const whosPlaying = (page: Page) => page.getByRole("heading", { name: "Who's playing?" });
 const hello = (page: Page, name: string) => page.getByRole("heading", { name: `Hi ${name}!` });
@@ -175,4 +176,31 @@ test("the children's area works with the keyboard alone", async ({ page }) => {
   await page.keyboard.press("4");
   await expect(games(page)).toBeVisible();
   await expect(hello(page, "Aina")).toBeFocused();
+});
+
+test("a problem with handing over doesn't move the button away", async ({ page }) => {
+  const parent = await openChildrensArea(page, [AINA]);
+  await page.goto("/parent");
+  await password(page).fill(parent.password);
+  await page.getByRole("button", { name: "Open", exact: true }).click();
+  await page.route("**/api/handover", (route) => route.abort());
+  const button = page.getByRole("button", { name: "Children's area" });
+  const place = async () => {
+    const { x = 0, y = 0 } = (await button.boundingBox()) ?? {};
+    return { x, y };
+  };
+  await expect(button).toBeVisible();
+  for (const width of [390, 768, 900, 1000, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.reload();
+    await expect(button).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const before = await place();
+    await button.click();
+    await expect(page.getByRole("alert")).toBeVisible();
+    const after = await place();
+    const moved = Math.hypot(after.x - before.x, after.y - before.y);
+    expect.soft(moved, `at ${String(width)} wide`).toBeLessThan(2);
+  }
+  await expectNothingCutOff(page);
 });

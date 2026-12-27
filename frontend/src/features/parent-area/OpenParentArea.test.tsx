@@ -1,14 +1,15 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { App } from "../../App";
 import { AINA } from "../../test/family";
 import { lookAgain } from "../../test/lookAgain";
 import { browserFillsIn, WAYS_TO_FILL_IN } from "../../test/savedPassword";
-import { fakeServer, me } from "../../test/server";
+import { fakeServer, LET_IN, me, storedKey } from "../../test/server";
 
 const UNLOCK = "POST /api/parent-session";
 const SIGN_IN = "POST /api/auth/sign-in";
+const SIGN_UP = "POST /api/auth/sign-up";
 const HOME = { "GET /api/child/home": { body: { nickname: "Aina", avatar: "trike", games: [] } } };
 const CHILDREN = { "GET /api/children": { body: [AINA] } };
 const password = () => screen.findByLabelText("Your password");
@@ -53,11 +54,159 @@ test("the Back button after handing over asks for the password", async () => {
   expect(screen.queryByText("Aina")).not.toBeInTheDocument();
 });
 
+/** A reply that comes when the test says so. */
+function late() {
+  let arrive = () => {};
+  const reply = new Promise<typeof LET_IN>((resolve) => {
+    arrive = () => {
+      resolve(LET_IN);
+    };
+  });
+  return { reply: () => reply, arrive };
+}
+const aMoment = (ms = 50) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** Someone types the password at /parent, and the reply takes its time. */
+async function openSlowly() {
+  const { reply, arrive } = late();
+  const { user } = open("/parent", {
+    "GET /api/me": me("device"),
+    "GET /api/device/children": { body: [AINA] },
+    ...CHILDREN,
+    [UNLOCK]: reply,
+  });
+  await user.type(await password(), "dino-eggs-42");
+  await user.click(screen.getByRole("button", { name: "Open" }));
+  return { user, arrive };
+}
+const parentArea = () => screen.queryByRole("button", { name: "Sign out" });
+
+// By the time the reply comes, a child may be holding the device.
+test("a late reply opens nothing for someone who left, even if they came back", async () => {
+  const { user, arrive } = await openSlowly();
+  await user.click(screen.getByRole("link", { name: "Children's area" }));
+  await screen.findByRole("heading", { name: "Who's playing?" });
+  await user.click(screen.getByRole("link", { name: "For parents" }));
+  await password();
+  arrive();
+  await aMoment();
+  expect(parentArea()).not.toBeInTheDocument();
+  expect(storedKey()).toBeUndefined();
+});
+
+test("a page the browser kept alive after they left opens nothing", async () => {
+  const { arrive } = await openSlowly();
+  window.dispatchEvent(new Event("pagehide"));
+  arrive();
+  await aMoment();
+  expect(parentArea()).not.toBeInTheDocument();
+  expect(storedKey()).toBeUndefined();
+});
+
+test("nothing opens behind another tab, until they come back to this one", async () => {
+  const hidden = vi.spyOn(document, "hidden", "get").mockReturnValue(true);
+  const { arrive } = await openSlowly();
+  document.dispatchEvent(new Event("visibilitychange"));
+  arrive();
+  await aMoment();
+  expect(storedKey()).toBeUndefined();
+  hidden.mockRestore();
+  document.dispatchEvent(new Event("visibilitychange"));
+  await waitFor(() => {
+    expect(parentArea()).toBeInTheDocument();
+  });
+  expect(storedKey()).toBe("our-half");
+});
+
+test("nothing opens if they were away for more than a minute, and the password is gone", async () => {
+  const hidden = vi.spyOn(document, "hidden", "get").mockReturnValue(true);
+  const { arrive } = await openSlowly();
+  document.dispatchEvent(new Event("visibilitychange"));
+  arrive();
+  await aMoment();
+  hidden.mockRestore();
+  const now = Date.now();
+  vi.spyOn(Date, "now").mockReturnValue(now + 61_000);
+  document.dispatchEvent(new Event("visibilitychange"));
+  expect(await screen.findByRole("alert")).toHaveTextContent(
+    "You were away, so type your password again.",
+  );
+  expect(await password()).toHaveValue("");
+  expect(parentArea()).not.toBeInTheDocument();
+  expect(storedKey()).toBeUndefined();
+});
+
+test.each(["/parent", "/sign-in", "/sign-up"])(
+  "a typed password doesn't stay at %s when they're away for more than a minute",
+  async (path) => {
+    const { user } = open(path, { "GET /api/me": me("device") });
+    const box = await screen.findByLabelText(/^(Your|Choose a) password$/);
+    await user.type(box, "dino-eggs-42");
+    const hidden = vi.spyOn(document, "hidden", "get");
+    const comeBackAfter = (ms: number) => {
+      const now = Date.now();
+      hidden.mockReturnValue(true);
+      document.dispatchEvent(new Event("visibilitychange"));
+      const clock = vi.spyOn(Date, "now").mockReturnValue(now + ms);
+      hidden.mockReturnValue(false);
+      act(() => {
+        document.dispatchEvent(new Event("visibilitychange"));
+      });
+      clock.mockRestore();
+    };
+    comeBackAfter(50_000);
+    expect(box).toHaveValue("dino-eggs-42");
+    comeBackAfter(61_000);
+    expect(box).toHaveValue("");
+  },
+);
+
+test("leaving while the egg hatches opens nothing", async () => {
+  vi.stubGlobal("matchMedia", () => ({ matches: false }));
+  const { sent, user } = open("/sign-up", { "GET /api/me": me("device"), [SIGN_UP]: LET_IN });
+  await user.type(await screen.findByLabelText("Your email"), "mum@mail.com");
+  await user.type(screen.getByLabelText("Choose a password"), "dino-eggs-42");
+  await user.click(screen.getByRole("checkbox"));
+  await user.click(screen.getByRole("button", { name: "Create account" }));
+  await waitFor(() => {
+    expect(sent.map(({ route }) => route)).toContain(SIGN_UP);
+  });
+  await user.click(screen.getByRole("link", { name: "Sign in" }));
+  await aMoment(1500);
+  expect(screen.getByRole("heading", { name: "Welcome back" })).toBeInTheDocument();
+  expect(storedKey()).toBeUndefined();
+});
+
+test("nothing is asked again between the right password and the parent area", async () => {
+  const { sent, user } = open("/parent", {
+    "GET /api/me": me("device"),
+    ...CHILDREN,
+    [UNLOCK]: LET_IN,
+  });
+  await user.type(await password(), "dino-eggs-42");
+  await user.click(screen.getByRole("button", { name: "Open" }));
+  expect(await screen.findByRole("button", { name: "Sign out" })).toBeInTheDocument();
+  expect(sent.map(({ route }) => route)).toEqual(["GET /api/me", UNLOCK, "GET /api/children"]);
+});
+
+test("one message at a time", async () => {
+  const { user } = open("/parent", {
+    "GET /api/me": me("device"),
+    [UNLOCK]: { status: 401, body: { detail: "That password isn't right." } },
+  });
+  await user.type(await password(), "wrong-one!");
+  await user.click(screen.getByRole("button", { name: "Open" }));
+  expect(await screen.findByRole("alert")).toHaveTextContent("That password isn't right.");
+  await user.click(screen.getByRole("button", { name: "Open" }));
+  expect(screen.getByText("Type your password.")).toBeInTheDocument();
+  expect(screen.queryByText("That password isn't right.")).not.toBeInTheDocument();
+});
+
 test("only the right password opens it", async () => {
   const { sent, user } = open("/parent", {
     "GET /api/me": [me("child"), me("child"), me("parent")],
     ...CHILDREN,
-    [UNLOCK]: [{ status: 401, body: { detail: "That password isn't right." } }, { status: 204 }],
+    [UNLOCK]: [{ status: 401, body: { detail: "That password isn't right." } }, LET_IN],
   });
   await password();
   await user.click(screen.getByRole("button", { name: "Open" }));
@@ -108,7 +257,7 @@ test("a password may be pasted, and put right", async () => {
   const { sent, user } = open("/parent", {
     "GET /api/me": [me("device"), me("parent")],
     ...CHILDREN,
-    [UNLOCK]: { status: 204 },
+    [UNLOCK]: LET_IN,
   });
   await user.click(await password());
   await user.paste("dino-eggs-422");

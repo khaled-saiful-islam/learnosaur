@@ -28,5 +28,8 @@ export function useSave() {
     }
   }
 
-  return { saving, problem, save };
+  const forget = () => {
+    setProblem(null);
+  };
+  return { saving, problem, save, forget };
 }

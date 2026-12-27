@@ -34,7 +34,7 @@ If something was skipped or failed, say so. Never round it up to done.
 - Put limits, such as games per day, in configuration.
 - Validate everything that enters the system: forms, API calls and AI output.
 - Show people a friendly message, and log the detail on the server without personal data.
-- On screens, use the shared pieces: `useLoad` to get data (it looks again when someone comes back to the page), `useForm` or `useSave` to send it, `<Button>` for anything to press (it waits while something is being saved), and `<Nickname>` to show a child's name in any script or length.
+- On screens, use the shared pieces: `useLoad` to get data (it looks again when someone comes back to the page), `useGuarded` instead for anything about a family (the page closes if the server refuses), `useForm` or `useSave` to send it, `<Button>` for anything to press (it waits while something is being saved), `<PasswordField>` wherever the parent's password is asked for, `useBecomeParent` for whatever opens the parent area, `onLeave` for anything that mustn't stay behind when someone leaves, and `<Nickname>` to show a child's name in any script or length.
 
 ### Without internet
 
@@ -125,8 +125,8 @@ Checking the final version, ticking features as passing and the whole-phase revi
 
 **Giving an agent its own copy**
 
-1. Copy the project to a temporary folder, without `.env` and `node_modules`, and make one commit there as the starting point. A git worktree doesn't have work that isn't committed yet.
-2. Make its `.env` from `.env.example` with three free ports, and give it its own `COMPOSE_PROJECT_NAME`, such as `learnosaur-t9`.
+1. Run `sh scripts/copy_for_agent.sh qa-task3 1051 <folder>`. It copies everything, including work that isn't committed, gives the copy its own ports and Docker name, and checks both. Don't make copies by hand.
+2. Wait for "Ready" before starting the agent.
 3. In the brief, say what to build, what's decided, which files others are changing, and what must pass at the end.
 4. Note the copy in `docs/progress.md`, so a new session can find it.
 5. The lead merges, runs every check on the merged project, and deletes the copy. Agents never commit.
@@ -154,9 +154,14 @@ The lead adds a line after a task when something went wrong or took too long. Ev
 | Without internet the app was fine. With the connection lost halfway, or very slow, the screen stayed empty. | Test a connection three ways: gone, lost halfway, and slow. Leave the app's own timers on in one test. |
 | The new "no internet" message could cover a working app, and couldn't be seen at all in the built version. | Something for emergencies needs two tests: it appears when it should, and never otherwise. Try it on the built app, because the development server loads files differently. |
 | Browser tests failed at random when `make check` ran beside them: its report made the page reload. | A test that fails once has a cause. Run it the same way again, and read the server's log before calling it luck. Saving a file just before a run also reloads the pages, so leave files alone while tests run. |
-| Two QA agents were started in the same step that made their copies. That step was refused, so they began with no folder. | Make the copy, look at it, then start the agent. |
+| Copies for QA were made by hand each time, and went wrong three ways: files changed halfway, the agent started before its copy was there, and one copy could have replaced the owner's running app. | When a step is repeated, make it a script that checks itself: `scripts/copy_for_agent.sh`. |
 | QA had already called the parent's old tab a small thing, and the lead left it. It was one of the ways in. | Before leaving a note for later, ask what it makes possible together with the other problems. |
 | A browser test failed one time in six. It looked like bad luck, but the app was moving buttons while the page loaded, so a real tap could miss too. | Never run a test again just to see it pass. Repeat it until it shows what differs, and find out why. |
+| A parent who tapped **Open** on a slow line and then went back could leave the parent area to open by itself, in a child's hands. QA had tested slow lines, and leaving pages, but not both at once. | For anything that opens or changes something after a wait, test "they went somewhere else meanwhile". When the reply comes, check that they're still there. |
+| The first fix for that made the page notice when someone leaves. QA found three ways round it: the browser stores a cookie by itself, even for a page it only keeps in memory. | Something that protects must not depend on the page noticing. Look for one rule the server can check, before writing the first fix (D-21). |
+| Three rounds of QA looked at the key to the parent area, and nobody looked at the typed password, which stayed in the box on a page the browser kept. | When you close a way in, list everything else that's left behind on the same page. The first fix emptied one box and broke Firefox. The one that worked was simpler: hide the page and load it again (`ui/startAgain.ts`). |
+| Playwright's usual Chromium never keeps a page alive after someone leaves, so the test for it would have passed wrongly. | Browser tests now use the Chromium people have, and Safari's and Firefox's engines for what matters most. When a test can't fail, find out why. |
+| The reviewers found a screens problem that five rounds of QA hadn't, by reading what happens between two steps. | Keep both: QA for what people do, a reviewer for what can happen in between. |
 | A test robot taps faster than any person, and the app took it for a double tap. | Use `pause` from `e2e/family.ts` between two taps in the same place. |
 
 ## 10. Why the repo is set up this way

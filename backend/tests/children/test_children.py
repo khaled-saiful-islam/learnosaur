@@ -273,16 +273,22 @@ async def delete_account(client: AsyncClient, password: str) -> Response:
     return await client.request("DELETE", "/api/account", json={"password": password})
 
 
+async def count_rows(db: AsyncSession) -> dict[str, int]:
+    tables = Base.metadata.sorted_tables
+    return {it.name: await db.scalar(select(func.count()).select_from(it)) or 0 for it in tables}
+
+
 async def test_deleting_the_account_removes_everything(
     parent_client: AsyncClient, db: AsyncSession
 ) -> None:
     await add_child(parent_client)
     assert (await delete_account(parent_client, "wrong-one!")).status_code == 401
-    assert await count_children(db) == 1
+    before = await count_rows(db)
+    assert all(before.values()), f"Add a row to each table first, or this proves nothing: {before}"
     assert (await delete_account(parent_client, PASSWORD)).status_code == 204
     assert await role(parent_client) == "guest"
-    for table in Base.metadata.sorted_tables:
-        assert await db.scalar(select(func.count()).select_from(table)) == 0, table.name
+    after = await count_rows(db)
+    assert not any(after.values()), after
 
 
 async def test_tapping_delete_account_twice(parent_client: AsyncClient, db: AsyncSession) -> None:

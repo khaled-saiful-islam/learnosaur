@@ -12,6 +12,7 @@ import { Failed, Waiting } from "../../ui/Moments";
 import { Notice } from "../../ui/Notice";
 import { PageHeading } from "../../ui/Page";
 import { Nickname } from "../children/ChildNest";
+import { isLongName } from "../children/isLongName";
 import { ForParents } from "./ChildPage";
 
 type Home = Pick<Child, "nickname" | "avatar"> & { games: [] };
@@ -22,7 +23,6 @@ export function Dashboard() {
   if (problem) return <Failed problem={problem.message} tryAgain={tryAgain} />;
   if (!home) return <Waiting />;
   const { nickname, avatar } = home;
-  const long = Array.from(nickname).length > 12;
   return (
     <main className="flex min-h-dvh flex-col overflow-x-clip bg-hill">
       <div className="relative isolate flex min-h-[clamp(380px,50vh,520px)] flex-col overflow-clip bg-sky pb-[clamp(34px,6vw,80px)]">
@@ -32,7 +32,7 @@ export function Dashboard() {
           <ForParents />
         </header>
         <div className="gutter lg:w-[50%]">
-          <PageHeading tab="My games" size={long ? "large" : "huge"}>
+          <PageHeading tab="My games" size={isLongName(nickname) ? "large" : "huge"}>
             Hi <Nickname>{nickname}</Nickname>!
           </PageHeading>
         </div>
@@ -71,7 +71,7 @@ function ChangePlayer() {
         Change player
       </Button>
       {problem && (
-        <div className="max-md:order-last">
+        <div className="max-lg:order-last max-lg:basis-full">
           <Notice>{problem.message}</Notice>
         </div>
       )}

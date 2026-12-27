@@ -39,7 +39,8 @@ services:
     ports:
       - "127.0.0.1:${DB_PORT:-1003}:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U learnosaur -d learnosaur_e2e"]
+      # By address: while it creates the databases, Postgres answers inside the container only.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U learnosaur -d learnosaur_e2e"]
       interval: 2s
       timeout: 3s
       retries: 30
@@ -77,6 +78,8 @@ services:
     environment:
       <<: *test-settings
       DATABASE_URL: postgresql+asyncpg://learnosaur:learnosaur@db:5432/learnosaur_e2e
+      # Safari keeps secure cookies only from https. The server tests check that they're secure.
+      COOKIE_SECURE: "false"
     command: sh -c "alembic downgrade base && alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
 
   web-e2e:

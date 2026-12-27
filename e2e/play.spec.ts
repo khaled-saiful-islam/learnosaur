@@ -145,20 +145,23 @@ for (const child of [AINA, LONGEST, WIDEST])
     await expectDarkWordsInTheSky(page);
   });
 
-test("the PIN pad has big keys, and all of it is on the first screen", async ({ page }) => {
-  await openChildrensArea(page);
-  await page.getByRole("button", { name: "Aina" }).click();
-  for (const [width, height] of SCREENS) {
-    await page.setViewportSize({ width, height });
-    const where = `at ${String(width)} x ${String(height)}`;
-    for (const name of ["1", "0", "Rub out", "Back"]) {
-      const key = page.getByRole("button", { name, exact: true });
-      await expect.soft(key, `${name} ${where}`).toBeInViewport({ ratio: 1 });
-      const box = await key.boundingBox();
-      expect.soft(Math.min(box?.width ?? 0, box?.height ?? 0), where).toBeGreaterThanOrEqual(64);
+for (const child of [AINA, LONGEST, WIDEST])
+  test(`the PIN pad has big keys, all on the first screen, for ${child.nickname}`, async ({
+    page,
+  }) => {
+    await openChildrensArea(page, [child]);
+    await page.getByRole("button", { name: child.nickname }).click();
+    for (const [width, height] of SCREENS) {
+      await page.setViewportSize({ width, height });
+      const where = `at ${String(width)} x ${String(height)}`;
+      for (const name of ["1", "0", "Rub out", "Back"]) {
+        const key = page.getByRole("button", { name, exact: true });
+        await expect.soft(key, `${name} ${where}`).toBeInViewport({ ratio: 1 });
+        const box = await key.boundingBox();
+        expect.soft(Math.min(box?.width ?? 0, box?.height ?? 0), where).toBeGreaterThanOrEqual(64);
+      }
     }
-  }
-});
+  });
 
 test("the children's area has no way out of the app", async ({ page, baseURL }) => {
   const others: string[] = [];

@@ -1,4 +1,5 @@
-import { useState, type SubmitEvent } from "react";
+import { useEffect, useEffectEvent, useState, type SubmitEvent } from "react";
+import { onLeave } from "../ui/onLeave";
 import { ApiError } from "./client";
 import { useSave } from "./useSave";
 
@@ -12,7 +13,7 @@ type FormOptions<T> = {
   send: (answers: T, changes: Partial<T>) => Promise<void>;
   /** Someone changed an answer. */
   onChange?: (answers: T) => void;
-  /** Emptied after a wrong try, so it isn't left for whoever picks up the device next. */
+  /** Emptied after a wrong try or leaving the page, so it isn't there for whoever comes next. */
   secret?: keyof T;
 };
 
@@ -27,7 +28,7 @@ export function useForm<T extends object>({
   onChange,
   secret,
 }: FormOptions<T>) {
-  const { saving, problem, save } = useSave();
+  const { saving, problem, save, forget } = useSave();
   const [answers, setAnswers] = useState(start);
   const [changes, setChanges] = useState<Partial<T>>({});
   const [sent, setSent] = useState(start);
@@ -48,20 +49,33 @@ export function useForm<T extends object>({
     setChecked(true);
     const first = Object.entries(problems).find(([, wrong]) => wrong)?.[0];
     if (first) {
+      // One message at a time. What went wrong last time is old news.
+      if (!problem?.fields.length) forget();
       event.currentTarget.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
     setSent(answers);
-    void save(() => send(answers, changes).catch(forgetSecret));
+    void save(() =>
+      send(answers, changes).catch((error: unknown) => {
+        if (error instanceof ApiError && error.isWrongTry) forgetSecret();
+        throw error;
+      }),
+    );
   }
 
-  function forgetSecret(error: unknown): never {
-    if (secret && error instanceof ApiError && error.isWrongTry) {
-      setAnswers({ ...answers, [secret]: start[secret] });
-      setChecked(false);
-    }
-    throw error;
+  function forgetSecret() {
+    if (!secret) return;
+    setAnswers((old) => ({ ...old, [secret]: start[secret] }));
+    setChecked(false);
   }
+  const whenTheyLeave = useEffectEvent(forgetSecret);
+  useEffect(
+    () =>
+      onLeave(() => {
+        whenTheyLeave();
+      }),
+    [],
+  );
 
   return {
     answers,
