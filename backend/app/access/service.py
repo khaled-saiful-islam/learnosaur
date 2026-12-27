@@ -30,6 +30,10 @@ class TooManyTriesError(Exception):
     """Wrong too often. Wait before trying again."""
 
 
+class DeviceGoneError(Exception):
+    """This device was signed out a moment ago, for example in another tab."""
+
+
 @dataclass(frozen=True)
 class Actor:
     """Who is asking. 'device' means the family is known, but nobody has said who they are."""
@@ -37,6 +41,7 @@ class Actor:
     role: Literal["device", "parent", "child"]
     parent_id: UUID
     device_id: UUID
+    child_id: UUID | None = None
 
 
 async def find_actor(
@@ -62,7 +67,12 @@ async def find_actor(
     if session.role == "parent" and not await keep_parent_area_open(db, session):
         # Another tab signed out or handed over the device just now, so look again.
         return await find_actor(db, device_token, session_token)
-    return Actor(role=session.role, parent_id=device.parent_id, device_id=device.id)
+    return Actor(
+        role=session.role,
+        parent_id=device.parent_id,
+        device_id=device.id,
+        child_id=session.child_id,
+    )
 
 
 async def keep_parent_area_open(db: AsyncSession, session: Session) -> bool:
@@ -117,6 +127,26 @@ async def check_password(db: AsyncSession, email: str, password: str) -> Parent:
     return parent
 
 
+async def check_family_password(db: AsyncSession, parent_id: UUID, password: str) -> Parent | None:
+    """The same check when we already know the family. None if it was deleted a moment ago.
+
+    That mustn't count as a wrong password: it would keep the email we've just been asked to
+    forget.
+    """
+    email = await _email_of(db, parent_id)
+    if email is None:
+        return None
+    await one_at_a_time(db, email)
+    if await _email_of(db, parent_id) is None:
+        return None
+    return await check_password(db, email, password)
+
+
+async def _email_of(db: AsyncSession, parent_id: UUID) -> str | None:
+    email: str | None = await db.scalar(select(Parent.email).where(Parent.id == parent_id))
+    return email
+
+
 async def link_device(
     db: AsyncSession, response: Response, parent: Parent, old_token: str | None
 ) -> None:
@@ -135,12 +165,26 @@ async def link_device(
     cookies.set_cookie(response, cookies.DEVICE, token, max_age)
 
 
+async def hold_device(db: AsyncSession, device_id: UUID) -> None:
+    """Make a sign-out wait until we're done. Lock the device before anything it leads to."""
+    device = select(Device.id).where(Device.id == device_id)
+    if await db.scalar(device.with_for_update(read=True, key_share=True)) is None:
+        raise DeviceGoneError
+
+
 async def start_session(
-    db: AsyncSession, response: Response, device_id: UUID, role: SessionRole, lasts: timedelta
+    db: AsyncSession,
+    response: Response,
+    device_id: UUID,
+    role: SessionRole,
+    lasts: timedelta,
+    child_id: UUID | None = None,
 ) -> None:
+    """Whoever used the device before is signed out: it has room for only one session."""
     token = new_token()
     values = {
         "role": role,
+        "child_id": child_id,
         "token_hash": hash_token(token),
         "expires_at": clock.now() + lasts,
     }
@@ -151,6 +195,23 @@ async def start_session(
     )
     # The server decides when a session ends, so the cookie only has to last long enough.
     cookies.set_cookie(response, cookies.SESSION, token, int(limits.DEVICE_LASTS.total_seconds()))
+
+
+async def end_session(db: AsyncSession, device_id: UUID, role: SessionRole) -> None:
+    """Back to "Who's playing?". Does nothing if someone in another role is using the device."""
+    await db.execute(delete(Session).where(Session.device_id == device_id, Session.role == role))
+    await db.commit()
+
+
+async def open_parent_area(
+    db: AsyncSession, response: Response, actor: Actor, password: str
+) -> None:
+    """The way from the children's area to the parent's."""
+    if await check_family_password(db, actor.parent_id, password) is None:
+        raise DeviceGoneError
+    await hold_device(db, actor.device_id)
+    await start_session(db, response, actor.device_id, "parent", limits.PARENT_LOCKS_AFTER)
+    await db.commit()
 
 
 async def unlink_device(db: AsyncSession, response: Response, device_token: str | None) -> None:

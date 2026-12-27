@@ -58,11 +58,16 @@ class NewPin(BaseModel):
     pin: Pin
 
 
-class ChildOut(BaseModel):
+class ChildCard(BaseModel):
+    """All that a linked device may show before a PIN is entered."""
+
     model_config = ConfigDict(from_attributes=True)
 
     id: UUID
     nickname: str
+    avatar: str
+
+
+class ChildOut(ChildCard):
     year: int
     curriculum: str
-    avatar: str

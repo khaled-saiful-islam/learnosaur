@@ -5,11 +5,15 @@ from datetime import datetime, timedelta
 
 DEVICE_LASTS = timedelta(days=365)
 PARENT_LOCKS_AFTER = timedelta(minutes=30)
+CHILD_STAYS_IN = timedelta(hours=12)
 
 WRONG_PASSWORDS_ALLOWED = 10
 WRONG_PASSWORDS_WINDOW = timedelta(minutes=15)
 PAUSE_LASTS = timedelta(minutes=15)
 KEEP_WRONG_PASSWORDS = WRONG_PASSWORDS_WINDOW + PAUSE_LASTS
+
+WRONG_PINS_ALLOWED = 5
+PIN_PAUSE_LASTS = timedelta(minutes=1)
 
 
 def is_paused(wrong_tries: Sequence[datetime], now: datetime) -> bool:

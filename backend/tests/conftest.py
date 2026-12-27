@@ -15,7 +15,7 @@ from app.accounts.service import create_parent
 from app.config import settings
 from app.db import Base, SessionFactory, engine
 from app.main import app
-from tests.helpers import PASSWORD, Family, sign_in
+from tests.helpers import PASSWORD, Family, Kid, enter, hand_over, new_kid, sign_in
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -116,3 +116,22 @@ def server_log(
         return f"{caplog.text}{printed.out}{printed.err}"
 
     return read
+
+
+@pytest.fixture
+async def kid(parent_client: AsyncClient) -> Kid:
+    return await new_kid(parent_client)
+
+
+@pytest.fixture
+async def device_client(parent_client: AsyncClient, kid: Kid) -> AsyncClient:
+    """A device the parent has handed over. Nobody has said who they are yet."""
+    await hand_over(parent_client)
+    return parent_client
+
+
+@pytest.fixture
+async def child_client(device_client: AsyncClient, kid: Kid) -> AsyncClient:
+    """A device where the child has entered their PIN."""
+    await enter(device_client, kid)
+    return device_client

@@ -11,6 +11,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.access.routes import router as access
 from app.accounts.routes import router as accounts
+from app.child_area.routes import router as child_area
 from app.children.routes import router as children
 from app.db import Database
 from app.errors import add_error_replies
@@ -26,6 +27,7 @@ app.middleware("http")(protect)
 app.include_router(accounts)
 app.include_router(access)
 app.include_router(children)
+app.include_router(child_area)
 
 
 class Health(BaseModel):

@@ -218,14 +218,15 @@ The last test adds a child, deletes the account with the right password, and exp
 
 ### Task 5: Enter with a PIN, and lock the parent area (ACC-7, ACC-8, ACC-9, ACC-10, CHILD-1)
 
-**Files:** `backend/app/access/{service,routes}.py`, `backend/tests/access/test_child_entry.py`, `backend/tests/access/test_who_can_do_what.py`
+**Files:** `backend/app/access/{pins,service,routes,deps}.py`, `backend/app/child_area/routes.py`, migration, `backend/tests/access/test_child_entry.py`, `backend/tests/access/test_who_can_do_what.py`
 
 **Interfaces**
 - Consumes: `require_device`, `require_child`, `verify_secret`, `children`
-- Produces: `GET /api/device/children` → `[{id, nickname, avatar}]`; `POST /api/child-session {child_id, pin}`; `DELETE /api/child-session`; `POST /api/parent-session {password}`; `POST /api/handover`, which ends the parent session and keeps the device linked
+- Produces: `GET /api/device/children` → `[{id, nickname, avatar}]`; `POST /api/child-session {child_id, pin}`; `DELETE /api/child-session`; `POST /api/parent-session {password}`; `POST /api/handover`, which ends the parent session and keeps the device linked. Those that change something answer 204.
+- Produces: `/api/me` also gives the child's `{id, nickname, avatar}` while a child is using the device
 - Produces: `GET /api/child/home` → `{nickname, avatar, games: []}`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 async def test_unlinked_device_shows_no_children(client, family):
@@ -241,7 +242,7 @@ async def test_5_wrong_pins_pause_for_1_minute(device_client, child, clock):
         assert (await enter(device_client, child, "0000")).status_code == 401
     assert (await enter(device_client, child, child.pin)).status_code == 429
     clock.move(seconds=61)
-    assert (await enter(device_client, child, child.pin)).status_code == 200
+    assert (await enter(device_client, child, child.pin)).status_code == 204
 
 async def test_entering_as_a_child_ends_the_parent_session(parent_client, child):
     await enter(parent_client, child, child.pin)
@@ -249,14 +250,14 @@ async def test_entering_as_a_child_ends_the_parent_session(parent_client, child)
 
 async def test_child_needs_the_parents_password_to_leave(child_client, parent):
     assert (await to_parent(child_client, "wrong-one!")).status_code == 401
-    assert (await to_parent(child_client, parent.password)).status_code == 200
+    assert (await to_parent(child_client, parent.password)).status_code == 204
 ```
 
 `test_who_can_do_what.py` holds a table of every route and the result for guest, device, child, parent and another family's parent. It fails if a route exists that isn't in the table, so nobody can add an unprotected one by accident.
 
-- [ ] **Step 2:** Run `make test`. Expected: the new tests fail.
-- [ ] **Step 3:** Implement. Wrong passwords here count towards the same limit as sign-in.
-- [ ] **Step 4:** Run `make check`. Expected: pass. Commit `feat: add child PIN entry (ACC-7 to ACC-10)`.
+- [x] **Step 2:** Run `make test`. Expected: the new tests fail.
+- [x] **Step 3:** Implement. Wrong passwords here count towards the same limit as sign-in.
+- [x] **Step 4:** Run `make check`. Expected: pass. Commit `feat: add child PIN entry (ACC-7 to ACC-10)`.
 - [ ] **Step 5:** The `reviewer` subagent reviews the whole server (D-19). Fix what must be fixed, have QA re-check it, and commit.
 
 ### Task 6: Parent account screens (ACC-1)
@@ -335,3 +336,4 @@ Used at the end of the phase to decide whether QA (D-16) and the reviewer (D-19)
 | 2 | 2 | 5: emails in the database log, an odd email blamed on us, lookalike emails making a second account, part of the secret key printed when a start fails, a huge email freezing the server. Plus 4 gaps in the tests. | 132,000 |
 | 3 | 2 | 3: an error when another tab signs out at the same moment, a pause that could last seconds instead of 15 minutes, the parent area locking up to a minute early. Plus 6 gaps in the tests. | 145,000 |
 | 4 | 2 | 2: a double tap on "delete account" kept the parent's email, and blank-looking nicknames were accepted. Plus 4 gaps in the tests, two of which only caught a mistake by luck. | 161,000 |
+| 5 | 1 | None. | 139,000 |

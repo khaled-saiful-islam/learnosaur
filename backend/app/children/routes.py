@@ -3,7 +3,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, HTTPException, status
 
-from app.access.deps import SignedInParent
+from app.access.deps import SignedInParent, sign_in_first
 from app.children import service
 from app.children.models import Child
 from app.children.schemas import ChildChanges, ChildOut, NewChild, NewPin
@@ -29,7 +29,7 @@ async def add_child(details: NewChild, parent: SignedInParent, db: Database) -> 
         limit = f"You can add up to {service.MAX_CHILDREN} children."
         raise HTTPException(status.HTTP_409_CONFLICT, limit) from error
     except service.FamilyGoneError as error:
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Sign in first.") from error
+        raise sign_in_first() from error
 
 
 @router.patch("/{child_id}", response_model=ChildOut)

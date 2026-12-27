@@ -47,3 +47,29 @@ async def finish_first[T](db: AsyncSession, request: Coroutine[Any, Any, T]) -> 
     await asyncio.wait({task}, timeout=0.3)
     await db.commit()
     return await task
+
+
+@dataclass(frozen=True)
+class Kid:
+    id: str
+    nickname: str
+    pin: str
+
+
+async def new_kid(client: AsyncClient, nickname: str = "Aina", pin: str = "1234") -> Kid:
+    reply = await add_child(client, nickname=nickname, pin=pin)
+    return Kid(id=reply.json()["id"], nickname=nickname, pin=pin)
+
+
+async def enter(client: AsyncClient, kid: Kid, pin: str | None = None) -> Response:
+    """Tap a child's avatar and type a PIN: their own, unless you say otherwise."""
+    body = {"child_id": kid.id, "pin": kid.pin if pin is None else pin}
+    return await client.post("/api/child-session", json=body)
+
+
+async def hand_over(client: AsyncClient) -> Response:
+    return await client.post("/api/handover")
+
+
+async def to_parent(client: AsyncClient, password: str) -> Response:
+    return await client.post("/api/parent-session", json={"password": password})

@@ -19,8 +19,6 @@ from app.children.schemas import NewChild
 from app.children.service import FamilyGoneError
 from app.children.service import add_child as add_child_to_family
 from app.db import Base, SessionFactory
-from app.main import app
-from tests.conftest import Clock
 from tests.helpers import PASSWORD, Family, add_child, finish_first, role, sign_in, sign_up
 
 LONGEST = "Muhammad Danish Hakimi bin Azl"
@@ -334,35 +332,3 @@ async def test_a_deleted_family_is_asked_to_sign_in(
 ) -> None:
     monkeypatch.setattr("app.children.service.add_child", AsyncMock(side_effect=FamilyGoneError))
     assert (await add_child(parent_client)).status_code == 401
-
-
-ROUTES = [
-    ("GET", "/api/children", None),
-    ("POST", "/api/children", {"nickname": "A", "year": 1, "avatar": "rex", "pin": "0000"}),
-    ("PATCH", f"/api/children/{uuid4()}", {"year": 4}),
-    ("PUT", f"/api/children/{uuid4()}/pin", {"pin": "0000"}),
-    ("DELETE", f"/api/children/{uuid4()}", None),
-    ("DELETE", "/api/account", {"password": PASSWORD}),
-]
-
-
-@pytest.mark.parametrize(("method", "path", "body"), ROUTES)
-async def test_only_a_parent_in_the_open_parent_area_gets_in(
-    client: AsyncClient, parent: Family, clock: Clock, method: str, path: str, body: Any
-) -> None:
-    assert (await client.request(method, path, json=body)).status_code == 401
-    await sign_in(client, parent)
-    clock.move(minutes=30)
-    assert (await client.request(method, path, json=body)).status_code == 403
-
-
-async def test_every_parent_route_is_in_the_list_above() -> None:
-    """A new route without a gate would let a child manage the family."""
-    paths = app.openapi()["paths"]
-    ours = {
-        (method.upper(), re.sub(r"\{.*?\}", "", path))
-        for path, methods in paths.items()
-        for method in methods
-        if path.startswith(("/api/children", "/api/account"))
-    }
-    assert ours == {(method, re.sub(r"[0-9a-f-]{36}", "", path)) for method, path, _ in ROUTES}

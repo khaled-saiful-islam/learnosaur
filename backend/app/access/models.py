@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import Literal
 from uuid import UUID, uuid4
 
-from sqlalchemy import DateTime, ForeignKey, String
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db import Base
@@ -27,11 +27,17 @@ class Session(Base):
     """Who is using a device now. One row per device, so a new person always replaces the last."""
 
     __tablename__ = "sessions"
+    __table_args__ = (
+        CheckConstraint("(role = 'child') = (child_id is not null)", name="child_has_an_id"),
+    )
 
     device_id: Mapped[UUID] = mapped_column(
         ForeignKey("devices.id", ondelete="CASCADE"), primary_key=True
     )
     role: Mapped[SessionRole] = mapped_column(String(6))
+    child_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("children.id", ondelete="CASCADE"), index=True
+    )
     token_hash: Mapped[str] = mapped_column(String(64), unique=True)
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 

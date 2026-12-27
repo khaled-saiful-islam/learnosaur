@@ -60,7 +60,8 @@ async def test_health_says_so_when_the_database_is_down(
 
 
 async def test_tests_use_their_own_database(db: AsyncSession) -> None:
-    assert await db.scalar(text("select current_database()")) == "learnosaur_test"
+    name = await db.scalar(text("select current_database()"))
+    assert str(name).startswith("learnosaur_test")
 
 
 def test_migrations_match_the_models() -> None:

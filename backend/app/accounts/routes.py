@@ -1,8 +1,8 @@
 from fastapi import APIRouter, HTTPException, Response, status
 
 from app.access import cookies
-from app.access.deps import DeviceToken, SignedInParent
-from app.access.service import TooManyTriesError, WrongPasswordError, link_device
+from app.access.deps import DeviceToken, SignedInParent, password_replies
+from app.access.service import link_device
 from app.accounts import service
 from app.accounts.schemas import ConfirmPassword, SignUp
 from app.db import Database
@@ -29,12 +29,6 @@ async def delete_account(
     confirm: ConfirmPassword, actor: SignedInParent, db: Database, response: Response
 ) -> None:
     """The password is asked again, in case someone else has picked up the device."""
-    try:
+    with password_replies(wrong="That password isn't right."):
         await service.delete_account(db, actor.parent_id, confirm.password)
-    except WrongPasswordError as error:
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "That password isn't right.") from error
-    except TooManyTriesError as error:
-        raise HTTPException(
-            status.HTTP_429_TOO_MANY_REQUESTS, "Too many wrong tries. Wait 15 minutes."
-        ) from error
     cookies.clear_cookies(response)
