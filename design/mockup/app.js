@@ -334,19 +334,6 @@
     addEventListener("pointercancel", end);
   });
 
-  /* Three calm colour versions, so the owner can choose */
-  function colours(name) {
-    document.documentElement.dataset.colours = name;
-    document.querySelectorAll("#mock button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.colours === name)));
-    try { localStorage.setItem("colours", name); } catch { /* The choice just isn't remembered. */ }
-  }
-  let chosen = null;
-  try { chosen = localStorage.getItem("colours"); } catch { /* Start with the first version. */ }
-  colours(["meadow", "lagoon", "apricot"].includes(chosen) ? chosen : "meadow");
-  document.getElementById("mock").addEventListener("click", (event) => {
-    const button = event.target.closest("button");
-    if (button) colours(button.dataset.colours);
-  });
   const strip = new ResizeObserver(([entry]) => document.documentElement.style.setProperty("--strip", `${entry.target.offsetHeight}px`));
   strip.observe(document.getElementById("mock"));
 

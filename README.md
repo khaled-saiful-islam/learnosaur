@@ -18,6 +18,7 @@ A web app and installable PWA where parents make practice games with AI and shar
 |---|---|
 | [docs/requirements.md](docs/requirements.md) | What we're building, and what we're not |
 | [docs/decisions.md](docs/decisions.md) | What was decided and why |
+| [docs/design.md](docs/design.md) | The approved look: colours, type, drawing rules and wording |
 | [docs/curriculum.md](docs/curriculum.md) | What we know about the Cambridge syllabus |
 | [docs/how-we-work.md](docs/how-we-work.md) | Standards for code, tests, AI and safety, and why the repo is set up this way |
 | [docs/build-plan.md](docs/build-plan.md) | The 8 phases, and what you can test after each |

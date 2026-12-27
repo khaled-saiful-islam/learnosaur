@@ -1,7 +1,7 @@
 /* Every drawing in the mockup, in a cut-paper folk-art style: flat shapes, few inks, rich ornament.
    Each function returns an SVG string. Everything is drawn here; nothing is downloaded. */
 const Art = (() => {
-  /* Colours live in style.css, so each colour version only changes in one place. */
+  /* Colours live in style.css, so each one only changes in one place. */
   const NAMES = ["ink", "mint", "pink", "rose", "wine", "plum", "verm", "yolk", "shell", "lilac", "hill", "far", "sun", "ray", "mark", "grass", "ink-deep", "verm-deep", "plum-deep"];
   const C = Object.fromEntries(NAMES.map((name) => [name, `var(--${name})`]));
   const EGG = "M50 4C74 4 94 40 94 72C94 100 75 118 50 118C25 118 6 100 6 72C6 40 26 4 50 4Z";

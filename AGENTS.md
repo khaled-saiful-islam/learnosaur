@@ -27,6 +27,7 @@ A session can end at any moment, and the next one remembers nothing. So:
 - `docs/build-plan.md` and `docs/plans/`: before starting a phase or a task
 - `docs/requirements.md`: before building or changing any behaviour
 - `docs/decisions.md`: before making a significant choice or questioning an old one
+- `docs/design.md`: before building or changing any screen
 - `docs/curriculum.md`: before touching subjects, topics or objectives
 - `docs/how-we-work.md`: before writing code, tests or AI prompts, and for what "done" means
 

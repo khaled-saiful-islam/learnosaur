@@ -1,0 +1,108 @@
+# Design
+
+The look the owner approved on 2026-12-27 (D-17). To see it, open `design/mockup/index.html`, or the owner's private link: https://claude.ai/artifact/Ezr7KCd8KuscfovpYD2jF9
+
+**The brief:** it must not look like another AI app. A different design architecture, world-class, easy to use, with a wow factor. Unique colour and contrast, artistic and elegant, and comfortable for the eyes.
+
+Every new screen follows this page. If a screen needs something that isn't here, ask the owner, then add it.
+
+## The idea
+
+The app is a place, not a set of pages.
+
+- **A game is an egg.** It's the same egg on every screen, and its shell shows the subject and level.
+- **Each child has a nest.** Sharing a game means putting its egg in a nest. With at most two children, both nests always fit on the screen.
+- **Making a game is finishing a sentence:** "A Maths game for Aina, at Medium level." Tap a word to change it.
+- **Eggs show results.** New is whole, played is cracked, and three stars means it has hatched.
+- **Games happen in the same world.** In the sorting game, the child moves a long-neck dinosaur's head to carry each egg to a nest.
+- **The screen is layers of land.** Sky at the top, then hills, then soil. A curved edge separates sections, not boxes or lines.
+
+## Colour: Meadow
+
+Large areas are soft and low-glare. Bright colour is only for small things, such as eggs, ornament and one main button.
+
+| Name | Value | Used for |
+|---|---|---|
+| `sky` | `#d5e4d8` | Page background |
+| `far`, `mark` | `#b9d2bf`, `#a3c1ab` | Distant hills and their pattern |
+| `hill`, `grass` | `#447467`, `#548678` | Near hills and their pattern |
+| `land` | `#31594f` | First section below the sky |
+| `soil` | `#3d4055` | Deepest section |
+| `ink` | `#21423d` | Text, and dark dinosaurs |
+| `shell` | `#fbf6ea` | Text on dark areas, and paper surfaces |
+| `yolk` | `#efc06a` | The main button, whatever is selected, and stars |
+| `verm` | `#c9634a` | Ornament and large headings |
+| `mint`, `lilac`, `pink` | `#b9dcc9`, `#c9c1e3`, `#efc3b3` | Science, Computing and Humanities eggs, and ornament |
+| `plum`, `wine`, `rose` | `#45364f`, `#7b4d59`, `#d99a8b` | The long-neck, nests and fine lines |
+| `sun`, `ray` | `#f6dda0`, `#f3e3b4` | The sun |
+| `ink-deep`, `verm-deep`, `plum-deep` | `#152d29`, `#96432f`, `#2e2336` | A dinosaur's far legs |
+
+**Text pairs that are safe to use.** Reading text needs at least 4.5 to 1, and headings of 24 px or more need 3 to 1.
+
+| Text | On | Contrast |
+|---|---|---|
+| `ink` | `shell`, `sky`, `far`, `yolk` | 10.2, 8.3, 6.8, 6.5 |
+| `shell` | `ink`, `soil`, `land`, `hill` | 10.2, 9.4, 7.3, 4.9 |
+| `verm` | `shell` | 3.6, so large headings only |
+
+Colour is never the only clue. Add a shape, a motif or a word.
+
+## Type
+
+- **Bagel Fat One** for headings, names and numbers in games. Never below 20 px.
+- **Andika** for everything else, because it was made for people learning to read. 17 px or more, and never below 15 px.
+- The app serves both font files itself, so a child's device never contacts a font company. Names in other scripts, such as Chinese or Arabic, use the device's own font.
+
+## Drawing
+
+Cut paper and folk art, like a printed picture book. `design/mockup/art.js` has every approved drawing.
+
+- Flat shapes with dark, simple outlines, decorated with small painted ornament: petals, dots, leaves and zigzags. No gradients, gloss or 3D.
+- One soft shadow where paper overlaps, and a very faint paper grain over everything.
+- Dinosaurs are friendly but not babyish. Each has one large flower or sun ornament on its body.
+
+**Eggs**
+
+| Subject | Shell | Motif |
+|---|---|---|
+| Maths | `yolk` | Eight-petal flower |
+| English | `verm` | Tulip |
+| Science | `mint` | Leafy branch with berries |
+| Computing | `lilac` | Diamonds |
+| Humanities | `pink` | Sunrise over mountains |
+
+- **Level:** Easy has one painted band, Medium has two, and Advanced also has dark painted ends.
+- **Not made yet:** a cream shell with thin outlines.
+
+## Controls
+
+- Buttons are flat pieces of cut paper with slightly uneven corners. `yolk` is the main action, one per screen. `shell` is for the others.
+- At least 48 px tall for parents, and 64 px on children's screens.
+- Everything works by touch, mouse and keyboard. Dragging always has a tap alternative.
+- Keyboard focus shows a thick outline: `ink` on light areas, `yolk` on dark ones.
+
+## Movement and sound
+
+- Things move when someone taps, or to show something new. A new egg rocks now and then, and nothing else moves by itself.
+- Movement stops when the device asks for reduced motion.
+- Sounds are short and soft, follow a tap, and can be switched off. The mockup's sounds and its **Read it to me** voice haven't been checked on a real device.
+
+## Words
+
+Short, warm and plain, for a six-year-old or a busy parent. Use the same words everywhere:
+
+| Say | For |
+|---|---|
+| Make a game | Starting a new game |
+| Put in Aina's nest, Take out | Sharing and unsharing |
+| Waiting for a nest | Made, but not shared yet |
+| Children's area, For parents | Moving between the two areas |
+| Not quite. Have another look. | A wrong move |
+
+## Never
+
+Card grids, sidebars, chat boxes, sparkle icons, purple gradients, emoji, strong pink, or large areas of bright colour.
+
+## Using the mockup
+
+Bring the drawings and colour values into the app. Don't copy the rest of its code: it was written to be looked at, so it has no tests and saves nothing.

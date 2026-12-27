@@ -20,6 +20,7 @@ What was decided, by whom and why. Add new entries at the bottom. If a decision 
 | D-14 | 2026-12-27 | Curriculum is kept as checked data files, loaded into the database | Decided by owner |
 | D-15 | 2026-12-27 | Any session can stop, and a new one can continue | Decided by owner |
 | D-16 | 2026-12-27 | A lead builds and a separate QA checks, using subagents | Decided by owner |
+| D-17 | 2026-12-27 | Cut-paper look, with games as eggs and children as nests, in the Meadow colours | Decided by owner |
 
 ## D-1 Name
 
@@ -116,3 +117,14 @@ Cambridge has two separate subjects: English (0058) for first-language speakers,
 **Ready but idle:** `.claude/agents/backend.md` and `frontend.md`. The lead uses them only when both sides can be built at the same time, after fixing the API they share.
 
 **Review it:** note the bugs QA finds and the extra usage in Phase 1. If QA doesn't earn its cost, drop it.
+
+## D-17 The look
+
+**Choice:** the app is a place with eggs and nests, drawn like cut paper, in soft greens. The full rules are in [design.md](design.md).
+**Why:** the owner asked for something artistic and elegant that doesn't look like other AI apps and is easy on the eyes.
+
+**Alternatives the owner saw**
+
+- **Glossy cartoon shapes with 3D buttons:** looked like an ordinary children's app.
+- **The same drawings on a strong pink sky:** hard on the eyes.
+- **Lagoon (soft blue) and Apricot (warm):** the other two calm versions. Their values are in git, in commit 3cbcf00.
