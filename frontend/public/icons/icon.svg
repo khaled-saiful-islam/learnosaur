@@ -1,0 +1,46 @@
+<!-- The app icon, and what every picture in this folder is made from: see docs/how-we-work.md.
+     The egg is the one in the logo. It stays inside a circle 80% as wide as the picture, because
+     a phone may cut an icon to any shape around that circle. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <path id="ray" d="M0 0C6 -9 6 -20 0 -30C-6 -20 -6 -9 0 0Z" />
+    <g id="two-rays"><use href="#ray" /><use href="#ray" transform="rotate(180)" /></g>
+    <g id="rays">
+      <use href="#two-rays" />
+      <use href="#two-rays" transform="rotate(45)" />
+      <use href="#two-rays" transform="rotate(90)" />
+      <use href="#two-rays" transform="rotate(135)" />
+    </g>
+    <clipPath id="shell">
+      <path d="M50 4C74 4 94 40 94 72C94 100 75 118 50 118C25 118 6 100 6 72C6 40 26 4 50 4Z" />
+    </clipPath>
+  </defs>
+  <g id="ground">
+    <rect width="512" height="512" fill="#d5e4d8" />
+    <g transform="translate(256 256) scale(8.2)">
+      <use href="#rays" fill="#fbf6ea" />
+      <use href="#rays" fill="#f3e3b4" transform="rotate(22.5)" />
+    </g>
+    <circle cx="256" cy="256" r="178" fill="#f6dda0" />
+    <path d="M0 418C120 370 330 366 512 414V512H0Z" fill="#45364f" opacity=".18" />
+    <path d="M0 426C120 378 330 374 512 422V512H0Z" fill="#447467" />
+  </g>
+  <g id="egg" transform="translate(106 73) scale(3)">
+    <g clip-path="url(#shell)">
+      <path d="M0 0H100V122H0Z" fill="#efc06a" />
+      <path
+        d="M-2 76l13 -18l13 18l13 -18l13 18l13 -18l13 18l13 -18l13 18"
+        fill="none"
+        stroke="#c9634a"
+        stroke-width="11"
+        stroke-linejoin="round"
+      />
+    </g>
+    <path
+      d="M50 4C74 4 94 40 94 72C94 100 75 118 50 118C25 118 6 100 6 72C6 40 26 4 50 4Z"
+      fill="none"
+      stroke="#21423d"
+      stroke-width="13"
+    />
+  </g>
+</svg>

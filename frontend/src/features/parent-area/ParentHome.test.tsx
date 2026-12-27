@@ -197,6 +197,39 @@ test("a parent changes a child's details", async () => {
   expect(screen.getByRole("status")).toBeEmptyDOMElement();
 });
 
+// The other parent may be changing the same child on their own phone.
+test("only what this parent changed is sent, even after the list was loaded again", async () => {
+  const { sent, user } = openHome([], {
+    [LIST]: [{ body: [AINA] }, { body: [{ ...AINA, year: 4 }] }],
+    "PATCH /api/children/a1": { body: AINA },
+  });
+  await user.click(await screen.findByRole("button", { name: "Change details" }));
+  lookAgain();
+  await nest(/Aina.*Year 4/);
+  await user.type(screen.getByLabelText("Nickname"), " S");
+  await user.click(button("Save"));
+  await screen.findByText("Saved.");
+  expect(sent.find(({ route }) => route.startsWith("PATCH"))?.body).toEqual({
+    nickname: "Aina S",
+  });
+});
+
+// The first save may have worked, even though its reply never came.
+test("an answer that was changed back is sent too", async () => {
+  const { sent, user } = openHome([AINA], {
+    "PATCH /api/children/a1": [{ status: 502 }, { body: AINA }],
+  });
+  await user.click(await screen.findByRole("button", { name: "Change details" }));
+  await user.click(screen.getByRole("radio", { name: "4" }));
+  await user.click(button("Save"));
+  await screen.findByRole("alert");
+  await user.click(screen.getByRole("radio", { name: "3" }));
+  await user.click(button("Save"));
+  await screen.findByText("Saved.");
+  const saves = sent.filter(({ route }) => route.startsWith("PATCH"));
+  expect(saves.map(({ body }) => body)).toEqual([{ year: 4 }, { year: 3 }]);
+});
+
 test("a parent sets a new PIN", async () => {
   const { sent, user } = openHome([AINA, DANISH], {
     "PUT /api/children/d2/pin": { status: 204 },

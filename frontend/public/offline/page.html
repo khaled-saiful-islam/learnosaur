@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- Shown when there's no internet, so it can only use the files listed in /sw.js. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#d5e4d8" />
+    <title>No internet | Learnosaur</title>
+    <link rel="icon" type="image/png" href="/icons/favicon.png" />
+    <link rel="stylesheet" href="/offline/page.css" />
+    <script type="module" src="/offline/page.js"></script>
+  </head>
+  <body>
+    <main>
+      <div class="logo" role="img" aria-label="Learnosaur">
+        Learn<svg viewBox="-2 -4 104 130">
+          <clipPath id="shell">
+            <path
+              d="M50 4C74 4 94 40 94 72C94 100 75 118 50 118C25 118 6 100 6 72C6 40 26 4 50 4Z"
+            />
+          </clipPath>
+          <g clip-path="url(#shell)" fill="none" stroke-width="11" stroke-linejoin="round">
+            <path d="M0 0H100V122H0Z" fill="#efc06a" />
+            <path d="M-2 76l13 -18l13 18l13 -18l13 18l13 -18l13 18l13 -18l13 18" stroke="#c9634a" />
+          </g>
+          <path
+            d="M50 4C74 4 94 40 94 72C94 100 75 118 50 118C25 118 6 100 6 72C6 40 26 4 50 4Z"
+            fill="none"
+            stroke="#21423d"
+            stroke-width="15"
+          /></svg
+        >saur
+      </div>
+      <h1>We can't find the internet</h1>
+      <p>Check the <span>Wi-Fi</span>, or ask a <span>grown-up</span> to help.</p>
+      <p>Your page will come back by itself.</p>
+      <button type="button">Try again</button>
+      <p role="status"></p>
+      <img class="dinosaur" src="/offline/dinosaur.svg" alt="" />
+      <img class="hills" src="/offline/hills.svg" alt="" />
+    </main>
+  </body>
+</html>

@@ -8,7 +8,8 @@ type FormOptions<T> = {
   start: T;
   /** What still has to be put right, in the order the fields appear. */
   check: (answers: T) => Problems<T>;
-  send: (answers: T) => Promise<void>;
+  /** `changes` holds only what this person changed, even if they changed it back. */
+  send: (answers: T, changes: Partial<T>) => Promise<void>;
   /** Someone changed an answer. */
   onChange?: (answers: T) => void;
   /** Emptied after a wrong try, so it isn't left for whoever picks up the device next. */
@@ -28,6 +29,7 @@ export function useForm<T extends object>({
 }: FormOptions<T>) {
   const { saving, problem, save } = useSave();
   const [answers, setAnswers] = useState(start);
+  const [changes, setChanges] = useState<Partial<T>>({});
   const [sent, setSent] = useState(start);
   const [checked, setChecked] = useState(false);
   const problems = check(answers);
@@ -50,7 +52,7 @@ export function useForm<T extends object>({
       return;
     }
     setSent(answers);
-    void save(() => send(answers).catch(forgetSecret));
+    void save(() => send(answers, changes).catch(forgetSecret));
   }
 
   function forgetSecret(error: unknown): never {
@@ -68,6 +70,7 @@ export function useForm<T extends object>({
       if (saving) return;
       const changed = { ...answers, ...part };
       setAnswers(changed);
+      setChanges({ ...changes, ...part });
       onChange?.(changed);
     },
     problems,

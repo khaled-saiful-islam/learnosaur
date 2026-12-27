@@ -285,7 +285,7 @@ async def test_child_needs_the_parents_password_to_leave(child_client, parent):
 - [x] **Step 1:** Write failing Vitest tests: after signing out in one tab, another tab stops showing names as soon as it's looked at again (ACC-9); **Add a child** disappears at 2 children; deleting asks first and names the child; the nicknames `Muhammad Danish Hakimi bin Azl`, `小明🦖` and `عائشة` all show in full.
 - [x] **Step 2:** Bring over the mockup's `trike` and `rex`. Draw `stego`, `bronto`, `ptero` and `ankylo` in the same style.
 - [x] **Step 3:** Build the screens, including one for deleting the account. Run `make check`. Expected: pass. Commit `feat: add children screens`.
-- [ ] **Step 4:** Show the owner the account screens, the home screen and the four new dinosaurs. On 2026-12-27 the owner asked for Tasks 7 and 8 together, so this happens after Task 8.
+- [x] **Step 4:** Show the owner the account screens, the home screen and the four new dinosaurs. On 2026-12-27 the owner asked for Tasks 7 and 8 together, so this happens after Task 8.
 
 ### Task 8: The child's area (ACC-7 to ACC-10, CHILD-1, CHILD-5)
 
@@ -302,23 +302,23 @@ async def test_child_needs_the_parents_password_to_leave(child_client, parent):
 - [x] **Step 1:** Write failing Vitest tests: a guest device shows a "Ask your parent to sign in" page with no names; a wrong PIN says "Not quite. Try again." and clears the pad; a pause shows a countdown; the PIN pad works with a keyboard; after entering as a child, `/parent` shows the password page, and so does pressing Back.
 - [x] **Step 2:** Build the screens. PIN keys are at least 64 px. Server replies with family data are sent with `Cache-Control: no-store`. The empty dashboard says "No games yet. Your parent can make one for you."
 - [x] **Step 3:** Run `make check`. Expected: pass. Commit `feat: add child's area (CHILD-1)`.
-- [ ] **Step 4:** Show the owner the screens. The first code review was going to be here. On 2026-12-27 the owner moved it to after Task 9 (D-19).
+- [x] **Step 4:** Show the owner the screens. The first code review was going to be here. On 2026-12-27 the owner moved it to after Task 9 (D-19).
 
 ### Task 9: Install, offline and full journeys (QUAL-1, QUAL-3, QUAL-5)
 
-**Files:** `frontend/public/manifest.webmanifest`, service worker, `e2e/parent.spec.ts`, `e2e/child.spec.ts`
+**Files:** `frontend/public/` (`manifest.webmanifest`, `sw.js`, `icons/`, `offline/`), `frontend/src/offline/`, `e2e/journeys.spec.ts`, `e2e/offline.spec.ts`, `e2e/make-icons.ts`
 
 **Interfaces**
 - Consumes: everything above
 
-- [ ] **Step 1:** Write failing Playwright tests:
-  - `parent.spec.ts`: sign up, add two children, change a year, reset a PIN, delete a child, sign out.
-  - `child.spec.ts`: enter with a PIN, see the dashboard, fail to reach the parent area, press Back, then go offline and see the friendly message.
+- [x] **Step 1:** Write failing Playwright tests, both in `journeys.spec.ts` because they share their steps:
+  - A parent: sign up, add two children, change a year, reset a PIN, delete a child, sign out.
+  - A child: enter with a PIN, see the dashboard, fail to reach the parent area, press Back, then go offline and see the friendly message.
   - Both run at 390 and 1440 px. A shared check fails if any text is cut off or overlaps at 390, 768, 1024 or 1440 px.
-- [ ] **Step 2:** Add the manifest, icons (the egg from the logo) and service worker. It stores the app's own files only, never family data.
-- [ ] **Step 3:** Run `make check && make e2e`. Expected: all pass, coverage at least 80%.
-- [ ] **Step 4:** Install the PWA on a phone-sized screen and take screenshots of every page.
-- [ ] **Step 5:** QA runs the test steps for every Phase 1 entry in `docs/features.json`. Set `"passes": true` only for those that pass. Update `docs/progress.md`. Commit `feat: add PWA install and full journeys`.
+- [x] **Step 2:** Add the manifest, icons (the egg from the logo) and service worker. It stores the offline page only. Not the app's code, so nobody gets an old version, and never family data.
+- [x] **Step 3:** Run `make check && make e2e`. Expected: all pass, coverage at least 80%.
+- [x] **Step 4:** Install the PWA on a phone-sized screen and take screenshots of every page. Done: pictures of every page at 390 and 1366 px, and a test that the browser offers to install it. Not done: installing it on a real phone, which needs https (Phase 7).
+- [x] **Step 5:** QA runs the test steps for every Phase 1 entry in `docs/features.json`. Set `"passes": true` only for those that pass. Update `docs/progress.md`. Commit `feat: add PWA install and full journeys`.
 - [ ] **Step 6:** Stop building, and review all the code of the phase (D-19). Two `reviewer` subagents work side by side: one reads the server, one reads the screens and browser tests. The lead sorts what they find and fixes what must be fixed, `qa` re-checks it, and the lead commits.
 - [ ] **Step 7:** Tell the owner what the review found and what was fixed. Phase 2 starts only after that, once they've approved its steps.
 
@@ -347,3 +347,4 @@ Used at the end of the phase to decide whether QA (D-16) and the reviewer (D-19)
 | 6 | 2 | 4: stuck on the logo when the server's reply is broken, larger text running off the page or onto a dark hill, **Try again** looking dead, a corrected field still marked wrong. Plus 10 gaps in the tests. | 271,000 |
 | 7 | 3 | 9: a double tap could delete a child, unsaved details shown on the wrong nest, a child added twice, typing lost during a slow save, lost keyboard focus. Then, from the fixes: a child replaced after a lost reply, a new PIN that sent nobody out, double taps still changing other things, no sign that deleting was going on. Plus 8 gaps in the tests. | 322,000 |
 | 8 | 5 | 6: a password saved in the browser let a child into the parent area (four rounds, because each fix left another way in), Back during a slow PIN opened the wrong page, eggs stuck on the PIN page, a countdown upset by the device's clock, a suggested password that would strand its parent, a refused password left for a child to read. Plus 1 gap in the tests. The lead found one more: buttons moving while the nests load. | Over 400,000 (the count started again partway) |
+| 9 | 3, by two agents side by side | 8: two parents undid each other's change, an empty screen when the connection drops halfway, a very slow line that never recovered, and five in the first fixes for those (the new message covering a working app, flashing between pages, a false "Saved.", reloading every 5 seconds, reloading an open app). Plus 2 gaps in the tests. The lead found two more: the message couldn't be seen while a styles file hung, and test reports reloaded open pages. | Over 700,000 |

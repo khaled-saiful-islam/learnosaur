@@ -49,9 +49,9 @@ export function ChildPanel(props: ChildPanelProps) {
           child={child}
           onPreview={onPreview}
           onCancel={cancel}
-          save={async (answers) => {
-            const json = { nickname: answers.nickname, avatar: answers.avatar, year: answers.year };
-            await api(`/api/children/${id}`, { method: "PATCH", json });
+          save={async (_, changes) => {
+            // Not every answer: someone may have changed another one on their own device.
+            await api(`/api/children/${id}`, { method: "PATCH", json: changes });
             await saved("Saved.");
           }}
         />

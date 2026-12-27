@@ -196,6 +196,8 @@ async def test_changing_a_child(parent_client: AsyncClient) -> None:
     assert reply.json() == {**child, "year": 4}
     reply = await change(parent_client, child["id"], nickname="Aini", avatar="rex")
     assert reply.json() == {**child, "year": 4, "nickname": "Aini", "avatar": "rex"}
+    # Saving without changing anything
+    assert (await change(parent_client, child["id"])).json() == reply.json()
 
 
 @pytest.mark.parametrize("changes", [{"year": 7}, {"nickname": None}, {"pin": "1234"}, {"id": "x"}])

@@ -1,10 +1,30 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
+import type { Plugin } from "vite";
 import { defineConfig } from "vitest/config";
 
+/**
+ * Puts the styles inside the built page. The browser paints nothing while a styles file is on its
+ * way, so if that hangs, nobody would see the message in index.html either.
+ */
+const stylesInPage: Plugin = {
+  name: "styles-in-page",
+  apply: "build",
+  transformIndexHtml: {
+    order: "post",
+    handler: (html, { bundle = {} }) =>
+      html.replace(/<link rel="stylesheet"[^>]*href="\/([^"]+)">/g, (link, name: string) => {
+        const file = bundle[name];
+        return file?.type === "asset" ? `<style>${String(file.source)}</style>` : link;
+      }),
+  },
+};
+
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), stylesInPage],
   server: {
+    // Or every open page reloads when the tests write their report.
+    watch: { ignored: ["**/coverage/**"] },
     // The browser only ever talks to one address, so cookies stay first-party.
     // The server must see that address too, because it refuses changes sent from any other site.
     proxy: {

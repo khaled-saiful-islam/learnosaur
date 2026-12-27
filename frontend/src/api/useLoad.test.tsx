@@ -61,6 +61,7 @@ test("whoever asks waits for the newest answer, even if someone asks after them"
 
 test.each([
   ["the screen wakes up", document, new Event("visibilitychange")],
+  ["the internet comes back", window, new Event("online")],
   [
     "Back brings a page out of the browser's memory",
     window,

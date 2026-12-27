@@ -17,4 +17,8 @@ export default defineConfig(
     },
     rules: { "no-console": "error" },
   },
+  {
+    files: ["public/**/*.js"],
+    languageOptions: { globals: { ...globals.browser, ...globals.serviceworker } },
+  },
 );

@@ -61,7 +61,7 @@ Eight small phases. Each one ends with something you can open and test, and the 
 ## Phase 7: Ready to launch
 
 - **You get:** the email check and password reset, a security review, backups, a wrong-answer check across every subject and year, and a tested deployment.
-- **Don't forget:** installing and the offline page work only on https. Send `index.html` with `Cache-Control: no-cache`, or people keep an old version after an update.
+- **Don't forget:** read every email for plain English (QUAL-4 passed before there were any). Installing and the offline page work only on https. Send `index.html` with `Cache-Control: no-cache`, or people keep an old version after an update. Serve `/offline/page.html` at that address, without a redirect. Allow the small script and the styles inside `index.html` in the security headers. Decide what families see when the server is down: now it's the host's own error page.
 - **You decide:** the email service, the name check, Cambridge permission, the children's privacy legal check, and where to host it.
 - **Covers:** ACC-2, QUAL-2, SAFE-5.
 

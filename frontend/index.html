@@ -3,10 +3,102 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#d5e4d8" />
+    <meta name="apple-mobile-web-app-title" content="Learnosaur" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="/icons/favicon.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <title>Learnosaur</title>
+    <!--
+      This page can arrive without the app's code, on a slow line or a first visit. So the message
+      for that has to be in here, and can't use any other file.
+    -->
+    <style>
+      #no-app {
+        display: none;
+        position: fixed;
+        inset: 0;
+        overflow: auto;
+        place-content: safe center;
+        justify-items: center;
+        gap: 1rem;
+        padding: 1.25rem;
+        color: #21423d;
+        background: #d5e4d8;
+        font:
+          1.1875rem/1.5 Andika,
+          Verdana,
+          system-ui,
+          sans-serif;
+        text-align: center;
+        text-wrap: balance;
+      }
+      #no-app * {
+        margin: 0;
+      }
+      #no-app h1 {
+        font-size: min(2.25rem, 11vw);
+        line-height: 1.1;
+      }
+      #no-app button {
+        padding: 1rem 1.75rem;
+        color: inherit;
+        background: #efc06a;
+        border: 0;
+        border-radius: 1.5rem;
+        font: inherit;
+        font-size: 1.375rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      [data-app="slow"] #no-app,
+      [data-app="lost"] #no-app {
+        display: grid;
+      }
+    </style>
+    <script>
+      {
+        const SLOW_AFTER_MS = 10_000;
+        const GIVE_UP_AFTER_MS = 20_000;
+        // If opening it again didn't help, the file may be missing for everyone. Don't hurry then.
+        const wasReloaded = performance.getEntriesByType("navigation")[0]?.type === "reload";
+        const LOOK_EVERY_MS = wasReloaded ? 30_000 : 5_000;
+        /** Its `app` is "slow", "lost" or, set by the app itself, "open". Nothing here runs then. */
+        const page = document.documentElement.dataset;
+
+        /** Once the page is opening again, don't ask twice: that would start it over. */
+        const look = async () => {
+          const signal = AbortSignal.timeout(GIVE_UP_AFTER_MS);
+          const reply = await fetch("/", { cache: "no-store", signal }).catch(() => null);
+          if (page.app === "open") return;
+          if (reply?.ok) location.reload();
+          else setTimeout(look, LOOK_EVERY_MS);
+        };
+        const onError = ({ target }) => {
+          if (page.app === "open" || page.app === "lost") return;
+          if (!target.matches?.("script")) return;
+          // A browser add-on may have put it there.
+          if (!target.src.startsWith(`${location.origin}/`)) return;
+          page.app = "lost";
+          setTimeout(look, LOOK_EVERY_MS);
+        };
+        // A file that doesn't arrive tells only its own tag, so listen on the way down.
+        addEventListener("error", onError, true);
+        setTimeout(() => (page.app ??= "slow"), SLOW_AFTER_MS);
+        addEventListener("click", ({ target }) => {
+          if (target.closest("#no-app button")) location.reload();
+        });
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <div id="no-app" role="alert">
+      <h1>We can't find the internet</h1>
+      <p>Check the Wi-Fi, or ask a grown-up to help.</p>
+      <p>Your page will come back by itself.</p>
+      <button type="button">Try again</button>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

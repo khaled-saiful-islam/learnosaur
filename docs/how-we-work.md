@@ -36,6 +36,29 @@ If something was skipped or failed, say so. Never round it up to done.
 - Show people a friendly message, and log the detail on the server without personal data.
 - On screens, use the shared pieces: `useLoad` to get data (it looks again when someone comes back to the page), `useForm` or `useSave` to send it, `<Button>` for anything to press (it waits while something is being saved), and `<Nickname>` to show a child's name in any script or length.
 
+### Without internet
+
+`frontend/public/sw.js` is a service worker: a small script the browser keeps, so it can answer when the internet can't.
+
+- **What it stores:** the offline page in `frontend/public/offline/`, with its fonts, drawings and tab icon. Nothing else, so nobody gets old code and no family data stays on the device. It never touches `/api/`.
+- **What it does:** every page still comes from the network. Only if that fails does it show the offline page, at the same address. That page looks for the internet every 5 seconds, then opens the address again. It never asks twice at once: on a slow line that would start the page over each time.
+- **When the page arrives but the app's code doesn't:** `frontend/index.html` has a small message of its own, because on a first visit nothing is stored yet. It shows when the code is lost, or when nothing has opened after 10 seconds. As soon as the app opens, it's switched off for good. The built page holds the app's styles too (`stylesInPage` in `vite.config.ts`), because a browser paints nothing while a styles file is on its way.
+- **After changing a stored file:** run the screen tests. One fails and gives the new `VERSION` for `sw.js`. Without it, devices keep the old page. The next time someone opens the app, the new version replaces the old one and deletes its files.
+- **After changing the long-neck or the hills:** the offline page has its own copies, because the app's code isn't there. Make them again, then change `VERSION`:
+
+```bash
+docker compose run --rm --no-deps web npx vitest run src/offline -u
+```
+
+- **After changing `frontend/public/icons/icon.svg`:** make the other icons again, then change `VERSION`:
+
+```bash
+docker compose --profile e2e build e2e
+docker run --rm -v "$PWD/frontend/public/icons:/icons" learnosaur-e2e node make-icons.ts
+```
+
+Browsers allow this, and installing, only on https and on `localhost`. A phone that opens the app over plain http on the home Wi-Fi gets neither. On this computer, the offline page also appears when the app is stopped.
+
 ## 4. Tests
 
 - **Unit:** scoring, levels and answer checks.
@@ -127,6 +150,11 @@ The lead adds a line after a task when something went wrong or took too long. Ev
 | The first fix for that did nothing in Firefox, and two old tabs got round it. It looked for what's bad, in the one browser the lead had tried. | For anything that protects something: first list every way in, then allow only what's known to be good, check it on the server where you can, and try it in Chromium and Firefox. |
 | The second fix had a rule for each way in, and QA found one more: a child could create an account, sign out, and use the saved password then. | When every fix needs another rule, stop. Look for one simple rule that makes the ways in stop mattering. Here: a saved password never counts. |
 | That simple rule kept children out, but a parent who took the browser's suggested password couldn't easily get back in. | After making a rule stricter, follow the right person through it too, from sign-up to a week later. |
+| Every task passed alone, but two parents changing one child on two phones undid each other's change. | In the last task of a phase, QA uses the app like a family for a week, on two devices. A form sends only what was changed. |
+| Without internet the app was fine. With the connection lost halfway, or very slow, the screen stayed empty. | Test a connection three ways: gone, lost halfway, and slow. Leave the app's own timers on in one test. |
+| The new "no internet" message could cover a working app, and couldn't be seen at all in the built version. | Something for emergencies needs two tests: it appears when it should, and never otherwise. Try it on the built app, because the development server loads files differently. |
+| Browser tests failed at random when `make check` ran beside them: its report made the page reload. | A test that fails once has a cause. Run it the same way again, and read the server's log before calling it luck. Saving a file just before a run also reloads the pages, so leave files alone while tests run. |
+| Two QA agents were started in the same step that made their copies. That step was refused, so they began with no folder. | Make the copy, look at it, then start the agent. |
 | QA had already called the parent's old tab a small thing, and the lead left it. It was one of the ways in. | Before leaving a note for later, ask what it makes possible together with the other problems. |
 | A browser test failed one time in six. It looked like bad luck, but the app was moving buttons while the page loaded, so a real tap could miss too. | Never run a test again just to see it pass. Repeat it until it shows what differs, and find out why. |
 | A test robot taps faster than any person, and the app took it for a double tap. | Use `pause` from `e2e/family.ts` between two taps in the same place. |

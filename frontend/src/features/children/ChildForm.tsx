@@ -32,7 +32,7 @@ function nicknameProblem(nickname: string) {
 type ChildFormProps = {
   /** Leave out to add a new child. */
   child?: FamilyChild;
-  save: (answers: ChildAnswers) => Promise<void>;
+  save: (answers: ChildAnswers, changes: Partial<ChildAnswers>) => Promise<void>;
   /** Called with every change, so the nest above can show it. */
   onPreview: (answers: ChildAnswers) => void;
   onCancel?: (() => void) | undefined;

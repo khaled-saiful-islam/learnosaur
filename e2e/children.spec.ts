@@ -42,6 +42,28 @@ test("a parent adds two children, changes one and deletes the other", async ({ p
   await expect(page.getByRole("button", { name: "Add a child" })).toBeVisible();
 });
 
+test("two parents can change the same child at the same time", async ({ page, browser }) => {
+  await newParent(page);
+  await fillIn(page, AINA);
+  await save(page);
+  await says(page, "Aina's nest is ready.");
+  const theirPhone = await browser.newContext({
+    storageState: await page.context().storageState(),
+  });
+  const other = await theirPhone.newPage();
+  await other.goto("/parent");
+  for (const it of [page, other]) await it.getByRole("button", { name: "Change details" }).click();
+
+  await other.getByRole("radio", { name: "4", exact: true }).check();
+  await save(other);
+  await says(other, "Saved.");
+  await page.getByLabel("Nickname").fill("Aina S");
+  await save(page);
+  await says(page, "Saved.");
+  await expect(page.getByRole("button", { name: "Aina S Year 4" })).toBeVisible();
+  await theirPhone.close();
+});
+
 /** Buttons to press on the way. The last one gets a double tap. */
 const DOUBLE_TAPS = [
   ["Change details"],

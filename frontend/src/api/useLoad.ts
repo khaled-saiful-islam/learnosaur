@@ -57,10 +57,12 @@ export function useLoad<T>(path: string): Loading<T> {
     };
     void load();
     window.addEventListener("focus", lookAgain);
+    window.addEventListener("online", lookAgain);
     window.addEventListener("pageshow", restored);
     document.addEventListener("visibilitychange", lookAgain);
     return () => {
       window.removeEventListener("focus", lookAgain);
+      window.removeEventListener("online", lookAgain);
       window.removeEventListener("pageshow", restored);
       document.removeEventListener("visibilitychange", lookAgain);
     };

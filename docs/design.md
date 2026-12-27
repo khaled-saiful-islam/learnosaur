@@ -21,6 +21,20 @@ The app is a place, not a set of pages.
 
 The name in Bagel Fat One, with a painted egg for the "o" (the owner's idea). The egg is `yolk` with a `verm` zigzag and a thick outline in the text colour, so it still reads as a letter. The same egg is the app icon. Screen readers hear "Learnosaur".
 
+## App icon
+
+The logo's egg in front of the sun, standing on the near hill. It's drawn once, in `frontend/public/icons/icon.svg`, and every size is made from that file ([how](how-we-work.md)).
+
+- The egg stays inside a circle 80% as wide as the icon, because phones cut icons to their own shape.
+- A browser tab is too small for the scene, so it shows the egg alone.
+
+## No internet
+
+The long-neck stands in front of the sun, on the same hills as the parent's home. There's one page for everyone, because without the internet we can't tell who is holding the device. So the words suit both: "We can't find the internet. Check the Wi-Fi, or ask a grown-up to help. Your page will come back by itself."
+
+- **Try again** always answers. The long-neck bounces, then it says "Still no internet. We'll keep looking."
+- If the app is already open, nothing disappears. Whatever needs the server says "We can't reach Learnosaur. Check your internet and try again.", and what someone typed stays.
+
 ## Colour: Meadow
 
 Large areas are soft and low-glare. Bright colour is only for small things, such as eggs, ornament and one main button.
