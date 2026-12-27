@@ -258,7 +258,6 @@ async def test_child_needs_the_parents_password_to_leave(child_client, parent):
 - [x] **Step 2:** Run `make test`. Expected: the new tests fail.
 - [x] **Step 3:** Implement. Wrong passwords here count towards the same limit as sign-in.
 - [x] **Step 4:** Run `make check`. Expected: pass. Commit `feat: add child PIN entry (ACC-7 to ACC-10)`.
-- [ ] **Step 5:** The `reviewer` subagent reviews the whole server (D-19). Fix what must be fixed, have QA re-check it, and commit.
 
 ### Task 6: Parent account screens (ACC-1)
 
@@ -297,6 +296,7 @@ async def test_child_needs_the_parents_password_to_leave(child_client, parent):
 - [ ] **Step 1:** Write failing Vitest tests: a guest device shows a "Ask your parent to sign in" page with no names; a wrong PIN says "Not quite. Try again." and clears the pad; a pause shows a countdown; the PIN pad works with a keyboard; after entering as a child, `/parent` shows the password page, and so does pressing Back.
 - [ ] **Step 2:** Build the screens. PIN keys are at least 64 px. Server replies with family data are sent with `Cache-Control: no-store`. The empty dashboard says "No games yet. Your parent can make one for you."
 - [ ] **Step 3:** Run `make check`. Expected: pass. Commit `feat: add child's area (CHILD-1)`.
+- [ ] **Step 4:** Ask the owner whether to run the first code review now (D-19). If yes, the `reviewer` subagent reviews the server and the screens. Fix what must be fixed, have QA re-check it, and commit.
 
 ### Task 9: Install, offline and full journeys (QUAL-1, QUAL-3, QUAL-5)
 

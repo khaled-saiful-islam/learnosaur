@@ -36,3 +36,4 @@ The look is approved (D-17, [design.md](design.md)) and the feature list is read
 | 2026-12-27 | Owner approved the Phase 1 steps, without emails for now (D-18). Phase 1 started. |
 | 2026-12-27 | Owner asked for the "o" in Learnosaur to be an egg. Added to the mockup and design rules. |
 | 2026-12-27 | Owner asked who reviews the code, and approved a reviewer role with two reviews in Phase 1 (D-19). |
+| 2026-12-27 | Owner put off the first code review until after Task 8, perhaps (D-19). |

@@ -141,7 +141,7 @@ The owner's words, when asked about confirming a parent's email: "email: dont ne
 
 ## D-19 A code reviewer
 
-**How:** `.claude/agents/reviewer.md` reads the code with fresh eyes and can't edit it. In Phase 1 it runs twice: after Task 5, when the server is complete and before the screens depend on it, and after Task 9.
+**How:** `.claude/agents/reviewer.md` reads the code with fresh eyes and can't edit it. In Phase 1 it was going to run twice, after Tasks 5 and 9. On 2026-12-27 the owner moved the first one to after Task 8, and will confirm it then.
 **Why:** the owner asked who reviews the lead's code. QA checks that the app works and is safe, but not whether the code is simple and easy to continue.
 
 **Alternative:** a review after every task. It would add about as much usage as QA already does, for code that's still changing.
