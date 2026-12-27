@@ -1,4 +1,5 @@
 import { useState, type SubmitEvent } from "react";
+import { ApiError } from "./client";
 import { useSave } from "./useSave";
 
 type Problems<T> = { [field in keyof T]?: string | undefined };
@@ -10,13 +11,21 @@ type FormOptions<T> = {
   send: (answers: T) => Promise<void>;
   /** Someone changed an answer. */
   onChange?: (answers: T) => void;
+  /** Emptied after a wrong try, so it isn't left for whoever picks up the device next. */
+  secret?: keyof T;
 };
 
 /**
  * One form: what's typed, what's wrong with it, and sending it once. Messages appear only after
- * the first try to send, and nothing that was typed is ever lost.
+ * the first try to send, and nothing that was typed is lost, except a password that's refused.
  */
-export function useForm<T extends object>({ start, check, send, onChange }: FormOptions<T>) {
+export function useForm<T extends object>({
+  start,
+  check,
+  send,
+  onChange,
+  secret,
+}: FormOptions<T>) {
   const { saving, problem, save } = useSave();
   const [answers, setAnswers] = useState(start);
   const [sent, setSent] = useState(start);
@@ -41,7 +50,15 @@ export function useForm<T extends object>({ start, check, send, onChange }: Form
       return;
     }
     setSent(answers);
-    void save(() => send(answers));
+    void save(() => send(answers).catch(forgetSecret));
+  }
+
+  function forgetSecret(error: unknown): never {
+    if (secret && error instanceof ApiError && error.isWrongTry) {
+      setAnswers({ ...answers, [secret]: start[secret] });
+      setChecked(false);
+    }
+    throw error;
   }
 
   return {

@@ -123,6 +123,12 @@ The lead adds a line after a task when something went wrong or took too long. Ev
 | QA's second round repeated the whole first round. | After a fix, QA checks the fix and what it touches. The full run comes once, before the commit. |
 | About 50 deliberate mistakes were put into one task to test its tests. | Do that for the risky parts only: PINs, passwords, deleting, and who can see what. |
 | Two agents changed the same shared files, so the lead merged them by hand. | Name one owner for each shared file in the brief. Save a copy of the starting point, so the merge can be automatic. |
+| A password saved in the browser let a child into the parent area. 78 browser tests passed, because a test browser starts empty. | For any page that protects something, also try what a real browser does by itself: fill in a saved password, go back, keep an old tab open. |
+| The first fix for that did nothing in Firefox, and two old tabs got round it. It looked for what's bad, in the one browser the lead had tried. | For anything that protects something: first list every way in, then allow only what's known to be good, check it on the server where you can, and try it in Chromium and Firefox. |
+| The second fix had a rule for each way in, and QA found one more: a child could create an account, sign out, and use the saved password then. | When every fix needs another rule, stop. Look for one simple rule that makes the ways in stop mattering. Here: a saved password never counts. |
+| That simple rule kept children out, but a parent who took the browser's suggested password couldn't easily get back in. | After making a rule stricter, follow the right person through it too, from sign-up to a week later. |
+| QA had already called the parent's old tab a small thing, and the lead left it. It was one of the ways in. | Before leaving a note for later, ask what it makes possible together with the other problems. |
+| A browser test failed one time in six. It looked like bad luck, but the app was moving buttons while the page loaded, so a real tap could miss too. | Never run a test again just to see it pass. Repeat it until it shows what differs, and find out why. |
 | A test robot taps faster than any person, and the app took it for a double tap. | Use `pause` from `e2e/family.ts` between two taps in the same place. |
 
 ## 10. Why the repo is set up this way

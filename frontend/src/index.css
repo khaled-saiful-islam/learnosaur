@@ -85,6 +85,10 @@
 @utility cut {
   border-radius: 26px 20px 28px 18px / 20px 28px 18px 26px;
 }
+/* The soft shadow of paper lying on other paper */
+@utility cast {
+  box-shadow: 0 3px 0 1px color-mix(in srgb, var(--color-plum) 20%, transparent);
+}
 @utility gutter {
   padding-inline: max(20px, 5vw);
 }

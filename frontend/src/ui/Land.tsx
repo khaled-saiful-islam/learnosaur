@@ -1,6 +1,11 @@
 import type { ReactNode } from "react";
 
 const GROUNDS = {
+  hill: {
+    look: "bg-hill",
+    edge: "fill-hill",
+    shape: "M0 92V46C240 -6 470 4 720 40C960 74 1200 60 1440 14V92Z",
+  },
   land: {
     look: "bg-land",
     edge: "fill-land",

@@ -10,6 +10,8 @@ export const LOOKS = {
   main: `${PRESS} min-h-15 bg-yolk px-7 py-3 font-display text-[1.375rem] leading-tight text-ink hover:bg-sun`,
   /** Deletes something for good. */
   danger: `${PRESS} min-h-12 bg-verm-deep px-5 py-2.5 font-bold text-shell hover:bg-verm-deep/80`,
+  /** For small hands, in the children's area. */
+  child: `${PRESS} min-h-16 bg-shell px-5 py-3 text-lg text-ink hover:bg-pink`,
   light: `${PRESS} min-h-12 bg-shell px-5 py-2.5 text-ink hover:bg-pink`,
 };
 

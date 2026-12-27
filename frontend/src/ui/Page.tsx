@@ -1,14 +1,21 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
+
+const SIZES = {
+  large: "text-[min(clamp(2.25rem,5.4vw,3.75rem),13vw)]",
+  huge: "text-[min(clamp(3.125rem,9vw,6.5rem),17vw)]",
+};
+
+type PageHeadingProps = { children: ReactNode; tab: string; size?: keyof typeof SIZES };
 
 /** The page's heading. It also names the browser tab, and tells a screen reader the page changed. */
-export function PageHeading({ children, tab }: { children: string; tab: string }) {
+export function PageHeading({ children, tab, size = "large" }: PageHeadingProps) {
   const heading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.title = `${tab} | Learnosaur`;
     heading.current?.focus();
   }, [tab]);
   return (
-    <h1 ref={heading} tabIndex={-1} className="text-[min(clamp(2.25rem,5.4vw,3.75rem),13vw)]">
+    <h1 ref={heading} tabIndex={-1} className={SIZES[size]}>
       {children}
     </h1>
   );

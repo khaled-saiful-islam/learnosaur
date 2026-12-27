@@ -132,7 +132,7 @@ Version 1 is deliberately simple: parents can make games, and nothing else. More
 - **SHARE-2:** Given a game that isn't shared, when a child opens their dashboard or the game's direct address, then they can't see it.
 - **SHARE-3:** Given two children, when the parent shares with one, then only that child sees the game.
 - **ACC-9:** Given a device where no parent has signed in, when anyone opens the app, then no child's name or avatar appears.
-- **ACC-10:** Given a child is playing on the parent's device, when they try to open the parent area, then they're asked for the parent's password.
+- **ACC-10:** Given a child is playing on the parent's device, when they try to open the parent area, then they're asked for the parent's password. It has to be typed or pasted, on every device: one that the browser fills in doesn't count, or it would let the child in (D-20).
 - **MAKE-3:** Given a child, subject and level, when the parent taps **Suggest a prompt**, then a prompt that fits them appears in an editable box, and nothing is built until they run it.
 - **MAKE-10:** Given a parent who picks no objective, when they write a prompt and run it, then the game is built as normal.
 - **MAKE-7:** Given an unsuitable prompt, when the parent runs it, then no game is built, and they see the reason and an alternative.

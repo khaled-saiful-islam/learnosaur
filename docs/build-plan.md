@@ -61,6 +61,7 @@ Eight small phases. Each one ends with something you can open and test, and the 
 ## Phase 7: Ready to launch
 
 - **You get:** the email check and password reset, a security review, backups, a wrong-answer check across every subject and year, and a tested deployment.
+- **Don't forget:** installing and the offline page work only on https. Send `index.html` with `Cache-Control: no-cache`, or people keep an old version after an update.
 - **You decide:** the email service, the name check, Cambridge permission, the children's privacy legal check, and where to host it.
 - **Covers:** ACC-2, QUAL-2, SAFE-5.
 

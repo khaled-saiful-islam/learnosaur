@@ -1,6 +1,15 @@
 import { expect, type Page } from "@playwright/test";
 
 const WIDTHS = [390, 768, 1024, 1440];
+/** The screens we promise to fit. `design.md` says what must be on the first one. */
+export const SCREENS = [
+  [390, 844],
+  [375, 667],
+  [768, 1024],
+  [1024, 768],
+  [1366, 768],
+  [1440, 900],
+] as const;
 
 /** No page may scroll sideways, cut its text off, cover it, or let two pieces of text overlap. */
 export async function expectNothingCutOff(page: Page) {
@@ -15,7 +24,8 @@ export async function expectNothingCutOff(page: Page) {
 function findProblems(): string[] {
   const root = document.documentElement;
   const texts = [...document.querySelectorAll<HTMLElement>("h1, h2, p, label, a, button, input")]
-    .filter((element) => element.checkVisibility())
+    // Words only for screen readers are hidden on purpose.
+    .filter((element) => element.checkVisibility() && !element.matches(".sr-only"))
     .map((element) => ({ element, box: element.getBoundingClientRect() }));
   const name = (element: HTMLElement) =>
     `<${element.tagName.toLowerCase()}> ${(element.textContent || element.getAttribute("name") || "").slice(0, 40)}`;
@@ -38,6 +48,12 @@ function findProblems(): string[] {
     });
   };
 
+  /** Pieces of paper hold drawings too, such as the eggs of a PIN. */
+  const papers = [...document.querySelectorAll<HTMLElement>(".cut")].filter((paper) => {
+    const { left, right } = paper.getBoundingClientRect();
+    return paper.checkVisibility() && (left < 0 || right > root.clientWidth);
+  });
+
   const overlapping = texts.flatMap(({ element: a, box: one }, i) =>
     texts.slice(i + 1).flatMap(({ element: b, box: two }) => {
       const inside = a.contains(b) || b.contains(a);
@@ -56,8 +72,49 @@ function findProblems(): string[] {
       ...(isCutOff(element) ? [`${name(element)} is cut off`] : []),
       ...(isCovered(element) ? [`${name(element)} is covered`] : []),
     ]),
+    ...papers.map((paper) => `<${paper.className}> is off the page`),
     ...overlapping,
   ];
+}
+
+/** Dark words are only readable in the sky, not on the dark hill or the volcano. */
+export async function expectDarkWordsInTheSky(
+  page: Page,
+  screens: readonly (readonly [number, number])[] = SCREENS,
+) {
+  const before = page.viewportSize();
+  for (const [width, height] of screens)
+    for (const percent of [100, 125, 150, 200]) {
+      await page.setViewportSize({ width, height });
+      await setTextSize(page, percent);
+      const where = `at ${String(width)} x ${String(height)}, text ${String(percent)}%`;
+      expect.soft(await page.evaluate(findWordsOnDarkLand), where).toEqual([]);
+    }
+  await setTextSize(page, 100);
+  if (before) await page.setViewportSize(before);
+}
+
+function findWordsOnDarkLand(): string[] {
+  const DARK = ["hill", "wine", "plum", "verm"].map((name) => `var(--color-${name})`);
+  const words = [...document.querySelectorAll("h1, h1 + p, h1 + div p")].filter(
+    (element) => !element.matches(".cut"),
+  );
+  return words.flatMap((element) => {
+    element.scrollIntoView({ block: "center" });
+    const text = document.createRange();
+    text.selectNodeContents(element);
+    const onDark = [...text.getClientRects()].some(({ left, right, top, bottom }) => {
+      for (let x = left + 1; x < right; x += 10)
+        for (const y of [top + 4, bottom - 4]) {
+          const scenery = document
+            .elementsFromPoint(x, y)
+            .filter((under) => under.closest("svg")?.matches(".scenery"));
+          if (DARK.includes(scenery[0]?.getAttribute("fill") ?? "")) return true;
+        }
+      return false;
+    });
+    return onDark ? [element.textContent.slice(0, 40)] : [];
+  });
 }
 
 /** What a browser does when someone chooses a bigger text size. */

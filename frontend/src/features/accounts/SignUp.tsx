@@ -11,6 +11,7 @@ import { prefersStillness } from "../../ui/stillness";
 import { Tick } from "../../ui/Tick";
 import { AccountPage } from "./AccountPage";
 import { ASK_FOR_EMAIL, isEmail, newPasswordProblem } from "./answers";
+import { PasswordField } from "./PasswordField";
 
 const HATCHING_MS = 1300;
 
@@ -61,16 +62,15 @@ export function SignUp() {
             change({ email: event.target.value });
           }}
         />
-        <Field
+        <PasswordField
           label="Choose a password"
-          name="password"
-          type="password"
           autoComplete="new-password"
           hint="At least 8 characters. Keep it safe: we can't reset it yet."
+          refusal="Type a password of your own. You'll need to type it each time you come back from the children's area."
           value={answers.password}
           problem={problemWith("password")}
-          onChange={(event) => {
-            change({ password: event.target.value });
+          onChange={(password) => {
+            change({ password });
           }}
         />
         <Tick

@@ -1,55 +1,71 @@
-import type { ReactNode } from "react";
-import { MeProvider, useMe, type Me } from "./api/me";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
+import { MeProvider, useMe, useRefreshMe, type Me } from "./api/me";
 import { SignIn } from "./features/accounts/SignIn";
 import { SignUp } from "./features/accounts/SignUp";
+import { AskAParent } from "./features/child-area/AskAParent";
+import { Dashboard } from "./features/child-area/Dashboard";
+import { WhosPlaying } from "./features/child-area/WhosPlaying";
+import { OpenParentArea } from "./features/parent-area/OpenParentArea";
 import { ParentHome } from "./features/parent-area/ParentHome";
 import { BusyProvider } from "./ui/Busy";
-import { Button } from "./ui/Button";
-import { Logo } from "./ui/Logo";
-import { Notice } from "./ui/Notice";
+import { Failed, Waiting } from "./ui/Moments";
 import { Redirect, usePath } from "./ui/route";
 
-/** Hiding a page isn't what protects it: the server checks every request. */
-const PAGES: Record<string, { parentsOnly: boolean; page: ReactNode }> = {
-  "/sign-up": { parentsOnly: false, page: <SignUp /> },
-  "/sign-in": { parentsOnly: false, page: <SignIn /> },
-  "/parent": { parentsOnly: true, page: <ParentHome /> },
-};
+type Role = Me["role"];
 
-/** Where each person starts, and where they go from a page that isn't for them. */
-const START: Record<Me["role"], string> = {
+/** Where each person starts, and where they go from an address that isn't for them. */
+const START: Record<Role, string> = {
   guest: "/sign-up",
-  device: "/sign-in",
-  child: "/sign-in",
+  device: "/play",
+  child: "/play",
   parent: "/parent",
 };
 
-function CurrentPage() {
-  const { role } = useMe();
-  const found = PAGES[usePath()];
-  if (!found) return <Redirect to={START[role]} />;
-  if (found.parentsOnly === (role === "parent")) return found.page;
-  return <Redirect to={found.parentsOnly ? "/sign-in" : START.parent} />;
+/**
+ * What each person sees at each address. Hiding a page isn't what protects it: the server checks
+ * every request.
+ */
+const PAGES: Record<string, Record<Role, ReactNode>> = {
+  "/sign-up": forGuests(<SignUp />),
+  "/sign-in": forGuests(<SignIn />),
+  "/parent": {
+    guest: <Redirect to="/sign-in" />,
+    device: <OpenParentArea />,
+    child: <OpenParentArea />,
+    parent: <ParentHome />,
+  },
+  "/play": {
+    guest: <AskAParent />,
+    device: <WhosPlaying />,
+    child: <Dashboard />,
+    parent: <CheckAgain />,
+  },
+};
+
+/** Anyone but a parent who is already signed in. Another parent may use the same device. */
+function forGuests(page: ReactNode): Record<Role, ReactNode> {
+  return { guest: page, device: page, child: page, parent: <Redirect to={START.parent} /> };
 }
 
-const Waiting = () => (
-  <main className="grid min-h-dvh place-items-center">
-    <div role="status" className="grid justify-items-center gap-3">
-      <Logo />
-      <p className="animate-late">Opening…</p>
-    </div>
-  </main>
-);
+/** The parent may have just handed the device over, so ask who this is before going anywhere. */
+function CheckAgain() {
+  const refresh = useRefreshMe();
+  const [asked, setAsked] = useState(false);
+  useEffect(() => {
+    void refresh().then(() => {
+      setAsked(true);
+    });
+  }, [refresh]);
+  return asked ? <Redirect to={START.parent} /> : <Waiting />;
+}
 
-const Failed = ({ problem, tryAgain }: { problem: string; tryAgain: () => void }) => (
-  <main className="gutter grid min-h-dvh place-content-center justify-items-center gap-5 text-center">
-    <Logo />
-    <Notice>{problem}</Notice>
-    <Button look="main" onClick={tryAgain}>
-      Try again
-    </Button>
-  </main>
-);
+function CurrentPage() {
+  const { role } = useMe();
+  const page = PAGES[usePath()]?.[role];
+  if (!page) return <Redirect to={START[role]} />;
+  // A fresh page for each person, so nothing that one of them typed is left for the next.
+  return <Fragment key={role}>{page}</Fragment>;
+}
 
 export const App = () => (
   <BusyProvider>

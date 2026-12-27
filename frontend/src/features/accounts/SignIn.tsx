@@ -7,6 +7,7 @@ import { Field } from "../../ui/Field";
 import { Notice } from "../../ui/Notice";
 import { AccountPage } from "./AccountPage";
 import { ASK_FOR_EMAIL, isEmail } from "./answers";
+import { PasswordField } from "./PasswordField";
 
 export function SignIn() {
   const refresh = useRefreshMe();
@@ -16,6 +17,7 @@ export function SignIn() {
       email: isEmail(email) ? undefined : ASK_FOR_EMAIL,
       password: password ? undefined : "Type your password.",
     }),
+    secret: "password",
     send: async (json) => {
       await api("/api/auth/sign-in", { method: "POST", json });
       await refresh();
@@ -42,15 +44,11 @@ export function SignIn() {
             change({ email: event.target.value });
           }}
         />
-        <Field
-          label="Your password"
-          name="password"
-          type="password"
-          autoComplete="current-password"
+        <PasswordField
           value={answers.password}
           problem={problemWith("password")}
-          onChange={(event) => {
-            change({ password: event.target.value });
+          onChange={(password) => {
+            change({ password });
           }}
         />
         <div className="grid content-start justify-items-start gap-4 lg:col-span-2">

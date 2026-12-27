@@ -294,10 +294,14 @@ async def test_child_needs_the_parents_password_to_leave(child_client, parent):
 **Interfaces**
 - Consumes: `api`, `useMe`, `<Avatar>`, `<Nest>`, the routes from Task 5
 - Produces: `/play` with "Who's playing?", a PIN pad, the dashboard, and **For parents**, which asks for the password
+- Produces: `/play` as the start page of a family's device. The password page is `/parent` itself, seen by anyone who isn't signed in as the parent there.
+- Produces: `goBack(path)` and `useStep()` in `ui/route.tsx`, so the device's own Back button leads from the PIN to "Who's playing?"; `useGuarded`, to load something only this person may see
+- Produces: `PasswordField`, for every place that asks for the parent's password. It accepts only what someone typed or pasted (D-20)
+- Changed in the API from Task 5: the 5th wrong PIN, and any try during a pause, send `Retry-After` with the seconds left, so the countdown is right on every device
 
-- [ ] **Step 1:** Write failing Vitest tests: a guest device shows a "Ask your parent to sign in" page with no names; a wrong PIN says "Not quite. Try again." and clears the pad; a pause shows a countdown; the PIN pad works with a keyboard; after entering as a child, `/parent` shows the password page, and so does pressing Back.
-- [ ] **Step 2:** Build the screens. PIN keys are at least 64 px. Server replies with family data are sent with `Cache-Control: no-store`. The empty dashboard says "No games yet. Your parent can make one for you."
-- [ ] **Step 3:** Run `make check`. Expected: pass. Commit `feat: add child's area (CHILD-1)`.
+- [x] **Step 1:** Write failing Vitest tests: a guest device shows a "Ask your parent to sign in" page with no names; a wrong PIN says "Not quite. Try again." and clears the pad; a pause shows a countdown; the PIN pad works with a keyboard; after entering as a child, `/parent` shows the password page, and so does pressing Back.
+- [x] **Step 2:** Build the screens. PIN keys are at least 64 px. Server replies with family data are sent with `Cache-Control: no-store`. The empty dashboard says "No games yet. Your parent can make one for you."
+- [x] **Step 3:** Run `make check`. Expected: pass. Commit `feat: add child's area (CHILD-1)`.
 - [ ] **Step 4:** Show the owner the screens. The first code review was going to be here. On 2026-12-27 the owner moved it to after Task 9 (D-19).
 
 ### Task 9: Install, offline and full journeys (QUAL-1, QUAL-3, QUAL-5)
@@ -342,3 +346,4 @@ Used at the end of the phase to decide whether QA (D-16) and the reviewer (D-19)
 | 5 | 1 | None. | 139,000 |
 | 6 | 2 | 4: stuck on the logo when the server's reply is broken, larger text running off the page or onto a dark hill, **Try again** looking dead, a corrected field still marked wrong. Plus 10 gaps in the tests. | 271,000 |
 | 7 | 3 | 9: a double tap could delete a child, unsaved details shown on the wrong nest, a child added twice, typing lost during a slow save, lost keyboard focus. Then, from the fixes: a child replaced after a lost reply, a new PIN that sent nobody out, double taps still changing other things, no sign that deleting was going on. Plus 8 gaps in the tests. | 322,000 |
+| 8 | 5 | 6: a password saved in the browser let a child into the parent area (four rounds, because each fix left another way in), Back during a slow PIN opened the wrong page, eggs stuck on the PIN page, a countdown upset by the device's clock, a suggested password that would strand its parent, a refused password left for a child to read. Plus 1 gap in the tests. The lead found one more: buttons moving while the nests load. | Over 400,000 (the count started again partway) |

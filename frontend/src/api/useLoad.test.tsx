@@ -60,17 +60,18 @@ test("whoever asks waits for the newest answer, even if someone asks after them"
 });
 
 test.each([
-  ["another tab", () => document.dispatchEvent(new Event("visibilitychange"))],
+  ["the screen wakes up", document, new Event("visibilitychange")],
   [
-    "the Back button",
-    () => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })),
+    "Back brings a page out of the browser's memory",
+    window,
+    Object.assign(new Event("pageshow"), { persisted: true }),
   ],
-])("asks again after coming back from %s", async (_, comeBack) => {
+])("looks again when %s", async (_, target, event) => {
   fakeServer({ "GET /api/thing": [{ body: "old" }, { body: "new" }] });
   render(<Show />);
-  await screen.findByText("old");
+  expect(await screen.findByText("old")).toBeInTheDocument();
   act(() => {
-    comeBack();
+    target.dispatchEvent(event);
   });
   expect(await screen.findByText("new")).toBeInTheDocument();
 });

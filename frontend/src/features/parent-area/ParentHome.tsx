@@ -1,7 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { api } from "../../api/client";
 import { newId } from "../../api/newId";
-import { useRefreshMe } from "../../api/me";
 import { useSave } from "../../api/useSave";
 import { Fronds } from "../../ui/art/Frond";
 import { Scenery } from "../../ui/art/Scenery";
@@ -10,6 +9,7 @@ import { Land } from "../../ui/Land";
 import { Logo } from "../../ui/Logo";
 import { Notice } from "../../ui/Notice";
 import { PageHeading } from "../../ui/Page";
+import { goTo } from "../../ui/route";
 import { AddChild, NestIsReady } from "../children/AddChild";
 import type { ChildAnswers } from "../children/ChildForm";
 import { ChildNest } from "../children/ChildNest";
@@ -43,7 +43,8 @@ export function ParentHome() {
         </Sky>
       )}
       <Land ground="soil" className="flex-1 pt-3 pb-14">
-        <YourAccount />
+        {/* Not while the nests are on their way: they'd push these buttons from under a finger. */}
+        {(children ?? problem) && <YourAccount />}
       </Land>
     </main>
   );
@@ -194,12 +195,11 @@ function Family({ family, reload }: FamilyProps) {
 
 /** Hand the device to the children. The parent area then needs the password again (ACC-10). */
 function ChildrensArea() {
-  const refresh = useRefreshMe();
   const { problem, save } = useSave();
   const handOver = () =>
     save(async () => {
       await api("/api/handover", { method: "POST" });
-      await refresh();
+      goTo("/play");
     });
   return (
     <>

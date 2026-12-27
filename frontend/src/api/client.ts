@@ -11,9 +11,16 @@ export class ApiError extends Error {
     message: string,
     /** Names of the fields the server refused. */
     readonly fields: string[] = [],
+    /** Seconds to wait before trying again, when there have been too many tries. */
+    readonly retryAfter = 0,
   ) {
     super(message);
     this.name = "ApiError";
+  }
+
+  /** A wrong password or PIN, or too many of them. */
+  get isWrongTry() {
+    return this.status === 401 || this.status === 429;
   }
 
   /** Not signed in, or not allowed. */
@@ -40,7 +47,8 @@ export async function api<T = void>(path: string, { json, ...options }: Options 
   if (reply === NOT_OURS) throw new ApiError(response.status, OUR_FAULT);
   if (response.ok) return reply as T;
   const { detail, fields } = (reply ?? {}) as { detail?: string; fields?: string[] };
-  throw new ApiError(response.status, detail ?? OUR_FAULT, fields);
+  const wait = Number(response.headers.get("Retry-After"));
+  throw new ApiError(response.status, detail ?? OUR_FAULT, fields, wait);
 }
 
 /** The whole reply, because the connection can also break in the middle of one. */

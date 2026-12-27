@@ -1,6 +1,6 @@
 import { vi } from "vitest";
 
-type Reply = { status?: number; body?: unknown };
+type Reply = { status?: number; body?: unknown; headers?: Record<string, string> };
 type Answer = Reply | (() => Reply | Promise<Reply>);
 
 const surprises: string[] = [];
@@ -32,8 +32,10 @@ export function fakeServer(routes: Record<string, Answer | Answer[]>): Sent[] {
       route,
       body: typeof options.body === "string" ? (JSON.parse(options.body) as unknown) : undefined,
     });
-    const { status = 200, body } = typeof next === "function" ? await next() : next;
-    return body === undefined ? new Response(null, { status }) : Response.json(body, { status });
+    const { status = 200, body, headers = {} } = typeof next === "function" ? await next() : next;
+    return body === undefined
+      ? new Response(null, { status })
+      : Response.json(body, { status, headers });
   });
   return sent;
 }

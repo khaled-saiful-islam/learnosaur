@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, test } from "vitest";
 import { App } from "../../App";
+import { browserFillsIn } from "../../test/savedPassword";
 import { fakeServer, me } from "../../test/server";
 
 const SIGN_UP = "POST /api/auth/sign-up";
@@ -197,10 +198,17 @@ test("the password can be shown and hidden without sending the form", async () =
   expect(password).toBeValid();
 });
 
-test("a password manager knows this is a new account", async () => {
-  fakeServer({ "GET /api/me": me("guest") });
+// A password that only the browser knows would lock its own parent out: later it has to be typed.
+test("a password the browser suggests isn't taken", async () => {
+  const sent = fakeServer({ "GET /api/me": me("guest") });
   render(<App />);
-  expect(await screen.findByLabelText("Your email")).toHaveAttribute("autocomplete", "username");
+  const user = await fillIn({ password: "" });
+  browserFillsIn(screen.getByLabelText("Choose a password"), "Xk4-suggested-9Qz");
+  expect(screen.getByLabelText("Choose a password")).toHaveValue("");
+  expect(screen.getByText(/^Type a password of your own\./)).toBeInTheDocument();
+  await user.click(createButton());
+  expect(sent.map(({ route }) => route)).toEqual(["GET /api/me"]);
+  // So a parent who already has an account doesn't find their old password here.
   expect(screen.getByLabelText("Choose a password")).toHaveAttribute(
     "autocomplete",
     "new-password",

@@ -23,6 +23,7 @@ What was decided, by whom and why. Add new entries at the bottom. If a decision 
 | D-17 | 2026-12-27 | Cut-paper look, with games as eggs and children as nests, in the Meadow colours | Decided by owner |
 | D-18 | 2026-12-27 | The app sends no emails until just before launch | Decided by owner |
 | D-19 | 2026-12-27 | A separate reviewer reads the code at set points | Decided by owner |
+| D-20 | 2026-12-28 | A saved password doesn't count: it has to be typed or pasted | Lead's choice, owner told |
 
 ## D-1 Name
 
@@ -147,3 +148,16 @@ The owner's words, when asked about confirming a parent's email: "email: dont ne
 **Alternative:** a review after every task. It would add about as much usage as QA already does, for code that's still changing.
 
 **Review it:** at the end of Phase 1, compare what the reviewer found with what it cost, as with QA (D-16).
+
+## D-20 A saved password doesn't count
+
+**How:** the parent's password has to be typed or pasted, everywhere it's asked for. If the browser fills it in, it's cleared and the page says why. That includes a password the browser suggests at sign-up: the parent would have to type it later without knowing it.
+**Why:** a browser fills in a saved password for anyone. QA got into the parent area as a child without typing anything (ACC-10).
+**What it costs:** parents type or paste their password when they sign in on a new device, which is about once a year, and each time they come back from the children's area.
+
+**Alternatives**
+
+- **Only on devices that children use:** we can't tell which those are. A child can sign a device out by creating an account of their own, and then it looks like anybody's.
+- **Turn it off with `autocomplete="off"`:** browsers ignore that for passwords.
+
+**Status:** the lead's choice, made on 2026-12-28 to keep a confirmed rule. The owner has been told and can change it.

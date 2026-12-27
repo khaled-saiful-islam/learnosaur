@@ -11,8 +11,9 @@ export const Nickname = ({ children }: { children: string }) => (
 type ChildNestProps = {
   nickname: string;
   avatar: AvatarName | null;
-  year: number | null;
-  open: boolean;
+  year?: number | null;
+  /** Leave out where opening a nest leads to another page. */
+  open?: boolean;
   onOpen: () => void;
 };
 

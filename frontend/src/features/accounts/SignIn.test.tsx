@@ -41,6 +41,17 @@ test.each([
   await signIn("mum@mail.com", "wrong-one!");
   expect(await screen.findByRole("alert")).toHaveTextContent(detail);
   expect(screen.getByLabelText("Your email")).toHaveValue("mum@mail.com");
+  // It may be the right one, in a pause. Whoever picks up the device next mustn't see it.
+  expect(screen.getByLabelText("Your password")).toHaveValue("");
+  expect(screen.queryByText("Type your password.")).not.toBeInTheDocument();
+});
+
+test("a password that never arrived is still there to send again", async () => {
+  fakeServer({ "GET /api/me": me("guest"), [SIGN_IN]: { status: 502 } });
+  render(<App />);
+  await signIn("mum@mail.com", "dino-eggs-42");
+  expect(await screen.findByRole("alert")).toBeInTheDocument();
+  expect(screen.getByLabelText("Your password")).toHaveValue("dino-eggs-42");
 });
 
 test("asks for both answers before sending anything", async () => {
@@ -53,12 +64,10 @@ test("asks for both answers before sending anything", async () => {
   expect(sent).toHaveLength(1);
 });
 
-test("a password manager can fill it in", async () => {
+// The password itself: OpenParentArea.test.tsx
+test("the browser may fill in the email, but is asked to leave the password", async () => {
   fakeServer({ "GET /api/me": me("guest") });
   render(<App />);
   expect(await screen.findByLabelText("Your email")).toHaveAttribute("autocomplete", "username");
-  expect(screen.getByLabelText("Your password")).toHaveAttribute(
-    "autocomplete",
-    "current-password",
-  );
+  expect(screen.getByLabelText("Your password")).toHaveAttribute("autocomplete", "off");
 });

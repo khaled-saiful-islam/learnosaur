@@ -20,7 +20,8 @@ export function useSave() {
       if (!(error instanceof ApiError)) throw error;
       setProblem(error);
       // Perhaps the parent area has locked, or another tab signed out. Then this page must close.
-      if (error.isRefusal) await refresh();
+      // Don't make anyone wait for that: it may only be a wrong password or PIN.
+      if (error.isRefusal) void refresh();
     } finally {
       setSaving(false);
       end();

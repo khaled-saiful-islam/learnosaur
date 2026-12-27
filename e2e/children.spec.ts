@@ -92,7 +92,8 @@ for (const [width, height] of [
         }
         seen.push(await page.getByRole("main").ariaSnapshot());
       }
-      expect(new Set(seen).size, `A double tap on ${names.at(-1)} did something else.`).toBe(1);
+      for (const twice of seen.slice(1))
+        expect(twice, `A double tap on ${names.at(-1)} did something else.`).toBe(seen[0]);
     }
     expect((await (await page.request.get("/api/children")).json()) as unknown[]).toHaveLength(2);
   });

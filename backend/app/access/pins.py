@@ -1,6 +1,7 @@
 """PINs: entering the children's area with one, and changing one."""
 
 import asyncio
+from datetime import timedelta
 from uuid import UUID
 
 from fastapi import Response
@@ -15,11 +16,19 @@ from app.accounts.passwords import hash_secret, verify_secret
 from app.children.service import find_child
 
 
-class WrongPinError(Exception):
+class PinError(Exception):
+    """The PIN didn't open the child's area. After too many tries, there's a pause."""
+
+    def __init__(self, pause: timedelta | None = None) -> None:
+        super().__init__()
+        self.pause = pause
+
+
+class WrongPinError(PinError):
     """That isn't this child's PIN."""
 
 
-class PinPausedError(Exception):
+class PinPausedError(PinError):
     """Wrong too often. Wait before trying again."""
 
 
@@ -32,14 +41,15 @@ async def enter_as_child(
     child = await find_child(db, actor.parent_id, child_id)
     now = clock.now()
     if child.pin_paused_until and child.pin_paused_until > now:
-        raise PinPausedError
+        raise PinPausedError(child.pin_paused_until - now)
     if not await asyncio.to_thread(verify_secret, pin, child.pin_hash):
         child.wrong_pins += 1
-        if child.wrong_pins >= limits.WRONG_PINS_ALLOWED:
+        pause = limits.PIN_PAUSE_LASTS if child.wrong_pins >= limits.WRONG_PINS_ALLOWED else None
+        if pause:
             child.wrong_pins = 0
-            child.pin_paused_until = now + limits.PIN_PAUSE_LASTS
+            child.pin_paused_until = now + pause
         await db.commit()
-        raise WrongPinError
+        raise WrongPinError(pause)
     child.wrong_pins = 0
     child.pin_paused_until = None
     await start_session(db, response, actor.device_id, "child", limits.CHILD_STAYS_IN, child.id)

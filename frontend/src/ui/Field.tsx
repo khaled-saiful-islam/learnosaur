@@ -14,6 +14,9 @@ export const Problem = ({ id, children }: { id: string; children: string | undef
     </p>
   ) : null;
 
+/** A phone that corrects words would change a password while it's shown. */
+const AS_TYPED = { autoCapitalize: "none", autoCorrect: "off", spellCheck: false } as const;
+
 /** A labelled box to type in, for dark land. A password gets a button that shows it. */
 export function Field({ label, hint, problem, type = "text", ...rest }: FieldProps) {
   const id = useId();
@@ -32,6 +35,7 @@ export function Field({ label, hint, problem, type = "text", ...rest }: FieldPro
           aria-invalid={Boolean(problem)}
           aria-describedby={described || undefined}
           className={`cut min-h-14 w-full bg-shell px-5 py-3 text-lg text-ink aria-invalid:shadow-[0_0_0_4px_var(--color-verm)] ${secret ? "pr-[5.5rem]" : ""}`}
+          {...(secret && AS_TYPED)}
           {...rest}
         />
         {secret && (

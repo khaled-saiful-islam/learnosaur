@@ -4,9 +4,9 @@ import { useRefreshMe } from "../../api/me";
 import { useForm } from "../../api/useForm";
 import { useSave } from "../../api/useSave";
 import { Button } from "../../ui/Button";
-import { Field } from "../../ui/Field";
 import { LandHeading } from "../../ui/LandHeading";
 import { Notice } from "../../ui/Notice";
+import { PasswordField } from "../accounts/PasswordField";
 
 export function YourAccount() {
   const refresh = useRefreshMe();
@@ -49,6 +49,7 @@ function DeleteAccount({ onCancel }: { onCancel: () => void }) {
   const { answers, change, problemWith, failure, saving, submit } = useForm({
     start: { password: "" },
     check: ({ password }) => ({ password: password ? undefined : "Type your password." }),
+    secret: "password",
     send: async (json) => {
       await api("/api/account", { method: "DELETE", json });
       await refresh();
@@ -61,15 +62,11 @@ function DeleteAccount({ onCancel }: { onCancel: () => void }) {
         Your account, your children's nests and all their games and results are deleted from every
         device. You can't undo this.
       </p>
-      <Field
-        label="Your password"
-        name="password"
-        type="password"
-        autoComplete="current-password"
+      <PasswordField
         value={answers.password}
         problem={problemWith("password")}
-        onChange={(event) => {
-          change({ password: event.target.value });
+        onChange={(password) => {
+          change({ password });
         }}
       />
       {failure && <Notice>{failure}</Notice>}

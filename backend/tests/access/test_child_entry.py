@@ -76,10 +76,15 @@ async def test_a_pin_that_is_not_4_digits_is_not_a_try(
 async def test_5_wrong_pins_pause_for_1_minute(
     device_client: AsyncClient, kid: Kid, clock: Clock
 ) -> None:
-    for _ in range(5):
+    for tries_left in (4, 3, 2, 1, 0):
         reply = await enter(device_client, kid, "0000")
         assert (reply.status_code, reply.json()["detail"]) == (401, "Not quite. Try again.")
-    clock.move(seconds=59)
+        # The last one says how long the pause is, so the screen can count down straight away.
+        assert reply.headers.get("Retry-After") == (None if tries_left else "60")
+    clock.move(seconds=58.5)
+    paused = await enter(device_client, kid)
+    assert (paused.status_code, paused.headers["Retry-After"]) == (429, "2")
+    clock.move(seconds=0.5)
     assert (await enter(device_client, kid)).status_code == 429
     clock.move(seconds=1)
     assert (await enter(device_client, kid)).status_code == 204
@@ -113,6 +118,16 @@ async def test_a_brothers_mistakes_do_not_pause_his_sister(parent_client: AsyncC
     for _ in range(6):
         await enter(parent_client, danish, "0000")
     assert (await enter(parent_client, aina)).status_code == 204
+
+
+async def test_a_sisters_right_pin_does_not_end_his_pause(parent_client: AsyncClient) -> None:
+    aina, danish = [await new_kid(parent_client, name) for name in ("Aina", "Danish")]
+    for _ in range(4):
+        await enter(parent_client, danish, "0000")
+    assert (await enter(parent_client, aina)).status_code == 204
+    assert "Retry-After" in (await enter(parent_client, danish, "0000")).headers
+    assert (await enter(parent_client, aina)).status_code == 204
+    assert (await enter(parent_client, danish)).status_code == 429
 
 
 async def test_a_new_pin_works_at_once_and_the_old_one_stops(

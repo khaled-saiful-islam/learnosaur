@@ -84,8 +84,18 @@ Cut paper and folk art, like a printed picture book. `design/mockup/art.js` has 
 - At least 48 px tall for parents, and 64 px on children's screens.
 - Everything works by touch, mouse and keyboard. Dragging always has a tap alternative.
 - The second tap of a double tap never presses something that has just appeared under the finger, such as **Delete Aina**.
+- A password is always typed or pasted (D-20). The box is emptied if the browser fills it in, or if the server says it's wrong, so **Show** never gives one away.
+- Nothing moves under a finger. While part of a page is still loading, don't show buttons that it will push away.
 - One thing is saved at a time. Until it's done, other buttons wait and nothing typed can change.
 - Keyboard focus shows a thick outline: `ink` on light areas, `yolk` on dark ones.
+
+## Children's screens
+
+- **Dark words stay in the sky**, never on the dark hill or the volcano, with text up to 200% of its usual size. So scenery is sized in `px` or `vw`, never `rem`: it mustn't grow with the words above it.
+- **Pale keys on a pale sun** get one soft shadow underneath (`cast`), so each key has an edge. Their focus outline is inside the key, because the ground behind it can be light or dark.
+- **Keys that are resting** during a pause are `far` with `hill` numbers. They keep their place, so nothing moves under a finger.
+- **Every wait and every problem says what's next:** "Opening…", "Not quite. Try again.", "Too many tries. Wait 60 seconds.", "You can try again now."
+- A screen reader hears a countdown once when it starts and once when it ends, not every second.
 
 ## Movement and sound
 

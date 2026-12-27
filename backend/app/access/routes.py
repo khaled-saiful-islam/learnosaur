@@ -1,4 +1,6 @@
 from collections.abc import Sequence
+from datetime import timedelta
+from math import ceil
 from typing import Annotated, Literal
 from uuid import UUID
 
@@ -35,6 +37,11 @@ class EnterAsChild(BaseModel):
 class Me(BaseModel):
     role: Literal["guest", "device", "parent", "child"]
     child: ChildCard | None = None
+
+
+def wait_for(pause: timedelta | None) -> dict[str, str]:
+    """Tell the screen how many seconds to count down."""
+    return {"Retry-After": str(ceil(pause.total_seconds()))} if pause else {}
 
 
 @router.get("/me")
@@ -77,10 +84,14 @@ async def enter_as_child(
     try:
         await pins.enter_as_child(db, response, device, details.child_id, details.pin)
     except pins.WrongPinError as error:
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Not quite. Try again.") from error
+        raise HTTPException(
+            status.HTTP_401_UNAUTHORIZED, "Not quite. Try again.", wait_for(error.pause)
+        ) from error
     except pins.PinPausedError as error:
         raise HTTPException(
-            status.HTTP_429_TOO_MANY_REQUESTS, "Too many tries. Wait 1 minute."
+            status.HTTP_429_TOO_MANY_REQUESTS,
+            "Too many tries. Wait 1 minute.",
+            wait_for(error.pause),
         ) from error
     except ChildNotFoundError as error:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "We can't find that child.") from error

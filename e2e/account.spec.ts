@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { newEmail, newParent } from "./family";
-import { expectNothingCutOff, setTextSize } from "./looks";
+import { expectDarkWordsInTheSky, expectNothingCutOff, SCREENS, setTextSize } from "./looks";
 
 async function signIn(page: Page, email: string, password: string) {
   await page.getByLabel("Your email").fill(email);
@@ -30,6 +30,15 @@ test("an email that already has an account is told to sign in", async ({ page })
   await page.getByRole("button", { name: "Create account" }).click();
   await expect(page.getByRole("alert")).toContainText("Sign in instead");
   await expect(page.getByLabel("Your email")).toHaveValue(email);
+});
+
+test("tapping the words beside the tick box ticks it, once", async ({ page }) => {
+  await page.goto("/sign-up");
+  const words = page.getByText("I'm their parent or guardian");
+  await words.click();
+  await expect(page.getByRole("checkbox")).toBeChecked();
+  await words.click();
+  await expect(page.getByRole("checkbox")).not.toBeChecked();
 });
 
 test("creating an account works with the keyboard alone", async ({ page }) => {
@@ -63,23 +72,6 @@ const textSizes = (page: Page) =>
     .locator("h1, p, label, input, main a, button, header [role=img]")
     .evaluateAll((all) => all.map((element) => parseFloat(getComputedStyle(element).fontSize)));
 
-/** Dark words are only readable in the sky, not on the dark hill below it. */
-const wordsOnTheHill = (page: Page) =>
-  page.locator("h1, h1 + p").evaluateAll(
-    (all) =>
-      all.flatMap((element) => {
-        const text = document.createRange();
-        text.selectNodeContents(element);
-        return [...text.getClientRects()].filter(({ left, right, bottom }) =>
-          [left + 1, (left + right) / 2, right - 1].some((x) =>
-            document
-              .elementsFromPoint(x, bottom - 4)
-              .some((under) => under.getAttribute("fill") === "var(--color-hill)"),
-          ),
-        );
-      }).length,
-  );
-
 test("larger text gets bigger, still fits and stays readable", async ({ page }) => {
   for (const path of ["/sign-up", "/sign-in"]) {
     await page.goto(path);
@@ -89,13 +81,7 @@ test("larger text gets bigger, still fits and stays readable", async ({ page }) 
     for (const [i, size] of (await textSizes(page)).entries())
       expect(size).toBeGreaterThan(usual[i] ?? 0);
     await expectNothingCutOff(page);
-    for (const width of [390, 768, 1024, 1280, 1440, 1920])
-      for (const percent of [100, 125, 150, 200]) {
-        await page.setViewportSize({ width, height: 900 });
-        await setTextSize(page, percent);
-        const where = `${path} at ${String(width)} px, text ${String(percent)}%`;
-        expect.soft(await wordsOnTheHill(page), where).toBe(0);
-      }
+    await expectDarkWordsInTheSky(page, [...SCREENS, [1280, 900], [1920, 900]]);
   }
 });
 

@@ -4,6 +4,7 @@ import { beforeEach, expect, test, vi } from "vitest";
 import { App } from "../../App";
 import { AINA, DANISH } from "../../test/family";
 import { lookAgain } from "../../test/lookAgain";
+import { browserFillsIn } from "../../test/savedPassword";
 import { fakeServer, me } from "../../test/server";
 
 type Family = { id: string };
@@ -408,11 +409,11 @@ test("the children's area opens once there's a child, and closes this one", asyn
   const { sent, user } = openHome([AINA], {
     "GET /api/me": [me("parent"), me("device")],
     "POST /api/handover": { status: 204 },
+    "GET /api/device/children": { body: [AINA] },
   });
   await user.click(await screen.findByRole("button", { name: "Children's area" }));
-  await waitFor(() => {
-    expect(window.location.pathname).not.toBe("/parent");
-  });
+  expect(await screen.findByRole("heading", { name: "Who's playing?" })).toBeInTheDocument();
+  expect(window.location.pathname).toBe("/play");
   expect(sent.map(({ route }) => route)).toContain("POST /api/handover");
 });
 
@@ -450,10 +451,13 @@ test("deleting the account needs the password", async () => {
   expect(screen.getByRole("heading", { name: "Delete your account?" })).toHaveFocus();
   await user.click(button("Delete everything"));
   expect(screen.getByLabelText("Your password")).toBeInvalid();
+  browserFillsIn(screen.getByLabelText("Your password"), "dino-eggs-42");
+  await user.click(button("Delete everything"));
+  expect(screen.getByText(/^Type your password yourself\./)).toBeInTheDocument();
   await user.type(screen.getByLabelText("Your password"), "wrong-one!");
   await user.click(button("Delete everything"));
   expect(await screen.findByRole("alert")).toHaveTextContent("That password isn't right.");
-  await user.clear(screen.getByLabelText("Your password"));
+  expect(screen.getByLabelText("Your password")).toHaveValue("");
   await user.type(screen.getByLabelText("Your password"), "dino-eggs-42");
   await user.click(button("Delete everything"));
   await waitFor(() => {
@@ -462,4 +466,20 @@ test("deleting the account needs the password", async () => {
   expect(sent.filter(({ route }) => route === "DELETE /api/account").at(-1)?.body).toEqual({
     password: "dino-eggs-42",
   });
+});
+
+test("no button is there to tap until it's where it will stay", async () => {
+  let arrive = () => {};
+  const slow = new Promise<void>((resolve) => {
+    arrive = resolve;
+  });
+  fakeServer({
+    "GET /api/me": me("parent"),
+    "GET /api/children": () => slow.then(() => ({ body: [AINA] })),
+  });
+  render(<App />);
+  expect(await screen.findByRole("heading", { name: "Your nests" })).toBeInTheDocument();
+  expect(screen.queryAllByRole("button")).toEqual([]);
+  arrive();
+  expect(await screen.findByRole("button", { name: "Sign out" })).toBeInTheDocument();
 });

@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { prefersStillness } from "./stillness";
 
 type LandHeadingProps = {
@@ -10,7 +10,7 @@ type LandHeadingProps = {
 /** The heading of a section of ground. The wide margin keeps the nests in view above it. */
 export function LandHeading({ children, arriving }: LandHeadingProps) {
   const heading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!arriving) return;
     heading.current?.focus({ preventScroll: true });
     heading.current?.scrollIntoView({ behavior: prefersStillness() ? "auto" : "smooth" });
