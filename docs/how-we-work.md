@@ -9,7 +9,7 @@ For AI agents and people. `AGENTS.md` holds the short rules; this file holds the
 3. **Test:** written first, and seen to fail.
 4. **Code:** just enough to pass.
 5. **Check:** run every check, then use the feature in a real browser.
-6. **Review:** by someone, or a fresh agent, who didn't write it. They compare it with the requirement, not with personal taste.
+6. **QA:** the `qa` subagent, which didn't write the code, checks it against the requirement and tries to break it. The lead fixes what it finds, then QA checks again. After two failed rounds, stop and tell the owner.
 7. **Docs:** updated in the same change.
 
 ## 2. What "done" means

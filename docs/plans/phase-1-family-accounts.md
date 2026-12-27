@@ -1,6 +1,6 @@
 # Phase 1: Family Accounts Implementation Plan
 
-> **For agentic workers:** work through the tasks in order, in one session, one at a time (`superpowers:executing-plans`). Tick each `- [ ]` step as you finish it.
+> **For agentic workers:** the lead builds the tasks in order, one at a time (`superpowers:executing-plans`), and ticks each `- [ ]` step when it's finished. Before each task's commit, the `qa` subagent checks the task. Add its result to the QA log at the end of this file.
 
 **Approved:** no
 
@@ -321,3 +321,10 @@ async def test_child_needs_the_parents_password_to_leave(child_client, parent):
 4. As the child, try to get into the parent area.
 5. Enter a wrong PIN 5 times.
 6. Sign out, and check that no names are left on the screen.
+
+## QA log
+
+Used at the end of the phase to decide whether QA is worth its cost (D-16).
+
+| Task | Rounds | Real bugs found | Tokens used by QA |
+|---|---|---|---|

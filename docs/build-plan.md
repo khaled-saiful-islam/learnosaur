@@ -61,7 +61,7 @@ Eight small phases. Each one ends with something you can open and test, and the 
 
 1. Write the detailed steps, and you approve them.
 2. Build with tests first, one step at a time.
-3. Run every check, then try it in a real browser as a parent and as a child.
+3. A separate QA runs every check and uses the app as a parent and as a child. Problems are fixed before moving on.
 4. Tell you what was built, how to test it and anything that isn't perfect.
 5. You test. Fixes come before the next phase.
 

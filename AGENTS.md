@@ -18,8 +18,9 @@ A session can end at any moment, and the next one remembers nothing. So:
 1. If `resume.py` shows unfinished work, look at it first. Finish it or ask; never throw it away.
 2. Take the next open step only. Find its ID in `docs/requirements.md`. If there's no ID, ask before building.
 3. Tick the step in the plan as soon as it's done and checked, not at the end.
-4. Commit after every task, locally, with all checks passing.
-5. Put anything the owner said, decided or still has to answer into the docs straight away. Chat is lost.
+4. When a task is built, have the `qa` subagent check it (`.claude/agents/qa.md`). Never approve your own work. Without subagents, use a fresh session with that file as its instructions.
+5. Commit after every task, locally, with all checks and QA passing.
+6. Put anything the owner said, decided or still has to answer into the docs straight away. Chat is lost.
 
 ## Read when you need it
 

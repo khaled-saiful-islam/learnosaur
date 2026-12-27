@@ -15,7 +15,7 @@ After approval: create `docs/features.json` (one entry per requirement, with tes
 ## Good to know
 
 - Humanities has no readable syllabus copy yet, and the latest Science edition isn't confirmed. Neither matters before Phase 6. See [curriculum.md](curriculum.md).
-- The owner prefers small steps they can test, plain language, and work done in one session without helper agents.
+- The owner prefers small steps they can test and plain language. The only helper agent they've approved so far is `qa` (D-16). Agents use the session's model unless the owner chooses another.
 - Commits use the owner's personal GitHub identity, set for this folder only.
 
 ## Log
@@ -28,3 +28,4 @@ After approval: create `docs/features.json` (one entry per requirement, with tes
 | 2026-12-27 | Owner chose public copies of the syllabus, and added optional learning objectives (requirements 1.1). |
 | 2026-12-27 | Owner approved requirements 1.1, curriculum storage and the tech stack. Build plan and Phase 1 steps written. |
 | 2026-12-27 | Owner asked that any session can stop and a new one continue. Added `resume.py`, automatic start-up summary and git history (D-15). |
+| 2026-12-27 | Owner chose a lead and QA using subagents. QA role written, not used yet. |

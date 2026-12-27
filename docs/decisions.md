@@ -19,6 +19,7 @@ What was decided, by whom and why. Add new entries at the bottom. If a decision 
 | D-13 | 2026-12-27 | Parents can pick learning objectives, but don't have to | Decided by owner |
 | D-14 | 2026-12-27 | Curriculum is kept as checked data files, loaded into the database | Decided by owner |
 | D-15 | 2026-12-27 | Any session can stop, and a new one can continue | Decided by owner |
+| D-16 | 2026-12-27 | A lead builds and a separate QA checks, using subagents | Decided by owner |
 
 ## D-1 Name
 
@@ -101,3 +102,15 @@ Cambridge has two separate subjects: English (0058) for first-language speakers,
 
 **How:** the project works out its own state. `scripts/resume.py` reads the ticked steps in the plans, the feature list and git, so it can't go out of date the way hand-written notes do. Claude Code runs it at the start of every session.
 **What it needs:** steps ticked as they're finished, a commit after every task, and every owner decision written down at once.
+
+## D-16 Team: lead and QA
+
+**How:** the main session is the lead. It plans, builds, fixes and commits. A separate QA subagent (`.claude/agents/qa.md`) checks every task before it's committed, and can't edit code.
+**Why:** someone who didn't write the code catches what its author misses. Subagents keep all progress in our files, so sessions can still be switched.
+
+**Alternatives**
+
+- **Separate backend and frontend engineers from the start:** in Phase 1 the screens depend on the server, so one would mostly wait. We try this in Phase 4, where the AI work and the screens can be built side by side.
+- **Agent teams:** experimental, use more tokens, and teammates stop when a session ends.
+
+**Review it:** note the bugs QA finds and the extra usage in Phase 1. If QA doesn't earn its cost, drop it.
