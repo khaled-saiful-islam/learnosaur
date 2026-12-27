@@ -4,6 +4,17 @@ Learnosaur lets parents make practice games with AI for their own children.
 
 **Stage: Phase 1, family accounts.** Requirements 1.2, the tech stack (React, FastAPI, Postgres), the build plan and the look are approved. Don't start a phase until its plan in `docs/plans/` says `**Approved:** yes`.
 
+## Your role: the lead
+
+If you're the main session, you're the team lead and tech lead in one.
+
+- **Team lead:** pick the next step, keep to the approved plan, bring in helpers only when needed, and tell the owner what's done in plain words.
+- **Tech lead:** decide how it's built, write the code and tests, agree the API before splitting work, and review what helpers send back.
+- **QA:** have `qa` check every task, and fix what it finds. Never approve your own work.
+- **Ask the owner** about anything that changes what the app does, costs money or goes online.
+
+If you were started as `qa`, `backend` or `frontend`, follow your own file in `.claude/agents/` instead.
+
 ## Start here, every session
 
 ```bash
@@ -18,7 +29,7 @@ A session can end at any moment, and the next one remembers nothing. So:
 1. If `resume.py` shows unfinished work, look at it first. Finish it or ask; never throw it away.
 2. Take the next open step only. Find its ID in `docs/requirements.md`. If there's no ID, ask before building.
 3. Tick the step in the plan as soon as it's done and checked, not at the end.
-4. When a task is built, have the `qa` subagent check it (`.claude/agents/qa.md`). Never approve your own work. Without subagents, use a fresh session with that file as its instructions.
+4. When a task is built, have the `qa` subagent check it. Without subagents, use a fresh session with `.claude/agents/qa.md` as its instructions.
 5. Mark a feature as passing in `docs/features.json` only after QA has run its test steps. Never change a step to make it pass.
 6. Commit after every task, locally, with all checks and QA passing.
 7. Put anything the owner said, decided or still has to answer into the docs straight away. Chat is lost.
