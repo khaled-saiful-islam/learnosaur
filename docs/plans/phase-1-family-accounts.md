@@ -263,7 +263,7 @@ async def test_child_needs_the_parents_password_to_leave(child_client, parent):
 
 **Interfaces**
 - Consumes: the routes from Tasks 2 and 3; colours, type and controls from `docs/design.md`
-- Produces: `api<T>(path: string, options?: RequestInit): Promise<T>`, which throws `ApiError {status, message}`; `useMe(): {role, child}`; `<Button>`, `<Field>`, `<Land>` (a section with a curved top edge), and the design colours as Tailwind theme values
+- Produces: `api<T>(path: string, options?: RequestInit): Promise<T>`, which throws `ApiError {status, message}`; `useMe(): {role, child}`; `<Logo>`, `<Button>`, `<Field>`, `<Land>` (a section with a curved top edge), and the design colours as Tailwind theme values
 
 - [ ] **Step 1:** Write failing Vitest tests: consent must be ticked before **Create account** works; a server error appears beside the form in plain words; what the parent typed is still there after an error; the button can't be pressed twice while saving.
 - [ ] **Step 2:** Build the sign-up and sign-in screens. Serve Bagel Fat One and Andika from the app itself (`@fontsource/bagel-fat-one`, `@fontsource/andika`).
@@ -306,7 +306,7 @@ async def test_child_needs_the_parents_password_to_leave(child_client, parent):
   - `parent.spec.ts`: sign up, add two children, change a year, reset a PIN, delete a child, sign out.
   - `child.spec.ts`: enter with a PIN, see the dashboard, fail to reach the parent area, press Back, then go offline and see the friendly message.
   - Both run at 390 and 1440 px. A shared check fails if any text is cut off or overlaps at 390, 768, 1024 or 1440 px.
-- [ ] **Step 2:** Add the manifest, icons and service worker. It stores the app's own files only, never family data.
+- [ ] **Step 2:** Add the manifest, icons (the egg from the logo) and service worker. It stores the app's own files only, never family data.
 - [ ] **Step 3:** Run `make check && make e2e`. Expected: all pass, coverage at least 80%.
 - [ ] **Step 4:** Install the PWA on a phone-sized screen and take screenshots of every page.
 - [ ] **Step 5:** QA runs the test steps for every Phase 1 entry in `docs/features.json`. Set `"passes": true` only for those that pass. Update `docs/progress.md`. Commit `feat: add PWA install and full journeys`.

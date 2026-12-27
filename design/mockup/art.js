@@ -199,5 +199,13 @@ const Art = (() => {
   const stars = (n) => `<span class="stars" role="img" aria-label="${n} of 3 stars">${many([1, 2, 3], (i) => star(i <= n))}</span>`;
   const chevron = () => '<svg class="chev" viewBox="0 0 20 12" aria-hidden="true"><path d="M2 2Q10 14 18 2" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>';
 
-  return { C, SUBJECTS, egg, bowlBack, bowlFront, trike, rex, longBody, longHead, stars, frond, far, edge, chevron };
+  /* The name, with a painted egg for its "o". The dark outline keeps it readable as a letter. */
+  function logo() {
+    const clip = uid();
+    return `<span class="logo" role="img" aria-label="Learnosaur">Learn<svg viewBox="-2 -4 104 130" aria-hidden="true"><defs><clipPath id="${clip}"><path d="${EGG}"/></clipPath></defs>
+      <g clip-path="url(#${clip})"><path d="${EGG}" fill="${C.yolk}"/><path d="M-2 76l13 -18l13 18l13 -18l13 18l13 -18l13 18l13 -18l13 18" fill="none" stroke="${C.verm}" stroke-width="11" stroke-linejoin="round"/></g>
+      <path d="${EGG}" fill="none" stroke="currentColor" stroke-width="15"/></svg>saur</span>`;
+  }
+
+  return { C, SUBJECTS, logo, egg, bowlBack, bowlFront, trike, rex, longBody, longHead, stars, frond, far, edge, chevron };
 })();

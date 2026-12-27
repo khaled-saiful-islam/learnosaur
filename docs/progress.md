@@ -34,3 +34,4 @@ The look is approved (D-17, [design.md](design.md)) and the feature list is read
 | 2026-12-27 | Owner found the pink colours hard on the eyes. Replaced with three calm versions to choose from. |
 | 2026-12-27 | Owner approved the look with the Meadow colours. Design rules and the list of 66 features written. |
 | 2026-12-27 | Owner approved the Phase 1 steps, without emails for now (D-18). Phase 1 started. |
+| 2026-12-27 | Owner asked for the "o" in Learnosaur to be an egg. Added to the mockup and design rules. |

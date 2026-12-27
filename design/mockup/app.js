@@ -62,7 +62,7 @@
   }
 
   const home = () => `<section class="home">
-    <div class="sky">${Art.far("nests")}<header class="bar"><span class="logo">Learnosaur</span><button class="quiet" data-go="child">Children's area</button></header>
+    <div class="sky">${Art.far("nests")}<header class="bar">${Art.logo()}<button class="quiet" data-go="child">Children's area</button></header>
       <h1 tabindex="-1">What will they play next?</h1>
       <div class="nests">${nestButton("aina")}
         <button class="blank" data-go="make">${Art.egg()}<span>Make a game</span></button>${nestButton("danish")}</div>${Art.frond(Art.C.ink, Art.C.yolk)}${Art.frond(Art.C.wine, Art.C.pink)}</div>
@@ -134,7 +134,7 @@
       build: "",
       ready: `<button class="main" data-play="${state.madeId}">Play it first</button><button class="light" data-go="home">Share it later</button>`,
     }[state.phase];
-    return `<section class="make ${state.phase}"><header class="bar"><button class="quiet" data-go="home">Back to nests</button><span class="logo">Learnosaur</span></header>
+    return `<section class="make ${state.phase}"><header class="bar"><button class="quiet" data-go="home">Back to nests</button>${Art.logo()}</header>
       <div class="desk">${body}</div>
       <div class="land one dock">${Art.edge(0)}<div class="wrap"><div class="do">${action}</div><div class="bigegg" data-hero>${Art.egg({ subject: d.subject, level: d.level })}</div></div></div></section>`;
   };

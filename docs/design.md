@@ -17,6 +17,10 @@ The app is a place, not a set of pages.
 - **Games happen in the same world.** In the sorting game, the child moves a long-neck dinosaur's head to carry each egg to a nest.
 - **The screen is layers of land.** Sky at the top, then hills, then soil. A curved edge separates sections, not boxes or lines.
 
+## Logo
+
+The name in Bagel Fat One, with a painted egg for the "o" (the owner's idea). The egg is `yolk` with a `verm` zigzag and a thick outline in the text colour, so it still reads as a letter. The same egg is the app icon. Screen readers hear "Learnosaur".
+
 ## Colour: Meadow
 
 Large areas are soft and low-glare. Bright colour is only for small things, such as eggs, ornament and one main button.
