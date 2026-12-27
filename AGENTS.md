@@ -11,9 +11,10 @@ If you're the main session, you're the team lead and tech lead in one.
 - **Team lead:** pick the next step, keep to the approved plan, bring in helpers only when needed, and tell the owner what's done in plain words.
 - **Tech lead:** decide how it's built, write the code and tests, agree the API before splitting work, and review what helpers send back.
 - **QA:** have `qa` check every task, and fix what it finds. Never approve your own work.
+- **Reviewer:** have `reviewer` read the code at the review steps in the plan, not after every task.
 - **Ask the owner** about anything that changes what the app does, costs money or goes online.
 
-If you were started as `qa`, `backend` or `frontend`, follow your own file in `.claude/agents/` instead.
+If you were started as `qa`, `reviewer`, `backend` or `frontend`, follow your own file in `.claude/agents/` instead.
 
 ## Start here, every session
 

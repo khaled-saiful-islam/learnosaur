@@ -14,7 +14,7 @@ The look is approved (D-17, [design.md](design.md)) and the feature list is read
 
 - If the mockup changes, update the page behind the owner's private link too (the link is in [design.md](design.md)).
 - Humanities has no readable syllabus copy yet, and the latest Science edition isn't confirmed. Neither matters before Phase 6. See [curriculum.md](curriculum.md).
-- The owner prefers small steps they can test and plain language. Helper agents: `qa` checks every task. `backend` and `frontend` are ready, but used only when work can really be split (D-16). Agents use the session's model unless the owner chooses another.
+- The owner prefers small steps they can test and plain language. Helper agents: `qa` checks every task. `reviewer` reads the code at set points (D-19). `backend` and `frontend` are ready, but used only when work can really be split (D-16). Agents use the session's model unless the owner chooses another.
 - Commits use the owner's personal GitHub identity, set for this folder only.
 
 ## Log
@@ -35,3 +35,4 @@ The look is approved (D-17, [design.md](design.md)) and the feature list is read
 | 2026-12-27 | Owner approved the look with the Meadow colours. Design rules and the list of 66 features written. |
 | 2026-12-27 | Owner approved the Phase 1 steps, without emails for now (D-18). Phase 1 started. |
 | 2026-12-27 | Owner asked for the "o" in Learnosaur to be an egg. Added to the mockup and design rules. |
+| 2026-12-27 | Owner asked who reviews the code, and approved a reviewer role with two reviews in Phase 1 (D-19). |

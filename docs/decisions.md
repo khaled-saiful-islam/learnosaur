@@ -22,6 +22,7 @@ What was decided, by whom and why. Add new entries at the bottom. If a decision 
 | D-16 | 2026-12-27 | A lead builds and a separate QA checks, using subagents | Decided by owner |
 | D-17 | 2026-12-27 | Cut-paper look, with games as eggs and children as nests, in the Meadow colours | Decided by owner |
 | D-18 | 2026-12-27 | The app sends no emails until just before launch | Decided by owner |
+| D-19 | 2026-12-27 | A separate reviewer reads the code at set points | Decided by owner |
 
 ## D-1 Name
 
@@ -137,3 +138,12 @@ Cambridge has two separate subjects: English (0058) for first-language speakers,
 The owner's words, when asked about confirming a parent's email: "email: dont need now".
 **How it was read:** the email check and "forgot password" both need an email service, so both wait until Phase 7. If the owner meant only the email check, password reset can come back sooner.
 **What follows:** until then, a parent who forgets their password can't get back in, and sign-up has to say on screen when an email already has an account. Neither is acceptable for a public launch.
+
+## D-19 A code reviewer
+
+**How:** `.claude/agents/reviewer.md` reads the code with fresh eyes and can't edit it. In Phase 1 it runs twice: after Task 5, when the server is complete and before the screens depend on it, and after Task 9.
+**Why:** the owner asked who reviews the lead's code. QA checks that the app works and is safe, but not whether the code is simple and easy to continue.
+
+**Alternative:** a review after every task. It would add about as much usage as QA already does, for code that's still changing.
+
+**Review it:** at the end of Phase 1, compare what the reviewer found with what it cost, as with QA (D-16).

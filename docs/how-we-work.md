@@ -10,8 +10,9 @@ For AI agents and people. `AGENTS.md` holds the short rules; this file holds the
 4. **Code:** just enough to pass.
 5. **Check:** run every check, then use the feature in a real browser.
 6. **QA:** the `qa` subagent, which didn't write the code, checks it against the requirement and tries to break it. The lead fixes what it finds, then QA checks again. After two failed rounds, stop and tell the owner.
-7. **Feature list:** `docs/features.json` has the test steps for every requirement. Set `passes` to `true` only after QA has run them all, and back to `false` if the feature breaks later. Never change or remove a step to make it pass.
-8. **Docs:** updated in the same change.
+7. **Code review:** at the points marked in the plan, the `reviewer` subagent reads the code for security, structure and simplicity. The lead fixes what must be fixed, and QA re-checks what changed. If the lead disagrees on something important, the owner decides.
+8. **Feature list:** `docs/features.json` has the test steps for every requirement. Set `passes` to `true` only after QA has run them all, and back to `false` if the feature breaks later. Never change or remove a step to make it pass.
+9. **Docs:** updated in the same change.
 
 ## 2. What "done" means
 
