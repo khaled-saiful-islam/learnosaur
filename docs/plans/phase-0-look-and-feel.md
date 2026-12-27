@@ -20,7 +20,7 @@ The app is a place, not a set of pages.
 
 Cut paper and folk art, like a printed picture book.
 
-- **Colour:** calm and low-glare. Large areas are soft, and bright colour is only for small things such as eggs and ornament. Text contrast is at least 4.5 to 1. Three versions to choose from: Meadow (soft green), Lagoon (soft blue) and Apricot (warm).
+- **Colour:** calm and low-glare. Large areas are soft, and bright colour is only for small things such as eggs and ornament. Contrast is at least 4.5 to 1 for reading text and 3 to 1 for large headings. Three versions to choose from: Meadow (soft green), Lagoon (soft blue) and Apricot (warm).
 - **Dinosaurs:** dark, simple shapes with bright painted ornament.
 - **Eggs:** each subject has its own colour and painted motif, so colour is never the only clue. A higher level has more ornament.
 - **Type:** Bagel Fat One for headings. Andika for reading, because it was made for people learning to read.
