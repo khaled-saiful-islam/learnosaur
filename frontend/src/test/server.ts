@@ -3,6 +3,11 @@ import { vi } from "vitest";
 type Reply = { status?: number; body?: unknown };
 type Answer = Reply | (() => Reply | Promise<Reply>);
 
+const surprises: string[] = [];
+
+/** The app turns a failed request into a message on the screen, so check this after each test. */
+export const takeSurprises = () => surprises.splice(0);
+
 /** What one request asked for, in a form that's easy to compare. */
 export type Sent = { route: string; body: unknown };
 
@@ -19,7 +24,10 @@ export function fakeServer(routes: Record<string, Answer | Answer[]>): Sent[] {
     const route = `${options.method ?? "GET"} ${path}`;
     const queue = queues.get(route);
     const next = queue && queue.length > 1 ? queue.shift() : queue?.[0];
-    if (!next) throw new Error(`The test didn't expect ${route}`);
+    if (!next) {
+      surprises.push(route);
+      throw new Error(`The test didn't expect ${route}`);
+    }
     sent.push({
       route,
       body: typeof options.body === "string" ? (JSON.parse(options.body) as unknown) : undefined,

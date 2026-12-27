@@ -1,56 +1,41 @@
-import { useState, type SubmitEvent } from "react";
+import { useState } from "react";
 import { api } from "../../api/client";
 import { useRefreshMe } from "../../api/me";
-import { useSave } from "../../api/useSave";
+import { useForm } from "../../api/useForm";
 import { PaintedEgg } from "../../ui/art/Egg";
 import { Nest } from "../../ui/art/Nest";
 import { Button } from "../../ui/Button";
 import { Field } from "../../ui/Field";
 import { Notice } from "../../ui/Notice";
+import { prefersStillness } from "../../ui/stillness";
 import { Tick } from "../../ui/Tick";
 import { AccountPage } from "./AccountPage";
-import { ASK_FOR_EMAIL, focusFirst, isEmail, newPasswordProblem } from "./answers";
+import { ASK_FOR_EMAIL, isEmail, newPasswordProblem } from "./answers";
 
 const HATCHING_MS = 1300;
 
 /** Long enough to see the egg hatch, or no time at all if the device asks for less movement. */
-const watchItHatch = () => {
-  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  return new Promise((resolve) => setTimeout(resolve, still ? 0 : HATCHING_MS));
-};
+const watchItHatch = () =>
+  new Promise((resolve) => setTimeout(resolve, prefersStillness() ? 0 : HATCHING_MS));
 
 export function SignUp() {
   const refresh = useRefreshMe();
-  const { saving, problem, save } = useSave();
-  const [answers, setAnswers] = useState({ email: "", password: "", consent: false });
-  const [sent, setSent] = useState(answers);
-  const [checked, setChecked] = useState(false);
   const [hatched, setHatched] = useState(false);
-
-  const problems = {
-    email: isEmail(answers.email) ? undefined : ASK_FOR_EMAIL,
-    password: newPasswordProblem(answers.password),
-    consent: answers.consent ? undefined : "Tick this so we can create your account.",
-  };
-  const painted = Object.values(problems).filter((it) => !it).length;
-  const shown: Partial<typeof problems> = checked ? problems : {};
-  const refused = (field: "email" | "password") =>
-    problem?.fields.includes(field) && sent[field] === answers[field]
-      ? "We can't use this one. Change it and try again."
-      : undefined;
-
-  function submit(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setChecked(true);
-    if (focusFirst(event.currentTarget, problems)) return;
-    setSent(answers);
-    void save(async () => {
-      await api("/api/auth/sign-up", { method: "POST", json: answers });
+  const { answers, change, problems, problemWith, failure, saving, submit } = useForm({
+    start: { email: "", password: "", consent: false },
+    check: ({ email, password, consent }) => ({
+      email: isEmail(email) ? undefined : ASK_FOR_EMAIL,
+      password: newPasswordProblem(password),
+      consent: consent ? undefined : "Tick this so we can create your account.",
+    }),
+    send: async (json) => {
+      await api("/api/auth/sign-up", { method: "POST", json });
       setHatched(true);
       await watchItHatch();
       await refresh();
-    });
-  }
+    },
+  });
+  const painted = Object.values(problems).filter((it) => !it).length;
 
   return (
     <AccountPage
@@ -71,9 +56,9 @@ export function SignUp() {
           type="email"
           autoComplete="username"
           value={answers.email}
-          problem={shown.email ?? refused("email")}
+          problem={problemWith("email")}
           onChange={(event) => {
-            setAnswers({ ...answers, email: event.target.value });
+            change({ email: event.target.value });
           }}
         />
         <Field
@@ -83,25 +68,25 @@ export function SignUp() {
           autoComplete="new-password"
           hint="At least 8 characters. Keep it safe: we can't reset it yet."
           value={answers.password}
-          problem={shown.password ?? refused("password")}
+          problem={problemWith("password")}
           onChange={(event) => {
-            setAnswers({ ...answers, password: event.target.value });
+            change({ password: event.target.value });
           }}
         />
         <Tick
           name="consent"
           checked={answers.consent}
-          problem={shown.consent}
+          problem={problemWith("consent")}
           onChange={(event) => {
-            setAnswers({ ...answers, consent: event.target.checked });
+            change({ consent: event.target.checked });
           }}
         >
           I'm their parent or guardian. Learnosaur may keep each child's nickname, year, curriculum,
           avatar, PIN and game results. I can delete them at any time.
         </Tick>
         <div className="grid content-start justify-items-start gap-4">
-          {problem && <Notice>{problem.message}</Notice>}
-          <Button type="submit" look="main" aria-disabled={saving}>
+          {failure && <Notice>{failure}</Notice>}
+          <Button type="submit" look="main">
             {saving ? "Creating your account…" : "Create account"}
           </Button>
         </div>

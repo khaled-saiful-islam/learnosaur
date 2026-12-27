@@ -1,4 +1,4 @@
-import { C, Dot, Eye, Leaf, Petals, Ring, Rosette } from "./paint";
+import { C, Dot, Drawing, Eye, Leaf, Petals, Ring, Rosette } from "../paint";
 
 const BACK = [
   [74, 70, -30],
@@ -19,7 +19,7 @@ const TOES = [62, 70, 78, 134, 142, 150];
 const FRILL = 360 / 14;
 
 export const Trike = () => (
-  <svg viewBox="0 0 260 190" aria-hidden="true" className="block w-full overflow-visible">
+  <Drawing size="260 190">
     <path d="M80 126h28v52q0 8-14 8t-14-8ZM152 126h28v52q0 8-14 8t-14-8Z" fill={C.inkDeep} />
     <path
       d="M4 58C14 84 34 88 56 78C80 54 112 48 138 54C182 60 198 96 190 138C184 148 170 152 158 153V178Q158 187 142 187T126 178V155C112 157 98 157 86 155V178Q86 187 70 187T54 178V148C20 134 2 104 4 58Z"
@@ -64,5 +64,5 @@ export const Trike = () => (
       fill="none"
       strokeLinecap="round"
     />
-  </svg>
+  </Drawing>
 );

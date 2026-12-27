@@ -35,6 +35,8 @@ Pin = Annotated[str, Field(pattern=r"^[0-9]{4}$")]
 class NewChild(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
+    # Chosen by the screen, so saving again after a lost reply doesn't add the child twice.
+    id: UUID | None = None
     nickname: Nickname
     year: Year
     curriculum: Curriculum = "cambridge-primary"

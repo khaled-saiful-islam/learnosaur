@@ -1,0 +1,115 @@
+import { useState, type ReactNode } from "react";
+import { api } from "../../api/client";
+import { Button } from "../../ui/Button";
+import { LandHeading } from "../../ui/LandHeading";
+import { ChildForm, type ChildAnswers } from "./ChildForm";
+import { Nickname } from "./ChildNest";
+import { DeleteChild } from "./DeleteChild";
+import { NewPin } from "./NewPin";
+import type { FamilyChild } from "./useChildren";
+
+type ChildPanelProps = {
+  child: FamilyChild;
+  /** The parent has just opened this nest, rather than found it open. */
+  arriving: boolean;
+  /** The parent starts or leaves a change, so the last message is old news. */
+  onTurn: () => void;
+  onPreview: (answers: ChildAnswers) => void;
+  /** Something was saved. Load the children again and say what happened. */
+  onSaved: (message: ReactNode) => Promise<void>;
+  onDeleted: (message: ReactNode) => Promise<void>;
+};
+
+/** What the parent can see and change about one child. */
+export function ChildPanel(props: ChildPanelProps) {
+  const { child, arriving, onTurn, onPreview, onSaved, onDeleted } = props;
+  const [doing, setDoing] = useState<"details" | "pin" | "delete" | null>(null);
+  const [returning, setReturning] = useState(false);
+  const { id, nickname, year } = child;
+  const name = <Nickname>{nickname}</Nickname>;
+
+  function backToChild() {
+    setDoing(null);
+    setReturning(true);
+  }
+  function cancel() {
+    backToChild();
+    onTurn();
+  }
+  async function saved(message: ReactNode) {
+    await onSaved(message);
+    backToChild();
+  }
+
+  if (doing === "details") {
+    return (
+      <div key={doing}>
+        <LandHeading arriving>Change {name}'s details</LandHeading>
+        <ChildForm
+          child={child}
+          onPreview={onPreview}
+          onCancel={cancel}
+          save={async (answers) => {
+            const json = { nickname: answers.nickname, avatar: answers.avatar, year: answers.year };
+            await api(`/api/children/${id}`, { method: "PATCH", json });
+            await saved("Saved.");
+          }}
+        />
+      </div>
+    );
+  }
+  if (doing === "pin") {
+    return (
+      <div key={doing}>
+        <LandHeading arriving>A new PIN for {name}</LandHeading>
+        <NewPin
+          onCancel={cancel}
+          save={async (pin) => {
+            await api(`/api/children/${id}/pin`, { method: "PUT", json: { pin } });
+            await saved(<>{name} has a new PIN.</>);
+          }}
+        />
+      </div>
+    );
+  }
+  if (doing === "delete") {
+    return (
+      <div key={doing}>
+        <LandHeading arriving>Delete {name}?</LandHeading>
+        <DeleteChild
+          nickname={nickname}
+          onCancel={cancel}
+          remove={async () => {
+            await api(`/api/children/${id}`, { method: "DELETE" });
+            await onDeleted(<>{name}'s nest is deleted.</>);
+          }}
+        />
+      </div>
+    );
+  }
+  return (
+    <div key="look">
+      <LandHeading arriving={arriving || returning}>{name}</LandHeading>
+      <p className="mt-2">Year {year}, Cambridge Primary. No games yet.</p>
+      <div className="mt-5 flex flex-wrap items-center gap-3">
+        {(
+          [
+            ["details", "Change details"],
+            ["pin", "New PIN"],
+            ["delete", "Delete"],
+          ] as const
+        ).map(([what, label]) => (
+          <Button
+            key={what}
+            onClick={() => {
+              onTurn();
+              setDoing(what);
+            }}
+          >
+            {label}
+          </Button>
+        ))}
+      </div>
+    </div>
+  );
+}

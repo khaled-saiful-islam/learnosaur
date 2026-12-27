@@ -84,6 +84,31 @@ async def test_the_last_place_cannot_be_taken_twice(
     assert (await finish_first(db, add_child(parent_client))).status_code == 409
 
 
+async def test_saving_again_after_a_lost_reply_does_not_add_a_second_child(
+    parent_client: AsyncClient,
+) -> None:
+    """The screen gives each new child an ID, so the server knows it's the same one."""
+    same = {"id": str(uuid4())}
+    await add_child(parent_client, **same)
+    again = await add_child(parent_client, **same, nickname="Zara", year=2, pin="9999")
+    assert (again.status_code, again.json()["id"]) == (201, same["id"])
+    children = (await parent_client.get("/api/children")).json()
+    assert [(child["nickname"], child["year"]) for child in children] == [("Zara", 2)]
+    entry = {"child_id": same["id"], "pin": "9999"}
+    assert (await parent_client.post("/api/child-session", json=entry)).status_code == 204
+
+
+async def test_another_familys_child_cannot_be_replaced(
+    parent_client: AsyncClient, other_client: AsyncClient, other_parent: Family
+) -> None:
+    theirs = (await add_child(parent_client)).json()
+    await sign_in(other_client, other_parent)
+    ours = await add_child(other_client, id=theirs["id"], nickname="Zara")
+    assert ours.status_code == 201
+    assert ours.json()["id"] != theirs["id"]
+    assert (await parent_client.get("/api/children")).json() == [theirs]
+
+
 async def test_a_place_is_free_again_after_deleting(parent_client: AsyncClient) -> None:
     first = (await add_child(parent_client)).json()
     await add_child(parent_client)

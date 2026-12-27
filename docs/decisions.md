@@ -118,7 +118,7 @@ Cambridge has two separate subjects: English (0058) for first-language speakers,
 
 **Where the roles are written:** the lead's is in `AGENTS.md`, because the main session reads that file. The helpers' are in `.claude/agents/`. Team lead and tech lead are one role: two would add handovers without a second pair of eyes, which QA already gives.
 
-**Ready but idle:** `.claude/agents/backend.md` and `frontend.md`. The lead uses them only when both sides can be built at the same time, after fixing the API they share.
+**Changed by the owner on 2026-12-27:** `backend` and `frontend` aren't kept for Phase 4 any more. The lead plans ahead and brings them in without being asked, whenever approved work can safely go on side by side. The owner had to suggest it once, and doesn't want to again. How it works is in [how-we-work.md](how-we-work.md#8-running-the-team).
 
 **Review it:** note the bugs QA finds and the extra usage in Phase 1. If QA doesn't earn its cost, drop it.
 
@@ -141,7 +141,7 @@ The owner's words, when asked about confirming a parent's email: "email: dont ne
 
 ## D-19 A code reviewer
 
-**How:** `.claude/agents/reviewer.md` reads the code with fresh eyes and can't edit it. In Phase 1 it was going to run twice, after Tasks 5 and 9. On 2026-12-27 the owner moved the first one to after Task 8, and will confirm it then.
+**How:** `.claude/agents/reviewer.md` reads the code with fresh eyes and can't edit it. In Phase 1 it was going to run twice, after Tasks 5 and 9. On 2026-12-27 the owner chose one review instead, after Task 9: building stops, the server and the screens are both reviewed, the problems are fixed, and only then does new work start.
 **Why:** the owner asked who reviews the lead's code. QA checks that the app works and is safe, but not whether the code is simple and easy to continue.
 
 **Alternative:** a review after every task. It would add about as much usage as QA already does, for code that's still changing.

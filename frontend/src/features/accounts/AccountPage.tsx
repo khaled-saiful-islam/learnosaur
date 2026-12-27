@@ -38,8 +38,6 @@ export const AccountPage = ({ tab, title, lead, other, picture, children }: Acco
         {picture}
       </div>
     </div>
-    <Land>
-      <div className="gutter mx-auto w-full max-w-[1280px] pt-5 pb-14">{children}</div>
-    </Land>
+    <Land className="pt-5 pb-14">{children}</Land>
   </main>
 );

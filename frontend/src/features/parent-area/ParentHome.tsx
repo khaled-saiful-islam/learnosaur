@@ -1,35 +1,210 @@
+import { useState, type ReactNode } from "react";
 import { api } from "../../api/client";
+import { newId } from "../../api/newId";
 import { useRefreshMe } from "../../api/me";
 import { useSave } from "../../api/useSave";
+import { Fronds } from "../../ui/art/Frond";
 import { Scenery } from "../../ui/art/Scenery";
 import { Button } from "../../ui/Button";
+import { Land } from "../../ui/Land";
 import { Logo } from "../../ui/Logo";
 import { Notice } from "../../ui/Notice";
 import { PageHeading } from "../../ui/Page";
+import { AddChild, NestIsReady } from "../children/AddChild";
+import type { ChildAnswers } from "../children/ChildForm";
+import { ChildNest } from "../children/ChildNest";
+import { ChildPanel } from "../children/ChildPanel";
+import { useChildren, type FamilyChild } from "../children/useChildren";
+import { YourAccount } from "./YourAccount";
 
-/** Only a place to land after signing in. Task 7 puts the children's nests here. */
+const MOST_CHILDREN = 2;
+const NOBODY_YET = { nickname: "", avatar: null, year: null };
+
+/** The parent's first screen: a nest for each child, and below them whatever is open. */
 export function ParentHome() {
+  const { data: children, problem, tryAgain, reload } = useChildren();
+  return (
+    <main className="flex min-h-dvh flex-col">
+      {children && <Family key="family" family={children} reload={reload} />}
+      {!children && (
+        <Sky title="Your nests" action={null}>
+          {problem ? (
+            <div className="grid justify-items-center gap-5 pt-6 pb-24">
+              <Notice>{problem.message}</Notice>
+              <Button look="main" onClick={tryAgain}>
+                Try again
+              </Button>
+            </div>
+          ) : (
+            <p role="status" className="animate-late pt-6 pb-48 text-center">
+              Opening…
+            </p>
+          )}
+        </Sky>
+      )}
+      <Land ground="soil" className="flex-1 pt-3 pb-14">
+        <YourAccount />
+      </Land>
+    </main>
+  );
+}
+
+type SkyProps = { title: string; action: ReactNode; children: ReactNode };
+
+const Sky = ({ title, action, children }: SkyProps) => (
+  <div className="relative isolate overflow-clip pb-[clamp(40px,7vw,90px)]">
+    <Scenery sun="middle" />
+    <header className="gutter mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 py-3.5">
+      <Logo />
+      {action}
+    </header>
+    <div className="gutter pt-2 text-center">
+      <PageHeading tab="Home">{title}</PageHeading>
+    </div>
+    {children}
+    <Fronds />
+  </div>
+);
+
+type View = {
+  /** The nest that's open. A new child's nest already has the ID that child will get. */
+  at: string;
+  /** What the parent chose. Before that, the first nest is open. */
+  chosen: "child" | "new" | null;
+  /** What they've changed there but not saved, so the nest can show it. */
+  draft: ChildAnswers | null;
+  message: ReactNode;
+};
+const nestOf = ({ id }: FamilyChild): View => ({
+  at: id,
+  chosen: "child",
+  draft: null,
+  message: null,
+});
+const newNest = (): View => ({ at: newId(), chosen: "new", draft: null, message: null });
+
+const GONE = "That nest was deleted somewhere else.";
+const FULL = "Two children is the most, and the second nest was filled somewhere else.";
+
+/**
+ * Which nest is open, and whether the parent should hear why. The family can change without them:
+ * on another device, or because a save worked but its reply was lost.
+ */
+function findOpen(family: FamilyChild[], { at, chosen }: View) {
+  const child = family.find(({ id }) => id === at);
+  if (child) {
+    return { open: child, surprise: chosen === "new" && <NestIsReady nickname={child.nickname} /> };
+  }
+  if (family.length === 0) return { open: undefined, surprise: chosen === "child" && GONE };
+  if (chosen !== "new") return { open: family[0], surprise: chosen === "child" && GONE };
+  if (family.length < MOST_CHILDREN) return { open: undefined, surprise: null };
+  return { open: family[0], surprise: FULL };
+}
+
+type FamilyProps = { family: FamilyChild[]; reload: () => Promise<void> };
+
+function Family({ family, reload }: FamilyProps) {
+  const [view, setView] = useState<View>(() => ({ ...newNest(), chosen: null }));
+  const first = family.length === 0;
+  const { open, surprise } = findOpen(family, view);
+  const kind = open ? "child" : "new";
+  const openAt = open?.id ?? view.at;
+  const arriving = view.chosen !== null && view.at === openAt;
+  const draft = arriving && view.chosen === kind && view.draft;
+
+  const preview = (answers: ChildAnswers) => {
+    setView({ at: openAt, chosen: kind, draft: answers, message: null });
+  };
+  async function saved(message: ReactNode, next: View) {
+    await reload();
+    setView({ ...next, message });
+  }
+
+  return (
+    <>
+      <Sky
+        title={first ? "Who's going to play?" : "What will they play next?"}
+        action={!first && <ChildrensArea />}
+      >
+        <div
+          className={`mx-auto mt-4 grid max-w-[1120px] items-start justify-items-center gap-x-2.5 px-4 ${first ? "" : "grid-cols-2 md:gap-x-[12vw]"}`}
+        >
+          {family.map((child) => (
+            <ChildNest
+              key={child.id}
+              {...child}
+              {...(child === open && draft)}
+              open={child === open}
+              onOpen={() => {
+                if (child !== open || !arriving) setView(nestOf(child));
+              }}
+            />
+          ))}
+          {family.length < MOST_CHILDREN && (
+            <ChildNest
+              {...NOBODY_YET}
+              {...(!open && draft)}
+              open={!open}
+              onOpen={() => {
+                if (open) setView(newNest());
+                else if (!arriving) setView({ ...view, chosen: "new" });
+              }}
+            />
+          )}
+        </div>
+      </Sky>
+      <Land className="pt-3 pb-[clamp(64px,8vw,110px)]">
+        <p
+          role="status"
+          className="cut w-fit bg-mint font-bold text-ink not-empty:mb-5 not-empty:px-5 not-empty:py-3"
+        >
+          {view.message ?? surprise}
+        </p>
+        {open ? (
+          <ChildPanel
+            key={open.id}
+            child={open}
+            arriving={arriving}
+            onTurn={() => {
+              setView(nestOf(open));
+            }}
+            onPreview={preview}
+            onSaved={(message) => saved(message, nestOf(open))}
+            onDeleted={(message) => {
+              const other = family.find((child) => child !== open);
+              return saved(message, other ? nestOf(other) : newNest());
+            }}
+          />
+        ) : (
+          <AddChild
+            id={view.at}
+            first={first}
+            arriving={arriving && !(first && view.draft)}
+            onPreview={preview}
+            onSaved={(message) => saved(message, { ...view, chosen: "child", draft: null })}
+            onCancel={() => {
+              if (family[0]) setView(nestOf(family[0]));
+            }}
+          />
+        )}
+      </Land>
+    </>
+  );
+}
+
+/** Hand the device to the children. The parent area then needs the password again (ACC-10). */
+function ChildrensArea() {
   const refresh = useRefreshMe();
-  const { saving, problem, save } = useSave();
-  const signOut = () =>
+  const { problem, save } = useSave();
+  const handOver = () =>
     save(async () => {
-      await api("/api/auth/sign-out", { method: "POST" });
+      await api("/api/handover", { method: "POST" });
       await refresh();
     });
   return (
-    <main className="relative isolate min-h-dvh overflow-clip">
-      <Scenery />
-      <header className="gutter flex flex-wrap items-center justify-between gap-3 py-3.5">
-        <Logo />
-        <Button aria-disabled={saving} onClick={() => void signOut()}>
-          Sign out
-        </Button>
-      </header>
-      <div className="gutter grid justify-items-center gap-3 pt-6 text-center">
-        <PageHeading tab="Home">You're signed in</PageHeading>
-        <p className="text-[1.1875rem]">Adding your children comes next.</p>
-        {problem && <Notice>{problem.message}</Notice>}
-      </div>
-    </main>
+    <>
+      <Button onClick={() => void handOver()}>Children's area</Button>
+      {problem && <Notice>{problem.message}</Notice>}
+    </>
   );
 }

@@ -53,7 +53,7 @@ Version 1 is deliberately simple: parents can make games, and nothing else. More
 | ACC-4 | Each child has a year (1–6) and a curriculum. Only Cambridge Primary is offered in version 1. | Confirmed |
 | ACC-5 | Each child has a nickname and a dinosaur avatar. | Confirmed |
 | ACC-6 | The parent sets a PIN for each child. | Confirmed |
-| ACC-7 | The PIN is 4 digits, and the parent can reset it. After 5 wrong tries, entry pauses for 1 minute. | Confirmed |
+| ACC-7 | The PIN is 4 digits, and the parent can reset it, which sends out anyone using the old one. After 5 wrong tries, entry pauses for 1 minute. | Confirmed |
 | ACC-8 | Children can use the parent's device or their own. | Confirmed |
 | ACC-9 | The parent signs in once on each device. Before that, the device shows no child's name or avatar. | Confirmed |
 | ACC-10 | Leaving the child's area for the parent's area needs the parent's password. | Confirmed |

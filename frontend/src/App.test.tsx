@@ -38,7 +38,7 @@ test.each(["guest", "device", "child"] as const)(
 test.each(["/", "/sign-in", "/sign-up"])(
   "a parent who is signed in goes from %s to the parent area",
   async (path) => {
-    fakeServer({ "GET /api/me": me("parent") });
+    fakeServer({ "GET /api/me": me("parent"), "GET /api/children": { body: [] } });
     open(path);
     expect(await screen.findByRole("button", { name: "Sign out" })).toBeInTheDocument();
     expect(window.location.pathname).toBe("/parent");
@@ -48,6 +48,7 @@ test.each(["/", "/sign-in", "/sign-up"])(
 test("signing out goes back to signing in", async () => {
   const sent = fakeServer({
     "GET /api/me": [me("parent"), me("guest")],
+    "GET /api/children": { body: [] },
     "POST /api/auth/sign-out": { status: 204 },
   });
   open("/parent");
@@ -59,6 +60,7 @@ test("signing out goes back to signing in", async () => {
 test("says so when signing out didn't work", async () => {
   fakeServer({
     "GET /api/me": me("parent"),
+    "GET /api/children": { body: [] },
     "POST /api/auth/sign-out": { status: 500, body: { detail: "Something went wrong." } },
   });
   open("/parent");

@@ -11,11 +11,3 @@ export function newPasswordProblem(password: string): string | undefined {
   if (length > 128) return "Use 128 characters or fewer.";
   return undefined;
 }
-
-/** Put the cursor in the first field that needs attention. */
-export function focusFirst(form: HTMLFormElement, problems: Record<string, string | undefined>) {
-  const first = Object.entries(problems).find(([, problem]) => problem)?.[0];
-  const field = first && form.elements.namedItem(first);
-  if (field instanceof HTMLElement) field.focus();
-  return Boolean(first);
-}

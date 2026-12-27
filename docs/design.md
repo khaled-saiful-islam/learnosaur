@@ -39,7 +39,7 @@ Large areas are soft and low-glare. Bright colour is only for small things, such
 | `mint`, `lilac`, `pink` | `#b9dcc9`, `#c9c1e3`, `#efc3b3` | Science, Computing and Humanities eggs, and ornament |
 | `plum`, `wine`, `rose` | `#45364f`, `#7b4d59`, `#d99a8b` | The long-neck, nests and fine lines |
 | `sun`, `ray` | `#f6dda0`, `#f3e3b4` | The sun |
-| `ink-deep`, `verm-deep`, `plum-deep` | `#152d29`, `#96432f`, `#2e2336` | A dinosaur's far legs |
+| `ink-deep`, `verm-deep`, `plum-deep` | `#152d29`, `#96432f`, `#2e2336` | A dinosaur's far legs. `verm-deep` is also the button that deletes something |
 
 **Text pairs that are safe to use.** Reading text needs at least 4.5 to 1, and headings of 24 px or more need 3 to 1.
 
@@ -63,7 +63,7 @@ Cut paper and folk art, like a printed picture book. `design/mockup/art.js` has 
 
 - Flat shapes with dark, simple outlines, decorated with small painted ornament: petals, dots, leaves and zigzags. No gradients, gloss or 3D.
 - One soft shadow where paper overlaps, and a very faint paper grain over everything.
-- Dinosaurs are friendly but not babyish. Each has one large flower or sun ornament on its body.
+- Dinosaurs are friendly but not babyish. Each has one large flower or sun ornament on its body. The six a child can choose are Triceratops, T. rex, Stegosaurus, Long-neck, Pterosaur and Ankylosaurus, in `frontend/src/ui/art/dinosaurs/`.
 
 **Eggs**
 
@@ -80,9 +80,11 @@ Cut paper and folk art, like a printed picture book. `design/mockup/art.js` has 
 
 ## Controls
 
-- Buttons are flat pieces of cut paper with slightly uneven corners. `yolk` is the main action, one per screen. `shell` is for the others.
+- Buttons are flat pieces of cut paper with slightly uneven corners. `yolk` is the main action, one per screen. `shell` is for the others, and `verm-deep` for deleting. Deleting always asks first and says what will go.
 - At least 48 px tall for parents, and 64 px on children's screens.
 - Everything works by touch, mouse and keyboard. Dragging always has a tap alternative.
+- The second tap of a double tap never presses something that has just appeared under the finger, such as **Delete Aina**.
+- One thing is saved at a time. Until it's done, other buttons wait and nothing typed can change.
 - Keyboard focus shows a thick outline: `ink` on light areas, `yolk` on dark ones.
 
 ## Movement and sound

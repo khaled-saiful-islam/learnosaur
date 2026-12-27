@@ -1,6 +1,7 @@
 import asyncio
 import re
 from collections.abc import Callable
+from datetime import timedelta
 from unittest.mock import AsyncMock
 from uuid import UUID
 
@@ -10,7 +11,8 @@ from sqlalchemy import delete, select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.access.models import Device, SignInFailure
+from app import clock
+from app.access.models import Device, Session, SignInFailure
 from app.access.service import check_password
 from app.children.models import Child
 from tests.conftest import Clock
@@ -18,6 +20,7 @@ from tests.helpers import (
     PASSWORD,
     Family,
     Kid,
+    add_child,
     enter,
     finish_first,
     hand_over,
@@ -122,6 +125,31 @@ async def test_a_new_pin_works_at_once_and_the_old_one_stops(
     assert (await enter(parent_client, kid, "9999")).status_code == 204
 
 
+async def test_a_new_pin_sends_out_whoever_is_inside(
+    parent_client: AsyncClient, other_client: AsyncClient, parent: Family
+) -> None:
+    """A parent usually changes a PIN because someone else knows it."""
+    aina, danish = await new_kid(parent_client, "Aina"), await new_kid(parent_client, "Danish")
+    await sign_in(other_client, parent)
+    await enter(other_client, aina)
+
+    await parent_client.put(f"/api/children/{danish.id}/pin", json={"pin": "9999"})
+    assert await role(other_client) == "child"
+    await parent_client.put(f"/api/children/{aina.id}/pin", json={"pin": "9999"})
+    assert await role(other_client) == "device"
+    assert await role(parent_client) == "parent"
+
+
+async def test_adding_the_same_child_again_also_sends_them_out(
+    parent_client: AsyncClient, other_client: AsyncClient, parent: Family, kid: Kid
+) -> None:
+    """The PIN may be a new one, so the same rule holds as for changing it."""
+    await sign_in(other_client, parent)
+    await enter(other_client, kid)
+    await add_child(parent_client, id=str(kid.id), pin="9999")
+    assert await role(other_client) == "device"
+
+
 async def test_a_child_stays_in_for_12_hours(
     device_client: AsyncClient, kid: Kid, clock: Clock
 ) -> None:
@@ -213,6 +241,22 @@ async def test_entering_while_the_child_is_deleted(
 ) -> None:
     await db.execute(delete(Child))
     assert (await finish_first(db, enter(device_client, kid))).status_code == 404
+
+
+async def test_changing_a_pin_while_someone_enters_with_the_old_one(
+    parent_client: AsyncClient, parent: Family, kid: Kid, db: AsyncSession
+) -> None:
+    tomorrow = clock.now() + timedelta(days=1)
+    await db.execute(select(Child).with_for_update())
+    device = Device(parent_id=parent.id, token_hash="device", expires_at=tomorrow)
+    db.add(device)
+    await db.flush()
+    child = {"role": "child", "child_id": UUID(kid.id)}
+    db.add(Session(device_id=device.id, token_hash="session", expires_at=tomorrow, **child))
+    await db.flush()
+    change = parent_client.put(f"/api/children/{kid.id}/pin", json={"pin": "9999"})
+    assert (await finish_first(db, change)).status_code == 204
+    assert (await db.scalars(select(Session.role))).all() == ["parent"]
 
 
 async def test_using_the_childs_area_while_the_child_is_deleted(

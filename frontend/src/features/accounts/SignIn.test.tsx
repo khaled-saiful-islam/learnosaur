@@ -20,6 +20,7 @@ async function signIn(email: string, password: string) {
 test("opens the parent area", async () => {
   const sent = fakeServer({
     "GET /api/me": [me("guest"), me("parent")],
+    "GET /api/children": { body: [] },
     [SIGN_IN]: { status: 204 },
   });
   render(<App />);

@@ -29,6 +29,7 @@ Eight small phases. Each one ends with something you can open and test, and the 
 - **Why before AI:** if a game isn't fun with good content, AI can't fix it.
 - **Starts:** SHARE-4 (unshare).
 - **Covers:** ACC-11, GAME-1, GAME-3, GAME-5, GAME-6, GAME-7, GAME-8, SHARE-1, SHARE-2, SHARE-3, SHARE-5, SHARE-6, CHILD-2, CHILD-3, CHILD-4.
+- **Detailed steps:** [plans/phase-2-play-and-share.md](plans/phase-2-play-and-share.md), a draft waiting for the owner's approval
 
 ## Phase 3: Maths and English syllabus
 

@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 /** The small painted ornaments that every drawing is built from. */
 
 export const C = {
@@ -8,9 +10,12 @@ export const C = {
   rose: "var(--color-rose)",
   wine: "var(--color-wine)",
   plum: "var(--color-plum)",
+  plumDeep: "var(--color-plum-deep)",
   verm: "var(--color-verm)",
+  vermDeep: "var(--color-verm-deep)",
   yolk: "var(--color-yolk)",
   shell: "var(--color-shell)",
+  lilac: "var(--color-lilac)",
   hill: "var(--color-hill)",
   far: "var(--color-far)",
   sun: "var(--color-sun)",
@@ -72,4 +77,37 @@ export const Eye = ({ x, y, r }: { x: number; y: number; r: number }) => (
     <Dot x={x + r * 0.15} y={y} r={r * 0.55} c={C.plum} />
     <Dot x={x + r * 0.35} y={y - r * 0.25} r={r * 0.17} c={C.shell} />
   </>
+);
+
+/** Many leaves or dots at once: [x, y, turn, size] and [x, y, r]. */
+export const Leaves = ({ at, c }: { at: [number, number, number, number][]; c: string }) =>
+  at.map(([x, y, turn, size]) => (
+    <Leaf
+      key={`${String(x)} ${String(y)} ${String(turn)}`}
+      x={x}
+      y={y}
+      turn={turn}
+      size={size}
+      c={c}
+    />
+  ));
+
+export const Dots = ({ at, c }: { at: [number, number, number][]; c: string }) =>
+  at.map(([x, y, r]) => <Dot key={`${String(x)} ${String(y)}`} x={x} y={y} r={r} c={c} />);
+
+/** A small smile, or any other thin line with round ends. */
+export const Stroke = ({ d, c, width = 2.6 }: { d: string; c: string; width?: number }) => (
+  <path d={d} stroke={c} strokeWidth={width} fill="none" strokeLinecap="round" />
+);
+
+/** One dinosaur. It fills the space it's given, with its feet at the bottom. */
+export const Drawing = ({ size, children }: { size: string; children: ReactNode }) => (
+  <svg
+    viewBox={`0 0 ${size}`}
+    preserveAspectRatio="xMidYMax"
+    aria-hidden="true"
+    className="block size-full overflow-visible"
+  >
+    {children}
+  </svg>
 );

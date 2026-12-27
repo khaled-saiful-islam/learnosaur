@@ -1,15 +1,17 @@
-"""Entering the children's area with a PIN."""
+"""PINs: entering the children's area with one, and changing one."""
 
 import asyncio
 from uuid import UUID
 
 from fastapi import Response
+from sqlalchemy import delete
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app import clock
 from app.access import limits
+from app.access.models import Session
 from app.access.service import Actor, hold_device, start_session
-from app.accounts.passwords import verify_secret
+from app.accounts.passwords import hash_secret, verify_secret
 from app.children.service import find_child
 
 
@@ -41,4 +43,17 @@ async def enter_as_child(
     child.wrong_pins = 0
     child.pin_paused_until = None
     await start_session(db, response, actor.device_id, "child", limits.CHILD_STAYS_IN, child.id)
+    await db.commit()
+
+
+async def set_pin(db: AsyncSession, parent_id: UUID, child_id: UUID, pin: str) -> None:
+    """Whoever is inside with the old PIN is sent out: someone else may have learned it."""
+    pin_hash = await asyncio.to_thread(hash_secret, pin)
+    # Lock the child first. Anyone entering at this moment either finishes, and is then sent out,
+    # or waits and needs the new PIN.
+    child = await find_child(db, parent_id, child_id)
+    child.pin_hash = pin_hash
+    child.wrong_pins = 0
+    child.pin_paused_until = None
+    await db.execute(delete(Session).where(Session.child_id == child_id))
     await db.commit()

@@ -27,10 +27,11 @@ const Sun = ({ x }: { x: number }) => (
 );
 
 /**
- * Hills under a big sun. The sun moves to stand behind whatever is drawn in front of it.
+ * Hills under a big sun. The sun stands behind whatever is drawn in front of it: in the middle, or
+ * to one side on wide screens.
  * On wide screens the hills grow only with the width: the dark one is at most 12.5% of it.
  */
-export function Scenery() {
+export function Scenery({ sun = "side" }: { sun?: "side" | "middle" }) {
   const id = useId();
   return (
     <svg
@@ -54,12 +55,14 @@ export function Scenery() {
           />
         </pattern>
       </defs>
-      <g className="lg:hidden">
+      <g className={sun === "side" ? "lg:hidden" : ""}>
         <Sun x={720} />
       </g>
-      <g className="max-lg:hidden">
-        <Sun x={1110} />
-      </g>
+      {sun === "side" && (
+        <g className="max-lg:hidden">
+          <Sun x={1110} />
+        </g>
+      )}
       <path d={FAR} fill={C.far} />
       <path d={FAR} fill={`url(#${id}mark)`} />
       <path d={NEAR} fill={C.plum} opacity=".18" transform="translate(0 -9)" />

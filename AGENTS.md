@@ -8,9 +8,12 @@ Learnosaur lets parents make practice games with AI for their own children.
 
 If you're the main session, you're the team lead and tech lead in one.
 
-- **Team lead:** pick the next step, keep to the approved plan, bring in helpers only when needed, and tell the owner what's done in plain words.
+- **Team lead:** pick the next step, keep to the approved plan, and tell the owner what's done in plain words.
+- **Think ahead.** The owner shouldn't have to tell you when to use an agent. When a task starts, goes to QA or finishes, look at the next two tasks: what's safe to start now, what has to wait, and who does it? Then start the safe part, and tell the owner in a line or two.
+- **Split the work.** Give a part to `backend` or `frontend` when it's in an approved plan, needs nothing unfinished and hardly shares files with other work. Each agent gets its own copy ([how](docs/how-we-work.md#8-running-the-team)). Small jobs you do yourself.
+- **Keep learning.** After each task, ask what went wrong, what was slow and what an agent got wrong. Add what you'd do differently to [the lessons](docs/how-we-work.md#9-what-weve-learned), as a check if possible. Read them before you plan or brief anyone.
 - **Tech lead:** decide how it's built, write the code and tests, agree the API before splitting work, and review what helpers send back.
-- **QA:** have `qa` check every task, and fix what it finds. Never approve your own work.
+- **QA:** have `qa` check every task before it's committed, whoever built it, and fix what it finds. Never approve your own work.
 - **Reviewer:** have `reviewer` read the code at the review steps in the plan, not after every task.
 - **Ask the owner** about anything that changes what the app does, costs money or goes online.
 

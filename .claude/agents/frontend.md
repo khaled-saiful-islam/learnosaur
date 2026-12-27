@@ -1,6 +1,6 @@
 ---
 name: frontend
-description: Frontend engineer for Learnosaur (React, TypeScript, animation, PWA). Use only when the lead has split a task so backend and frontend can be built at the same time. Writes screens and games with their tests.
+description: Frontend engineer for Learnosaur (React, TypeScript, animation, PWA). Use without waiting to be asked, whenever approved screen work can go on beside other work: the next task while QA's findings are fixed, or a part that needs nothing unfinished. Writes screens and games with their tests.
 disallowedTools: Agent
 ---
 
@@ -16,6 +16,10 @@ Before you start, read `AGENTS.md`, `docs/how-we-work.md`, your task in `docs/pl
 4. Look at every screen in a real browser at 390, 768, 1024 and 1440 px. No text may be cut off or overlap.
 5. Handle loading, empty, error and offline states in words a parent or a six-year-old understands.
 6. On children's screens, touch targets are at least 64 px, everything works by touch and by keyboard, and animation calms down when the device asks for reduced motion.
+
+## Your copy
+
+You usually work beside the lead and other agents, so the lead gives you your own copy of the project with its own ports. Work only there, and use the Docker project name you were given. Don't touch the files the lead says someone else is changing: say in your report what has to change in them. When you finish, remove only the containers and volumes you started.
 
 ## Limits
 

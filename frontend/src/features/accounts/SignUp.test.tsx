@@ -23,6 +23,7 @@ async function fillIn({ email = "mum@mail.com", password = "dino-eggs-42", conse
 test("creates the account and opens the parent area", async () => {
   const sent = fakeServer({
     "GET /api/me": [me("guest"), me("parent")],
+    "GET /api/children": { body: [] },
     [SIGN_UP]: { status: 201, body: null },
   });
   render(<App />);
@@ -71,6 +72,7 @@ test.each([
 test.each([8, 128])("accepts a password of exactly %i characters", async (length) => {
   const sent = fakeServer({
     "GET /api/me": [me("guest"), me("parent")],
+    "GET /api/children": { body: [] },
     [SIGN_UP]: { status: 201, body: null },
   });
   render(<App />);
@@ -136,6 +138,7 @@ test("the egg hatches once the account is made", async () => {
   });
   fakeServer({
     "GET /api/me": [me("guest"), () => opening.then(() => me("parent"))],
+    "GET /api/children": { body: [] },
     [SIGN_UP]: { status: 201, body: null },
   });
   render(<App />);
@@ -154,6 +157,7 @@ test("can't be sent twice while it's saving", async () => {
   });
   const sent = fakeServer({
     "GET /api/me": [me("guest"), me("parent")],
+    "GET /api/children": { body: [] },
     [SIGN_UP]: async () => {
       await saving;
       return { status: 201, body: null };

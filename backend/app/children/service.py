@@ -1,6 +1,6 @@
 import asyncio
 from collections.abc import Sequence
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -15,6 +15,14 @@ MAX_CHILDREN = 2
 
 class TooManyChildrenError(Exception):
     """The family already has as many children as allowed."""
+
+
+class AlreadyAddedError(Exception):
+    """This family already has a child with that ID, so the reply to an earlier save was lost."""
+
+    def __init__(self, child_id: UUID) -> None:
+        super().__init__()
+        self.child_id = child_id
 
 
 class ChildNotFoundError(Exception):
@@ -39,12 +47,18 @@ async def add_child(db: AsyncSession, parent_id: UUID, details: NewChild) -> Chi
     family = await db.scalar(select(Parent.id).where(Parent.id == parent_id).with_for_update())
     if family is None:
         raise FamilyGoneError
+    known = await db.get(Child, details.id) if details.id else None
+    if known and known.parent_id == parent_id:
+        raise AlreadyAddedError(known.id)
     taken = await db.scalar(
         select(func.count()).select_from(Child).where(Child.parent_id == parent_id)
     )
     if (taken or 0) >= MAX_CHILDREN:
         raise TooManyChildrenError
-    child = Child(parent_id=parent_id, pin_hash=pin_hash, **details.model_dump(exclude={"pin"}))
+    # An ID that another family already has says nothing about them. This child gets a new one.
+    child_id = details.id if details.id and not known else uuid4()
+    facts = details.model_dump(exclude={"id", "pin"})
+    child = Child(id=child_id, parent_id=parent_id, pin_hash=pin_hash, **facts)
     db.add(child)
     await db.commit()
     return child
@@ -68,15 +82,6 @@ async def change_child(
         setattr(child, name, value)
     await db.commit()
     return child
-
-
-async def set_pin(db: AsyncSession, parent_id: UUID, child_id: UUID, pin: str) -> None:
-    pin_hash = await asyncio.to_thread(hash_secret, pin)
-    child = await find_child(db, parent_id, child_id)
-    child.pin_hash = pin_hash
-    child.wrong_pins = 0
-    child.pin_paused_until = None
-    await db.commit()
 
 
 async def delete_child(db: AsyncSession, parent_id: UUID, child_id: UUID) -> None:

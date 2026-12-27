@@ -1,17 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
-import { expectNothingCutOff } from "./looks";
-
-const PASSWORD = "dino-eggs-42";
-const newEmail = () => `mum-${crypto.randomUUID()}@mail.com`;
-
-async function createAccount(page: Page, email: string) {
-  await page.goto("/");
-  await page.getByLabel("Your email").fill(email);
-  await page.getByLabel("Choose a password").fill(PASSWORD);
-  await page.getByRole("checkbox").check();
-  await page.getByRole("button", { name: "Create account" }).click();
-  await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
-}
+import { newEmail, newParent } from "./family";
+import { expectNothingCutOff, setTextSize } from "./looks";
 
 async function signIn(page: Page, email: string, password: string) {
   await page.getByLabel("Your email").fill(email);
@@ -20,25 +9,23 @@ async function signIn(page: Page, email: string, password: string) {
 }
 
 test("a parent creates an account, signs out and signs in again", async ({ page }) => {
-  const email = newEmail();
-  await createAccount(page, email);
+  const { email, password } = await newParent(page);
   await page.reload();
   await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
   await page.getByRole("button", { name: "Sign out" }).click();
 
   await signIn(page, email, "wrong-one!");
   await expect(page.getByRole("alert")).toHaveText("That email and password don't match.");
-  await signIn(page, email.toUpperCase(), PASSWORD);
+  await signIn(page, email.toUpperCase(), password);
   await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
 });
 
 test("an email that already has an account is told to sign in", async ({ page }) => {
-  const email = newEmail();
-  await createAccount(page, email);
+  const { email, password } = await newParent(page);
   await page.getByRole("button", { name: "Sign out" }).click();
   await page.goto("/sign-up");
   await page.getByLabel("Your email").fill(email);
-  await page.getByLabel("Choose a password").fill(PASSWORD);
+  await page.getByLabel("Choose a password").fill(password);
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: "Create account" }).click();
   await expect(page.getByRole("alert")).toContainText("Sign in instead");
@@ -50,7 +37,7 @@ test("creating an account works with the keyboard alone", async ({ page }) => {
   await page.getByLabel("Your email").focus();
   await page.keyboard.type(newEmail());
   await page.keyboard.press("Tab");
-  await page.keyboard.type(PASSWORD);
+  await page.keyboard.type("dino-eggs-42");
   await page.keyboard.press("Tab");
   await page.keyboard.press("Tab");
   await page.keyboard.press("Space");
@@ -70,12 +57,6 @@ test("nothing is cut off, with or without messages", async ({ page }) => {
     await expectNothingCutOff(page);
   }
 });
-
-/** What a browser does when someone chooses a bigger text size. */
-const setTextSize = (page: Page, percent: number) =>
-  page.evaluate((size) => {
-    document.documentElement.style.fontSize = `${String(size)}%`;
-  }, percent);
 
 const textSizes = (page: Page) =>
   page

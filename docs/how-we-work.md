@@ -34,6 +34,7 @@ If something was skipped or failed, say so. Never round it up to done.
 - Put limits, such as games per day, in configuration.
 - Validate everything that enters the system: forms, API calls and AI output.
 - Show people a friendly message, and log the detail on the server without personal data.
+- On screens, use the shared pieces: `useLoad` to get data (it looks again when someone comes back to the page), `useForm` or `useSave` to send it, `<Button>` for anything to press (it waits while something is being saved), and `<Nickname>` to show a child's name in any script or length.
 
 ## 4. Tests
 
@@ -76,7 +77,55 @@ A wrong answer teaches a child something false, so this gets the most care.
 - Remove rules that are out of date or that the code already makes obvious.
 - Rules without exceptions belong in settings or checks. `.claude/settings.json` blocks reading `.env` files, asks before any `git push`, shows the project's state when a session starts, and runs the docs check before Claude Code finishes. Other tools need their own equivalent.
 
-## 8. Why the repo is set up this way
+## 8. Running the team
+
+The lead decides who works on what, without waiting for the owner to ask.
+
+**When to bring someone in**
+
+| Moment | What the lead does |
+|---|---|
+| A task starts | Look at this task and the next two. Mark what can go on side by side. |
+| A task goes to `qa` | Give the next safe part to `frontend` or `backend` straight away. |
+| QA reports problems | The lead fixes them. The agent on the next task carries on. |
+| An agent finishes | Review its work, merge it, have `qa` check it, then hand out the next part. |
+| A review step in the plan | Run `reviewer`, if the owner has said yes to that review. |
+
+**Safe to start now?** Yes, if all four are true. Otherwise it waits.
+
+1. It's in a plan the owner approved.
+2. It needs nothing that's still being built, or what it needs is already agreed, such as an API.
+3. It shares few files with other work, and each shared file has one owner.
+4. It needs no new dependency, database change or decision from the owner.
+
+Checking the final version, ticking features as passing and the whole-phase review always wait for everything else.
+
+**Giving an agent its own copy**
+
+1. Copy the project to a temporary folder, without `.env` and `node_modules`, and make one commit there as the starting point. A git worktree doesn't have work that isn't committed yet.
+2. Make its `.env` from `.env.example` with three free ports, and give it its own `COMPOSE_PROJECT_NAME`, such as `learnosaur-t9`.
+3. In the brief, say what to build, what's decided, which files others are changing, and what must pass at the end.
+4. Note the copy in `docs/progress.md`, so a new session can find it.
+5. The lead merges, runs every check on the merged project, and deletes the copy. Agents never commit.
+
+Two or three at a time is the most. They share one computer, and the lead has to review everything they send back.
+
+## 9. What we've learned
+
+The lead adds a line after a task when something went wrong or took too long. Everyone reads this before starting. When a lesson becomes an automatic check, or stops being true, remove it.
+
+| What happened | What we do now |
+|---|---|
+| Task 7 took three times as long as the others, because one person built the forms, the home screen and four drawings in a row. | Split a task before it starts, not when it gets slow. |
+| A fix for one bug made a worse one: the ID added to stop a child being saved twice could replace a child. | A fix that adds something new is new work. First write down how it could go wrong: a lost reply, another tab, the same thing twice, the next thing straight after. Then test those. |
+| The double-tap rule was corrected three times, because each test covered only the case that had been reported. | Test the rule, not the example. "Two taps do the same as one tap", tried on every button, found what single cases missed. |
+| QA copied the project while the lead was still editing, so its first check failed for no reason. | Give QA a frozen copy. The lead carries on somewhere else. |
+| QA's second round repeated the whole first round. | After a fix, QA checks the fix and what it touches. The full run comes once, before the commit. |
+| About 50 deliberate mistakes were put into one task to test its tests. | Do that for the risky parts only: PINs, passwords, deleting, and who can see what. |
+| Two agents changed the same shared files, so the lead merged them by hand. | Name one owner for each shared file in the brief. Save a copy of the starting point, so the merge can be automatic. |
+| A test robot taps faster than any person, and the app took it for a double tap. | Use `pause` from `e2e/family.ts` between two taps in the same place. |
+
+## 10. Why the repo is set up this way
 
 **From published guidance**
 

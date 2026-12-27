@@ -3,6 +3,7 @@ import { MeProvider, useMe, type Me } from "./api/me";
 import { SignIn } from "./features/accounts/SignIn";
 import { SignUp } from "./features/accounts/SignUp";
 import { ParentHome } from "./features/parent-area/ParentHome";
+import { BusyProvider } from "./ui/Busy";
 import { Button } from "./ui/Button";
 import { Logo } from "./ui/Logo";
 import { Notice } from "./ui/Notice";
@@ -51,10 +52,12 @@ const Failed = ({ problem, tryAgain }: { problem: string; tryAgain: () => void }
 );
 
 export const App = () => (
-  <MeProvider
-    waiting={<Waiting />}
-    failed={(problem, tryAgain) => <Failed problem={problem} tryAgain={tryAgain} />}
-  >
-    <CurrentPage />
-  </MeProvider>
+  <BusyProvider>
+    <MeProvider
+      waiting={<Waiting />}
+      failed={(problem, tryAgain) => <Failed problem={problem} tryAgain={tryAgain} />}
+    >
+      <CurrentPage />
+    </MeProvider>
+  </BusyProvider>
 );

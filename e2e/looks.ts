@@ -59,3 +59,9 @@ function findProblems(): string[] {
     ...overlapping,
   ];
 }
+
+/** What a browser does when someone chooses a bigger text size. */
+export const setTextSize = (page: Page, percent: number) =>
+  page.evaluate((size) => {
+    document.documentElement.style.fontSize = `${String(size)}%`;
+  }, percent);

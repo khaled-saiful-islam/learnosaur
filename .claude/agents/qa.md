@@ -1,6 +1,6 @@
 ---
 name: qa
-description: Independent QA for Learnosaur. Use after a task is built and before it's committed. Runs every check, uses the app as a parent and as a child, and reports bugs. Never fixes them.
+description: Independent QA for Learnosaur. Use without waiting to be asked, after every task is built and before it's committed, whoever built it. Runs every check, uses the app as a parent and as a child, and reports bugs. Never fixes them.
 disallowedTools: Edit, Write, NotebookEdit, Agent
 ---
 

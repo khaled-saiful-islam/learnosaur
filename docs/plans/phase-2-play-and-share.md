@@ -1,0 +1,177 @@
+# Phase 2: Play and Share Implementation Plan
+
+> **For agentic workers:** the lead runs this plan with the team ([how-we-work.md](../how-we-work.md#8-running-the-team)). Tick each `- [ ]` step when it's finished and checked. `qa` checks every task before its commit.
+
+**Approved:** no
+
+**Goal:** a parent can play five kinds of game, share each one with either child or both, and the child can play it again and again and collect stars.
+
+**Architecture:** a game is data, never code: a type, a title and a list of items in a fixed shape. The server checks the shape and decides who may see it. The screens have one shared frame (start, progress, kind feedback, listening, stars) and five small boards that plug into it. In Phase 4, AI fills in the same shapes.
+
+**Tech stack:** as in Phase 1, plus Motion for animation, which is in the approved stack but not installed yet.
+
+**Spec:** [requirements.md](../requirements.md), [design.md](../design.md), and the test steps in [features.json](../features.json)
+
+## What the owner decides
+
+| # | Question | My suggestion |
+|---|---|---|
+| 1 | Which voice reads to Years 1–2? | The voice built into the phone or computer. It's free and works today. If it sounds poor when you test it, we look at a paid voice in Phase 4. |
+| 2 | Does the quick-fire game have a clock? | No. Each right answer moves the dinosaur along a path. A clock would reward speed, and CHILD-4 says stars reward learning only. |
+| 3 | How are stars given? | 3 for everything right first time, 2 for at least 6 in 10 right first time, 1 for finishing. This is what the mockup does. |
+| 4 | May we add three database tables and Motion? | Yes. The tables hold games, who they're shared with, and rounds played. Nothing new about a child is stored except play results, which you've already agreed to. |
+
+## Global constraints
+
+- Everything in Phase 1's list still holds.
+- No AI in this phase. The sample games are written by hand and every answer is checked by a test.
+- Sample games never claim to match a syllabus objective. Those arrive in Phase 3, from the checked source.
+- A game has 10 to 15 items and takes 5 to 10 minutes.
+- An item's text is at most 80 characters, and its explanation at most 160. All of it is shown as plain text, never as HTML.
+- Nothing is lost by a wrong move. The child sees why, then tries again.
+- Everything can be played by touch, mouse or keyboard alone, with targets of at least 64 px.
+
+## Review focus
+
+Likely to catch real people out. Each has a test in the task shown.
+
+1. A game is unshared while the child is playing: the round can still be finished and counts. (Task 2)
+2. A child opens the address of a game that isn't shared with them: it looks as if it doesn't exist. (Task 2)
+3. The connection drops at the end of a round: the result is kept and sent again, and counts once. (Tasks 2 and 3)
+4. The device has no voice, or its sound is off: the game says so and can still be played. (Task 3)
+5. A long word, a big number or 200% text on a phone: nothing is cut off on any board. (Tasks 3 to 5)
+
+## Who does what, and when
+
+| Step | Lead | `backend` | `frontend` 1 | `frontend` 2 |
+|---|---|---|---|---|
+| 1 | Task 1: shapes, API and sample games | | | |
+| 2 | Reviews and merges | Task 2 | Task 3 | |
+| 3 | Fixes what QA finds | | Task 4 | Task 5 |
+| 4 | Task 8 | | Task 6 | Task 7 |
+
+`qa` checks each task when it's merged. `reviewer` reads the phase at the end of Task 8.
+
+---
+
+### Task 1: The shapes everyone builds on (GAME-1, GAME-3)
+
+**Files:** `backend/app/games/{content,samples}.py`, `backend/app/games/samples/*.json`, `backend/tests/games/test_content.py`, `frontend/src/features/games/content.ts`
+
+**Interfaces**
+- Produces: `GameContent`, one of five Pydantic models chosen by `type`, and the same types in `content.ts`. Every item has `id`, `why` and an optional `say` for text that doesn't read aloud well, such as `3 + 4`.
+
+| Type | Shape |
+|---|---|
+| `sort` | `groups: [{id, label}]` (2–4) and `items: [{text, group}]` |
+| `match` | `pairs: [{left, right}]`, shown 4 at a time |
+| `order` | `items: [{ask, cards}]`, with 3–5 cards stored in the right order |
+| `spot` | `items: [{ask, lines, wrong, fix}]`, with 2–4 lines, `wrong` being the position of the one mistake |
+| `quick` | `items: [{ask, choices, answer}]`, with 2–4 choices |
+
+- Produces: `check_content(raw: dict) -> GameContent`, which refuses anything that doesn't fit
+- Produces: five Year 3 Maths samples, one of each type, and one Year 1 sample of each type with 10 short items
+
+- [ ] **Step 1: Write the failing tests:** a sort item in a group that doesn't exist, two equal right-hand sides in `match`, two equal cards in `order`, a `wrong` or `answer` outside the list, two equal choices, 9 or 16 items, and text over the limit are all refused. Each sample passes, and its answers are worked out again by the test, not copied.
+- [ ] **Step 2:** Write the models, the TypeScript types and the samples. A test compares the two sets of types, using one sample of each type.
+- [ ] **Step 3:** Agree the API in Task 2, then run `make check`. Expected: pass. Commit `feat: add game content shapes (GAME-3)`.
+
+### Task 2: Games, sharing and rounds on the server (SHARE-1 to SHARE-3, SHARE-6, CHILD-2 to CHILD-4, ACC-11)
+
+**Files:** `backend/app/games/{models,schemas,service,routes,stars}.py`, `backend/app/child_area/routes.py`, `backend/app/tools/demo.py`, migration, `backend/tests/games/*`
+
+**Interfaces**
+- Produces: tables `games(id, parent_id, title, subject, year, level, content, created_at)`, `shares(game_id, child_id, shared_at)` and `rounds(id, game_id, child_id, started_at, finished_at, first_time_right, items, stars)`
+- Produces, for a parent: `GET /api/games` → `[{id, title, type, subject, year, level, shared_with}]`; `GET /api/games/{id}` → the same with `content`; `PUT /api/games/{id}/shares {child_ids}`, where an empty list unshares it
+- Produces, for a child: `GET /api/child/home` → `games: [{id, title, type, subject, is_new, best_stars}]`, new ones first; `POST /api/child/games/{id}/rounds {id}` → `content`; `PUT /api/child/rounds/{id} {tries: {item_id: number}}` → `{stars, best_stars}`
+- Produces: `stars_for(first_time_right: int, items: int) -> int`
+
+- [ ] **Step 1: Write the failing tests**
+
+```python
+@pytest.mark.parametrize(("right", "stars"), [(10, 3), (9, 2), (6, 2), (5, 1), (0, 1)])
+def test_stars(right, stars):
+    assert stars_for(right, 10) == stars
+
+async def test_a_game_that_is_not_shared_looks_missing(child_client, game):
+    assert (await start_round(child_client, game)).status_code == 404
+
+async def test_a_round_can_be_finished_after_unsharing(child_client, parent_client, shared_game): ...
+async def test_finishing_the_same_round_twice_counts_once(child_client, shared_game): ...
+async def test_a_worse_result_does_not_replace_the_best(child_client, shared_game): ...
+async def test_a_parents_own_play_is_not_a_result(parent_client, game): ...
+async def test_changing_the_year_keeps_games_and_results(parent_client, played_game): ...
+async def test_a_game_cannot_be_shared_with_another_familys_child(parent_client, other_child): ...
+```
+
+- [ ] **Step 2:** Implement. The server works out the stars from the tries, and refuses item IDs that aren't in the game. A round belongs to one child. Add every route to `test_who_can_do_what.py`.
+- [ ] **Step 3:** `make demo` gives the demo family all the samples, with two of them shared. Run `make check`. Expected: pass. Commit `feat: add games, sharing and rounds`.
+
+### Task 3: The game frame, and the sorting game (GAME-1, GAME-5 to GAME-8)
+
+**Files:** `frontend/src/features/games/{Game,useRound,useVoice,Finish}.tsx`, `boards/Sort.tsx`, tests beside each file
+
+**Interfaces**
+- Consumes: `content.ts` from Task 1. Until Task 2 is merged, the tests use the samples.
+- Produces: `<Game content listen onFinish(tries) onLeave>`, and `Board = (props: { content; order; onTry(itemId, isRight): void }) => JSX.Element`, which each game type fills in
+- Produces: `useVoice() -> { canSpeak, say(text), stop() }`
+
+- [ ] **Step 1:** Write failing Vitest tests: items come in a different order each time; a wrong move shows that item's `why` and the item can be tried again; only first tries count towards the result; every word needed can be heard and heard again when `listen` is on; a device without a voice says so; leaving stops the voice; finishing without a connection keeps the result and sends it once when it's back.
+- [ ] **Step 2:** Build the frame and the sorting board to match the approved mockup, with dragging, tapping and keyboard.
+- [ ] **Step 3:** Run `make check && make e2e`. Expected: pass. Commit `feat: add the game frame and sorting game`.
+
+### Task 4: Match, and put in order (GAME-3)
+
+**Files:** `frontend/src/features/games/boards/{Match,Order}.tsx`, tests beside each file
+
+- [ ] **Step 1:** Write failing Vitest tests for each board: a right move, a wrong move and trying again; the last item finishes the game; keyboard alone; listening alone; the longest allowed text in full.
+- [ ] **Step 2:** Build both boards in the Meadow look. Each needs its own idea from the dinosaur world, shown to the lead as a picture before it's finished.
+- [ ] **Step 3:** Run `make check && make e2e`. Expected: pass. Commit `feat: add matching and ordering games`.
+
+### Task 5: Spot the mistake, and quick-fire (GAME-3)
+
+**Files:** `frontend/src/features/games/boards/{Spot,Quick}.tsx`, tests beside each file
+
+- [ ] **Step 1:** Write the same failing tests as Task 4 for these two boards. Also: finding the mistake shows the `fix`; quick-fire has no clock, and answering slowly gives the same stars.
+- [ ] **Step 2:** Build both boards, as in Task 4.
+- [ ] **Step 3:** Run `make check && make e2e`. Expected: pass. Commit `feat: add spot-the-mistake and quick-fire games`.
+
+### Task 6: The parent's games (SHARE-1 to SHARE-3, SHARE-5, SHARE-4 unshare only)
+
+**Files:** `frontend/src/features/parent-area/`, `frontend/src/features/games/Share.tsx`, tests beside each file
+
+- [ ] **Step 1:** Write failing Vitest tests: a parent can play any game to the end, and it says their play isn't counted; sharing offers each child and both; children in different years bring a warning that names the game's year, and the parent can still go ahead; unsharing asks first.
+- [ ] **Step 2:** Build the list of games on the parent's home, the play page and sharing.
+- [ ] **Step 3:** Run `make check && make e2e`. Expected: pass. Commit `feat: add playing first and sharing (SHARE-1 to SHARE-5)`.
+
+### Task 7: The child's games (CHILD-2 to CHILD-4)
+
+**Files:** `frontend/src/features/child-area/`, tests beside each file
+
+- [ ] **Step 1:** Write failing Vitest tests: new games come first as unhatched eggs; each game shows its subject and best stars; playing again is one tap from the finish; a game unshared meanwhile disappears after the round with a kind message.
+- [ ] **Step 2:** Build the dashboard to match the approved mockup.
+- [ ] **Step 3:** Run `make check && make e2e`. Expected: pass. Commit `feat: add the child's games (CHILD-2 to CHILD-4)`.
+
+### Task 8: Everything together
+
+- [ ] **Step 1:** Write the full journeys in `e2e/`: a parent plays and shares, the child plays each type, the parent unshares half-way. Run them at 390 and 1440 px.
+- [ ] **Step 2:** Time each sample at a child's pace, with mistakes. Change the number of items if it isn't 5 to 10 minutes.
+- [ ] **Step 3:** `qa` runs the test steps for every Phase 2 entry in `docs/features.json`. Set `"passes": true` only for those that pass.
+- [ ] **Step 4:** `reviewer` reviews the phase. Fix what must be fixed, have `qa` re-check it, and commit.
+- [ ] **Step 5:** Show the owner. The question that matters: would your child play it again?
+
+---
+
+## How you'll test this phase
+
+1. Run `make demo`, open `http://localhost:1001` and sign in as the demo parent.
+2. Play all five games. Make some mistakes, and read what it says.
+3. Share one with Aina and one with both. Look for the warning about their years.
+4. Enter as Aina, and play. Play the same one again.
+5. While Aina is playing on one device, unshare the game on another.
+6. Try the Year 1 games with your eyes on the pictures only, listening to the voice.
+
+## QA and review log
+
+| Task | Rounds | Real problems found | Tokens used |
+|---|---|---|---|

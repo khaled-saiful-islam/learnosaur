@@ -15,6 +15,11 @@ export class ApiError extends Error {
     super(message);
     this.name = "ApiError";
   }
+
+  /** Not signed in, or not allowed. */
+  get isRefusal() {
+    return this.status === 401 || this.status === 403;
+  }
 }
 
 type Options = Omit<RequestInit, "body"> & { json?: unknown };

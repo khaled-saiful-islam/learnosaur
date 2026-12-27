@@ -282,10 +282,10 @@ async def test_child_needs_the_parents_password_to_leave(child_client, parent):
 - Produces: `<Avatar name>` for all six dinosaurs, and `<Nest>`
 - Produces: `/parent` with a nest for each child, as in the mockup's home screen, **Add a child**, edit, new PIN, delete, **Children's area** and **Sign out**
 
-- [ ] **Step 1:** Write failing Vitest tests: after signing out in one tab, another tab stops showing names as soon as it's looked at again (ACC-9); **Add a child** disappears at 2 children; deleting asks first and names the child; the nicknames `Muhammad Danish Hakimi bin Azl`, `小明🦖` and `عائشة` all show in full.
-- [ ] **Step 2:** Bring over the mockup's `trike` and `rex`. Draw `stego`, `bronto`, `ptero` and `ankylo` in the same style.
-- [ ] **Step 3:** Build the screens, including one for deleting the account. Run `make check`. Expected: pass. Commit `feat: add children screens`.
-- [ ] **Step 4:** Show the owner the account screens, the home screen and the four new dinosaurs. Fix what they ask for before Task 8.
+- [x] **Step 1:** Write failing Vitest tests: after signing out in one tab, another tab stops showing names as soon as it's looked at again (ACC-9); **Add a child** disappears at 2 children; deleting asks first and names the child; the nicknames `Muhammad Danish Hakimi bin Azl`, `小明🦖` and `عائشة` all show in full.
+- [x] **Step 2:** Bring over the mockup's `trike` and `rex`. Draw `stego`, `bronto`, `ptero` and `ankylo` in the same style.
+- [x] **Step 3:** Build the screens, including one for deleting the account. Run `make check`. Expected: pass. Commit `feat: add children screens`.
+- [ ] **Step 4:** Show the owner the account screens, the home screen and the four new dinosaurs. On 2026-12-27 the owner asked for Tasks 7 and 8 together, so this happens after Task 8.
 
 ### Task 8: The child's area (ACC-7 to ACC-10, CHILD-1, CHILD-5)
 
@@ -298,7 +298,7 @@ async def test_child_needs_the_parents_password_to_leave(child_client, parent):
 - [ ] **Step 1:** Write failing Vitest tests: a guest device shows a "Ask your parent to sign in" page with no names; a wrong PIN says "Not quite. Try again." and clears the pad; a pause shows a countdown; the PIN pad works with a keyboard; after entering as a child, `/parent` shows the password page, and so does pressing Back.
 - [ ] **Step 2:** Build the screens. PIN keys are at least 64 px. Server replies with family data are sent with `Cache-Control: no-store`. The empty dashboard says "No games yet. Your parent can make one for you."
 - [ ] **Step 3:** Run `make check`. Expected: pass. Commit `feat: add child's area (CHILD-1)`.
-- [ ] **Step 4:** Ask the owner whether to run the first code review now (D-19). If yes, the `reviewer` subagent reviews the server and the screens. Fix what must be fixed, have QA re-check it, and commit.
+- [ ] **Step 4:** Show the owner the screens. The first code review was going to be here. On 2026-12-27 the owner moved it to after Task 9 (D-19).
 
 ### Task 9: Install, offline and full journeys (QUAL-1, QUAL-3, QUAL-5)
 
@@ -315,7 +315,8 @@ async def test_child_needs_the_parents_password_to_leave(child_client, parent):
 - [ ] **Step 3:** Run `make check && make e2e`. Expected: all pass, coverage at least 80%.
 - [ ] **Step 4:** Install the PWA on a phone-sized screen and take screenshots of every page.
 - [ ] **Step 5:** QA runs the test steps for every Phase 1 entry in `docs/features.json`. Set `"passes": true` only for those that pass. Update `docs/progress.md`. Commit `feat: add PWA install and full journeys`.
-- [ ] **Step 6:** The `reviewer` subagent reviews the whole phase (D-19). Fix what must be fixed, have QA re-check it, and commit.
+- [ ] **Step 6:** Stop building, and review all the code of the phase (D-19). Two `reviewer` subagents work side by side: one reads the server, one reads the screens and browser tests. The lead sorts what they find and fixes what must be fixed, `qa` re-checks it, and the lead commits.
+- [ ] **Step 7:** Tell the owner what the review found and what was fixed. Phase 2 starts only after that, once they've approved its steps.
 
 ---
 
@@ -340,3 +341,4 @@ Used at the end of the phase to decide whether QA (D-16) and the reviewer (D-19)
 | 4 | 2 | 2: a double tap on "delete account" kept the parent's email, and blank-looking nicknames were accepted. Plus 4 gaps in the tests, two of which only caught a mistake by luck. | 161,000 |
 | 5 | 1 | None. | 139,000 |
 | 6 | 2 | 4: stuck on the logo when the server's reply is broken, larger text running off the page or onto a dark hill, **Try again** looking dead, a corrected field still marked wrong. Plus 10 gaps in the tests. | 271,000 |
+| 7 | 3 | 9: a double tap could delete a child, unsaved details shown on the wrong nest, a child added twice, typing lost during a slow save, lost keyboard focus. Then, from the fixes: a child replaced after a lost reply, a new PIN that sent nobody out, double taps still changing other things, no sign that deleting was going on. Plus 8 gaps in the tests. | 322,000 |
