@@ -3,7 +3,7 @@ from typing import Any
 from unittest.mock import Mock
 
 import pytest
-from httpx import AsyncClient, Response
+from httpx import AsyncClient
 from sqlalchemy import event, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -13,14 +13,9 @@ from app.accounts.passwords import hash_secret, verify_secret
 from app.accounts.schemas import normalise_email
 from app.config import settings
 from app.db import engine
+from tests.helpers import PASSWORD, sign_up
 
 EMAIL = "mum@mail.com"
-PASSWORD = "dino-eggs-42"
-
-
-async def sign_up(client: AsyncClient, **changes: Any) -> Response:
-    body = {"email": EMAIL, "password": PASSWORD, "consent": True, **changes}
-    return await client.post("/api/auth/sign-up", json=body)
 
 
 async def only_parent(db: AsyncSession) -> Parent:
@@ -106,7 +101,7 @@ async def test_a_huge_email_is_refused_without_any_work(
     """Tidying megabytes of text would freeze the server for everyone."""
     tidy = Mock(side_effect=normalise_email)
     monkeypatch.setattr("app.accounts.schemas.normalise_email", tidy)
-    assert (await sign_up(client, email="\ufdfa" * 100_000)).status_code == 422
+    assert (await sign_up(client, email="\ufdfa" * 10_000)).status_code == 422
     tidy.assert_not_called()
 
 

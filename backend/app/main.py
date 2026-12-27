@@ -9,9 +9,11 @@ from pydantic import BaseModel
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
+from app.access.routes import router as access
 from app.accounts.routes import router as accounts
 from app.db import Database
 from app.errors import add_error_replies
+from app.safety import protect
 
 logger = logging.getLogger(__name__)
 
@@ -19,7 +21,9 @@ DATABASE_REPLY_SECONDS = 3.0
 
 app = FastAPI(title="Learnosaur", openapi_url="/api/openapi.json", docs_url="/api/docs")
 add_error_replies(app)
+app.middleware("http")(protect)
 app.include_router(accounts)
+app.include_router(access)
 
 
 class Health(BaseModel):

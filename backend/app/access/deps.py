@@ -1,0 +1,42 @@
+"""What a route can ask for: who is using the app, and whether that's enough."""
+
+from typing import Annotated
+
+from fastapi import Cookie, Depends, HTTPException, status
+
+from app.access import cookies
+from app.access.service import Actor, find_actor
+from app.db import Database
+
+DeviceToken = Annotated[str | None, Cookie(alias=cookies.DEVICE)]
+SessionToken = Annotated[str | None, Cookie(alias=cookies.SESSION)]
+
+
+async def current_actor(
+    db: Database, device_token: DeviceToken = None, session_token: SessionToken = None
+) -> Actor | None:
+    return await find_actor(db, device_token, session_token)
+
+
+CurrentActor = Annotated[Actor | None, Depends(current_actor)]
+
+
+def _require(actor: Actor | None, *roles: str) -> Actor:
+    if actor is None:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Sign in first.")
+    if actor.role not in roles:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "You can't open this from here.")
+    return actor
+
+
+def require_device(actor: CurrentActor) -> Actor:
+    """Any browser linked to a family, whoever is using it."""
+    return _require(actor, "device", "parent", "child")
+
+
+def require_parent(actor: CurrentActor) -> Actor:
+    return _require(actor, "parent")
+
+
+def require_child(actor: CurrentActor) -> Actor:
+    return _require(actor, "child")

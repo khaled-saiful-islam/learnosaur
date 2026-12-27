@@ -1,6 +1,6 @@
 # Phase 1: Family Accounts Implementation Plan
 
-> **For agentic workers:** the lead builds the tasks in order, one at a time (`superpowers:executing-plans`), and ticks each `- [ ]` step when it's finished. Before each task's commit, the `qa` subagent checks the task. Add its result to the QA log at the end of this file.
+> **For agentic workers:** the lead builds the tasks in order, one at a time (`superpowers:executing-plans`), and ticks each `- [ ]` step when it's finished. Before each task's commit, the `qa` subagent checks the task. Add its result to the log at the end of this file.
 
 **Approved:** yes, 2026-12-27
 
@@ -126,13 +126,13 @@ async def test_signing_up_twice_at_the_same_moment_makes_one_account(client, db)
 **Files:** `backend/app/access/*`, migration, `backend/tests/access/test_sign_in.py`
 
 **Interfaces**
-- Consumes: `verify_secret`, `normalise_email`, the sign-up route
-- Produces: tables `devices(id, parent_id, token_hash, last_seen_at)`, `sessions(id, device_id, role, child_id, token_hash, last_used_at, expires_at)`, `sign_in_failures(email, happened_at)`
-- Produces: `Actor(role: Literal["guest", "device", "parent", "child"], parent_id: UUID | None, child_id: UUID | None, device_id: UUID | None)`, frozen
-- Produces: `current_actor() -> Actor`, `require_parent() -> Actor`, `require_child() -> Actor`, `require_device() -> Actor`, as FastAPI dependencies
+- Consumes: `verify_secret`, `Email`, the sign-up route
+- Produces: tables `devices(id, parent_id, token_hash, expires_at)`, `sessions(device_id, role, token_hash, expires_at)` with one row per device, so a new person always replaces the last, and `sign_in_failures(email, happened_at)`. Task 5 adds `child_id`.
+- Produces: `Actor(role: Literal["device", "parent", "child"], parent_id: UUID, device_id: UUID)`, frozen. A guest is `None`.
+- Produces: `current_actor() -> Actor | None`, `require_parent() -> Actor`, `require_child() -> Actor`, `require_device() -> Actor`, as FastAPI dependencies
 - Produces: `POST /api/auth/sign-in`, `/sign-out`; `GET /api/me` → `{role, child}`. Signing up also signs the parent in.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 async def test_new_device_is_a_guest(client):
@@ -167,9 +167,9 @@ async def test_signing_up_signs_in(client):
     assert (await client.get("/api/me")).json()["role"] == "parent"
 ```
 
-- [ ] **Step 2:** Run `make test`. Expected: the new tests fail.
-- [ ] **Step 3:** Implement. Reject any changing request whose `Origin` isn't the app's own address.
-- [ ] **Step 4:** Run `make check`. Expected: pass. Commit `feat: add sign-in and device linking (ACC-9)`.
+- [x] **Step 2:** Run `make test`. Expected: the new tests fail.
+- [x] **Step 3:** Implement. Reject any changing request whose `Origin` isn't the app's own address.
+- [x] **Step 4:** Run `make check`. Expected: pass. Commit `feat: add sign-in and device linking (ACC-9)`.
 
 ### Task 4: Add and manage children (ACC-3, ACC-4, ACC-5, ACC-6, ACC-11, SAFE-1, SAFE-3)
 
@@ -256,6 +256,7 @@ async def test_child_needs_the_parents_password_to_leave(child_client, parent):
 - [ ] **Step 2:** Run `make test`. Expected: the new tests fail.
 - [ ] **Step 3:** Implement. Wrong passwords here count towards the same limit as sign-in.
 - [ ] **Step 4:** Run `make check`. Expected: pass. Commit `feat: add child PIN entry (ACC-7 to ACC-10)`.
+- [ ] **Step 5:** The `reviewer` subagent reviews the whole server (D-19). Fix what must be fixed, have QA re-check it, and commit.
 
 ### Task 6: Parent account screens (ACC-1)
 
@@ -310,6 +311,7 @@ async def test_child_needs_the_parents_password_to_leave(child_client, parent):
 - [ ] **Step 3:** Run `make check && make e2e`. Expected: all pass, coverage at least 80%.
 - [ ] **Step 4:** Install the PWA on a phone-sized screen and take screenshots of every page.
 - [ ] **Step 5:** QA runs the test steps for every Phase 1 entry in `docs/features.json`. Set `"passes": true` only for those that pass. Update `docs/progress.md`. Commit `feat: add PWA install and full journeys`.
+- [ ] **Step 6:** The `reviewer` subagent reviews the whole phase (D-19). Fix what must be fixed, have QA re-check it, and commit.
 
 ---
 
@@ -322,11 +324,12 @@ async def test_child_needs_the_parents_password_to_leave(child_client, parent):
 5. Enter a wrong PIN 5 times.
 6. Sign out, and check that no names are left on the screen.
 
-## QA log
+## QA and review log
 
-Used at the end of the phase to decide whether QA is worth its cost (D-16).
+Used at the end of the phase to decide whether QA (D-16) and the reviewer (D-19) are worth their cost. Reviews get their own rows.
 
-| Task | Rounds | Real bugs found | Tokens used by QA |
+| Task | Rounds | Real problems found | Tokens used |
 |---|---|---|---|
 | 1 | 1 | 4: unsafe start-up when a setting is missing, frozen database never reported, disk space never freed, wrong command in the docs. Plus 2 gaps in the tests. | 128,000 |
 | 2 | 2 | 5: emails in the database log, an odd email blamed on us, lookalike emails making a second account, part of the secret key printed when a start fails, a huge email freezing the server. Plus 4 gaps in the tests. | 132,000 |
+| 3 | 2 | 3: an error when another tab signs out at the same moment, a pause that could last seconds instead of 15 minutes, the parent area locking up to a minute early. Plus 6 gaps in the tests. | 145,000 |

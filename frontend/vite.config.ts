@@ -6,7 +6,10 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     // The browser only ever talks to one address, so cookies stay first-party.
-    proxy: { "/api": process.env.API_URL ?? "http://localhost:1002" },
+    // The server must see that address too, because it refuses changes sent from any other site.
+    proxy: {
+      "/api": { target: process.env.API_URL ?? "http://localhost:1002", changeOrigin: false },
+    },
   },
   test: {
     environment: "jsdom",

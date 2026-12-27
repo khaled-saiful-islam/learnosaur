@@ -1,6 +1,7 @@
 """Shared test setup. Every test starts with empty tables in a database of its own."""
 
 from collections.abc import AsyncIterator
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from alembic import command
@@ -9,9 +10,11 @@ from httpx import ASGITransport, AsyncClient
 from sqlalchemy import make_url, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.accounts.service import create_parent
 from app.config import settings
 from app.db import Base, SessionFactory, engine
 from app.main import app
+from tests.helpers import PASSWORD, Family
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -33,9 +36,13 @@ async def empty_tables(migrated_database: None) -> AsyncIterator[None]:
             await connection.execute(text(f"TRUNCATE {names} CASCADE"))
 
 
+def new_client() -> AsyncClient:
+    return AsyncClient(transport=ASGITransport(app), base_url="https://test")
+
+
 @pytest.fixture
 async def client() -> AsyncIterator[AsyncClient]:
-    async with AsyncClient(transport=ASGITransport(app), base_url="https://test") as client:
+    async with new_client() as client:
         yield client
 
 
@@ -43,3 +50,47 @@ async def client() -> AsyncIterator[AsyncClient]:
 async def db() -> AsyncIterator[AsyncSession]:
     async with SessionFactory() as session:
         yield session
+
+
+class Clock:
+    """The app's clock, which tests can move forward."""
+
+    def __init__(self) -> None:
+        self.time = datetime.now(UTC)
+
+    def now(self) -> datetime:
+        return self.time
+
+    def move(self, **amount: float) -> None:
+        self.time += timedelta(**amount)
+
+
+@pytest.fixture
+def clock(monkeypatch: pytest.MonkeyPatch) -> Clock:
+    fake = Clock()
+    monkeypatch.setattr("app.clock.now", fake.now)
+    return fake
+
+
+@pytest.fixture
+async def other_client() -> AsyncIterator[AsyncClient]:
+    """A second device."""
+    async with new_client() as client:
+        yield client
+
+
+async def make_family(email: str) -> Family:
+    async with SessionFactory() as session:
+        parent = await create_parent(session, email, PASSWORD)
+        await session.commit()
+        return Family(id=parent.id, email=parent.email)
+
+
+@pytest.fixture
+async def parent() -> Family:
+    return await make_family("mum@mail.com")
+
+
+@pytest.fixture
+async def other_parent() -> Family:
+    return await make_family("dad@mail.com")
