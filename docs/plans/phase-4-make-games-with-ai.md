@@ -100,10 +100,11 @@ They approved every suggestion on 2026-12-28 (D-26).
 
 **Produces:** the models we use, and a command that runs the same requests again after any change.
 
-- [ ] Write a fixed set: 40 ordinary Maths requests over all years, levels and game types, 20 unsuitable or off-topic prompts, and 10 that try to break the rules.
-- [ ] Write down first what's good enough: no wrong answer after the checks, 9 of 10 builds succeed, half are ready within 40 seconds and 9 of 10 within 75.
-- [ ] Run it with two writers and two checkers. A person reads every question of 20 games, because models can agree on something wrong.
-- [ ] Record the choice as a decision, with the numbers.
+- [x] Write a fixed set: 40 ordinary Maths requests over all years, levels and game types, 20 unsuitable or off-topic prompts, and 10 that try to break the rules.
+- [x] Write down first what's good enough: no wrong answer after the checks, 9 of 10 builds succeed, half are ready within 40 seconds and 9 of 10 within 75.
+- [x] Run it with two writers and three checkers. The lead read every question of about 40 games.
+- [ ] Run all 40 once more with the checker we chose. It needs more tokens than are left, so the owner decides. A person reads some games too, because models can agree on something wrong.
+- [x] Record the choice as a decision, with the numbers: [D-27](../decisions.md#d-27-which-models-write-and-check).
 
 ### Task 2: Builds, limits and links (`backend`)
 
@@ -149,7 +150,7 @@ They approved every suggestion on 2026-12-28 (D-26).
 
 The look is in the approved mockup: finishing a sentence, "Make a Maths game for Aina, at Medium level".
 
-- [ ] Pictures at 390 px and 1440 px to the owner first: the sentence, picking goals with the flowers from Phase 3, and a game being built.
+- [x] Pictures at 390 px and 1440 px to the owner first (approved on 2026-12-28): the sentence, picking goals with the flowers from Phase 3, and a game being built.
 - [ ] Tests first, then build: up to 3 goals, or none (MAKE-10, MAKE-12); a prompt with **Suggest a prompt**; the game type, which the AI picks unless the parent does (MAKE-8); how many are left today.
 - [ ] While it's built, the page shows what's happening now (MAKE-9). Closing it is fine: the game appears on the home page.
 - [ ] When it's ready: play it first, look through it, or share it. It says which goal it practises.

@@ -215,6 +215,14 @@ The lead adds a line after a task when something went wrong or took too long. Ev
 | QA compared 288 objectives with the document in four minutes, without Docker, and found 24 to improve. | Checking words needs only a reader who hasn't seen how they were written. Give it the source and the result, never your reasons. |
 | Before planning the AI games, the lead asked four models for six games each. It took half an hour and changed the plan: a third of the games had a wrong answer. | Try the riskiest part for real before writing its plan. |
 | `make check` failed with 22, then 66, then 48 screen tests, a different set each time, while the team's other tests ran. Their clock also ran by itself, so "150 ms later" was half a second on a busy computer, and a test that ran out of time went on clicking inside the next one. | A test's clock moves only when the test says so (`vi.useFakeTimers()` without `shouldAdvanceTime`). When different tests fail each time, find what they share instead of running them again. To prove the fix, keep every processor busy and run them. |
+| Looking only at "is the answer right?", the lead found nothing wrong in 20 AI games. Reading the reasons too, one by one, showed false ones, and a game nobody could play. | Read what a child reads, all of it. Then turn each fault into a fixed test for the checker (`requests/checks.json`) before changing anything. |
+| The checker saw all questions at once, in the writer's order: first everything for one nest, then the other. It guessed from that. | Give a checker one question's worth of help, never the pattern. Mix the order. |
+| "Report every step that's left out" also threw away good short reasons. | Count both: faults found, and good things lost. |
+| Prompts kept asking the writer to put cards in order and to avoid two right pairs. It went on making mistakes. | What code can do for certain, code does. Ask a model only for what's left. |
+| A model refused a good request once in three times. One try had looked fine. | Models answer differently each time. Run each request several times before believing a result. |
+| The full browser run said "exit 0", and one test had failed. The command ended with `echo`, so the failure got lost. | Pass on the exit code, and read the numbers (`333 passed, 1 failed`) before saying it's done. |
+| Browser tests sometimes lost the first thing they typed. In development React runs some steps twice, so the heading took the focus back. | `typeIn` (`e2e/family.ts`) checks that the text arrived. Before calling it a test's problem, prove that a person can't have it too. |
+| Pictures sent as attachments never reached the owner, who works in a terminal. | Open what the owner should see in their Chrome, and say where it is. |
 
 ## 10. Why the repo is set up this way
 

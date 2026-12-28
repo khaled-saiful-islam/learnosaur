@@ -8,16 +8,20 @@ The look is approved (D-17, [design.md](design.md)). Phase 1, family accounts, i
 
 Phase 2, play and share, is built, checked and committed. 16 of its 18 features passed QA. Two can only be proven with a real child and a real phone: how long a game takes (GAME-6) and the voice on an iPhone or a cheap tablet (GAME-7). Our AI is ILMU, also for the voice (D-23).
 
+Phase 3, the Maths syllabus, is built, checked and committed: 288 learning objectives, and the page **What Aina learns in Maths**. The owner approved its look.
+
 **Next:** several things at once.
 
-- **Phase 3** ([its plan](plans/phase-3-maths-syllabus.md)): the server and the page passed QA and the review, except for small points that `frontend` is fixing. Then it's merged here and committed.
-- **Phase 4** ([its plan](plans/phase-4-make-games-with-ai.md)), approved on 2026-12-28 (D-26). `backend` builds Task 2 (builds, limits and links) in the copy `learnosaur-be-making` (port 1201). `frontend` builds Task 5 (the page) in `learnosaur-fe-making` (port 1211). The lead does Task 1 (the trial) and Task 3 (write and check) in `learnosaur-lead-making` (port 1221).
+- **Phase 4** ([its plan](plans/phase-4-make-games-with-ai.md), D-26, D-27): the server, the AI, the page **Make a game** and the voice are joined in the copy `learnosaur-join` (port 1261). The reviewer read Tasks 2 and 3: the AI part is fixed, and `backend` fixes the server part in `learnosaur-be-making` (port 1201). `frontend` builds Task 6, changing a game, in `learnosaur-fe-change` (port 1271). Then `qa` checks everything together.
+- **Phase 5** ([its plan](plans/phase-5-progress.md)): written, waiting for the owner. The engineers can start it while English is being prepared.
 
-All copies are in the session's scratchpad. `learnosaur-be-making` holds Phases 2 and 3 joined. If the copies are gone, everything that isn't committed here has to be built again.
+All copies are in the session's scratchpad, which can disappear. The local branch `backup-phase-4` holds what's in `learnosaur-join`: Phase 4 so far, not checked by QA yet. It has its own history, so take its files and don't merge it. Delete it when Phase 4 is committed.
 
 ## Waiting for the owner
 
-- **The look of "What Aina learns in Maths":** pictures sent on 2026-12-28.
+- **Refused and failed games:** they cost tokens too, and nothing limits them. Suggested: at most 30 tries in 24 hours, next to the ten games.
+- **Phase 5:** may it start, with its four suggestions?
+- **More tokens for trials:** about 2.65 of the 3 million are used. Asked on 2026-12-28 for 1 million more. Until then, only small trials.
 - **Wrong passwords on a child's tablet:** asked on 2026-12-28. The owner answered how children should log in (D-22), but not this, so ask again in simpler words. Ten of them now stop the parent signing in anywhere for 15 minutes, so a child can lock their parent out. Suggested: on a linked device, only that device pauses. It changes an approved rule and perhaps the database, so ask first. The code is `check_family_password` in `backend/app/access/service.py`, and `test_child_entry.py` expects the shared limit.
 - They've been told that a saved password doesn't count (D-20) and may want it changed.
 
@@ -63,3 +67,5 @@ All copies are in the session's scratchpad. `learnosaur-be-making` holds Phases 
 | 2026-12-28 | Owner approved Phase 3 with every suggestion: only Maths, then AI, then English (D-25). Owner: the lead must manage the whole project at once and never let the engineers stand still while QA works. Written into `AGENTS.md`; `backend` and `frontend` start Phase 3 while QA finishes Phase 2. |
 | 2026-12-28 | All 288 Maths objectives recorded in our own words and compared with the document by QA. Four ILMU models tried on six games: about one game in three had a wrong answer before checking, and a second model caught them all. Phase 4 planned from that. |
 | 2026-12-28 | Owner approved Phase 4 with all seven suggestions (D-26). `backend` and `frontend` start it while Phases 2 and 3 are being finished. |
+| 2026-12-28 | Owner saw pictures of "What Aina learns in Maths" and "Make a game" and approved the look of both. The trial of the AI models is recorded (D-27), and the plan for Phase 5 is written. |
+| 2026-12-28 | Phase 3 finished. The reviewer found four serious things in Phase 4, such as code that could turn a right order into a wrong one. Speech-to-text showed that ILMU's voice swallows the end of "eighths", so fractions from sevenths on are said as "three over eight". |

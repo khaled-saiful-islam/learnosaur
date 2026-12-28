@@ -26,7 +26,8 @@ A web app and installable PWA where parents make practice games with AI and shar
 | [docs/plans/phase-1-family-accounts.md](docs/plans/phase-1-family-accounts.md) | Detailed steps for Phase 1 |
 | [docs/plans/phase-2-play-and-share.md](docs/plans/phase-2-play-and-share.md) | Phase 2 in steps: five games, sharing and stars |
 | [docs/plans/phase-3-maths-syllabus.md](docs/plans/phase-3-maths-syllabus.md) | Phase 3 in steps: the Maths syllabus |
-| [docs/plans/phase-4-make-games-with-ai.md](docs/plans/phase-4-make-games-with-ai.md) | Phase 4 in steps: make games with AI. Waiting for approval |
+| [docs/plans/phase-4-make-games-with-ai.md](docs/plans/phase-4-make-games-with-ai.md) | Phase 4 in steps: make games with AI |
+| [docs/plans/phase-5-progress.md](docs/plans/phase-5-progress.md) | Phase 5 in steps: how each child is doing. Waiting for approval |
 | [docs/features.json](docs/features.json) | Test steps for every requirement, and which ones pass |
 | [docs/progress.md](docs/progress.md) | Where we are and what's waiting for the owner |
 | [scripts/resume.py](scripts/resume.py) | Shows the next step and any unfinished work |

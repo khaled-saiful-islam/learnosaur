@@ -30,6 +30,7 @@ What was decided, by whom and why. Add new entries at the bottom. If a decision 
 | D-24 | 2026-12-28 | Signing out keeps the children's nests on the device | Decided by owner |
 | D-25 | 2026-12-28 | Maths first, then AI makes Maths games, then English | Decided by owner |
 | D-26 | 2026-12-28 | How making games works: limits, what we keep, and what we may use | Decided by owner |
+| D-27 | 2026-12-28 | Which AI models write and check games | Decided by lead, after a trial |
 
 ## D-1 Name
 
@@ -233,3 +234,28 @@ The owner's words, when asked about confirming a parent's email: "email: dont ne
 - **Trials** may use up to 3 million ILMU tokens in this phase. Ask before going over.
 - **English:** `0058-English-Curriculum-Framework.pdf` may be downloaded from pastpapersacademy.com. It stays out of the repo, because it's Cambridge's.
 - **The owner tests Maths** before English games start.
+
+## D-27 Which models write and check
+
+**What:** all from ILMU (D-23). The fixed requests are in `backend/app/making/requests/`, and `python -m app.making.trial` runs them again after a change.
+
+| Job | Model | Why |
+|---|---|---|
+| Understand the parent's words | `ilmu-v3.1` and `ilmu-glm-5.3-flash`, at the same time | Alone, each let one unsuitable request through out of 30. Together: none. Either can say "unsuitable". Any other refusal needs both, because one of them refused a good request at random. |
+| Write | `ilmu-v3.1` | `ilmu-glm-5.3` ran out of time in 4 of 10 games. |
+| Check | `ilmu-glm-5.3`, and `ilmu-glm-5.3-flash` if it takes too long | In a set of real games with 14 known faults, run twice, the first found 27 of 28 and dropped nothing good. The second found about 7 in 10. `ilmu-v3.1` called most good reasons wrong. |
+
+**Code comes first.** It works out sums, fractions, times, units and order by itself. A model answers only what code can't, without seeing the writer's answer. Code also does what a writer can't keep track of: it puts cards in order, and splits pairs over several tables so that no two answers fit at the same moment.
+
+**The numbers**
+
+| | Good enough | 40 games, first checker | 10 hard ones, today's checker |
+|---|---|---|---|
+| Games made | 9 of 10 | 37 of 40 | 8 of 10 |
+| Half ready within | 40 s | 24 s | 19 s |
+| 9 of 10 ready within | 75 s | 35 s | 32 s |
+| Tokens for a game | | about 8,400 | about 12,100 |
+
+- **Read by the lead, an AI too:** about 40 games, every question. No right answer was wrong. One game couldn't be played ("15": counting up or down?), and a few reasons were false, such as a carried 1 that was forgotten. That's why the checker was changed.
+- **Not measured yet:** all 40 with today's checker. It may need more than the tokens we have left (about 2.65 of 3 million are used), so the owner has been asked. And no person has read the games yet: the owner does that in Task 8.
+- **Refused in both runs:** a kind of game that doesn't suit the goal, such as matching equal fractions in Year 3, where few pairs exist. The parent is told to pick another kind, and it doesn't count towards the ten.

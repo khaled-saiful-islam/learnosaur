@@ -45,13 +45,14 @@ Eight small phases. Each one ends with something you can open and test, and the 
 - **You test:** make games for different years and subjects, and try to break it with silly or unsuitable prompts.
 - **Before choosing the AI model:** ILMU and at least one other model get the same test requests. We compare wrong answers, speed and cost.
 - **Covers:** MAKE-1, MAKE-2, MAKE-3, MAKE-4, MAKE-5, MAKE-6, MAKE-7, MAKE-8, MAKE-9, MAKE-10, MAKE-12, MAKE-13, GAME-2, GAME-4, SHARE-4, CURR-6, CURR-9, CURR-10, SAFE-4, COST-1, QUAL-6.
-- **Detailed steps:** [plans/phase-4-make-games-with-ai.md](plans/phase-4-make-games-with-ai.md), waiting for the owner's approval
+- **Detailed steps:** [plans/phase-4-make-games-with-ai.md](plans/phase-4-make-games-with-ai.md)
 
 ## Phase 5: Progress
 
 - **You get:** the syllabus map for each child: not practised yet, practising, or doing well. The same marks appear when picking objectives.
 - **You test:** play as a child, then check the parent's view matches what happened.
 - **Covers:** CURR-7, CURR-11, MAKE-11.
+- **Detailed steps:** [plans/phase-5-progress.md](plans/phase-5-progress.md), waiting for the owner's approval
 
 ## Phase 6: Science, Computing and Humanities
 
