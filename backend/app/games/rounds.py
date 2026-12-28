@@ -9,7 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app import clock
 from app.children.models import Child
-from app.games.content import GameContent, check_content
+from app.games.content import GameContent, read_content
 from app.games.models import Game, Round, Share
 from app.games.schemas import ChildsGame, GameToPlay, Result
 from app.games.service import GAME_TYPE, GameNotFoundError
@@ -77,7 +77,7 @@ async def start_round(
         # Another child or another game has this ID.
         raise GameNotFoundError
     await db.commit()
-    content = check_content(game.content)
+    content = read_content(game.content)
     return GameToPlay(
         id=game.id,
         title=game.title,
@@ -105,7 +105,7 @@ async def finish_round(
     played, content = found.one_or_none() or (None, None)
     if played is None or content is None:
         raise GameNotFoundError
-    if tries.keys() != _item_ids(check_content(content)):
+    if tries.keys() != _item_ids(read_content(content)):
         raise WrongItemsError
     if played.finished_at is None:
         played.finished_at = clock.now()

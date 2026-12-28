@@ -179,6 +179,7 @@ The lead adds a line after a task when something went wrong or took too long. Ev
 | ILMU's voice read "14" in Malay and "18" as "add in". It sounded fine to every test. | For anything a person hears or sees, check what really comes out. Turning the sound back into text found it. |
 | Every board was being built for 10 to 15 questions when the lead worked out that a game was over in 3 minutes, not 5 to 10. | Try each promise with a number in it (minutes, sizes, limits) on the first version, not in the last task. |
 | Tests counted to exactly 12, so longer samples broke 11 of them. | A test works a number out from the data. It writes one down only when the number is the rule. |
+| A stricter rule for new games made the stored ones stop opening. All 620 tests passed, because each test starts with an empty database. The running app showed it. | A rule for something new goes where it's made, not where it's read. After changing what's stored, open something that was stored before. |
 | QA was asked to look at the change with `git diff`, but a new copy has one starting commit, so there was nothing to see. | Name the new and changed files in the brief. |
 | With four sets of tests at once, the server tests took 3½ minutes instead of 1¼, and a test with a 5-second limit failed. | At most three sets at a time, agents included. Give a test that builds the app 30 seconds. |
 

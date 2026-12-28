@@ -7,6 +7,7 @@ from collections.abc import Iterable, Sequence
 from typing import Annotated, Any, Literal, Protocol, Self
 
 from pydantic import (
+    AfterValidator,
     BaseModel,
     ConfigDict,
     Field,
@@ -82,19 +83,10 @@ class QuickItem(_Item):
         return self
 
 
-# At a child's pace, a game takes 5 to 10 minutes (GAME-6). Some types take longer for each item, so
-# they need fewer. How we worked it out is in `docs/plans/phase-2-play-and-share.md`.
-_MOST = 24
-
-
-def _items(least: int) -> Any:
-    return Field(min_length=least, max_length=_MOST)
-
-
 class SortContent(_Part):
     type: Literal["sort"]
     groups: tuple[Group, ...] = Field(min_length=2, max_length=4)
-    items: tuple[SortItem, ...] = _items(least=14)
+    items: tuple[SortItem, ...] = Field(min_length=1)
 
     @model_validator(mode="after")
     def everything_has_one_place(self) -> Self:
@@ -109,7 +101,7 @@ class SortContent(_Part):
 
 class MatchContent(_Part):
     type: Literal["match"]
-    pairs: tuple[Pair, ...] = _items(least=14)
+    pairs: tuple[Pair, ...] = Field(min_length=1)
 
     @model_validator(mode="after")
     def each_side_fits_one_other(self) -> Self:
@@ -121,7 +113,7 @@ class MatchContent(_Part):
 
 class OrderContent(_Part):
     type: Literal["order"]
-    items: tuple[OrderItem, ...] = _items(least=10)
+    items: tuple[OrderItem, ...] = Field(min_length=1)
 
     @model_validator(mode="after")
     def there_is_one_order(self) -> Self:
@@ -133,7 +125,7 @@ class OrderContent(_Part):
 
 class SpotContent(_Part):
     type: Literal["spot"]
-    items: tuple[SpotItem, ...] = _items(least=12)
+    items: tuple[SpotItem, ...] = Field(min_length=1)
 
     @model_validator(mode="after")
     def ids_are_different(self) -> Self:
@@ -143,7 +135,7 @@ class SpotContent(_Part):
 
 class QuickContent(_Part):
     type: Literal["quick"]
-    items: tuple[QuickItem, ...] = _items(least=20)
+    items: tuple[QuickItem, ...] = Field(min_length=1)
 
     @model_validator(mode="after")
     def ids_are_different(self) -> Self:
@@ -156,12 +148,35 @@ GameContent = Annotated[
     Field(discriminator="type"),
 ]
 
-_adapter: TypeAdapter[GameContent] = TypeAdapter(GameContent)
+# At a child's pace, a game takes 5 to 10 minutes (GAME-6). Some types take longer for each item, so
+# they need fewer. How we worked it out is in `docs/plans/phase-2-play-and-share.md`.
+_LEAST = {"sort": 14, "match": 14, "order": 10, "spot": 12, "quick": 20}
+_MOST = 24
+
+
+def _has_enough(content: GameContent) -> GameContent:
+    items = content.pairs if isinstance(content, MatchContent) else content.items
+    least = _LEAST[content.type]
+    if not least <= len(items) <= _MOST:
+        raise ValueError(f"It needs {least} to {_MOST} items, not {len(items)}.")
+    return content
+
+
+_stored: TypeAdapter[GameContent] = TypeAdapter(GameContent)
+_new: TypeAdapter[GameContent] = TypeAdapter(Annotated[GameContent, AfterValidator(_has_enough)])
 
 
 def check_content(raw: dict[str, Any]) -> GameContent:
-    """Refuse anything that doesn't fit its shape, with a ValidationError. Nothing is guessed."""
-    return _adapter.validate_python(raw)
+    """Refuse a new game that doesn't fit, with a ValidationError. Nothing is guessed."""
+    return _new.validate_python(raw)
+
+
+def read_content(raw: dict[str, Any]) -> GameContent:
+    """A game we stored. How many items a game needs may have changed since, so that's not checked.
+
+    The shapes themselves can't change so easily: a family's older games must still fit them.
+    """
+    return _stored.validate_python(raw)
 
 
 class _HasId(Protocol):

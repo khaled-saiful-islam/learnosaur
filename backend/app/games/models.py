@@ -24,7 +24,7 @@ class Game(Base):
     subject: Mapped[str] = mapped_column(String(20))
     year: Mapped[int] = mapped_column(SmallInteger)
     level: Mapped[str] = mapped_column(String(10))
-    # Its type is in here too. Read it with check_content, and don't load it for a list.
+    # Its type is in here too. Read it with read_content, and don't load it for a list.
     content: Mapped[dict[str, Any]] = mapped_column(JSONB)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: clock.now()

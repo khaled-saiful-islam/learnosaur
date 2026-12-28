@@ -13,7 +13,7 @@ from app import clock
 from app.access.service import Actor
 from app.children.models import Child
 from app.children.service import ChildNotFoundError, lock_family
-from app.games.content import GameContent, check_content
+from app.games.content import GameContent, check_content, read_content
 from app.games.models import Game, Round, Share
 from app.games.samples import Sample
 from app.games.schemas import OpenGame, ParentsGame
@@ -49,7 +49,7 @@ def _games_of(parent_id: UUID) -> Select[*tuple[Any, ...]]:
 async def add_game(db: AsyncSession, parent_id: UUID, details: Sample) -> Game:
     """Add a game without committing."""
     content = details.content.model_dump(mode="json")
-    check_content(content)  # What we store must be what we can read back.
+    check_content(content)  # A new game must be right, and what we store must be readable.
     game = Game(parent_id=parent_id, content=content, **details.model_dump(exclude={"content"}))
     db.add(game)
     await db.flush()
@@ -119,4 +119,4 @@ async def content_for_player(db: AsyncSession, player: Actor, game_id: UUID) -> 
     content = await db.scalar(question)
     if content is None:
         raise GameNotFoundError
-    return check_content(content)
+    return read_content(content)

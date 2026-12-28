@@ -14,6 +14,7 @@ from app.games.content import (
     SortContent,
     SpotContent,
     check_content,
+    read_content,
 )
 from app.games.samples import SAMPLES, Sample
 
@@ -80,7 +81,7 @@ def test_a_game_that_fits(shape: Callable[..., Raw], count: int | None) -> None:
 @pytest.mark.parametrize("shape", SHAPES)
 def test_too_few_or_too_many_items(shape: Callable[..., Raw]) -> None:
     for count in (0, LEAST[shape.__name__] - 1, MOST + 1):
-        with pytest.raises(ValidationError, match=r"at (least|most)"):
+        with pytest.raises(ValidationError, match=r"at least|It needs \d+ to 24 items"):
             check_content(shape(count))
 
 
@@ -135,6 +136,15 @@ def test_capital_letters_count() -> None:
     check_content(with_first(quick(), choices=["London", "london"], answer=0))
 
 
+def test_a_stored_game_only_needs_the_right_shape() -> None:
+    """How many questions it needs may change later, and it must still open."""
+    assert len(read_content(quick(3)).model_dump()["items"]) == 3
+    with pytest.raises(ValidationError):
+        read_content(quick(0))
+    with pytest.raises(ValidationError):
+        read_content(with_first(quick(3), answer=9))
+
+
 # ---- The samples. Every answer is worked out again here, not copied. ----
 
 
@@ -178,6 +188,8 @@ def test_one_sample_of_each_type_for_two_years() -> None:
     assert {(it.content.type, it.year) for it in SAMPLES} == {(t, y) for t in types for y in (1, 3)}
     assert len({it.title for it in SAMPLES}) == len(SAMPLES) == 10
     assert {it.subject for it in SAMPLES} == {"maths"}
+    for it in SAMPLES:
+        check_content(it.content.model_dump(mode="json"))
 
 
 def test_the_rounding_game() -> None:
