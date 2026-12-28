@@ -238,6 +238,8 @@ The lead adds a line after a task when something went wrong or took too long. Ev
 | A rounding game failed three times in a row, because the AI made ten nests and never heard that four is the most. | Whatever we throw away, tell the AI why, also when it's the whole answer. |
 | "Which is not 10?" was marked right for 7 + 3: a rule that didn't understand the "not" went on without it. | Code that reads words has to understand all of them, or say that it can't tell. Test each rule with a "not" in front. |
 | The owner was asked about one rare password case three times, and had enough of it. | Decide small, rare cases yourself, write them down in `decisions.md`, and mention them once. |
+| The lead read 61 games and found no answer that couldn't be given. Then QA got "4 + ?" with 6, under a title that didn't say 10. The same pairs were in the lead's games, where the title did. | Ask of every question: what if the title, or the one before it, weren't there? And let somebody else than the maker look at real games. |
+| The checker found a second right answer 3 times out of 5. Told to judge each choice by itself, it was 5 out of 5. | One try with an AI proves little. Ask the same thing five times, before and after a change. |
 | Trying a change on the AI costs tokens and minutes. | First put all questions of earlier trials through the new code. It's free, takes seconds, and shows good questions that would be lost. |
 
 ## 10. Why the repo is set up this way
