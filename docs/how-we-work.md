@@ -223,6 +223,12 @@ The lead adds a line after a task when something went wrong or took too long. Ev
 | The full browser run said "exit 0", and one test had failed. The command ended with `echo`, so the failure got lost. | Pass on the exit code, and read the numbers (`333 passed, 1 failed`) before saying it's done. |
 | Browser tests sometimes lost the first thing they typed. In development React runs some steps twice, so the heading took the focus back. | `typeIn` (`e2e/family.ts`) checks that the text arrived. Before calling it a test's problem, prove that a person can't have it too. |
 | Pictures sent as attachments never reached the owner, who works in a terminal. | Open what the owner should see in their Chrome, and say where it is. |
+| If the checker left a question out, or named one that doesn't exist, the code took it as "nothing wrong". | Silence is never a yes. A check that's missing or can't be read counts as failed. |
+| Code that "puts cards in the right order" also acted on questions it only half understood, and made right ones wrong. | Code that changes something acts only on whole sentences it knows, and leaves the rest alone. |
+| One question with a very large number could have kept the server busy for minutes. | Whatever is found by trying gets a limit. Then try many thousands of random questions and time the slowest. |
+| All our own tests passed, and the reviewer still found four serious mistakes, by writing small tries of its own. | Ask the reviewer to try things, not only to read. |
+| A game asked three questions twice. There was a check for doubles, but it moved them, and the next line counted on their place. | A test for "no doubles" also looks at what's kept, and in which order. |
+| The voice's words were right on paper, and "three tenths" still sounded like "three tens". | Listen to every new kind of text (`python -m tests.voice.listen`) before calling it done. |
 
 ## 10. Why the repo is set up this way
 
