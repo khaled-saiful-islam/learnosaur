@@ -229,6 +229,11 @@ The lead adds a line after a task when something went wrong or took too long. Ev
 | All our own tests passed, and the reviewer still found four serious mistakes, by writing small tries of its own. | Ask the reviewer to try things, not only to read. |
 | A game asked three questions twice. There was a check for doubles, but it moved them, and the next line counted on their place. | A test for "no doubles" also looks at what's kept, and in which order. |
 | The voice's words were right on paper, and "three tenths" still sounded like "three tens". | Listen to every new kind of text (`python -m tests.voice.listen`) before calling it done. |
+| An AI game sorted "4 × 9" into "4 times table". Every answer was right, and a child only had to look for the 4. | Ask of each game: what does the child have to know to get this right? If the answer is on the screen, it isn't practice (`making/given_away.py`). |
+| On the owner's screen, 2560 px wide, dark words stood on the dark hill. Our tests stopped at 1440 px. | Look at each new page at 2560 px too, and use `expectDarkWordsInTheSky` where there are hills. |
+| A tab didn't take clicks or typing after a sign-in: Chrome was asking to save the password. | After signing in through the browser tools, go on in a new tab. It has the same session. |
+| The lead gave an engineer a rule that went further than what the owner had approved. The engineer compared it with the decision, and asked. | Copy the decision's own sentence into the brief. If you have a better idea, ask the owner, don't slip it in. |
+| QA found a bug in files an engineer had open. The lead began to fix it too. | A bug goes to whoever has that file open, with what you found out about it. |
 
 ## 10. Why the repo is set up this way
 

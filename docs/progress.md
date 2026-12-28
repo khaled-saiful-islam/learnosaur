@@ -12,10 +12,10 @@ Phase 3, the Maths syllabus, is built, checked and committed: 288 learning objec
 
 **Next:** several things at once.
 
-- **Phase 4** ([its plan](plans/phase-4-make-games-with-ai.md), D-26, D-27): the server, the AI, the page **Make a game** and the voice are joined in the copy `learnosaur-join` (port 1261). The reviewer read Tasks 2 and 3: the AI part is fixed, and `backend` fixes the server part in `learnosaur-be-making` (port 1201). `frontend` builds Task 6, changing a game, in `learnosaur-fe-change` (port 1271). Then `qa` checks everything together.
-- **The English list** (Task 9 of Phase 4): a second `backend` writes it in `learnosaur-be-english` (port 1281). Only the list: English games wait until the owner has tested Maths.
-- **Phase 5** ([its plan](plans/phase-5-progress.md), D-28): approved on 2026-12-28. Its table goes into Phase 4's migration. The engineers start it when their part of Phase 4 is done.
-- **Two limits** (D-28): 30 tries in 24 hours, and wrong passwords that pause only the linked device. The lead builds the first one in `learnosaur-join`.
+- **Phase 4** ([its plan](plans/phase-4-make-games-with-ai.md), D-26, D-27): everything except Task 6 is joined in the copy `learnosaur-join` (port 1261). `frontend` builds Task 6, changing a game, in `learnosaur-fe-change` (port 1271), and fixes a bug QA found there: a second game asked for while the first is being made is never made. `qa` does its first round. The lead tried the real page with the real AI, and makes all 40 trial games once more with the final checker.
+- **The English list** (Task 9 of Phase 4): written in `learnosaur-be-english`, 581 objectives. A second `qa` compares it with Cambridge's document. Only the list: English games wait until the owner has tested Maths.
+- **Phase 5** ([its plan](plans/phase-5-progress.md), D-28): approved on 2026-12-28. Task 1 is built and joined, with its table in Phase 4's migration. `backend` gives the demo family progress (Task 4). `frontend` draws the map after Task 6, and the owner sees the pictures first.
+- **Two limits** (D-28): 30 tries in 24 hours is built and joined. A second `backend` builds the other one, wrong passwords that pause only the linked device, in `learnosaur-be-password` (port 1301), with migration 0008.
 
 All copies are in the session's scratchpad, which can disappear. The local branch `backup-phase-4` holds what's in `learnosaur-join`: Phase 4 so far, not checked by QA yet. It has its own history, so take its files and don't merge it. Delete it when Phase 4 is committed.
 
@@ -23,10 +23,11 @@ All copies are in the session's scratchpad, which can disappear. The local branc
 
 - **For Phase 6, no hurry:** the Humanities list (0065) and the newest Science one (0097) aren't public. Does the owner know a Cambridge school or teacher who can download them?
 - They've been told that a saved password doesn't count (D-20) and may want it changed.
+- **Wrong passwords (D-28):** someone who knows the parent's email can still pause it everywhere, the linked devices too, by typing ten wrong passwords on a device that isn't linked. Should linked devices go on working then? It's one condition in the code.
+- **`pytest-xdist`,** a tool that runs our server tests side by side. It's a new dependency, only for tests, and would about halve their time.
 
 ## Good to know
 
-- `pytest-xdist` would halve the server tests to about 18 s, but it's a new dependency and the owner hasn't been asked.
 - If the mockup changes, update the page behind the owner's private link too (the link is in [design.md](design.md)).
 - Humanities has no readable syllabus copy yet, and the latest Science edition isn't confirmed. Neither matters before Phase 6. See [curriculum.md](curriculum.md).
 - The owner prefers small steps they can test and plain language. Helper agents: `qa` checks every task. `reviewer` reads the code at set points (D-19). `backend` and `frontend` work in their own copy when two parts can go on side by side (D-16). The owner expects the lead to do this without being asked. Agents use the session's model unless the owner chooses another.
