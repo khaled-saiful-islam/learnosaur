@@ -80,7 +80,7 @@ const Sunrise = () => (
 type Paint = { base: string; a: string; b: string; Band: Row; Edge: Row; Motif: () => ReactNode };
 
 /** Each subject has its own colour and its own motif, so colour is never the only clue. */
-const SHELLS: Record<Subject, Paint> = {
+export const SHELLS: Record<Subject, Paint> = {
   maths: { base: C.yolk, a: C.verm, b: C.ink, Band: Beads, Edge: Peaks, Motif: Flower },
   english: { base: C.verm, a: C.shell, b: C.plum, Band: Beads, Edge: Scallops, Motif: Tulip },
   science: { base: C.mint, a: C.ink, b: C.verm, Band: Buds, Edge: Beads, Motif: Branch },

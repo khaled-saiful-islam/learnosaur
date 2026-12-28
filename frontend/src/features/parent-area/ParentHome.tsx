@@ -146,7 +146,7 @@ function Family({ family, reload, games, noGames }: FamilyProps) {
         }
       >
         <div
-          className={`mx-auto mt-4 grid max-w-[1120px] items-start justify-items-center gap-x-2.5 px-4 ${first ? "" : "grid-cols-2 md:gap-x-[12vw]"}`}
+          className={`mx-auto mt-4 grid max-w-[1120px] items-start justify-items-center gap-x-2.5 gap-y-6 px-4 ${first ? "" : "nests md:gap-x-[12vw]"}`}
         >
           {family.map((child) => (
             <ChildNest
@@ -258,7 +258,7 @@ function ChildrensArea() {
   const { problem, save } = useSave();
   const handOver = () =>
     save(async () => {
-      await api("/api/handover", { method: "POST" });
+      await api("/api/auth/sign-out", { method: "POST" });
       tellOtherTabs();
       goTo("/play");
     });

@@ -23,8 +23,12 @@ export const Start = ({
       <PageHeading tab={title} size="small">
         {title}
       </PageHeading>
-      <Button look="main" onClick={onPlay} className="flex min-h-18 items-center gap-3 px-10">
-        <svg viewBox="0 0 24 24" aria-hidden="true" className="w-7 fill-ink">
+      <Button
+        look="main"
+        onClick={onPlay}
+        className="flex min-h-18 items-center gap-[12px] px-[40px]"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" className="w-[28px] shrink-0 fill-ink">
           <path d="M6 3C12 5 18 8 21 12C18 16 12 19 6 21C4 15 4 9 6 3Z" />
         </svg>
         Play

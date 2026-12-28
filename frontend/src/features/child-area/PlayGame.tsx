@@ -7,6 +7,7 @@ import { Failed, Waiting } from "../../ui/Moments";
 import type { GameContent } from "../games/content";
 import { Game } from "../games/Game";
 import { saveResult, type Outcome } from "../games/results";
+import { PHRASES } from "../games/phrases";
 import type { Tries } from "../games/stars";
 import type { ChildsGame } from "./childsGames";
 
@@ -105,10 +106,8 @@ export function PlayGame({ id, onLeave, onGone }: PlayGameProps) {
 
 function noteFor(outcome: Outcome) {
   if (outcome.how === "waiting")
-    return outcome.needsPin
-      ? "Enter your PIN again to save your stars."
-      : "We'll save your stars when the internet is back.";
+    return outcome.needsPin ? PHRASES.enterPinToSave : PHRASES.savedLater;
   if (outcome.how === "saved" && outcome.best_stars > outcome.stars)
-    return `Your best is ${String(outcome.best_stars)} stars.`;
+    return outcome.best_stars === 2 ? PHRASES.bestIsTwo : PHRASES.bestIsThree;
   return null;
 }

@@ -31,20 +31,24 @@ type HearProps = {
   className?: string;
 };
 
-/** Reads something aloud, as often as the child likes. It's never also a move. */
+/**
+ * Reads something aloud, as often as the child likes. It's never also a move. Its size is in
+ * pixels: when someone makes the text larger, the words need that room.
+ */
 export function Hear({ name, texts, children, className = "" }: HearProps) {
   const { voice } = useGame();
   const talking = voice.speaking !== null && texts.includes(voice.speaking);
   return (
     <button
       type="button"
+      data-hear
       aria-label={name}
       onClick={() => {
         voice.say(texts);
       }}
-      className={`cut inline-flex min-h-16 min-w-16 items-center justify-center gap-2 p-2.5 text-ink transition-[background,scale] duration-150 active:scale-95 ${talking ? "bg-yolk" : "bg-pink/60 hover:bg-pink"} ${className}`}
+      className={`cut inline-flex min-h-[64px] min-w-[64px] items-center justify-center gap-[8px] p-[10px] text-ink transition-[background,scale] duration-150 active:scale-95 ${talking ? "bg-yolk" : "bg-pink/60 hover:bg-pink"} ${className}`}
     >
-      <span className={`shrink-0 ${children ? "size-7" : "size-9"}`}>
+      <span className={`shrink-0 ${children ? "size-[28px]" : "size-[36px]"}`}>
         <Speaker talking={talking} />
       </span>
       {children}

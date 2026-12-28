@@ -46,6 +46,36 @@ async def test_a_parent_hears_their_own_game(
     assert reply.content == b"ID332"
 
 
+@pytest.mark.parametrize(
+    ("wanted", "part", "place"),
+    [
+        ("bytes=0-1", b"ID", "bytes 0-1/5"),
+        ("bytes=0-", b"ID332", "bytes 0-4/5"),
+        ("bytes=3-99", b"32", "bytes 3-4/5"),
+    ],
+)
+async def test_an_iphone_asks_for_a_part_first(
+    parent_client: AsyncClient, game: str, voice: FakeVoice, wanted: str, part: bytes, place: str
+) -> None:
+    """Without it, iPhones and iPads don't play a sound at all."""
+    reply = await parent_client.get(
+        f"/api/voice/{game}", params={"text": "32"}, headers={"Range": wanted}
+    )
+    assert (reply.status_code, reply.content) == (206, part)
+    assert reply.headers["content-range"] == place
+    assert reply.headers["accept-ranges"] == "bytes"
+
+
+@pytest.mark.parametrize("wanted", ["bytes=9-", "bytes=3-1", "bytes=-2", "bytes=0-1,3-4", "eggs"])
+async def test_a_part_we_do_not_understand_gets_the_whole(
+    parent_client: AsyncClient, game: str, voice: FakeVoice, wanted: str
+) -> None:
+    reply = await parent_client.get(
+        f"/api/voice/{game}", params={"text": "32"}, headers={"Range": wanted}
+    )
+    assert (reply.status_code, reply.content) == (200, b"ID332")
+
+
 async def test_a_child_hears_a_game_only_while_they_may_play_it(
     parent_client: AsyncClient, kids_client: AsyncClient, kid: Kid, game: str, voice: FakeVoice
 ) -> None:

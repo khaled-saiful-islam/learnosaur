@@ -22,6 +22,11 @@ export type BoardProps<T extends GameType = GameType> = {
    * again; after a right one the item is done. The finish waits for `until`, such as an animation.
    */
   onTry: (itemId: string, isRight: boolean, until?: Promise<unknown>) => void;
+  /**
+   * For an item with several moves: one of them, which isn't a try of its own. After a wrong one
+   * the child hears and sees the reason again.
+   */
+  onStep: (itemId: string, isRight: boolean) => void;
   phase: Phase;
   /** The child may not be able to read: give every word a way to be heard that isn't also a move. */
   listen: boolean;

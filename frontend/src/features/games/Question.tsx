@@ -1,11 +1,10 @@
 import { useLayoutEffect, useRef } from "react";
 import { useGame } from "./GameContext";
 import { Hear } from "./Hear";
+import { NoVoice } from "./NoVoice";
 import { Paper } from "./Paper";
 import { PHRASES } from "./phrases";
 import { useReadAloud } from "./useReadAloud";
-
-export const NO_VOICE = "We can't read aloud just now. Ask a grown-up to read with you.";
 
 type QuestionProps = {
   /** The big words: the item itself, or what to do when several are shown at once */
@@ -16,16 +15,46 @@ type QuestionProps = {
   say: string[];
   /** Read after it at the start of a round, and each time the child asks to hear the question */
   help?: string[];
+  /** Read after the reason, if the child asks to hear that again: what they still have to do */
+  again?: string[];
+  /**
+   * On a low screen a reason would push everything below it down, just when a finger is there.
+   * `keeps room`: there's always room for one. `makes room`: it takes the question's place.
+   */
+  onLowScreen?: "grows" | "keeps room" | "makes room";
 };
 
-const sizeOf = ({ length }: string) => {
-  if (length <= 24) return "text-[clamp(1.625rem,4vw,2.125rem)]";
-  return length <= 48 ? "text-[clamp(1.375rem,3vw,1.75rem)]" : "text-[1.25rem]";
+/**
+ * Up to ten letters stay on one line, on any phone and with any size of text. A longer word gets
+ * smaller letters.
+ */
+const sizeOf = (text: string) => {
+  const word = Math.max(...text.split(/\s+/).map(({ length }) => length));
+  if (text.length <= 24 && word <= 10) return "text-[min(clamp(1.625rem,4vw,2.125rem),11.5vw)]";
+  return text.length <= 48 && word <= 10
+    ? "text-[min(clamp(1.375rem,3vw,1.75rem),11.5vw)]"
+    : "text-[min(1.25rem,11.5vw)]";
+};
+
+/** A speaker, and its words. With large text on a phone they lie below each other. */
+const ROW = "flex items-center justify-center gap-[16px] @max-[15rem]:flex-col @max-[15rem]:gap-1";
+
+const ROOM = {
+  grows: "low:min-h-24 sideways:min-h-16!",
+  "keeps room": "low:min-h-31 sideways:min-h-25!",
+  "makes room": "low:min-h-25 sideways:min-h-18!",
 };
 
 /** What the child has to do now, and why the last move was wrong. Put it first in the board. */
-export function Question({ text, hint, say, help = [] }: QuestionProps) {
-  const { phase, listen, why, done, voice } = useGame();
+export function Question({
+  text,
+  hint,
+  say,
+  help = [],
+  again = [],
+  onLowScreen = "grows",
+}: QuestionProps) {
+  const { phase, listen, why, done, onAsked } = useGame();
   const heading = useRef<HTMLHeadingElement>(null);
   const playing = phase === "playing";
 
@@ -33,7 +62,9 @@ export function Question({ text, hint, say, help = [] }: QuestionProps) {
   useLayoutEffect(() => {
     if (playing) heading.current?.focus({ preventScroll: true });
   }, [playing]);
-  useReadAloud(playing ? say.join("|") : "", () => {
+  const asked = playing ? say.join("|") : "";
+  useLayoutEffect(onAsked, [onAsked, asked]);
+  useReadAloud(asked, () => {
     if (!playing) return [];
     return done === 0 ? [...say, ...help] : say;
   });
@@ -43,9 +74,9 @@ export function Question({ text, hint, say, help = [] }: QuestionProps) {
     <Paper>
       <div
         aria-live="polite"
-        className={`grid content-center gap-2 [@media(max-height:760px)]:min-h-24 sideways:min-h-16! ${listen ? "min-h-[9.75rem]" : "min-h-[8.25rem]"}`}
+        className={`@container grid content-center gap-2 low:gap-1 ${ROOM[onLowScreen]} ${listen ? "min-h-[9.75rem]" : "min-h-[8.25rem]"}`}
       >
-        <div className="flex items-center justify-center gap-4">
+        <div className={`${ROW} ${why && onLowScreen === "makes room" ? "low:hidden" : ""}`}>
           {listen && <Hear name="Hear the question" texts={[...say, ...help]} />}
           <div>
             <h2 ref={heading} tabIndex={-1} className={`outline-none ${sizeOf(text)}`}>
@@ -55,15 +86,19 @@ export function Question({ text, hint, say, help = [] }: QuestionProps) {
           </div>
         </div>
         {why && (
-          <div key={why} className="animate-note flex items-center justify-center gap-4">
-            {listen && <Hear name="Hear why" texts={[PHRASES.notQuite, why]} />}
+          <div key={why} className={`animate-note ${ROW}`}>
+            {listen && <Hear name="Hear why" texts={[PHRASES.notQuite, why, ...again]} />}
             <div>
-              <p className="font-display text-[1.375rem] leading-tight">{PHRASES.notQuite}</p>
-              <p className="mt-0.5 text-lg leading-snug text-pretty">{why}</p>
+              <p className="font-display text-[1.375rem] leading-tight low:text-[1.25rem]">
+                {PHRASES.notQuite}
+              </p>
+              <p className="mt-0.5 text-lg leading-snug text-pretty low:text-[1.0625rem] low:leading-tight">
+                {why}
+              </p>
             </div>
           </div>
         )}
-        {listen && !voice.canSpeak && <p className="font-bold">{NO_VOICE}</p>}
+        <NoVoice />
       </div>
     </Paper>
   );

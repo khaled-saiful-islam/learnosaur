@@ -171,7 +171,9 @@ test("results are forgotten once the family has signed out", async () => {
   fakeServer({ "GET /api/me": me("guest") });
   render(<App />);
   expect(await screen.findByText("Ask your parent to sign in")).toBeVisible();
-  expect(JSON.stringify(localStorage)).not.toContain("round-9");
+  await waitFor(() => {
+    expect(JSON.stringify(localStorage)).not.toContain("round-9");
+  });
 });
 
 test("a game taken out while they played can be finished, and is then gone from home", async () => {

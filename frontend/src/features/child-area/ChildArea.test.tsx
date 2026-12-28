@@ -133,7 +133,7 @@ const FOR_A_MINUTE = { headers: { "Retry-After": "60" } };
 
 /** The same as openPlay, with a clock that the test can move. */
 function openPlayWithClock(routes: Parameters<typeof fakeServer>[0]) {
-  vi.useFakeTimers({ shouldAdvanceTime: true });
+  vi.useFakeTimers();
   const { sent } = openPlay(routes);
   const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime.bind(vi) });
   const wait = (seconds: number) => {

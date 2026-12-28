@@ -4,6 +4,7 @@ import type { Me } from "../../api/me";
 import { lookAgain } from "../../test/lookAgain";
 import { fakeServer } from "../../test/server";
 import { saveResult } from "./results";
+import { useWhenSaved } from "./useWhenSaved";
 import { useWaitingResults } from "./useWaitingResults";
 
 const childMe = (id: string): Me => ({
@@ -25,16 +26,23 @@ afterEach(() => {
   localStorage.clear();
 });
 
-test("it's sent when the child comes in, and the page hears about it once", async () => {
+test("it's sent when the child comes in, and a page with stars hears about it once", async () => {
   const sent = fakeServer({ [PUT]: SAVED });
   const onSaved = vi.fn();
+  // Two places, as in the app: the home shows stars, and the app sends what's waiting.
+  const home = renderHook(() => {
+    useWhenSaved(onSaved);
+  });
   renderHook(() => {
-    useWaitingResults(childMe("aina"), onSaved);
+    useWaitingResults(childMe("aina"));
   });
   await settle();
   lookAgain();
   await settle();
   expect(sent).toHaveLength(1);
+  expect(onSaved).toHaveBeenCalledTimes(1);
+  home.unmount();
+  await saveResult({ childId: "aina", roundId: "r1", tries: { i1: 1 } });
   expect(onSaved).toHaveBeenCalledTimes(1);
 });
 
@@ -42,6 +50,7 @@ test.each([
   ["the connection is back", () => window.dispatchEvent(new Event("online"))],
   ["someone comes back to the page", () => window.dispatchEvent(new Event("focus"))],
   ["half a minute has passed", () => vi.advanceTimersByTimeAsync(30_000)],
+  ["the child comes home from a game", () => window.dispatchEvent(new Event("popstate"))],
 ])("it's sent when %s", async (_, happens) => {
   renderHook(() => {
     useWaitingResults(childMe("aina"));
@@ -55,7 +64,7 @@ test.each([
   expect(sent).toHaveLength(1);
 });
 
-test("another child doesn't send it, and the family signing out removes it", async () => {
+test("another child doesn't send it, and forgetting the device removes it", async () => {
   const sent = fakeServer({});
   const { rerender } = renderHook(
     ({ me }) => {

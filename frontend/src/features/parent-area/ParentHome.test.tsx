@@ -452,18 +452,18 @@ test("offers to try again when the children can't be loaded", async () => {
 test("the children's area opens once there's a child, and closes this one", async () => {
   const { sent, user } = openHome([AINA], {
     "GET /api/me": [me("parent"), me("device")],
-    "POST /api/handover": { status: 204 },
+    "POST /api/auth/sign-out": { status: 204 },
     "GET /api/device/children": { body: [AINA] },
   });
   await user.click(await screen.findByRole("button", { name: "Children's area" }));
   expect(await screen.findByRole("heading", { name: "Who's playing?" })).toBeInTheDocument();
   expect(window.location.pathname).toBe("/play");
-  expect(sent.map(({ route }) => route)).toContain("POST /api/handover");
+  expect(sent.map(({ route }) => route)).toContain("POST /api/auth/sign-out");
 });
 
 test("says so when the device couldn't be handed over", async () => {
   const { user } = openHome([AINA], {
-    "POST /api/handover": { status: 500, body: { detail: "Something went wrong." } },
+    "POST /api/auth/sign-out": { status: 500, body: { detail: "Something went wrong." } },
   });
   await user.click(await screen.findByRole("button", { name: "Children's area" }));
   expect(await screen.findByRole("alert")).toHaveTextContent("Something went wrong.");

@@ -3,14 +3,18 @@ import type { Phase } from "./Board";
 import type { Voice } from "./useVoice";
 
 /** What the frame's own pieces need to know. Boards get theirs as props: see `Board.ts`. */
-type GameNow = {
+export type GameNow = {
   phase: Phase;
   listen: boolean;
   /** Things may be read aloud by themselves: the game is for listening, and the sound is on. */
   readsItself: boolean;
+  /** The child is being asked whether to stop. */
+  asking: boolean;
   calm: boolean;
   voice: Voice;
   why: string | null;
+  /** Call it when something new is asked. A tap that comes right then was for what was there before. */
+  onAsked: () => void;
   done: number;
   total: number;
 };

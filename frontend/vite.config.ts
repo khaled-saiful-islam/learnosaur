@@ -37,6 +37,8 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: "./src/test/setup.ts",
     restoreMocks: true,
+    // No test is about how fast the computer is, and the team's other tests may run beside these.
+    testTimeout: 30_000,
     unstubGlobals: true,
     coverage: {
       include: ["src/**/*.{ts,tsx}"],

@@ -1,3 +1,6 @@
+import { clamp } from "../clamp";
+import { LETTER, longestWord } from "../text";
+
 /** Where everything stands. All in pixels from the top left of the stage, and no React. */
 
 type Point = { x: number; y: number };
@@ -20,7 +23,6 @@ export type Place = {
   ground: number;
 };
 
-const clamp = (low: number, value: number, high: number) => Math.min(high, Math.max(low, value));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /** Where the drawing's neck begins, from the corner of its body */
@@ -178,11 +180,23 @@ export function landingIn(nest: Place["nests"][string], eggs: number) {
   };
 }
 
-const NARROWEST_NEST = 104;
-/** How wide a letter is on average, as a part of the text size */
-const LETTER = 0.61;
-const ROOM_AROUND = 20;
-const SPEAKER = 40;
+/**
+ * The room around the nests and their names, for `Sort` and `SortNest` too. It's in pixels, so it
+ * doesn't grow with the text: the words need that.
+ */
+export const ROOM = {
+  /** Left and right of all the nests */
+  sides: 10,
+  /** Between two nests */
+  between: 8,
+  /** Left and right of a name */
+  name: 4,
+  /** Between a nest and the name beside it */
+  beside: 12,
+};
+const NARROWEST_NEST = 92;
+/** What a name in a listening game has around it: the button's sides, a speaker and a gap. */
+const SPEAKER = 52;
 
 /** The sizes a nest's name can have, in rem. The last one is for whole sentences. */
 export const LABEL_SIZES = { big: 2.25, medium: 1.375, small: 1.0625 };
@@ -200,7 +214,6 @@ type Room = {
 
 /** Beside its nest, a name has this part of the width. The same as in `SortNest`. */
 const NAME_BESIDE = 5 / 8;
-const GAP = 12;
 
 /**
  * How many nests stand side by side, how big their names are, and whether each name is beside its
@@ -208,19 +221,17 @@ const GAP = 12;
  */
 export function layoutFor(labels: string[], { width, rem, listen, low }: Room) {
   const longest = Math.max(...labels.map(({ length }) => length));
-  const word = Math.max(...labels.flatMap((label) => label.split(/\s+/)).map((it) => it.length));
+  const word = longestWord(labels);
   const sizes: LabelSize[] = ["small"];
   if (longest <= 16) sizes.unshift("medium");
   if (longest <= 4) sizes.unshift("big");
+  const around = listen ? SPEAKER : 2 * ROOM.name;
   const fits = (room: number) =>
-    sizes.find(
-      (size) =>
-        room >= word * LETTER * LABEL_SIZES[size] * rem + ROOM_AROUND + (listen ? SPEAKER : 0),
-    );
+    sizes.find((size) => room >= word * LETTER * LABEL_SIZES[size] * rem + around);
 
   for (const columns of new Set([labels.length, Math.min(2, labels.length), 1])) {
-    const each = width / columns;
-    const size = low || columns === 1 ? fits((each - GAP) * NAME_BESIDE) : undefined;
+    const each = (width - 2 * ROOM.sides - (columns - 1) * ROOM.between) / columns;
+    const size = low || columns === 1 ? fits((each - ROOM.beside) * NAME_BESIDE) : undefined;
     if (size) return { columns, size, beside: true };
     const under = each >= NARROWEST_NEST ? fits(each) : undefined;
     if (under) return { columns, size: under, beside: false };

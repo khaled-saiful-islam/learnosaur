@@ -4,9 +4,6 @@ import { goBack, useStep } from "../../ui/route";
 import { Game } from "../games/Game";
 import { useGame } from "../games/games";
 
-/** Up to this year, a child hears every word. The server decides it for children. */
-const LISTEN_UP_TO_YEAR = 2;
-
 /** The parent plays a game the way their child will (SHARE-1). Nothing is saved. */
 export function TryGame() {
   const id = useStep();
@@ -28,7 +25,7 @@ export function TryGame() {
       id={id}
       title={game.title}
       content={game.content}
-      listen={game.year <= LISTEN_UP_TO_YEAR}
+      listen={game.listen}
       egg={{ subject: game.subject, level: game.level }}
       note="This is your own try, so it isn't counted."
       onFinish={() => undefined}

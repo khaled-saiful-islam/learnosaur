@@ -52,8 +52,8 @@ export function Share({ game, family, sharing, children }: ShareProps) {
     </div>
   );
   return (
-    <div className="mx-auto mt-5 grid max-w-[1120px] grid-cols-2 items-end justify-items-center gap-x-2.5 gap-y-7 px-4 md:grid-cols-[1fr_auto_1fr] md:items-start">
-      <div className="col-span-2 grid justify-items-center gap-4 md:order-2 md:col-span-1">
+    <div className="mx-auto mt-5 grid nests max-w-[1120px] items-end justify-items-center gap-x-2.5 gap-y-7 px-4 md:grid-cols-[1fr_auto_1fr] md:items-start">
+      <div className="col-span-full grid justify-items-center gap-4 md:order-2 md:col-span-1">
         <div className="w-[clamp(120px,17vw,200px)]">
           <GameEgg {...game} />
         </div>
@@ -68,7 +68,7 @@ export function Share({ game, family, sharing, children }: ShareProps) {
           </Button>
         )}
       </div>
-      {first && nest(first, second ? "md:order-1" : "max-md:col-span-2 md:order-1")}
+      {first && nest(first, second ? "md:order-1" : "max-md:col-span-full md:order-1")}
       {second && nest(second, "md:order-3")}
     </div>
   );

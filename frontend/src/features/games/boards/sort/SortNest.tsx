@@ -2,7 +2,8 @@ import { GameEgg, type EggLook } from "../../../../ui/art/GameEgg";
 import { Nest } from "../../../../ui/art/Nest";
 import { C, Leaf, range } from "../../../../ui/art/paint";
 import { Hear } from "../../Hear";
-import { LABEL_SIZES, pileOf, type LabelSize } from "./place";
+import { LABEL_SIZES, pileOf, ROOM, type LabelSize } from "./place";
+import { tapTime } from "../useSecondTap";
 
 const PETALS = [C.yolk, C.shell, C.verm];
 
@@ -92,7 +93,8 @@ type SortNestProps = {
   /** The last thing that happened to it. `at` is new each time, so it's shown each time. */
   news: { at: number; isRight: boolean } | null;
   asleep: boolean;
-  onChoose: () => void;
+  /** When: see `useSecondTap` */
+  onChoose: (at: number | null) => void;
   onThink: (about: boolean) => void;
 };
 
@@ -107,7 +109,8 @@ export function SortNest(props: SortNestProps) {
     fontSize: `${String(LABEL_SIZES[size])}rem`,
     lineHeight: size === "small" ? 1.3 : 1.1,
   };
-  const row = beside ? "grid-cols-[3fr_5fr] items-center gap-x-3" : "";
+  const row = beside ? "grid-cols-[3fr_5fr] items-center" : "";
+  const gap = { columnGap: beside ? ROOM.beside : undefined };
   const type = size === "small" ? "font-bold" : "font-display";
   const nest = (
     <span
@@ -124,12 +127,14 @@ export function SortNest(props: SortNestProps) {
     </span>
   );
   return (
-    <li className={`grid content-start gap-1 ${listen ? row : ""}`}>
+    <li className={`grid content-start gap-1 ${listen ? row : ""}`} style={gap}>
       <button
         type="button"
         aria-label={label}
         aria-disabled={asleep}
-        onClick={onChoose}
+        onClick={(tap) => {
+          onChoose(tapTime(tap));
+        }}
         onPointerEnter={({ pointerType }) => {
           if (pointerType === "mouse") onThink(true);
         }}
@@ -143,13 +148,14 @@ export function SortNest(props: SortNestProps) {
           onThink(false);
         }}
         className={`grid min-h-16 content-end gap-1 pt-4 text-shell ${listen ? "" : row}`}
+        style={gap}
       >
         {nest}
         {!listen && (
           <span
             data-sign
-            className={`px-1 pb-1 text-balance ${beside ? "text-left" : "text-center"} ${type}`}
-            style={text}
+            className={`pb-1 text-balance ${beside ? "text-left" : "text-center"} ${type}`}
+            style={{ ...text, paddingInline: ROOM.name }}
           >
             {label}
           </span>
@@ -157,7 +163,7 @@ export function SortNest(props: SortNestProps) {
       </button>
       {listen && (
         <div data-sign className={`grid text-center ${type}`} style={text}>
-          <Hear name={`Hear "${label}"`} texts={[label]} className="bg-shell! px-2">
+          <Hear name={`Hear "${label}"`} texts={[label]} className="bg-shell! px-[8px]">
             {label}
           </Hear>
         </div>

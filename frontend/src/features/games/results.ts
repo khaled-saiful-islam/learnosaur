@@ -25,7 +25,7 @@ export type Outcome =
   | { how: "saved"; stars: number; best_stars: number }
   /** Kept on the device, and sent later: by itself, or once this child has entered their PIN. */
   | { how: "waiting"; needsPin: boolean }
-  /** The server doesn't want it, for example because the child was deleted. It's gone. */
+  /** The server knows this child, and still doesn't want it. It's gone. */
   | { how: "refused" };
 
 /** For a device that can't store anything. It lasts as long as the page. */
@@ -87,20 +87,26 @@ export function saveResult({ childId, roundId, tries, gameId }: Result): Promise
   return send(kept);
 }
 
-/** Send what's waiting for the child who is playing now. Says how many were saved. */
-export async function sendWaiting(childId: string): Promise<number> {
+/** Send what's waiting for the child who is playing now. */
+export async function sendWaiting(childId: string) {
   const all = read();
   write(all);
-  let saved = 0;
   for (const kept of all.filter((it) => it.childId === childId)) {
     if (!read().some(({ roundId }) => roundId === kept.roundId)) continue;
-    const { how } = await send(kept);
-    if (how === "saved") saved += 1;
+    await send(kept);
   }
-  return saved;
 }
 
-/** Nothing about a family stays on a device after they sign out. */
+const listeners = new Set<() => void>();
+/** Call `then` each time a result has reached the server. Returns how to stop listening. */
+export function onSaved(then: () => void) {
+  listeners.add(then);
+  return () => {
+    listeners.delete(then);
+  };
+}
+
+/** Nothing about a family stays on a device that has forgotten them. */
 export function forgetResults() {
   write([]);
   inMemory = [];
@@ -125,6 +131,7 @@ async function put(kept: Kept, gameId?: string): Promise<Outcome> {
       json: { tries },
     });
     drop(roundId);
+    for (const tell of listeners) tell();
     return { how: "saved", ...stars };
   } catch (error) {
     const outcome = await whatNow(error, kept);

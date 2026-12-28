@@ -8,10 +8,11 @@ import { inOrder } from "../shuffle";
 import { Stage } from "../Stage";
 import { useIsOpen } from "../useIsOpen";
 import { CarriedEgg } from "./sort/CarriedEgg";
-import { nestUnder } from "./sort/place";
+import { nestUnder, ROOM } from "./sort/place";
 import { SortNest } from "./sort/SortNest";
 import { useNeck } from "./sort/useNeck";
 import { usePlace } from "./sort/usePlace";
+import { useSecondTap } from "./useSecondTap";
 
 /** How the neck is painted: stripes along its length, in the dinosaur's own size. */
 const STRIPES = [
@@ -40,6 +41,7 @@ export function Sort({
   const { stage, place, layout } = usePlace(labels, listen);
   const neck = useNeck(place, calm);
   const isOpen = useIsOpen();
+  const isSecondTap = useSecondTap();
   const [at, setAt] = useState(0);
   /** How many eggs are in each nest */
   const [home, setHome] = useState<Record<string, number>>({});
@@ -112,8 +114,12 @@ export function Sort({
         </svg>
         <ul
           aria-label="Nests"
-          className="relative mx-auto grid w-full max-w-[940px] items-start gap-x-2 gap-y-1 px-2.5 pt-[160px] sideways:pt-[136px] pb-2"
-          style={{ gridTemplateColumns: `repeat(${String(layout.columns)}, minmax(0, 1fr))` }}
+          className="relative mx-auto grid w-full max-w-[940px] items-start gap-y-1 pt-[160px] sideways:pt-[136px] pb-2"
+          style={{
+            gridTemplateColumns: `repeat(${String(layout.columns)}, minmax(0, 1fr))`,
+            paddingInline: ROOM.sides,
+            columnGap: ROOM.between,
+          }}
         >
           {groups.map(({ id, label }) => (
             <SortNest
@@ -129,7 +135,9 @@ export function Sort({
               lit={over === id || (playing && voice.speaking === label)}
               news={news?.nest === id ? news : null}
               asleep={!playing}
-              onChoose={() => void choose(id)}
+              onChoose={(time) => {
+                if (!neck.isBusy() && !isSecondTap(id, time)) void choose(id);
+              }}
               onThink={(about) => {
                 if (!playing || neck.isBusy()) return;
                 if (about) neck.lean(id);
@@ -153,9 +161,9 @@ export function Sort({
                 : undefined
             }
             onLift={() => !neck.isBusy()}
-            onDrag={(finger) => {
+            onDrag={(finger, _, isFar) => {
               neck.follow(finger);
-              setOver(nestUnder(place, finger));
+              setOver(isFar ? nestUnder(place, finger) : null);
             }}
             onLetGo={(finger) => {
               const nest = finger && nestUnder(place, finger);

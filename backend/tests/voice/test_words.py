@@ -82,7 +82,7 @@ def test_nothing_is_left_for_the_voice_to_guess(sample: Sample) -> None:
 def test_the_words_of_a_game() -> None:
     pairs = [
         {"id": f"i{n}", "left": f"{n} + 1", "right": str(n + 1), "why": f"Why {n}"}
-        for n in range(14)
+        for n in range(16)
     ]
     content = check_content({"type": "match", "pairs": [{**pairs[0], "say": "Hello"}, *pairs[1:]]})
     assert isinstance(content, MatchContent)

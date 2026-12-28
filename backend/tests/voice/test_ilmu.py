@@ -102,9 +102,6 @@ def broken(_: httpx.Request) -> httpx.Response:
         pytest.param(lambda _: httpx.Response(500, text="oops"), id="it fails"),
         pytest.param(lambda _: httpx.Response(401, json={"error": KEY}), id="a wrong key"),
         pytest.param(lambda _: httpx.Response(429), id="too many requests"),
-        pytest.param(lambda _: audio(b""), id="an empty sound"),
-        pytest.param(lambda _: httpx.Response(200, json={"error": "no"}), id="not a sound"),
-        pytest.param(lambda _: audio(b"x" * 2_000_001), id="a huge reply"),
     ],
 )
 async def test_no_voice_just_now(
@@ -124,6 +121,27 @@ async def test_no_voice_just_now(
     assert len(ilmu.asked) == 1
     clock.move(seconds=31)
     assert await voice.read_aloud("14") == SOUND
+
+
+@pytest.mark.parametrize(
+    "answer",
+    [
+        pytest.param(lambda _: httpx.Response(400), id="refused"),
+        pytest.param(lambda _: httpx.Response(422), id="not understood"),
+        pytest.param(lambda _: audio(b""), id="an empty sound"),
+        pytest.param(lambda _: httpx.Response(200, json={"error": "no"}), id="not a sound"),
+        pytest.param(lambda _: audio(b"x" * 2_000_001), id="a huge reply"),
+    ],
+)
+async def test_words_ilmu_cannot_say_do_not_silence_the_rest(ilmu: Ilmu, answer: Answer) -> None:
+    """Only these words are the problem, and every family shares this voice."""
+    voice = ilmu.voice()
+    ilmu.answer = answer
+    with pytest.raises(NoVoiceError):
+        await voice.read_aloud("14")
+    assert ilmu.files == []
+    ilmu.answer = lambda _: audio()
+    assert await voice.read_aloud("15") == SOUND
 
 
 async def test_a_slow_ilmu_is_not_waited_for(ilmu: Ilmu, monkeypatch: pytest.MonkeyPatch) -> None:

@@ -41,7 +41,7 @@ function questionsIn(content: GameContent): Question[] {
         id,
         ask,
         choices: lines.join("; "),
-        answer: `${lines[wrong] ?? ""} is wrong. It should be ${fix}.`,
+        answer: `“${lines[wrong] ?? ""}” is wrong. It should be “${fix}”`,
         why,
       }));
     case "quick":

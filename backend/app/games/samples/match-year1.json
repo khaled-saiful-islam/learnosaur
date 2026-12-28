@@ -89,6 +89,18 @@
         "left": "1 more than 14",
         "right": "15",
         "why": "Say 14, then count one more: 15."
+      },
+      {
+        "id": "i15",
+        "left": "1 more than 15",
+        "right": "16",
+        "why": "Say 15, then count one more: 16."
+      },
+      {
+        "id": "i16",
+        "left": "1 more than 16",
+        "right": "17",
+        "why": "Say 16, then count one more: 17."
       }
     ]
   }

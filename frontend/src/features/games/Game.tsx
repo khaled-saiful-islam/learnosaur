@@ -1,8 +1,9 @@
-import { useMemo, useRef, useState, type ReactNode } from "react";
+import { wait } from "./wait";
+import { useCallback, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import type { EggLook } from "../../ui/art/GameEgg";
 import { Button } from "../../ui/Button";
 import { prefersStillness } from "../../ui/stillness";
-import { AskToStop } from "./AskToStop";
+import { AskToStop, STOP_ALOUD } from "./AskToStop";
 import type { Phase } from "./Board";
 import { kindOf } from "./boards";
 import type { GameContent } from "./content";
@@ -20,6 +21,8 @@ import { useVoice } from "./useVoice";
 
 /** Time to see the last item land, when its board doesn't say how long that takes. */
 const LAST_LOOK_MS = 900;
+/** Nobody can read something new and answer it faster than this. */
+const FIRST_LOOK_MS = 500;
 
 type GameProps = {
   /** The game's ID, not the round's. The voice needs it. */
@@ -39,7 +42,7 @@ type GameProps = {
   /** From the server, once it knows. Until then the finish counts them itself, by the same rule. */
   stars?: number;
   /** One line in the finish, such as "This play isn't counted." */
-  note?: ReactNode;
+  note?: string | null;
   /** More to do in the finish, such as sharing. Between "Play again" and "Done". */
   after?: ReactNode;
 };
@@ -56,6 +59,8 @@ function Play(props: GameProps) {
   const [calm] = useState(prefersStillness);
   const [phase, setPhase] = useState<Phase>("waiting");
   const [asking, setAsking] = useState(false);
+  /** The same, for a move that began before the question */
+  const isAsking = useRef(false);
   const round = useRound(content);
   const voice = useVoice(id);
   const sounds = useSounds();
@@ -64,25 +69,56 @@ function Play(props: GameProps) {
   const { Board, finished } = kindOf(content);
   const readsItself = listen && sounds.on;
   const { done, total, tries, why } = round;
+  /** When the newest question came */
+  const askedAt = useRef(-Infinity);
+  const onAsked = useCallback(() => {
+    askedAt.current = performance.now();
+  }, []);
+
+  /**
+   * Some taps aren't meant for what's there now: a child taps twice, and the next question comes in
+   * between, or taps on after the last one. With less movement a new question is there at once, so
+   * there `useSecondTap` tells a double tap from an answer.
+   */
+  function holdBackTaps(tap: MouseEvent) {
+    // The finger came down then. On a slow phone the page may only get to it much later.
+    const isTooSoon = !calm && tap.timeStamp - askedAt.current < FIRST_LOOK_MS;
+    if (!isTooSoon && !round.isOver()) return;
+    if (tap.target instanceof Element && tap.target.closest("[data-hear], [data-go-on]")) return;
+    tap.stopPropagation();
+  }
 
   function start() {
     voice.unlock();
     setPhase("playing");
   }
 
+  /** Say why the last move was wrong. After a right one, just be quiet. */
+  function explain(reason: string | null) {
+    // A move can end just after they tapped Back. Then the stop question goes on.
+    if (isAsking.current) return;
+    if (readsItself && reason) voice.say([PHRASES.notQuite, reason]);
+    else voice.stop();
+  }
+
+  function onStep(itemId: string, isRight: boolean) {
+    const now = round.step(itemId, isRight);
+    if (!now) return;
+    explain(now.why);
+    sounds.play(isRight ? "step" : "wrong", now.done.length);
+  }
+
   function onTry(itemId: string, isRight: boolean, until?: Promise<unknown>) {
     const now = round.record(itemId, isRight);
     if (!now) return;
-    if (isRight) voice.stop();
-    else if (readsItself && now.why) voice.say([PHRASES.notQuite, now.why]);
-    else voice.stop();
+    explain(now.why);
     sounds.play(isRight ? "right" : "wrong", now.done.length - 1);
     if (now.done.length < total) return;
     onFinish(now.tries);
-    void (until ?? pause(calm ? 0 : LAST_LOOK_MS)).then(() => {
+    void (until ?? wait(calm ? 0 : LAST_LOOK_MS)).then(() => {
       // They may have left, or be playing again.
       if (!isOpen() || !round.isNow(now.number)) return;
-      setAsking(false);
+      ask(false);
       setPhase("finished");
       sounds.play("finish", starsFor(now.tries));
     });
@@ -100,13 +136,23 @@ function Play(props: GameProps) {
       onLeave();
       return;
     }
-    setAsking(true);
-    if (readsItself) voice.say(PHRASES.wantToStop);
+    ask(true);
+    if (readsItself) voice.say(STOP_ALOUD);
+  }
+
+  function ask(is: boolean) {
+    isAsking.current = is;
+    setAsking(is);
+  }
+
+  function stop() {
+    voice.stop();
+    onLeave();
   }
 
   function stay() {
     voice.stop();
-    setAsking(false);
+    ask(false);
     // The button is asleep until React has drawn the page again.
     setTimeout(() => back.current?.querySelector("button")?.focus());
   }
@@ -117,8 +163,19 @@ function Play(props: GameProps) {
   }
 
   const now = useMemo(
-    () => ({ phase, listen, readsItself, calm, voice, why, done: done.length, total }),
-    [phase, listen, readsItself, calm, voice, why, done.length, total],
+    () => ({
+      phase,
+      listen,
+      readsItself,
+      asking,
+      calm,
+      voice,
+      why,
+      onAsked,
+      done: done.length,
+      total,
+    }),
+    [phase, listen, readsItself, asking, calm, voice, why, onAsked, done.length, total],
   );
 
   return (
@@ -135,7 +192,8 @@ function Play(props: GameProps) {
               </div>
               {phase !== "waiting" && (
                 <h1 className="min-w-24 flex-1 text-center text-[clamp(1.25rem,3vw,1.75rem)] sideways:sr-only">
-                  {title}
+                  {/* The same colour as the sky, for when the volcano stands behind it */}
+                  <span className="inline-block rounded-2xl bg-sky/85 px-2">{title}</span>
                 </h1>
               )}
               <SoundSwitch on={sounds.on} onSwitch={switchSound} />
@@ -152,24 +210,25 @@ function Play(props: GameProps) {
                 onLeave={onLeave}
               />
             )}
-            <Board
-              key={round.number}
-              content={content}
-              order={round.order}
-              onTry={onTry}
-              phase={phase}
-              listen={listen}
-              voice={voice}
-              calm={calm}
-              egg={egg}
-            />
+            <div className="contents" onClickCapture={holdBackTaps}>
+              <Board
+                key={round.number}
+                content={content}
+                order={round.order}
+                onTry={onTry}
+                onStep={onStep}
+                phase={phase}
+                listen={listen}
+                voice={voice}
+                calm={calm}
+                egg={egg}
+              />
+            </div>
           </div>
           <Progress done={done.length} total={total} />
         </div>
-        {asking && <AskToStop onStay={stay} onStop={onLeave} />}
+        {asking && <AskToStop onStay={stay} onStop={stop} />}
       </main>
     </GameContext>
   );
 }
-
-const pause = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));

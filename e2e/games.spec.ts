@@ -21,6 +21,8 @@ async function start(page: Page, address: string) {
   await page.goto(address);
   await page.getByRole("button", { name: "Play" }).click();
   await expect(question(page)).toBeVisible();
+  // A tap that comes with a new question was meant for something else.
+  await pause(page);
 }
 
 /** Put this egg in its nest, and wait for the next one, or for the stars. */

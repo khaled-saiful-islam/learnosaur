@@ -161,6 +161,11 @@ test("it stops when the phone is locked or another app is opened", async () => {
   await pass(60_000);
   expect(voice().speaking).toBeNull();
   expect(phone.texts()).toEqual(["One"]);
+  // What was going to be said a moment later isn't either.
+  say(["Three"]);
+  await pass(60_000);
+  expect(phone.texts()).toEqual(["One"]);
+  expect(voice().canSpeak).toBe(true);
 });
 
 test("another game's words come from that game", async () => {

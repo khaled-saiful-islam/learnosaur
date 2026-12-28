@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { fakeServer, takeSurprises } from "../../test/server";
-import { forgetResults, saveResult, sendWaiting, type Result } from "./results";
+import { forgetResults, onSaved, saveResult, sendWaiting, type Result } from "./results";
 
 const AINA = "child-aina";
 const DANISH = "child-danish";
@@ -77,9 +77,13 @@ test("several results are sent, the oldest first, and one problem doesn't stop t
     [PUT("r2")]: [{ status: 500, body: { detail: "Oops" } }, SAVED],
     [PUT("r3")]: SAVED,
   });
-  expect(await sendWaiting(AINA)).toBe(2);
-  expect(await sendWaiting(AINA)).toBe(1);
-  expect(await sendWaiting(AINA)).toBe(0);
+  const heard = vi.fn();
+  const stop = onSaved(heard);
+  for (const saved of [2, 3, 3]) {
+    await sendWaiting(AINA);
+    expect(heard).toHaveBeenCalledTimes(saved);
+  }
+  stop();
   expect(sent.map(({ route }) => route)).toEqual(["r1", "r2", "r3", "r2"].map(PUT));
 });
 
@@ -108,7 +112,7 @@ test("another child on the same device never sends it, and it waits for its own"
   noConnection();
   await saveResult(result("r1", AINA));
   const nothing = fakeServer({});
-  expect(await sendWaiting(DANISH)).toBe(0);
+  await sendWaiting(DANISH);
   expect(nothing).toEqual([]);
   const sent = fakeServer({ [PUT("r1")]: SAVED });
   await sendWaiting(AINA);
@@ -136,7 +140,8 @@ test.each([400, 404, 422])(
       "GET /api/me": inside(AINA),
     });
     expect(await saveResult(result("r1"))).toEqual({ how: "refused" });
-    expect(await sendWaiting(AINA)).toBe(0);
+    expect(onDevice()).not.toContain("r1");
+    await sendWaiting(AINA);
     expect(takeSurprises()).toEqual([]);
   },
 );
@@ -154,7 +159,7 @@ test("signing out leaves nothing behind", async () => {
   expect(onDevice()).not.toContain("r1");
   expect(onDevice()).not.toContain(AINA);
   fakeServer({});
-  expect(await sendWaiting(AINA)).toBe(0);
+  await sendWaiting(AINA);
 });
 
 test("only IDs and tries are stored, whatever else someone passes in", async () => {
@@ -171,7 +176,7 @@ test("results from more than 30 days ago are forgotten", async () => {
     await saveResult(result("r1"));
     vi.setSystemTime(Date.now() + 31 * 24 * 60 * 60 * 1000);
     fakeServer({});
-    expect(await sendWaiting(AINA)).toBe(0);
+    await sendWaiting(AINA);
     expect(onDevice()).not.toContain("r1");
   } finally {
     vi.useRealTimers();
@@ -237,7 +242,7 @@ test("a round whose start got lost is started first, and then saved", async () =
   noConnection();
   await saveResult(again("r1"));
   const sent = serverWithoutRound();
-  expect(await sendWaiting(AINA)).toBe(1);
+  await sendWaiting(AINA);
   expect(changes(sent)).toEqual([PUT("r1"), START, PUT("r1")]);
   expect(sent.find(({ route }) => route === START)?.body).toEqual({ id: "r1" });
   expect(onDevice()).not.toContain("r1");

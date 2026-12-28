@@ -2,15 +2,18 @@ import { onMove } from "./route";
 
 const LONG = 60_000;
 
+/** With the step too: at the sign-in page, going back leads from the parent's form to the nests. */
+const here = () => window.location.pathname + window.location.hash;
+
 /**
  * Call `then` when someone leaves this page: for another page or site, or for another tab or app
  * for more than a minute. Whoever comes back may be a child.
  */
 export function onLeave(then: () => void) {
-  const from = window.location.pathname;
+  const from = here();
   let awaySince = Infinity;
   const moved = () => {
-    if (window.location.pathname !== from) then();
+    if (here() !== from) then();
   };
   const looked = () => {
     if (document.hidden) awaySince = Date.now();

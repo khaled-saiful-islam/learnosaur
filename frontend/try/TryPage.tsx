@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { isBuilt } from "../src/features/games/boards";
 import type { Level, Subject } from "../src/features/games/content";
 import { Game } from "../src/features/games/Game";
 import type { Tries } from "../src/features/games/stars";
@@ -59,7 +58,7 @@ export function TryPage() {
         onLeave={() => {
           choose({ listen });
         }}
-        note={
+        after={
           result && (
             <details className="text-base font-normal">
               <summary>The result that would be sent</summary>
@@ -90,11 +89,10 @@ export function TryPage() {
           <li key={id}>
             <button
               type="button"
-              disabled={!isBuilt(content.type)}
               onClick={() => {
                 choose({ game: id, listen });
               }}
-              className={`${LOOKS.child} flex w-full items-center gap-4 text-left wrap-anywhere disabled:opacity-50`}
+              className={`${LOOKS.child} flex w-full items-center gap-4 text-left wrap-anywhere`}
             >
               <span className="w-12 shrink-0">
                 <GameEgg subject={subject} level={level} />
@@ -102,7 +100,6 @@ export function TryPage() {
               <span>
                 <b className="block">{title}</b>
                 {content.type}, {year ? `Year ${String(year)}` : "longest words"}
-                {!isBuilt(content.type) && ", not built yet"}
               </span>
             </button>
           </li>

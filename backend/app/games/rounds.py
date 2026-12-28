@@ -12,10 +12,8 @@ from app.children.models import Child
 from app.games.content import GameContent, read_content
 from app.games.models import Game, Round, Share
 from app.games.schemas import ChildsGame, GameToPlay, Result
-from app.games.service import GAME_TYPE, GameNotFoundError
+from app.games.service import GAME_TYPE, GameNotFoundError, is_for_listening
 from app.games.stars import stars_for
-
-LISTEN_UP_TO_YEAR = 2
 
 
 class WrongItemsError(Exception):
@@ -84,7 +82,7 @@ async def start_round(
         type=content.type,
         subject=game.subject,
         level=game.level,
-        listen=min(child_year, game.year) <= LISTEN_UP_TO_YEAR,
+        listen=is_for_listening(min(child_year, game.year)),
         content=content,
     )
 

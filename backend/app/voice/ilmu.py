@@ -23,12 +23,18 @@ SPEED = 0.8
 PATIENCE_SECONDS = 6.0
 # After a problem, answer straight away for a while, so the screen can use the device's own voice.
 REST = timedelta(seconds=30)
+# ILMU works, but it doesn't want these words.
+REFUSED = (400, 422)
 AT_ONCE = 4
 MAX_SOUND_BYTES = 2_000_000
 
 
 class NoVoiceError(Exception):
     """There's no voice just now. Never say why to the person: it's not their problem."""
+
+
+class UnusableSoundError(NoVoiceError):
+    """ILMU works, but it can't say these words. It may well say the next ones."""
 
 
 class Voice:
@@ -65,8 +71,9 @@ class Voice:
             try:
                 async with asyncio.timeout(PATIENCE_SECONDS):
                     sound = await self._ask(words)
-            except (httpx.HTTPError, TimeoutError, NoVoiceError) as error:
-                self._resting_until = clock.now() + REST
+            except (httpx.HTTPError, TimeoutError, UnusableSoundError) as error:
+                if not isinstance(error, UnusableSoundError):
+                    self._resting_until = clock.now() + REST
                 # Only the kind of problem: the reply itself could repeat our key.
                 logger.warning("ILMU's voice didn't answer well: %s", _reason(error))
                 raise NoVoiceError from None
@@ -83,10 +90,12 @@ class Voice:
                 headers={"Authorization": f"Bearer {self._key}"},
                 json={"model": MODEL, "voice": VOICE, "speed": SPEED, "input": words},
             )
+        if reply.status_code in REFUSED:
+            raise UnusableSoundError
         reply.raise_for_status()
         is_sound = reply.headers.get("content-type", "").startswith("audio/")
         if not is_sound or not 0 < len(reply.content) <= MAX_SOUND_BYTES:
-            raise NoVoiceError
+            raise UnusableSoundError
         return reply.content
 
 

@@ -12,9 +12,9 @@ export const SCREENS = [
 ] as const;
 
 /** No page may scroll sideways, cut its text off, cover it, or let two pieces of text overlap. */
-export async function expectNothingCutOff(page: Page) {
+export async function expectNothingCutOff(page: Page, widths = WIDTHS) {
   const before = page.viewportSize();
-  for (const width of WIDTHS) {
+  for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
     await page.evaluate(drawnAgain);
     expect(await page.evaluate(findProblems), `at ${String(width)} px`).toEqual([]);
@@ -46,6 +46,23 @@ function findProblems(): string[] {
     const wide = display !== "inline" && element.scrollWidth > element.clientWidth + 1;
     const tall = overflowY !== "visible" && element.scrollHeight > element.clientHeight + 1;
     return wide || tall;
+  };
+
+  /** "100" over two lines reads as 10 and 0. Only a very long word may break. */
+  const splitWords = (element: HTMLElement) => {
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    const split: string[] = [];
+    while (walker.nextNode()) {
+      const { data } = walker.currentNode as Text;
+      for (const { 0: word, index } of data.matchAll(/[^\s-]+/g)) {
+        const place = document.createRange();
+        place.setStart(walker.currentNode, index);
+        place.setEnd(walker.currentNode, index + word.length);
+        const lines = new Set([...place.getClientRects()].map(({ top }) => Math.round(top)));
+        if (word.length <= 10 && lines.size > 1) split.push(word);
+      }
+    }
+    return split;
   };
 
   /** Look at the middle of each line of text. Something else on top means nobody can read it. */
@@ -82,6 +99,7 @@ function findProblems(): string[] {
       ...(box.left < 0 || box.right > root.clientWidth ? [`${name(element)} is off the page`] : []),
       ...(isCutOff(element) ? [`${name(element)} is cut off`] : []),
       ...(isCovered(element) ? [`${name(element)} is covered`] : []),
+      ...splitWords(element).map((word) => `"${word}" is split over two lines`),
     ]),
     ...papers.map((paper) => `<${paper.className}> is off the page`),
     ...overlapping,

@@ -1,0 +1,198 @@
+import { motion } from "motion/react";
+import { Fossil } from "../../../../ui/art/Fossils";
+import { C, Dot, Leaf, range, Rosette } from "../../../../ui/art/paint";
+import { Hear } from "../../Hear";
+import { PHRASES } from "../../phrases";
+import { CRACKS, edgeOf, PIECES } from "./shapes";
+
+const SANDS = [C.sun, C.pink, C.ray, C.pink];
+
+type RockProps = { stone: number; fill: string; edge: string };
+/** A flat stone of any size, with its thickness under it */
+const Rock = ({ stone, fill, edge }: RockProps) => (
+  <svg
+    viewBox="0 0 100 100"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+    className="absolute inset-0 size-full overflow-visible"
+  >
+    <path d={edgeOf(stone)} fill={edge} className="translate-y-[5px] [transform-box:view-box]" />
+    <path d={edgeOf(stone)} fill={fill} />
+  </svg>
+);
+
+/** A flower or a leaf that was pressed in the rock */
+const Print = ({ stone }: { stone: number }) => (
+  <svg
+    viewBox="0 0 40 40"
+    aria-hidden="true"
+    className="absolute top-1/2 left-3 w-7 -translate-y-1/2 max-sm:hidden"
+  >
+    {stone % 2 ? (
+      <Rosette x={20} y={20} r={18} count={8} petal={C.rose} heart={C.verm} seed={C.shell} />
+    ) : (
+      <g transform="rotate(24 20 20)">
+        {[-58, 0, 58].map((turn) => (
+          <Leaf key={turn} x={20} y={34} turn={turn} size={0.9} c={C.rose} />
+        ))}
+        {range(3).map((i) => (
+          <Dot key={i} x={12 + i * 8} y={39} r={1.8} c={C.verm} />
+        ))}
+      </g>
+    )}
+  </svg>
+);
+
+/** Few letters are big, and a sentence is still easy to read. */
+const sizeOf = ({ length }: string) => {
+  if (length <= 16) return "font-display text-[clamp(1.5rem,3.4vw,2rem)] leading-tight";
+  return length <= 34 ? "text-xl leading-tight font-bold" : "text-lg leading-snug font-bold";
+};
+const Words = ({ children }: { children: string }) => (
+  <span className={`relative block text-balance ${sizeOf(children)}`}>{children}</span>
+);
+
+type FaceProps = { stone: number; line: string; isFine?: boolean };
+const Face = ({ stone, line, isFine = false }: FaceProps) => (
+  <>
+    <Rock
+      stone={stone}
+      fill={isFine ? C.mint : (SANDS[stone % SANDS.length] ?? C.sun)}
+      edge={isFine ? C.grass : C.rose}
+    />
+    <Print stone={stone} />
+    <span
+      className={`relative grid min-h-full place-content-center px-[20px] sm:px-[48px] ${isFine ? "py-1" : "py-3"}`}
+    >
+      <Words>{line}</Words>
+      {isFine && (
+        <span className="animate-note mt-0.5 flex items-center justify-center gap-[6px] text-base leading-tight">
+          <svg viewBox="0 0 40 40" className="w-[20px] shrink-0 overflow-visible">
+            <Rosette x={20} y={20} r={20} count={8} petal={C.verm} heart={C.ink} seed={C.yolk} />
+          </svg>
+          {PHRASES.noMistakeHere}
+        </span>
+      )}
+    </span>
+  </>
+);
+
+/** The stone breaks into three, and they fall out of the wall. */
+const Falling = (face: FaceProps) => (
+  <span aria-hidden="true" className="absolute inset-0 z-20 motion-reduce:hidden">
+    {PIECES.map((piece, i) => (
+      <span
+        key={piece}
+        className="animate-fall absolute inset-0 grid"
+        style={{
+          clipPath: piece,
+          ["--x" as string]: `${String([-34, -10, 46][i] ?? 0)}px`,
+          ["--turn" as string]: `${String([-16, -7, 21][i] ?? 0)}deg`,
+          animationDelay: `${String(0.16 + i * 0.05)}s`,
+        }}
+      >
+        <Face {...face} />
+      </span>
+    ))}
+    <svg
+      viewBox="0 0 100 100"
+      preserveAspectRatio="none"
+      className="animate-gone absolute inset-0 size-full [animation-delay:0.18s]"
+    >
+      <path
+        d={CRACKS}
+        fill="none"
+        stroke={C.plum}
+        strokeWidth="4"
+        vectorEffect="non-scaling-stroke"
+        strokeLinejoin="round"
+      />
+    </svg>
+  </span>
+);
+
+type HoleProps = {
+  stone: number;
+  fix: string;
+  fossil: { id: string; kind: number };
+  calm: boolean;
+};
+/** What was behind it: the right line, and someone who wakes up. */
+const Hole = ({ stone, fix, fossil, calm }: HoleProps) => (
+  <>
+    <Rock stone={stone} fill={C.plum} edge={C.plumDeep} />
+    <span className="relative grid min-h-full grid-cols-[minmax(0,1fr)_auto_minmax(62px,1fr)] items-center gap-[8px] px-[14px] py-2.5 text-shell sm:px-[24px]">
+      <span />
+      <Words>{fix}</Words>
+      <motion.span
+        layoutId={fossil.id}
+        transition={calm ? { duration: 0 } : undefined}
+        className="relative z-30 -my-3 block w-[clamp(62px,8vw,92px)] justify-self-end"
+      >
+        <span className="animate-wake block">
+          <Fossil kind={fossil.kind} state="waking" />
+        </span>
+      </motion.span>
+    </span>
+  </>
+);
+
+type StoneProps = {
+  stone: number;
+  line: string;
+  /** The right line, once the mistake is found here */
+  fix: string | null;
+  fossil: { id: string; kind: number };
+  /** It was tapped, and there's no mistake here. `shaken` is new each time. */
+  shaken: number;
+  listen: boolean;
+  /** It's being said. */
+  lit: boolean;
+  asleep: boolean;
+  calm: boolean;
+  onChoose: () => void;
+};
+
+/** A line of words cut in a stone. If it's the mistake, the right line is behind it. */
+export function Stone(props: StoneProps) {
+  const { stone, line, fix, fossil, shaken, listen, lit, asleep, calm, onChoose } = props;
+  const isFine = shaken > 0;
+  const words = fix ?? line;
+  return (
+    <li
+      className={`grid items-center gap-[10px] ${listen ? "grid-cols-[1fr_auto]" : ""} ${fix === null ? "" : "relative z-10"}`}
+    >
+      <button
+        type="button"
+        data-stone={stone}
+        aria-label={words}
+        aria-description={isFine ? PHRASES.noMistakeHere : undefined}
+        aria-disabled={asleep || isFine}
+        onClick={onChoose}
+        className={`relative grid h-full min-h-16 text-center transition-[scale] duration-150 focus-visible:outline-yolk active:scale-98 ${lit ? "scale-103" : ""}`}
+      >
+        {fix === null ? (
+          <span
+            key={`${line} ${String(shaken)}`}
+            className={`relative grid ${isFine ? "animate-no" : "animate-set"}`}
+            style={isFine ? undefined : { animationDelay: `${String(stone * 0.07)}s` }}
+          >
+            <Face stone={stone} line={line} isFine={isFine} />
+          </span>
+        ) : (
+          <>
+            <Hole stone={stone} fix={fix} fossil={fossil} calm={calm} />
+            <Falling stone={stone} line={line} />
+          </>
+        )}
+      </button>
+      {listen && (
+        <Hear
+          name={`Hear "${words}"`}
+          texts={isFine ? [words, PHRASES.noMistakeHere] : [words]}
+          className="bg-shell!"
+        />
+      )}
+    </li>
+  );
+}

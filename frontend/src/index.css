@@ -93,6 +93,11 @@
   padding-inline: max(20px, 5vw);
 }
 
+/* Two nests side by side, or below each other when someone's large text needs the width. */
+@utility nests {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+}
+
 @utility animate-paint {
   animation: paint 0.55s ease-out both;
 }
@@ -106,6 +111,10 @@
 }
 /* A phone held sideways: there's no room for things above each other. */
 @custom-variant sideways (@media (max-height: 500px) and (min-width: 560px));
+/* A small phone, with the browser's bars above and below */
+@custom-variant short (@media (max-height: 600px) and (max-width: 639px));
+/* A phone, or a low window. */
+@custom-variant low (@media (max-height: 760px));
 
 /* A new egg moves now and then, so a child knows what to touch. */
 @utility animate-rock {
@@ -145,6 +154,212 @@
 /* A game's egg lands in a nest */
 @utility animate-drop {
   animation: drop 0.7s cubic-bezier(0.3, 0, 0.6, 1) both;
+}
+/* Match: two halves of an egg fit, the lid flies off, and the baby hops to its family. */
+@utility half-lit {
+  filter: drop-shadow(3px 0 0 var(--color-yolk)) drop-shadow(-3px 0 0 var(--color-yolk))
+    drop-shadow(0 3px 0 var(--color-yolk)) drop-shadow(0 -3px 0 var(--color-yolk));
+}
+@utility is-cue {
+  & > * {
+    animation: rock 4.5s 1.6s infinite;
+    transform-origin: 50% 70%;
+  }
+}
+@utility animate-lid {
+  animation: lid 0.55s 0.42s ease-in both;
+  transform-origin: 90% 100%;
+}
+@utility animate-shell {
+  animation: gone 0.35s 0.85s ease-in both;
+}
+@utility animate-hop-home {
+  animation: hop-home 1.5s 0.35s cubic-bezier(0.35, 0, 0.3, 1) both;
+}
+@utility animate-greet {
+  animation: bump 0.6s 1.5s;
+  transform-origin: 40% 95%;
+}
+/* Order: the plates move like a wave, and the stegosaurus walks on. */
+@utility animate-ripple {
+  animation: ripple 0.55s ease-in-out;
+  transform-origin: 50% 100%;
+}
+@utility animate-walk-off {
+  animation: walk-off 0.85s ease-in both;
+}
+@utility animate-walk-on {
+  animation: walk-on 0.95s ease-out both;
+}
+@utility animate-step {
+  animation: step 0.24s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+@keyframes ripple {
+  45% {
+    transform: translateY(-16%) scale(1.08, 1.12);
+  }
+}
+@keyframes walk-off {
+  to {
+    transform: translateX(calc(50vw + 60%));
+  }
+}
+@keyframes walk-on {
+  from {
+    transform: translateX(calc(-50vw - 60%));
+  }
+}
+@keyframes step {
+  from {
+    rotate: 13deg;
+  }
+  to {
+    rotate: -13deg;
+  }
+}
+@keyframes lid {
+  35% {
+    transform: translateY(-14%) rotate(14deg);
+    opacity: 1;
+  }
+  to {
+    transform: translate(46%, -70%) rotate(64deg);
+    opacity: 0;
+  }
+}
+@keyframes hop-home {
+  from {
+    transform: translate(var(--x), calc(var(--y) + 30%)) scale(0.3);
+    opacity: 0;
+  }
+  22% {
+    transform: translate(var(--x), calc(var(--y) - 20%)) scale(1.5);
+    opacity: 1;
+  }
+  48% {
+    transform: translate(var(--x), var(--y)) scale(1.4);
+  }
+  74% {
+    transform: translate(calc(var(--x) * 0.4), calc(var(--y) * 0.4 - 90px)) scale(1.2);
+  }
+}
+/* Spot the mistake: a stone is set in the wall, or breaks and falls out of it. */
+@utility animate-set {
+  animation: set 0.4s cubic-bezier(0.3, 1.4, 0.6, 1) both;
+}
+@utility animate-fall {
+  animation: fall 0.75s cubic-bezier(0.5, 0, 0.9, 0.6) both;
+}
+/* Whoever was behind it stretches, once its colours are back. */
+@utility animate-wake {
+  animation: wake 0.7s 0.85s ease-in-out;
+  transform-origin: 50% 95%;
+}
+@utility animate-hop {
+  animation: hop 0.55s ease-in-out 3;
+}
+@utility animate-rise {
+  animation: rise 0.9s cubic-bezier(0.3, 1.3, 0.6, 1) both;
+}
+@utility animate-flap {
+  animation: flap 0.16s ease-in-out infinite alternate;
+}
+/* Quick-fire: the run, and the flowers along the way */
+@utility animate-stride {
+  animation: stride 0.34s ease-in-out infinite;
+}
+@utility animate-trot {
+  animation: trot 0.17s ease-in-out infinite alternate;
+}
+@utility animate-bloom {
+  animation: bloom 0.4s cubic-bezier(0.3, 1.5, 0.6, 1) both;
+  transform-origin: 50% 100%;
+}
+@utility animate-dip {
+  animation: dip 0.6s ease-out;
+  transform-origin: 50% 120%;
+}
+@utility animate-arrive {
+  animation: arrive 1s cubic-bezier(0.3, 0.2, 0.3, 1) both;
+}
+@keyframes set {
+  from {
+    translate: 0 -14px;
+    scale: 0.94;
+    opacity: 0;
+  }
+}
+@keyframes fall {
+  20% {
+    opacity: 1;
+  }
+  to {
+    translate: var(--x) 420px;
+    rotate: var(--turn);
+    opacity: 0;
+  }
+}
+@keyframes wake {
+  30% {
+    scale: 1.12 0.86;
+  }
+  60% {
+    translate: 0 -12px;
+    scale: 0.94 1.1;
+  }
+}
+@keyframes hop {
+  40% {
+    translate: 0 -16px;
+    scale: 0.96 1.06;
+  }
+}
+@keyframes rise {
+  from {
+    translate: 0 80%;
+  }
+}
+@keyframes flap {
+  to {
+    transform: rotate(16deg) scaleY(0.62);
+  }
+}
+@keyframes stride {
+  0%,
+  100% {
+    transform: rotate(-46deg);
+  }
+  50% {
+    transform: rotate(44deg);
+  }
+}
+@keyframes trot {
+  to {
+    transform: translateY(-5px);
+  }
+}
+@keyframes bloom {
+  from {
+    scale: 0.2;
+    opacity: 0;
+  }
+}
+@keyframes dip {
+  25% {
+    translate: 0 14px;
+    rotate: 3deg;
+  }
+  55% {
+    translate: 0 -5px;
+    rotate: -2deg;
+  }
+}
+@keyframes arrive {
+  from {
+    translate: 70vw 0;
+  }
 }
 @keyframes drop {
   from {

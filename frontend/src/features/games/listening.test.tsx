@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { StrictMode } from "react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
@@ -48,6 +48,17 @@ const hears = (phone: Phone, texts: string[]) =>
   waitFor(() => {
     expect(phone.texts()).toEqual(texts);
   });
+
+type User = Awaited<ReturnType<typeof start>>["user"];
+/** Bring one egg home, and wait until the voice has said what the next one is. */
+async function bringOneHome(phone: Phone, user: User) {
+  const first = question();
+  await user.click(nest(asked(YEAR_1).right));
+  await waitFor(() => {
+    expect(question()).not.toBe(first);
+    expect(phone.texts().at(-1)).toBe(question());
+  });
+}
 
 test("the first tap starts the voice: the egg, the question, then each nest", async () => {
   const { phone } = await start();
@@ -100,19 +111,90 @@ test("the end is spoken too, with the stars, and can be heard again", async () =
   phone.clear();
   await user.click(nest(asked(YEAR_1).right));
   await screen.findByRole("heading", { name: PHRASES.everyEggIsHome });
-  await hears(phone, [PHRASES.everyEggIsHome, PHRASES.threeStars]);
+  const all = [PHRASES.everyEggIsHome, PHRASES.threeStars, PHRASES.playAgain, PHRASES.done];
+  await hears(phone, all);
   phone.clear();
   await user.click(button("Hear it again"));
-  await hears(phone, [PHRASES.everyEggIsHome, PHRASES.threeStars]);
+  await hears(phone, all);
+});
+
+test("in the finish each button is lit while it's read, for a child who can't read it", async () => {
+  const { phone, user } = await start();
+  await sortRight(user, YEAR_1);
+  await screen.findByRole("heading", { name: PHRASES.everyEggIsHome });
+  await waitFor(() => {
+    expect(phone.isTalking()).toBe(false);
+  });
+  phone.change({ hold: true });
+  await user.click(button("Hear it again"));
+  const lit = () => [PHRASES.playAgain, PHRASES.done].filter((it) => "lit" in button(it).dataset);
+  const seen: string[][] = [lit()];
+  for (let i = 0; i < 3; i++) {
+    const said = phone.texts().length;
+    phone.endClip();
+    await waitFor(() => {
+      expect(phone.texts()).toHaveLength(said + 1);
+    });
+    seen.push(lit());
+  }
+  expect(seen).toEqual([[], [], [PHRASES.playAgain], [PHRASES.done]]);
 });
 
 test("stopping is asked aloud", async () => {
   const { phone, user } = await start();
-  await user.click(nest(asked(YEAR_1).right));
-  await hears(phone, [...phone.texts()]);
+  await bringOneHome(phone, user);
+  phone.clear();
+  await user.click(button("Back"));
+  const all = [PHRASES.wantToStop, PHRASES.startAgain, PHRASES.keepPlaying, PHRASES.yesStop];
+  await hears(phone, all);
+  // All of it can be seen too, and going on is still what a careless key does.
+  for (const text of all) expect(screen.getByText(text)).toBeInTheDocument();
+  expect(button(PHRASES.keepPlaying)).toHaveFocus();
+  phone.clear();
+  await user.click(button("Hear the question again"));
+  await hears(phone, all);
+});
+
+test.each([PHRASES.keepPlaying, PHRASES.yesStop])("the voice stops after '%s'", async (answer) => {
+  const { phone, user } = await start();
+  await bringOneHome(phone, user);
+  phone.change({ hold: true });
   phone.clear();
   await user.click(button("Back"));
   await hears(phone, [PHRASES.wantToStop]);
+  await user.click(button(answer));
+  expect(phone.isTalking()).toBe(false);
+});
+
+test("each answer is lit while it's read, for a child who can't read it", async () => {
+  const { phone, user } = await start();
+  await bringOneHome(phone, user);
+  phone.change({ hold: true });
+  phone.clear();
+  await user.click(button("Back"));
+  const lit = () =>
+    [PHRASES.keepPlaying, PHRASES.yesStop].filter((it) => "lit" in button(it).dataset);
+  await hears(phone, [PHRASES.wantToStop]);
+  expect(lit()).toEqual([]);
+  phone.endClip();
+  await waitFor(() => {
+    expect(phone.texts()).toHaveLength(2);
+  });
+  phone.endClip();
+  await waitFor(() => {
+    expect(lit()).toEqual([PHRASES.keepPlaying]);
+  });
+  phone.endClip();
+  await waitFor(() => {
+    expect(lit()).toEqual([PHRASES.yesStop]);
+  });
+});
+
+test("without any voice, the stop question says so", async () => {
+  const { user } = await start({ server: "refuses", device: "missing" });
+  await user.click(nest(asked(YEAR_1).right));
+  await user.click(button("Back"));
+  expect(await within(screen.getByRole("alertdialog")).findByText(NO_VOICE)).toBeInTheDocument();
 });
 
 test("an item with its own way to be read is read that way", async () => {

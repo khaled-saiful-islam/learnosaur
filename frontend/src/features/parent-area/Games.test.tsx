@@ -23,9 +23,13 @@ function sample(title: string, sharedWith: string[] = []) {
   if (!found) throw new Error(`There's no sample called ${title}`);
   const { content, ...rest } = found;
   const game = { id: title.toLowerCase().replaceAll(/\W+/g, "-"), type: content.type, ...rest };
-  return { ...game, shared_with: sharedWith, content };
+  return { ...game, shared_with: sharedWith, listen: rest.year <= 2, content };
 }
-const listed = (game: ReturnType<typeof sample>) => ({ ...game, content: undefined });
+const listed = (game: ReturnType<typeof sample>) => ({
+  ...game,
+  listen: undefined,
+  content: undefined,
+});
 
 type Routes = Parameters<typeof fakeServer>[0];
 function open(address: string, games: ReturnType<typeof sample>[], routes: Routes = {}) {
@@ -122,7 +126,7 @@ test.each<[GameType, string, string[]]>([
     [
       "34 + 25",
       "30 + 20 = 50",
-      "Answer: 4 + 5 = 8 is wrong. It should be 4 + 5 = 9.",
+      "Answer: “4 + 5 = 8” is wrong. It should be “4 + 5 = 9”",
       "Start at 4",
     ],
   ],

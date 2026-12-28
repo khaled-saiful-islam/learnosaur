@@ -1,11 +1,12 @@
 """Reading a game's words aloud (GAME-7)."""
 
 import json
+import re
 from pathlib import Path
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Response, status
 
 from app.access.deps import SignedInPlayer
 from app.config import settings
@@ -27,6 +28,23 @@ def get_voice() -> Voice:
     return _voice
 
 
+def as_asked(sound: bytes, wanted: str | None) -> Response:
+    """The sound, or the part of it that was asked for. iPhones play nothing without this.
+
+    They ask for the first two bytes, and then for the rest. Anything else gets the whole sound.
+    """
+    headers = {"Accept-Ranges": "bytes"}
+    asked = re.fullmatch(r"bytes=(\d{1,9})-(\d{0,9})", wanted or "")
+    if asked:
+        first = int(asked[1])
+        last = min(int(asked[2] or len(sound)), len(sound) - 1)
+        if first <= last:
+            headers["Content-Range"] = f"bytes {first}-{last}/{len(sound)}"
+            part = sound[first : last + 1]
+            return Response(part, status.HTTP_206_PARTIAL_CONTENT, headers, "audio/mpeg")
+    return Response(sound, headers=headers, media_type="audio/mpeg")
+
+
 @router.get("/{game_id}", response_class=Response)
 async def read_aloud(
     game_id: UUID,
@@ -34,6 +52,7 @@ async def read_aloud(
     player: SignedInPlayer,
     db: Database,
     voice: Annotated[Voice, Depends(get_voice)],
+    wanted: Annotated[str | None, Header(alias="Range")] = None,
 ) -> Response:
     """Only words from a game this person may play: this isn't a voice for anything else."""
     try:
@@ -50,4 +69,4 @@ async def read_aloud(
         raise HTTPException(
             status.HTTP_503_SERVICE_UNAVAILABLE, "There's no voice just now."
         ) from error
-    return Response(sound, media_type="audio/mpeg")
+    return as_asked(sound, wanted)

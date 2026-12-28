@@ -18,6 +18,13 @@ from app.games.models import Game, Round, Share
 from app.games.samples import Sample
 from app.games.schemas import OpenGame, ParentsGame
 
+LISTEN_UP_TO_YEAR = 2
+
+
+def is_for_listening(year: int) -> bool:
+    """A child this young may not read yet, so the game reads every word aloud (GAME-7)."""
+    return year <= LISTEN_UP_TO_YEAR
+
 
 class GameNotFoundError(HTTPException):
     """It isn't theirs, or it doesn't exist. The reply is the same, so nobody can tell which."""
@@ -81,7 +88,7 @@ async def open_game(db: AsyncSession, parent: Actor, game_id: UUID) -> OpenGame:
     """The same facts as in the list, and what's inside."""
     game = await find_game(db, parent.parent_id, game_id)
     content = await content_for_player(db, parent, game_id)
-    return OpenGame(**game.model_dump(), content=content)
+    return OpenGame(**game.model_dump(), listen=is_for_listening(game.year), content=content)
 
 
 async def share_game(

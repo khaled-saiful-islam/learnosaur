@@ -14,13 +14,15 @@ const climb = (i: number) => step(i < TOP ? i : 5 + ((i - TOP) % (TOP - 5)));
 const STAR_S = 0.35;
 
 type Note = { pitch: number; at: number; loud?: number; long?: number };
-export type Sound = "right" | "wrong" | "finish";
+export type Sound = "right" | "step" | "wrong" | "finish";
 
 const TUNES: Record<Sound, (i: number) => Note[]> = {
   right: (i) => [
     { pitch: climb(i), at: 0 },
     { pitch: climb(i) * 1.5, at: 0.09, loud: 0.7 },
   ],
+  /** One plate of several. Softer than a whole item, so that one still feels like more. */
+  step: (i) => [{ pitch: climb(i), at: 0, loud: 0.6, long: 0.3 }],
   // Down a little, like "oh?". Never a buzzer.
   wrong: () => [
     { pitch: 294, at: 0, loud: 0.6 },

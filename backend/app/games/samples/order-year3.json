@@ -92,7 +92,7 @@
           "164",
           "416"
         ],
-        "why": "64 has no hundreds. 146 has 4 tens and 164 has 6, so 146 comes first."
+        "why": "64 has no hundreds. 146 has 4 tens and 164 has 6, so 146 comes before 164."
       },
       {
         "id": "i9",
@@ -114,7 +114,7 @@
           "602",
           "620"
         ],
-        "why": "598 has 5 hundreds, so it comes before all the ones with 6 hundreds."
+        "why": "Only 598 has 5 hundreds, so it comes first. The others have 6. Of those, 620 has the most tens, so it comes last."
       }
     ]
   }

@@ -94,6 +94,8 @@ test("the result says how many tries each item took", async () => {
   const { user, onFinish } = await start();
   const slow = asked(YEAR_3);
   await user.click(nest(slow.wrong));
+  // Sooner, it would be the second half of a double tap.
+  await new Promise((resolve) => setTimeout(resolve, 510));
   await user.click(nest(slow.wrong));
   await user.click(nest(slow.right));
   await sortRight(user, YEAR_3);
@@ -117,7 +119,7 @@ test("the items come in another order each time", async () => {
     const order: string[] = [];
     while (screen.queryByRole("heading", { level: 2, name: PHRASES.everyEggIsHome }) === null) {
       order.push(question());
-      await user.click(nest(asked(YEAR_3).right));
+      await sortRight(user, YEAR_3, 1);
       if (order.length === YEAR_3.items.length)
         await screen.findByRole("heading", { name: PHRASES.everyEggIsHome });
     }
@@ -153,11 +155,19 @@ test("the server's stars are the ones that count, when they come", async () => {
   expect(screen.getByText("We'll save your stars when the internet is back.")).toBeInTheDocument();
 });
 
+test("a double tap on a nest is one answer, and never one for the next egg", async () => {
+  const { user } = await start();
+  await user.dblClick(nest(asked(YEAR_3).right));
+  expect(progress()).toBe(`1 of ${String(ALL)} done`);
+  expect(screen.queryByText(PHRASES.notQuite)).toBeNull();
+});
+
 test("leaving asks first, but only if something would be lost", async () => {
   const { user, onLeave } = await start();
   await user.click(nest(asked(YEAR_3).wrong));
   await user.click(button("Back"));
   const ask = screen.getByRole("alertdialog", { name: PHRASES.wantToStop });
+  expect(within(ask).queryByRole("button", { name: /^Hear/ })).toBeNull();
   expect(onLeave).not.toHaveBeenCalled();
   expect(within(ask).getByRole("button", { name: "Keep playing" })).toHaveFocus();
   await user.click(within(ask).getByRole("button", { name: "Keep playing" }));
@@ -242,4 +252,24 @@ test("after leaving, nothing goes on", async () => {
   // The result is safe: the last egg was home.
   expect(onFinish).toHaveBeenCalledTimes(1);
   expect(onLeave).not.toHaveBeenCalled();
+});
+
+test("when children listen, the note at the end is read too, even if it comes late", async () => {
+  const { user, phone, show } = await start({ content: YEAR_1, listen: true });
+  const heard = () => phone.heard.map(({ text }) => text);
+  await sortRight(user, YEAR_1);
+  await screen.findByRole("heading", { name: PHRASES.everyEggIsHome });
+  await vi.waitFor(() => {
+    expect(heard().at(-1)).toBe(PHRASES.done);
+  });
+  phone.clear();
+  show({ note: PHRASES.enterPinToSave });
+  await vi.waitFor(() => {
+    expect(heard()).toEqual([PHRASES.enterPinToSave, PHRASES.playAgain, PHRASES.done]);
+  });
+  phone.clear();
+  await user.click(button("Hear it again"));
+  await vi.waitFor(() => {
+    expect(heard()).toContain(PHRASES.enterPinToSave);
+  });
 });

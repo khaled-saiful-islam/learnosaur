@@ -21,12 +21,11 @@ async function parentInAnotherTab(page: Page, parent: { password: string }) {
   return other;
 }
 
-test("signing out in another tab closes the PIN pad here", async ({ page }) => {
-  await openChildrensArea(page);
+test("forgetting the device in another tab closes the PIN pad here", async ({ page }) => {
+  const parent = await openChildrensArea(page);
   await page.getByRole("button", { name: "Aina" }).click();
-  const other = await page.context().newPage();
-  await other.goto("/play");
-  await other.request.post("/api/auth/sign-out");
+  const other = await parentInAnotherTab(page, parent);
+  expect((await other.request.delete("/api/device")).status()).toBe(204);
   // Without coming back to this tab first: the server refuses, and the page closes.
   await tap(page, AINA.pin);
   await expect(page.getByRole("heading", { name: "Ask your parent to sign in" })).toBeVisible();
@@ -39,7 +38,7 @@ test("a child deleted in another tab can't get in, and their nest goes", async (
   const other = await parentInAnotherTab(page, parent);
   const [aina] = (await (await other.request.get("/api/children")).json()) as { id: string }[];
   expect((await other.request.delete(`/api/children/${aina?.id ?? ""}`)).status()).toBe(204);
-  expect((await other.request.post("/api/handover")).status()).toBe(204);
+  expect((await other.request.post("/api/auth/sign-out")).status()).toBe(204);
   await tap(page, AINA.pin);
   await expect(page.getByRole("alert")).toHaveText("We can't find that child.");
   await comeBackTo(page);
@@ -58,7 +57,7 @@ test("a new PIN from another tab sends out the child who was inside", async ({ p
     data: { pin: "9876" },
   });
   expect(changed.status()).toBe(204);
-  expect((await other.request.post("/api/handover")).status()).toBe(204);
+  expect((await other.request.post("/api/auth/sign-out")).status()).toBe(204);
   await comeBackTo(page);
   await expect(whosPlaying(page)).toBeVisible();
   await enterAs(page, AINA);
@@ -183,7 +182,7 @@ test("a problem with handing over doesn't move the button away", async ({ page }
   await page.goto("/parent");
   await password(page).fill(parent.password);
   await page.getByRole("button", { name: "Open", exact: true }).click();
-  await page.route("**/api/handover", (route) => route.abort());
+  await page.route("**/api/auth/sign-out", (route) => route.abort());
   const button = page.getByRole("button", { name: "Children's area" });
   const place = async () => {
     const { x = 0, y = 0 } = (await button.boundingBox()) ?? {};

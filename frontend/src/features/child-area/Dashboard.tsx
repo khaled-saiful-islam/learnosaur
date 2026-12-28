@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { api } from "../../api/client";
-import { useMe, useRefreshMe } from "../../api/me";
+import { useRefreshMe } from "../../api/me";
 import { useGuarded } from "../../api/useGuarded";
 import { useSave } from "../../api/useSave";
 import { Avatar } from "../../ui/art/Avatar";
@@ -17,7 +17,7 @@ import { goTo } from "../../ui/route";
 import { prefersStillness } from "../../ui/stillness";
 import { Nickname } from "../children/ChildNest";
 import { isLongName } from "../children/isLongName";
-import { useWaitingResults } from "../games/useWaitingResults";
+import { useWhenSaved } from "../games/useWhenSaved";
 import { ForParents } from "./ChildPage";
 import type { ChildsGame, ChildsHome } from "./childsGames";
 import { PLAYING, type LastGame } from "./ChildsPlace";
@@ -28,7 +28,7 @@ type DashboardProps = { last: LastGame | null; onOpen: (game: LastGame) => void 
 
 export function Dashboard({ last, onOpen }: DashboardProps) {
   const { data: home, problem, tryAgain, reload } = useGuarded<ChildsHome>("/api/child/home");
-  useWaitingResults(useMe(), () => void reload({ quietly: true }));
+  useWhenSaved(() => void reload({ quietly: true }));
   const dinosaur = useRef<HTMLDivElement>(null);
   const [chosen, setChosen] = useState<string | null>(null);
   if (problem) return <Failed problem={problem.message} tryAgain={tryAgain} />;

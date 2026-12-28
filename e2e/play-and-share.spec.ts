@@ -22,6 +22,7 @@ async function newFamily(page: Page) {
 }
 
 test("a parent plays first, then shares with both, and a child plays it", async ({ page }) => {
+  test.setTimeout(90_000); // Every question, at the pace of a child
   const { games } = await newFamily(page);
   const nests = gameCalled(games, "Rounding nests");
   await expect(page.getByRole("heading", { name: "Waiting for a nest" })).toBeVisible();
@@ -127,6 +128,7 @@ test("nests full of games fit, also with large text", async ({ page }) => {
 });
 
 test("a game taken out while a child plays can be finished once", async ({ page, browser }) => {
+  test.setTimeout(90_000); // Every question, at the pace of a child
   const { parent, aina, games } = await newFamily(page);
   const nests = gameCalled(games, "Rounding nests");
   await share(page, nests, [aina]);

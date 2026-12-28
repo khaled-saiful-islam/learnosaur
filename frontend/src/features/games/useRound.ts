@@ -6,6 +6,9 @@ import type { Tries } from "./stars";
 export const itemsOf = (content: GameContent) =>
   content.type === "match" ? content.pairs : content.items;
 
+/** The server takes no more than this for one item. */
+const MOST_TRIES = 99;
+
 type Round = {
   /** Counts up with each "Play again" */
   number: number;
@@ -46,16 +49,26 @@ export function useRound(content: GameContent) {
     if (!item || now.done.includes(itemId)) return null;
     return change({
       ...now,
-      tries: { ...now.tries, [itemId]: (now.tries[itemId] ?? 0) + 1 },
+      tries: { ...now.tries, [itemId]: Math.min(MOST_TRIES, (now.tries[itemId] ?? 0) + 1) },
       done: isRight ? [...now.done, itemId] : now.done,
       why: isRight ? null : item.why,
     });
+  }
+
+  /** Part of a try, so nothing is counted. After a wrong step its reason is shown again. */
+  function step(itemId: string, isRight: boolean): Round | null {
+    const now = newest.current;
+    const item = items.find(({ id }) => id === itemId);
+    if (!item || now.done.includes(itemId)) return null;
+    return change({ ...now, why: isRight ? null : item.why });
   }
 
   return {
     ...round,
     total: ids.length,
     record,
+    step,
+    isOver: () => newest.current.done.length === ids.length,
     again: () => change(startRound(ids, newest.current)),
     isNow: (number: number) => newest.current.number === number,
   };

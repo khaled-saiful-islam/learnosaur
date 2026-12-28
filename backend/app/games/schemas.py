@@ -24,6 +24,9 @@ class ParentsGame(_Seen):
 
 
 class OpenGame(ParentsGame):
+    """`listen` is for trying it the way a child of that year plays it."""
+
+    listen: bool
     content: GameContent
 
 

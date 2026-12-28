@@ -117,6 +117,20 @@
         "right": "32",
         "why": "Double 8 is 16, and double 16 is 32.",
         "say": "4 times 8"
+      },
+      {
+        "id": "i17",
+        "left": "7 × 5",
+        "right": "35",
+        "why": "Count in fives, 7 times: 5, 10, 15, 20, 25, 30, 35.",
+        "say": "7 times 5"
+      },
+      {
+        "id": "i18",
+        "left": "8 × 10",
+        "right": "80",
+        "why": "8 tens are 80.",
+        "say": "8 times 10"
       }
     ]
   }

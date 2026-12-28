@@ -55,7 +55,7 @@ test("a parent sets up the family, changes it and signs out", async ({ page }) =
   await press(page, "Delete Danish");
   await says(page, "Danish's nest is deleted.");
 
-  await press(page, "Sign out");
+  await press(page, "Forget this device");
   await expect(heading(page, "Welcome back")).toBeVisible();
   await expect(page.getByText("Aina")).toHaveCount(0);
   await page.goto("/play");

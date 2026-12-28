@@ -86,15 +86,19 @@ async def test_the_list_does_not_load_what_is_inside_each_game(
     assert all(it.count("content") == it.count("content ->>") for it in about_games)
 
 
-@pytest.mark.parametrize("title", ["Rounding nests", "Times table twins", "Number line-up"])
+@pytest.mark.parametrize(
+    ("title", "listen"),
+    [("Rounding nests", False), ("Times table twins", False), ("Little nest, big nest", True)],
+)
 async def test_opening_a_game_shows_what_is_inside(
-    parent_client: AsyncClient, parent: Family, title: str
+    parent_client: AsyncClient, parent: Family, title: str, listen: bool
 ) -> None:
     game = await new_game(parent, title)
     reply = await parent_client.get(f"/api/games/{game}")
     assert reply.status_code == 200
     opened = reply.json()
     assert check_content(opened.pop("content")) == sample(title).content
+    assert opened.pop("listen") is listen
     assert [opened] == (await parent_client.get("/api/games")).json()
 
 

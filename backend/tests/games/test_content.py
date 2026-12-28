@@ -22,7 +22,7 @@ Raw = dict[str, Any]
 
 
 # At a child's pace, fewer than this are over in less than 5 minutes (GAME-6).
-LEAST = {"sort": 14, "match": 14, "order": 10, "spot": 12, "quick": 20}
+LEAST = {"sort": 14, "match": 16, "order": 10, "spot": 12, "quick": 20}
 MOST = 24
 
 
@@ -116,6 +116,30 @@ def test_too_few_or_too_many_items(shape: Callable[..., Raw]) -> None:
         pytest.param(with_first(quick(), id="i1"), id="two items with the same ID"),
         pytest.param(with_first(quick(), hint="Look!"), id="something extra"),
         pytest.param({**quick(), "type": "race"}, id="a type we don't have"),
+        pytest.param(with_first(quick(), choices=["cat", "cat\u200b"]), id="equal to the eye"),
+        pytest.param(with_first(quick(), choices=["\u2060", "1"]), id="a choice nobody can see"),
+        pytest.param(with_first(quick(), choices=["\ufffc", "1"]), id="where a picture was"),
+        pytest.param(
+            # Texas. Phones draw it as a plain black flag, like every flag they don't know.
+            with_first(
+                quick(), ask="\U0001f3f4\U000e0075\U000e0073\U000e0074\U000e0078\U000e007f?"
+            ),
+            id="a flag nobody can see",
+        ),
+        pytest.param(with_first(quick(), why="Look\u202e again"), id="letters turned around"),
+        pytest.param(with_first(quick(), choices=["\u2b50", "\u2b50\ufe0f"]), id="one star twice"),
+        pytest.param(with_first(quick(), choices=["5 cm", "5\u00a0 cm"]), id="other spaces"),
+        pytest.param(with_first(quick(), choices=["\u200d", "1"]), id="only a joiner"),
+        pytest.param(
+            with_first(quick(), choices=["\U0001d159", "1"]), id="only a note without ink"
+        ),
+        pytest.param(with_first(match(), right="1\x07"), id="a character that isn't a letter"),
+        pytest.param(with_first(quick(), choices=["caf\u00e9", "cafe\u0301"]), id="one word twice"),
+        *[
+            pytest.param(with_first(quick(), choices=["5", f"5{it}"]), id=f"5 twice, {ord(it):x}")
+            for it in "\u034f\u115f\u1160\u17b4\u180b\u200d\u2800\u3164\ufe00\ufe0f\uffa0"
+            "\U00013441\U00016fe4\U0001d159\U000e0067\U000e0100"
+        ],
         pytest.param({}, id="nothing at all"),
     ],
 )
@@ -124,7 +148,22 @@ def test_what_does_not_fit_is_refused(raw: Raw) -> None:
         check_content(raw)
 
 
-@pytest.mark.parametrize("ask", ["a" * 80, "<b>7</b> & 8"])
+@pytest.mark.parametrize(
+    "ask",
+    [
+        "a" * 80,
+        "<b>7</b> & 8",
+        "Caf\u00e9 \u2212 3 × 4 = \U0001f34e?",
+        "\u2764\ufe0f or \u2600\ufe0f?",
+        # A teacher and a firefighter, numbers on keys, two flags. Hindi uses the teacher's joiner.
+        "\U0001f469\u200d\U0001f3eb or \U0001f468\U0001f3fd\u200d\U0001f692?",
+        "1\ufe0f\u20e3 + 2\ufe0f\u20e3 \u2139\ufe0f",
+        "\U0001f1f2\U0001f1fe",
+        "\U0001f3f4\U000e0067\U000e0062\U000e0065\U000e006e\U000e0067\U000e007f",
+        "\U0001f3f4\U000e0067\U000e0062\U000e0077\U000e006c\U000e0073\U000e007f",
+        "\u0915\u094d\u200d\u0937",
+    ],
+)
 def test_text_is_kept_exactly_as_written(ask: str) -> None:
     content = check_content(with_first(quick(), ask=ask))
     assert isinstance(content, QuickContent)
@@ -137,8 +176,9 @@ def test_capital_letters_count() -> None:
 
 
 def test_a_stored_game_only_needs_the_right_shape() -> None:
-    """How many questions it needs may change later, and it must still open."""
+    """What we ask of a new game may change later, and an older one must still open."""
     assert len(read_content(quick(3)).model_dump()["items"]) == 3
+    read_content(with_first(quick(3), ask="How many\u200b?"))
     with pytest.raises(ValidationError):
         read_content(quick(0))
     with pytest.raises(ValidationError):

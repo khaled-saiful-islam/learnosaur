@@ -4,7 +4,8 @@ import { Button } from "../../ui/Button";
 import { useGame } from "./GameContext";
 import { Hear } from "./Hear";
 import { Paper } from "./Paper";
-import { PHRASES, type Phrase } from "./phrases";
+import { LIT, useLit } from "./lit";
+import { isPhrase, PHRASES, type Phrase } from "./phrases";
 import { countRight, type Tries } from "./stars";
 import { useReadAloud } from "./useReadAloud";
 
@@ -16,7 +17,8 @@ type FinishProps = {
   heading: Phrase;
   tries: Tries;
   stars: number;
-  note?: ReactNode;
+  /** Read aloud too, if it's one of our phrases. It may come later: saving takes a moment. */
+  note?: string | null;
   after?: ReactNode;
   onAgain: () => void;
   onLeave: () => void;
@@ -24,12 +26,24 @@ type FinishProps = {
 
 export function Finish({ heading, tries, stars, note, after, onAgain, onLeave }: FinishProps) {
   const { listen } = useGame();
+  const lit = useLit();
   const title = useRef<HTMLHeadingElement>(null);
-  const texts = [heading, STARS_ALOUD[stars - 1] ?? PHRASES.oneStar];
+  const hasBegun = useRef(false);
+  const noteAloud = note && isPhrase(note) ? [note] : [];
+  const rest = [...noteAloud, PHRASES.playAgain, PHRASES.done];
+  const texts = [heading, STARS_ALOUD[stars - 1] ?? PHRASES.oneStar, ...rest];
   useLayoutEffect(() => {
     title.current?.focus();
   }, []);
-  useReadAloud(heading, () => texts, AFTER_STARS_MS);
+  useReadAloud(
+    [heading, ...noteAloud].join(" "),
+    () => {
+      const isLate = hasBegun.current;
+      hasBegun.current = true;
+      return isLate ? rest : texts;
+    },
+    AFTER_STARS_MS,
+  );
   return (
     <Paper dark>
       <div className="animate-pop grid justify-items-center gap-2">
@@ -44,12 +58,17 @@ export function Finish({ heading, tries, stars, note, after, onAgain, onLeave }:
         {note && <div className="text-lg font-bold text-balance">{note}</div>}
         <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
           {listen && <Hear name="Hear it again" texts={texts} />}
-          <Button look="main" onClick={onAgain} className="min-h-16">
-            Play again
+          <Button
+            look="main"
+            onClick={onAgain}
+            className={`min-h-16 ${LIT}`}
+            {...lit(PHRASES.playAgain)}
+          >
+            {PHRASES.playAgain}
           </Button>
           {after}
-          <Button look="child" onClick={onLeave}>
-            Done
+          <Button look="child" onClick={onLeave} className={LIT} {...lit(PHRASES.done)}>
+            {PHRASES.done}
           </Button>
         </div>
       </div>

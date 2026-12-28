@@ -24,5 +24,11 @@ export function useVoice(gameId: string): Voice {
     };
   }, [voice]);
 
-  return useMemo(() => ({ ...state, ...voice }), [state, voice]);
+  return useMemo(() => {
+    /** Not while nobody is looking: a move can end just after the phone was put away. */
+    const say: typeof voice.say = (text) => {
+      if (document.visibilityState !== "hidden") voice.say(text);
+    };
+    return { ...state, ...voice, say };
+  }, [state, voice]);
 }

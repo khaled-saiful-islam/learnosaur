@@ -60,16 +60,20 @@ test("5 wrong PINs start a countdown, even for the right one", async ({ page }) 
   await expect(games(page)).toBeVisible();
 });
 
-test("a device remembers the family, but signing out leaves no names", async ({
+test("a device remembers the family, until the parent forgets the device", async ({
   page,
   browser,
 }) => {
-  await openChildrensArea(page);
+  const parent = await openChildrensArea(page);
   const reopened = await browser.newContext({ storageState: await page.context().storageState() });
   const later = await reopened.newPage();
   await later.goto("/");
   await expect(later.getByRole("button", { name: "Aina" })).toBeVisible();
-  expect((await later.request.post("/api/auth/sign-out")).status()).toBe(204);
+  await later.goto("/parent");
+  await later.getByLabel("Your password").fill(parent.password);
+  await later.getByRole("button", { name: "Open" }).click();
+  await later.getByRole("button", { name: "Forget this device" }).click();
+  await expect(later.getByRole("heading", { name: "Welcome back" })).toBeVisible();
   for (const path of ["/", "/play", "/parent"]) {
     await later.goto(path);
     await expect(later.getByRole("heading", { level: 1 })).toBeVisible();
@@ -119,6 +123,7 @@ test("nothing is cut off in the children's area, with the longest names", async 
 
 test("larger text still fits in the children's area", async ({ page }) => {
   await openChildrensArea(page);
+  await expect(page.getByRole("button", { name: "Danish" })).toBeVisible();
   await setTextSize(page, 200);
   await expectNothingCutOff(page);
   await page.getByRole("button", { name: "Danish" }).click();

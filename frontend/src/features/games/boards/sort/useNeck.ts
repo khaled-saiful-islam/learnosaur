@@ -1,3 +1,4 @@
+import { wait } from "../../wait";
 import { animate, useMotionValue, useTransform, type ValueAnimationTransition } from "motion/react";
 import { useEffect, useMemo, useRef } from "react";
 import {
@@ -25,8 +26,6 @@ const SWING_MS = 430;
 const FALL_MS = 280;
 const HOP_MS = 330;
 
-const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
-
 /**
  * Moves the long-neck's head and the egg in its mouth. Nothing here redraws React: these values go
  * straight to the drawing. With `calm`, everything is simply there.
@@ -43,6 +42,8 @@ export function useNeck(place: Place, calm: boolean) {
   const isHeld = useRef(true);
   const busy = useRef(false);
   const here = useRef(place);
+  /** The stage got another size in the middle of a move. */
+  const isElsewhere = useRef(false);
 
   const neck = useTransform(() => neckPath(place, { x: x.get(), y: y.get() }, face.get()));
   const head = useTransform(() => {
@@ -73,6 +74,13 @@ export function useNeck(place: Place, calm: boolean) {
       eggY.set(at.y);
     };
     const eggHeight = () => 130 * here.current.eggScale;
+    const goToRest = () => {
+      isElsewhere.current = false;
+      x.jump(here.current.rest.x);
+      y.jump(here.current.rest.y);
+      face.jump(1);
+      keepEggInMouth();
+    };
 
     return {
       /** One move at a time. False if the last one isn't over. */
@@ -83,17 +91,15 @@ export function useNeck(place: Place, calm: boolean) {
       },
       end: () => {
         busy.current = false;
+        if (isElsewhere.current) goToRest();
       },
       isBusy: () => busy.current,
       keepEggInMouth,
       /** The stage has another size. */
       settle: (next: Place) => {
         here.current = next;
-        if (busy.current) return;
-        x.jump(next.rest.x);
-        y.jump(next.rest.y);
-        face.jump(1);
-        keepEggInMouth();
+        if (busy.current) isElsewhere.current = true;
+        else goToRest();
       },
       rest: () => {
         swingTo(here.current.rest);

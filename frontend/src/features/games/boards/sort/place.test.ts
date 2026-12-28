@@ -156,7 +156,7 @@ test("an egg falls to the place where it then lies", () => {
   }
 });
 
-const PHONE = { width: 370, rem: 16, listen: false, low: false };
+const PHONE = { width: 390, rem: 16, listen: false, low: false };
 /** A phone held sideways. There's no room under the nests. */
 const SIDEWAYS = { ...PHONE, width: 740, low: true };
 const COMPUTER = { ...PHONE, width: 940 };
@@ -167,11 +167,18 @@ test.each([
   ["three numbers", ["30", "40", "50"], PHONE, 3, "big"],
   ["four numbers", ["30", "40", "50", "60"], PHONE, 2, "big"],
   ["four numbers", ["30", "40", "50", "60"], COMPUTER, 4, "big"],
-  ["a long word", SHAPES, PHONE, 2, "small"],
+  ["a long word", SHAPES, PHONE, 2, "medium"],
   ["a long word", SHAPES, COMPUTER, 3, "medium"],
   ["a few words", ["Less than 10", "10 or more"], { ...PHONE, listen: true }, 2, "medium"],
   ["a sentence", LONG, PHONE, 2, "small"],
   ["large text", ["30", "40", "50"], { ...PHONE, rem: 32 }, 3, "big"],
+  [
+    "large text on a small phone",
+    ["30", "40", "50"],
+    { ...PHONE, width: 320, rem: 32 },
+    3,
+    "medium",
+  ],
   ["numbers, held sideways", ["30", "40", "50"], SIDEWAYS, 3, "big", true],
   [
     "words, held sideways",
@@ -182,8 +189,16 @@ test.each([
     true,
   ],
   ["long words, held sideways", SHAPES, SIDEWAYS, 3, "medium", false],
-  ["a long word in large text", SHAPES, { ...PHONE, rem: 32 }, 1, "small", false],
-  ["a word in large text", ["Triangles", "Circles"], { ...PHONE, rem: 32 }, 1, "small", true],
+  // "Quadrilaterals" is 294 px wide then, and its name has room for 362.
+  ["a long word in large text", SHAPES, { ...PHONE, rem: 32 }, 1, "medium", false],
+  [
+    "a word in large text",
+    ["Triangles", "Circles"],
+    { ...PHONE, width: 360, rem: 32 },
+    1,
+    "small",
+    true,
+  ],
 ])(
   "no word of a nest's name is broken: %s (%#)",
   (_, labels, room, columns, size, beside = false) => {
