@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Version | 1.2 |
+| Version | 1.3 |
 | Date | 2026-12-27 |
-| Approved by owner | 1.2 on 2026-12-27 |
+| Approved by owner | 1.3 on 2026-12-28 |
 
 **Status of each requirement**
 
@@ -59,6 +59,7 @@ Version 1 is deliberately simple: parents can make games, and nothing else. More
 | ACC-10 | Leaving the child's area for the parent's area needs the parent's password. | Confirmed |
 | ACC-11 | The parent can change a child's year. Earlier games and results stay. | Confirmed |
 | ACC-12 | The sign-in page has a section for children, who enter there with their PIN. | Confirmed |
+| ACC-13 | After the parent signs out, the children's nests stay on the device and their PINs still work. **Forget this device** takes every name off it. | Confirmed |
 
 ### Making a game
 
@@ -133,6 +134,7 @@ Version 1 is deliberately simple: parents can make games, and nothing else. More
 - **SHARE-2:** Given a game that isn't shared, when a child opens their dashboard or the game's direct address, then they can't see it.
 - **SHARE-3:** Given two children, when the parent shares with one, then only that child sees the game.
 - **ACC-9:** Given a device where no parent has signed in, when anyone opens the app, then no child's name or avatar appears.
+- **ACC-13:** Given a parent who has signed out, when a child opens the sign-in page on that device, then they tap their nest, type their PIN and are in. They never see a box for an email unless someone taps **For parents**.
 - **ACC-10:** Given a child is playing on the parent's device, when they try to open the parent area, then they're asked for the parent's password. It has to be typed or pasted, on every device: one that the browser fills in doesn't count, or it would let the child in (D-20).
 - **MAKE-3:** Given a child, subject and level, when the parent taps **Suggest a prompt**, then a prompt that fits them appears in an editable box, and nothing is built until they run it.
 - **MAKE-10:** Given a parent who picks no objective, when they write a prompt and run it, then the game is built as normal.
@@ -154,7 +156,7 @@ Version 1 is deliberately simple: parents can make games, and nothing else. More
 | SAFE-3 | The parent gives consent at sign-up, and can delete a child or the whole account with all its data. | Confirmed |
 | SAFE-4 | AI models receive only the year, subject, level and topic or prompt, never a child's name or results. | Confirmed |
 | SAFE-5 | Children's privacy laws get a legal check before public launch, including COPPA (US) and GDPR (EU and UK). | Confirmed |
-| COST-1 | Version 1 is free, with a limit of 10 new games per family per day. Failed builds don't count. | Confirmed |
+| COST-1 | Version 1 is free, with a limit of 10 new games per family per day: each one comes back 24 hours after it was made. Making a game again counts. Failed builds don't. | Confirmed |
 
 ## 7. How we'll know version 1 works
 
@@ -201,3 +203,4 @@ Version 1 is deliberately simple: parents can make games, and nothing else. More
 | 2026-12-27 | 1.0 | Owner approved every Proposed item and chose first-language English |
 | 2026-12-27 | 1.1 | Owner added optional learning objectives before making a game, used later to check progress |
 | 2026-12-27 | 1.2 | Owner said email isn't needed now, so the email check and password reset wait until before launch |
+| 2026-12-28 | 1.3 | Owner decided when the ten games come back, and that making a game again counts (COST-1, D-26) |

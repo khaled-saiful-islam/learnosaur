@@ -30,11 +30,11 @@ The logo's egg in front of the sun, standing on the near hill. It's drawn once, 
 
 ## Signing in
 
-One page for both, in two parts (D-22).
+One page for both, in two parts (D-22, D-24). Signing out leads here.
 
 - **Children** come first, under the sun: their nests stand on the hill, where other pages have a drawing. Tap a nest, then type the PIN.
-- **Parents** type their email and password on the ground below.
-- On a new device there's one empty nest, no names, and words that say a parent signs in first.
+- **Parents** tap **For parents** on the ground below. Their form opens there, and the device's Back button closes it. A child sees nothing to type an email in.
+- On a new device there's one empty nest, no names, and words that say a parent signs in first. There the form is open.
 - The form never moves when the nests arrive.
 
 ## Games on the screen
@@ -44,6 +44,24 @@ A game is always the same egg, wherever it's shown: its colour and pattern are t
 - **The parent's home:** the eggs lie in the children's nests, up to four in each. Games nobody has yet are under **Waiting for a nest**. Tapping an egg opens the game's own page.
 - **A game's page:** the egg stands between the nests. **Play it**, or put it in one nest or both, and it drops in. Every question with its answer is below. Questions and messages appear on the ground, so the sky never moves.
 - **The child's home:** the eggs stand on hills, new ones first and biggest. An egg is whole when new, cracked when played, and hatched with three stars. Tap one, and the child's own dinosaur hops onto it.
+
+### Each game has its own animal and its own idea
+
+The frame around a game is always the same: the question on paper at the top, small eggs that fill up along the bottom, and the same three stars at the end. What a child touches is different each time.
+
+| Game | What the child sees | A wrong move | The end |
+|---|---|---|---|
+| Sort into groups | A long-neck carries each egg to a nest | The egg comes back | Every egg is home |
+| Match | Egg halves with a cracked edge. Two that belong together close, the lid flies off, and a baby hops to its family on the hill | The halves come apart again | The whole family is there |
+| Put in order | A stegosaurus that lost its plates. Each one goes back in its place, from tail to head. Then it walks off and the next one comes | The plate falls down again | Every plate is back |
+| Spot the mistake | A wall of stones, with a pterosaur on top. It pecks the stone the child picks. The wrong line falls away and the right one is under it | The stone shakes, and a flower on it says "No mistake here." | A fossil wakes up for each mistake. Behind the wall, someone much bigger was asleep |
+| Quick-fire | A dinosaur leaps to the flower the child picks, and lands on it | It hops back | It runs home to its nest |
+
+- All halves of an egg have the same size and pattern, so only the words say what belongs together. On a computer they lie in one row, tops above bottoms.
+- Quick-fire is quick to play, never hurried: it has no clock.
+- A tap in the first half second of a new question doesn't count, because it was meant for the last one. Buttons that read aloud always work.
+- In Years 1 and 2 everything can be heard, also the stop question and the buttons at the end. What's being read lights up.
+- A word or number on a flower, stone or egg is never split. The letters get smaller first, then the flowers stand in two rows.
 
 ## No internet
 

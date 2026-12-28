@@ -113,14 +113,24 @@ A wrong answer teaches a child something false, so this gets the most care.
 
 ## 8. Running the team
 
-The lead decides who works on what, without waiting for the owner to ask.
+The lead runs the whole project, without waiting for the owner to ask. That means doing several things at once: building a part, reviewing another, and keeping every agent busy with something useful.
+
+**Before you wait for anything,** go through this list:
+
+1. Which tasks are left, in this phase and the next?
+2. Which of them can start now? (See "Safe to start now?" below.)
+3. Who's free? Give each part to `backend`, `frontend` or yourself. If both engineers are busy and another part can start, bring in a second `backend` or `frontend`.
+4. Is there nothing left that's approved? Finish the next phase's plan and ask the owner to approve it now.
+5. Only when all of this gives nothing: wait, and tell the owner why.
 
 **When to bring someone in**
 
 | Moment | What the lead does |
 |---|---|
 | A task starts | Look at this task and the next two. Mark what can go on side by side. |
-| A task goes to `qa` | Give the next safe part to `frontend` or `backend` straight away. |
+| A task goes to `qa` | Give the next safe part to `frontend` or `backend` straight away. QA working is never a reason for the others to stop. |
+| The last task of a phase goes to `qa` | Ask the owner to approve the next phase, so its first tasks start while QA works. |
+| Everyone is busy, and more can start | Bring in another `backend` or `frontend`, with its own copy and its own files. |
 | QA reports problems | The lead fixes them. The agent on the next task carries on. |
 | An agent finishes | Review its work, merge it, have `qa` check it, then hand out the next part. |
 | A review step in the plan | Run `reviewer`, if the owner has said yes to that review. |
@@ -142,7 +152,13 @@ Checking the final version, ticking features as passing and the whole-phase revi
 4. Note the copy in `docs/progress.md`, so a new session can find it.
 5. The lead merges, runs every check on the merged project, and deletes the copy. Agents never commit.
 
-Two or three at a time is the most. They share one computer, and the lead has to review everything they send back.
+**How many at once?** As many as there are parts that can go on by themselves, up to what this computer and the lead can handle:
+
+- Three agents that run the app and its tests in Docker. With four, good tests fail because the computer is too slow. Only one browser run at a time.
+- Agents that only read or write files, such as `reviewer`, come on top of that.
+- If the lead can't review what comes back the same hour, that's one too many.
+
+More agents never make up for a part that isn't clear. Agree the API and who owns each shared file first.
 
 ## 9. What we've learned
 
@@ -185,6 +201,20 @@ The lead adds a line after a task when something went wrong or took too long. Ev
 | The double-tap guard looked at when the page handled a tap, not when the finger came down. On a slow phone **Delete** twice could press **Delete Aina**. QA had only seen a test fail on a busy computer. | Slow the computer down on purpose when testing what depends on time. Use the event's own time, not the clock. |
 | Two copies ran all their browser tests at the same time. Docker ran out of memory, pages crashed, and 12 good tests failed. | `make e2e` now waits until any other copy has finished (`scripts/wait_turn.py`). "Target crashed" means memory, not a bug. |
 | With four sets of tests at once, the server tests took 3½ minutes instead of 1¼, and a test with a 5-second limit failed. | At most three sets at a time, agents included. Give a test that builds the app 30 seconds. |
+| "100" broke into "10" and "0" on a small flower. Nothing was cut off, so every test passed, and a child would have read two numbers. | `expectNothingCutOff` (`e2e/looks.ts`) now also fails when a short word is split over two lines. It found two more at once: **Play** and a child's name, with large text. |
+| Margins, buttons and small pictures doubled together with the words when someone made the text larger, and left the words no room. | On a narrow screen, give only the words a size in `rem`. What stands around them gets pixels. |
+| The owner signed out and found only a form for an email, so the children couldn't get in. It was what the rule said, and QA had passed it. Nobody had asked what a family does next. | At the end of each journey, look at the last screen as the person who uses it next. For us that's often the child. |
+| A step was added to a page's address (`#parents`), and leaving it didn't count as leaving, so a late reply could have opened the parent area for a child. | When something new can be opened or closed, try the late reply there too (`late-reply.spec.ts`). |
+| Seven new phrases gave "not found" in the running app, while every test passed. The server restarts by itself when a `.py` file changes, but not for a `.json` file. | After changing a data file in `backend/app`, run `docker compose restart api`. Then ask the running app for the new thing. |
+| The reviewer was to wait for the whole phase, while most of it had been finished for hours. | Reading needs no Docker. Start the reviewer on a fixed copy of what's committed, while the rest is being built. |
+| Three people had each guessed how wide a letter is, and all three guesses differed. The lead's first "better" rule took the widest digit for all ten, and made numbers smaller than they need to be. | Measure in the real browser before replacing a guess, and test whole words both ways: too tight breaks them, too careful shrinks them. |
+| A new test for a fixed mistake passed with the mistake still in. | Put the mistake back once and watch the new test fail. |
+| QA found a bug that the merge had already fixed, because its copy was from before. | Merge first, then make QA's copy. If QA must start earlier, tell it what's still coming. |
+| While QA did its last round, both engineers had nothing to do. The next phase's plan had been ready for hours, but the lead was going to ask for approval only after QA. The owner had to point it out. | Ask for approval of the next phase when the last task goes to QA. Go through "Before you wait for anything" in section 8. |
+| Four nests' names broke in half with large text, though the calculation and its test said they fit. The calculation counted the spaces in pixels, and the page made them double. | A number that a calculation and a page both need is written once, and both use that one (`ROOM` in `boards/sort/place.ts`). Test large text with the real games of every type, not only with made-up long words. |
+| QA compared 288 objectives with the document in four minutes, without Docker, and found 24 to improve. | Checking words needs only a reader who hasn't seen how they were written. Give it the source and the result, never your reasons. |
+| Before planning the AI games, the lead asked four models for six games each. It took half an hour and changed the plan: a third of the games had a wrong answer. | Try the riskiest part for real before writing its plan. |
+| `make check` failed with 22, then 66, then 48 screen tests, a different set each time, while the team's other tests ran. Their clock also ran by itself, so "150 ms later" was half a second on a busy computer, and a test that ran out of time went on clicking inside the next one. | A test's clock moves only when the test says so (`vi.useFakeTimers()` without `shouldAdvanceTime`). When different tests fail each time, find what they share instead of running them again. To prove the fix, keep every processor busy and run them. |
 
 ## 10. Why the repo is set up this way
 

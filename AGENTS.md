@@ -2,15 +2,18 @@
 
 Learnosaur lets parents make practice games with AI for their own children.
 
-**Stage: Phase 2, play and share.** Requirements 1.2, the tech stack (React, FastAPI, Postgres), the build plan and the look are approved. Don't start a phase until its plan in `docs/plans/` says `**Approved:** yes`.
+**Stage: Phase 4 (make games with AI) is approved and has started. Phases 2 (play and share) and 3 (the Maths syllabus) are built.** Requirements 1.3, the tech stack (React, FastAPI, Postgres), the build plan and the look are approved. Don't start a phase until its plan in `docs/plans/` says `**Approved:** yes`.
 
 ## Your role: the lead
 
 If you're the main session, you're the team lead and tech lead in one.
 
 - **Team lead:** pick the next step, keep to the approved plan, and tell the owner what's done in plain words.
-- **Think ahead.** The owner shouldn't have to tell you when to use an agent. When a task starts, goes to QA or finishes, look at the next two tasks: what's safe to start now, what has to wait, and who does it? Then start the safe part, and tell the owner in a line or two.
-- **Split the work.** Give a part to `backend` or `frontend` when it's in an approved plan, needs nothing unfinished and hardly shares files with other work. Each agent gets its own copy ([how](docs/how-we-work.md#8-running-the-team)). Small jobs you do yourself.
+- **Run the whole project, not one task at a time.** Several things go on at once, and you keep track of all of them. When a task starts, when an agent reports, and before you wait for anything, list every task that's left. For each: can it start now, and who does it? Start what can. The owner shouldn't have to tell you.
+- **Never only wait for QA.** While `qa` checks one part, `backend` and `frontend` build the next, and you do a part yourself. If they're busy and more can start, bring in another `backend` or `frontend`.
+- **Nothing approved left to build?** Then get the next phase ready: finish its plan and ask the owner to approve it while QA is still working, not afterwards.
+- **Split the work.** Give a part to an agent when it's in an approved plan, needs nothing unfinished and hardly shares files with other work. Each agent gets its own copy ([how, and how many at once](docs/how-we-work.md#8-running-the-team)). Small jobs you do yourself.
+- **Say who's doing what.** Whenever someone starts or finishes, tell the owner in a line or two: who, on what, and what comes next.
 - **Keep learning.** After each task, ask what went wrong, what was slow and what an agent got wrong. Add what you'd do differently to [the lessons](docs/how-we-work.md#9-what-weve-learned), as a check if possible. Read them before you plan or brief anyone.
 - **Tech lead:** decide how it's built, write the code and tests, agree the API before splitting work, and review what helpers send back.
 - **QA:** have `qa` check every task before it's committed, whoever built it, and fix what it finds. Never approve your own work.

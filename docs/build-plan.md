@@ -28,22 +28,24 @@ Eight small phases. Each one ends with something you can open and test, and the 
 - **You test:** play each one as a parent, share it with one child, then play it as that child. Is it fun? Would your child play it again?
 - **Why before AI:** if a game isn't fun with good content, AI can't fix it.
 - **Starts:** SHARE-4 (unshare).
-- **Covers:** ACC-11, ACC-12, GAME-1, GAME-3, GAME-5, GAME-6, GAME-7, GAME-8, SHARE-1, SHARE-2, SHARE-3, SHARE-5, SHARE-6, CHILD-2, CHILD-3, CHILD-4.
+- **Covers:** ACC-11, ACC-12, ACC-13, GAME-1, GAME-3, GAME-5, GAME-6, GAME-7, GAME-8, SHARE-1, SHARE-2, SHARE-3, SHARE-5, SHARE-6, CHILD-2, CHILD-3, CHILD-4.
 - **Detailed steps:** [plans/phase-2-play-and-share.md](plans/phase-2-play-and-share.md), approved on 2026-12-28
 
-## Phase 3: Maths and English syllabus
+## Phase 3: Maths syllabus
 
-- **You get:** every Maths and English objective for Years 1–6, in plain words, shown as a list a parent can pick from.
+- **You get:** every Maths objective for Years 1–6, in plain words, on the child's page. In Phase 4 a parent picks from the same list. English follows at the end of Phase 4, so AI starts sooner (D-25).
 - **You test:** compare a few years with the Cambridge document, and check the wording makes sense to a parent.
-- **Starts:** CURR-1, CURR-2, CURR-4, CURR-8 (two of the five subjects), MAKE-10, MAKE-11 (the list, without making a game or progress).
-- **Covers:** CURR-3, CURR-9.
+- **Starts:** CURR-1, CURR-2, CURR-4, CURR-8 (one of the five subjects), MAKE-10, MAKE-11 (the list, without making a game or progress).
+- **Covers:** CURR-3.
+- **Detailed steps:** [plans/phase-3-maths-syllabus.md](plans/phase-3-maths-syllabus.md), approved on 2026-12-28
 
 ## Phase 4: Make games with AI
 
-- **You get:** the full flow: pick objectives or skip, write or suggest a prompt, set the level, watch it build, play, fix, share.
+- **You get:** the full flow: pick objectives or skip, write or suggest a prompt, set the level, watch it build, play, fix, share. First for Maths, then the English syllabus and English games.
 - **You test:** make games for different years and subjects, and try to break it with silly or unsuitable prompts.
 - **Before choosing the AI model:** ILMU and at least one other model get the same test requests. We compare wrong answers, speed and cost.
-- **Covers:** MAKE-1, MAKE-2, MAKE-3, MAKE-4, MAKE-5, MAKE-6, MAKE-7, MAKE-8, MAKE-9, MAKE-10, MAKE-12, MAKE-13, GAME-2, GAME-4, SHARE-4, CURR-6, CURR-10, SAFE-4, COST-1, QUAL-6.
+- **Covers:** MAKE-1, MAKE-2, MAKE-3, MAKE-4, MAKE-5, MAKE-6, MAKE-7, MAKE-8, MAKE-9, MAKE-10, MAKE-12, MAKE-13, GAME-2, GAME-4, SHARE-4, CURR-6, CURR-9, CURR-10, SAFE-4, COST-1, QUAL-6.
+- **Detailed steps:** [plans/phase-4-make-games-with-ai.md](plans/phase-4-make-games-with-ai.md), waiting for the owner's approval
 
 ## Phase 5: Progress
 

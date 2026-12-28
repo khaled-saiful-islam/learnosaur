@@ -6,16 +6,19 @@ What a new session needs that the files and git can't show. For the next step, r
 
 The look is approved (D-17, [design.md](design.md)). Phase 1, family accounts, is built, and all 18 of its features passed QA. Two reviewers then read all its code (D-19), and what they found is fixed. The owner approved Phase 2 on 2026-12-28, with every suggestion in it.
 
-The owner asked for the whole phase to be finished before the next report. Our AI is ILMU, also for the voice (D-23).
+Phase 2, play and share, is built, checked and committed. 16 of its 18 features passed QA. Two can only be proven with a real child and a real phone: how long a game takes (GAME-6) and the voice on an iPhone or a cheap tablet (GAME-7). Our AI is ILMU, also for the voice (D-23).
 
-**Next:** Phase 2, in the order of [its plan](plans/phase-2-play-and-share.md).
+**Next:** several things at once.
 
-**Being built now:** Tasks 6 and 7 are committed, with the frame and the sorting game (Task 3) they need. Task 3 isn't finished: QA found 8 problems in it, and the lead is fixing them. Task 5 (Spot and Quick) is in this folder and works, but QA hasn't seen it. Task 4 (Match and Put in order) is being built in a copy in the session's scratchpad, `learnosaur-fe-task4`.
+- **Phase 3** ([its plan](plans/phase-3-maths-syllabus.md)): the server and the page passed QA and the review, except for small points that `frontend` is fixing. Then it's merged here and committed.
+- **Phase 4** ([its plan](plans/phase-4-make-games-with-ai.md)), approved on 2026-12-28 (D-26). `backend` builds Task 2 (builds, limits and links) in the copy `learnosaur-be-making` (port 1201). `frontend` builds Task 5 (the page) in `learnosaur-fe-making` (port 1211). The lead does Task 1 (the trial) and Task 3 (write and check) in `learnosaur-lead-making` (port 1221).
+
+All copies are in the session's scratchpad. `learnosaur-be-making` holds Phases 2 and 3 joined. If the copies are gone, everything that isn't committed here has to be built again.
 
 ## Waiting for the owner
 
+- **The look of "What Aina learns in Maths":** pictures sent on 2026-12-28.
 - **Wrong passwords on a child's tablet:** asked on 2026-12-28. The owner answered how children should log in (D-22), but not this, so ask again in simpler words. Ten of them now stop the parent signing in anywhere for 15 minutes, so a child can lock their parent out. Suggested: on a linked device, only that device pauses. It changes an approved rule and perhaps the database, so ask first. The code is `check_family_password` in `backend/app/access/service.py`, and `test_child_entry.py` expects the shared limit.
-- **After Sign out, can children still enter on that device?** Now they can't: no names are left on it (ACC-9). A parent who only wants to hand over the device taps **Children's area** instead.
 - They've been told that a saved password doesn't count (D-20) and may want it changed.
 
 ## Good to know
@@ -24,9 +27,9 @@ The owner asked for the whole phase to be finished before the next report. Our A
 - If the mockup changes, update the page behind the owner's private link too (the link is in [design.md](design.md)).
 - Humanities has no readable syllabus copy yet, and the latest Science edition isn't confirmed. Neither matters before Phase 6. See [curriculum.md](curriculum.md).
 - The owner prefers small steps they can test and plain language. Helper agents: `qa` checks every task. `reviewer` reads the code at set points (D-19). `backend` and `frontend` work in their own copy when two parts can go on side by side (D-16). The owner expects the lead to do this without being asked. Agents use the session's model unless the owner chooses another.
-- Known small things, left as they are after the review: a new PIN set during a pause doesn't stop the countdown on the child's tablet until they go back; if two families send the same new child ID at the same moment, one gets a server error; a child can sign the family's device out by creating an account of their own, which opens nothing. A parent who leaves during a slow sign-in has to sign in again, and a child who was inside retypes their PIN. With cookies blocked, signing in doesn't say why it can't work.
+- Known small things, left as they are after the review: a new PIN set during a pause doesn't stop the countdown on the child's tablet until they go back; if two families send the same new child ID at the same moment, one gets a server error; a child can sign the family's device out by creating an account of their own, which opens nothing. A parent who leaves during a slow sign-in has to sign in again, and a child who was inside retypes their PIN. The children's nests stay. With cookies blocked, signing in doesn't say why it can't work.
 - Two test steps are worded too strictly, and stay as they are: the owner didn't see the point of changing them. ACC-7 says 5 digits are refused; in fact the PIN box stops at 4. SAFE-1 leaves out the ID, the date added and the wrong-PIN count.
-- **For Phase 4, from QA:** the voice reads "20-6" without spaces as "twenty-six", so a made game must use the real minus sign (−) with spaces. And no test can tell whether a reason written in words is true ("After 4 comes 6"), so the answer checker has to read the reasons too.
+- Not tried yet: the voice on a real iPhone or iPad. They ask for a sound in parts, which the server now answers. Try it with a Year 1 game when one is at hand.
 - Commits use the owner's personal GitHub identity, set for this folder only.
 
 ## Log
@@ -55,3 +58,8 @@ The owner asked for the whole phase to be finished before the next report. Our A
 | 2026-12-28 | Tasks 7 and 8 finished. In Task 8, QA got into the parent area as a child with a password saved in the browser, so a saved password no longer counts (D-20). |
 | 2026-12-28 | Task 9 finished: installing, the offline page and full journeys. All 18 Phase 1 features passed QA. Pictures of every page sent to the owner. |
 | 2026-12-28 | Two reviewers read all the code of Phase 1. The serious thing they found, the parent area opening after a late reply, took four rounds with QA. The parent's key now comes in two halves (D-21), and a page the browser kept starts again. |
+| 2026-12-28 | Owner signed out and found no way in for the children, only the email form. Decided: the nests stay after **Sign out** (D-24). Owner also asked for less waiting: while building, only the tests a change touches, and one QA round for the last three pieces together. |
+| 2026-12-28 | The reviewer read the finished part of Phase 2 early, while the rest was being built: ready, nothing that must be fixed. |
+| 2026-12-28 | Owner approved Phase 3 with every suggestion: only Maths, then AI, then English (D-25). Owner: the lead must manage the whole project at once and never let the engineers stand still while QA works. Written into `AGENTS.md`; `backend` and `frontend` start Phase 3 while QA finishes Phase 2. |
+| 2026-12-28 | All 288 Maths objectives recorded in our own words and compared with the document by QA. Four ILMU models tried on six games: about one game in three had a wrong answer before checking, and a second model caught them all. Phase 4 planned from that. |
+| 2026-12-28 | Owner approved Phase 4 with all seven suggestions (D-26). `backend` and `frontend` start it while Phases 2 and 3 are being finished. |

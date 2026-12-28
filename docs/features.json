@@ -71,7 +71,7 @@
     "steps": [
       "Open the app on a device where no parent has signed in, including the direct address of the children's area. No name or avatar appears, on screen or in the API reply.",
       "Sign in, close the browser and open it again. The children are still offered without signing in.",
-      "Sign out. No name or avatar is left on the device."
+      "Tap Forget this device. No name or avatar is left on it, on screen or in the API reply."
     ],
     "passes": true
   },
@@ -175,7 +175,7 @@
       "Give a child games and results, then change their year. The new year shows.",
       "Every earlier game, star and result is still there, for the parent and the child."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "ACC-12",
@@ -183,7 +183,18 @@
     "steps": [
       "Open the sign-in page on a device where the parent has signed in. Each child's nest is there. Tap one, type the PIN, and that child's area opens.",
       "Open it on a device where no parent has signed in. The section is there without any name or avatar, and says what to do first.",
-      "Sign in as the parent on the same page. It works as before."
+      "Tap For parents and sign in as the parent on the same page. It works as before."
+    ],
+    "passes": true
+  },
+  {
+    "id": "ACC-13",
+    "phase": 2,
+    "steps": [
+      "As the parent, sign out. The sign-in page opens with each child's nest, and no box for an email or a password.",
+      "Tap a nest and type the PIN. That child's area opens. The parent area still asks for the password.",
+      "Tap For parents. The email and password appear, and signing in works. The phone's own Back button leads back to the nests.",
+      "Tap Forget this device in the parent area. The nests are gone, also in another open tab and after closing the browser. As a child, the same request to the server is refused."
     ],
     "passes": true
   },
@@ -193,7 +204,7 @@
     "steps": [
       "Start each game type. It begins with something to do, not a lesson."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "GAME-3",
@@ -202,7 +213,7 @@
       "Play one game of each type from start to finish: sort, match, put in order, spot the mistake, and quick-fire.",
       "Play each one again using only touch, then only the keyboard."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "GAME-5",
@@ -211,7 +222,7 @@
       "Make a wrong move in each game type. A short, kind explanation says why, and the child can try again.",
       "Check that each explanation is true for the item it's about."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "GAME-6",
@@ -236,7 +247,7 @@
     "steps": [
       "Play the same game three times. The items come in a different order, and the answers are still right."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "SHARE-1",
@@ -246,7 +257,7 @@
       "Check that it doesn't count as a child's result.",
       "Look through a game as the parent without playing it. Every question and its answer is there."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "SHARE-2",
@@ -254,7 +265,7 @@
     "steps": [
       "As a child, look at the dashboard, the game's direct address and the API for a game that isn't shared. None of them show it."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "SHARE-3",
@@ -263,7 +274,7 @@
       "Share with one child. Only that child sees the game.",
       "Share with both. Both see it, and each has their own result."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "SHARE-5",
@@ -272,7 +283,7 @@
       "Share a game with both children when they're in different years. A warning names the game's year, and the parent can still go ahead.",
       "Repeat with children in the same year. No warning appears."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "SHARE-6",
@@ -281,7 +292,7 @@
       "Start a game as a child, then unshare it as the parent on another device. The child can finish the round.",
       "After that round, the game is gone from the child's dashboard and can't be started again."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "CHILD-2",
@@ -289,7 +300,7 @@
     "steps": [
       "Play a shared game five times in a row. Nothing stops or slows the child."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "CHILD-3",
@@ -298,7 +309,7 @@
       "Share a new game with a child who has played others. The new one comes first.",
       "Each game shows its subject and best result. A worse result later doesn't replace the best one."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "CHILD-4",
@@ -307,7 +318,7 @@
       "Play well and quickly, then play well and slowly. The stars are the same.",
       "Leave a game open for 10 minutes without answering. No stars are earned."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "CURR-3",
@@ -320,7 +331,7 @@
   },
   {
     "id": "CURR-9",
-    "phase": 3,
+    "phase": 4,
     "steps": [
       "Compare 20 English objectives across all six years with the Cambridge Primary English (0058) document. The codes and meaning match.",
       "Check that nothing from English as a Second Language (0057) is included."

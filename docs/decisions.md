@@ -27,6 +27,9 @@ What was decided, by whom and why. Add new entries at the bottom. If a decision 
 | D-21 | 2026-12-28 | The parent's key comes in two halves, and the page has to be there to take one | Lead's choice |
 | D-22 | 2026-12-28 | Children enter from the sign-in page too, with their PIN | Decided by owner |
 | D-23 | 2026-12-28 | ILMU is our AI, for the voice as well as for making games | Decided by owner |
+| D-24 | 2026-12-28 | Signing out keeps the children's nests on the device | Decided by owner |
+| D-25 | 2026-12-28 | Maths first, then AI makes Maths games, then English | Decided by owner |
+| D-26 | 2026-12-28 | How making games works: limits, what we keep, and what we may use | Decided by owner |
 
 ## D-1 Name
 
@@ -198,3 +201,35 @@ The owner's words, when asked about confirming a parent's email: "email: dont ne
 **This replaces** the answer to question 1 of the Phase 2 plan, which was the device's own voice. That voice is now the spare, for when ILMU can't be reached.
 **It gets words only.** ILMU's voice knows many languages: a bare "14" came out in Malay, and so did "3 × 4". So the server turns every number and sign into English words first (`backend/app/voice/words.py`). We checked all 371 texts of the sample games by letting ILMU's speech-to-text model write down what it heard. It has a light Malaysian accent: "thirty" sounds like "terti". Phase 4 needs the same for fractions, clock times and units.
 **Reading aloud:** the server asks for each piece of text once and keeps the sound, so playing again costs nothing. It only reads words from a game the person may play. ILMU never gets a child's name (SAFE-4).
+
+## D-24 Signing out keeps the children's nests
+
+**What happened:** the owner signed out, found no nests on the sign-in page, and asked why children have to log in with an email. They never do, but that page showed only the parent's form.
+**Decided:** after **Sign out**, the nests stay and a PIN opens them. The parent's email and password are behind **For parents**, so a child doesn't see them. On a device that doesn't know the family yet, the form is open, because nothing else can be done there.
+**A borrowed device:** **Forget this device** takes every name off it. Only the parent can tap it, so a child can't lock everyone out.
+**Safe because:** the parent area still needs the password, and after 5 wrong PINs entry pauses for a minute (ACC-7). It's the same as handing the device over with **Children's area**, so both use one request to the server.
+**Not chosen:** the parent's email with the child's PIN on any device. A young child would have to type an email, and anyone who knows it could guess PINs from anywhere.
+
+## D-25 Maths first, then AI, then English
+
+**Asked:** the owner wanted to know when AI starts, and approved this on 2026-12-28.
+**Decided:** Phase 3 records only the Maths syllabus. Phase 4 then lets AI make Maths games, and English follows at the end of Phase 4 with its own list. What we learn from Maths makes English better.
+**Also approved for Phase 3:**
+
+- Two database tables: one for a syllabus edition, one for its objectives. Nothing about a child is in them.
+- Downloading `0096-Mathematics-Curriculum-Framework.pdf` from pastpapersacademy.com. It stays out of the repo, because it's Cambridge's.
+- Parents read our own words, with Cambridge's code beside them, no logo, and a line saying that Cambridge hasn't checked or approved the app.
+- The list is on the child's page: **What Aina learns in Maths**. In Phase 4 the same list is used for picking.
+
+## D-26 How making games works
+
+**Asked:** seven questions in the [Phase 4 plan](plans/phase-4-make-games-with-ai.md). The owner approved the plan with every suggestion on 2026-12-28.
+**Decided:**
+
+- **Ten games:** each one comes back 24 hours after it was made. We don't know where a family lives, so we don't know when their midnight is. Making a game again counts too.
+- **The prompt is kept with its game,** without the children's nicknames, and goes when the game goes.
+- **Right answers per learning goal** are kept for each play, in one new column. The progress map in Phase 5 needs them. It's a play result, which SAFE-1 allows.
+- **Two database tables:** one for each build (what was asked, how it went, the model, the tokens), one that links a game to its goals. Nothing about a child is in them.
+- **Trials** may use up to 3 million ILMU tokens in this phase. Ask before going over.
+- **English:** `0058-English-Curriculum-Framework.pdf` may be downloaded from pastpapersacademy.com. It stays out of the repo, because it's Cambridge's.
+- **The owner tests Maths** before English games start.
