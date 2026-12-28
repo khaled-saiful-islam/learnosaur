@@ -22,8 +22,8 @@ All copies are in the session's scratchpad, which can disappear. The local branc
 ## Waiting for the owner
 
 - **More tokens for trials:** counted on 2026-12-28 at 15:27, between 3.9 and 4.0 of the 4 million are used. Nobody uses the real AI until the owner says yes. Needed: QA's games once more after the fixes (about 100,000), and all 40 trial games (about 500,000).
-- **For Phase 6, no hurry:** the Humanities list (0065) and the newest Science one (0097) aren't public. Does the owner know a Cambridge school or teacher who can download them?
-- They've been told that a saved password doesn't count (D-20) and may want it changed.
+- **Phase 6** ([its plan](plans/phase-6-three-more-subjects.md)) has five questions, each with a suggestion. No hurry: it starts after the owner has tested Maths.
+- **For Phase 6 too:** the Humanities list (0065) and the newest Science one (0097) aren't public. Does the owner know a Cambridge school or teacher who can download them?
 
 ## Good to know
 

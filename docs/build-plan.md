@@ -60,6 +60,7 @@ Eight small phases. Each one ends with something you can open and test, and the 
 - **You test:** make and play a game in each one.
 - **Needs first:** the latest Science edition checked, and a readable Humanities document. If Humanities can't be found or doesn't suit games, I'll suggest a swap.
 - **Covers:** CURR-1, CURR-2, CURR-4, CURR-5, CURR-8.
+- **Detailed steps:** [plans/phase-6-three-more-subjects.md](plans/phase-6-three-more-subjects.md)
 
 ## Phase 7: Ready to launch
 
