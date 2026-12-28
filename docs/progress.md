@@ -12,10 +12,10 @@ Phase 3, the Maths syllabus, is built, checked and committed: 288 learning objec
 
 **Next:** several things at once.
 
-- **Phase 4** ([its plan](plans/phase-4-make-games-with-ai.md), D-26, D-27): everything is joined in the copy `learnosaur-join` (port 1261), also Task 6, changing a game, and the fixes for what QA found in its first round. The trial with the final checker is done. A `reviewer` reads the server parts nobody had reviewed. Then QA's second round, all browser tests, and it goes into this repo. After that the owner tests Maths.
+- **Phase 4** ([its plan](plans/phase-4-make-games-with-ai.md), D-26, D-27): everything is joined in the copy `learnosaur-join` (port 1261), also Task 6, changing a game, and the fixes for what QA found in its first round. The trial with the final checker is done. A second `reviewer` found three serious things, and they're fixed. **QA's second round** started at 15:02 in `learnosaur-qa-round2` (ports 1321 and 1341, with at most 12 real games). Then `frontend`'s last small things, all browser tests, and it goes into this repo. After that the owner tests Maths.
 - **The English list** (Task 9 of Phase 4): 581 objectives, compared with Cambridge's document by a second `qa`, and joined. Only the list: English games wait until the owner has tested Maths.
 - **Phase 5** ([its plan](plans/phase-5-progress.md), D-28): approved on 2026-12-28. Task 1 is built and joined, with its table in Phase 4's migration. So is the demo family's progress (Task 4). `frontend` has drawn the map (Task 2). **The owner has the pictures and hasn't answered yet:** don't build the look further before that.
-- **Two limits** (D-28): 30 tries in 24 hours is built and joined. A second `backend` builds the other one, wrong passwords that pause only the linked device, in `learnosaur-be-password` (port 1301), with migration 0008.
+- **Two limits** (D-28): both are built and joined. The second one, wrong passwords that pause only the linked device, has migration 0008.
 
 All copies are in the session's scratchpad, which can disappear. The local branch `backup-phase-4` holds what's in `learnosaur-join`: Phase 4 so far, not checked by QA yet. It has its own history, so take its files and don't merge it. Delete it when Phase 4 is committed.
 
@@ -34,6 +34,7 @@ All copies are in the session's scratchpad, which can disappear. The local branc
 - Known small things, left as they are after the review: a new PIN set during a pause doesn't stop the countdown on the child's tablet until they go back; if two families send the same new child ID at the same moment, one gets a server error; a child can sign the family's device out by creating an account of their own, which opens nothing. A parent who leaves during a slow sign-in has to sign in again, and a child who was inside retypes their PIN. The children's nests stay. With cookies blocked, signing in doesn't say why it can't work.
 - Two test steps are worded too strictly, and stay as they are: the owner didn't see the point of changing them. ACC-7 says 5 digits are refused; in fact the PIN box stops at 4. SAFE-1 leaves out the ID, the date added and the wrong-PIN count.
 - Not tried yet: the voice on a real iPhone or iPad. They ask for a sound in parts, which the server now answers. Try it with a Year 1 game when one is at hand.
+- The coverage of a full server run can come out too low: `answers.py` showed 77% in one, and 95% with only its own tests. All tests do run. Not looked into yet.
 - Commits use the owner's personal GitHub identity, set for this folder only.
 
 ## Log
