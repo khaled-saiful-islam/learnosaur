@@ -20,38 +20,43 @@ from app.games.samples import SAMPLES, Sample
 Raw = dict[str, Any]
 
 
-def ten(item: Callable[[int], Raw], count: int = 10) -> list[Raw]:
+# At a child's pace, fewer than this are over in less than 5 minutes (GAME-6).
+LEAST = {"sort": 14, "match": 14, "order": 10, "spot": 12, "quick": 20}
+MOST = 24
+
+
+def some(item: Callable[[int], Raw], count: int) -> list[Raw]:
     return [{"id": f"i{n}", "why": "Because.", **item(n)} for n in range(count)]
 
 
 GROUPS = [{"id": "a", "label": "Even"}, {"id": "b", "label": "Odd"}]
 
 
-def sort(count: int = 10, **changes: Any) -> Raw:
-    items = ten(lambda n: {"text": str(n), "group": "ab"[n % 2]}, count)
+def sort(count: int = LEAST["sort"], **changes: Any) -> Raw:
+    items = some(lambda n: {"text": str(n), "group": "ab"[n % 2]}, count)
     return {"type": "sort", "groups": GROUPS, "items": items, **changes}
 
 
-def match(count: int = 10) -> Raw:
+def match(count: int = LEAST["match"]) -> Raw:
     return {
         "type": "match",
-        "pairs": ten(lambda n: {"left": f"{n} + 1", "right": str(n + 1)}, count),
+        "pairs": some(lambda n: {"left": f"{n} + 1", "right": str(n + 1)}, count),
     }
 
 
-def order(count: int = 10) -> Raw:
-    items = ten(lambda n: {"ask": "Smallest first", "cards": ["1", "2", str(n + 3)]}, count)
+def order(count: int = LEAST["order"]) -> Raw:
+    items = some(lambda n: {"ask": "Smallest first", "cards": ["1", "2", str(n + 3)]}, count)
     return {"type": "order", "items": items}
 
 
-def spot(count: int = 10) -> Raw:
+def spot(count: int = LEAST["spot"]) -> Raw:
     lines = ["1 + 1 = 2", "1 + 2 = 4"]
-    items = ten(lambda _: {"ask": "Which?", "lines": lines, "wrong": 1, "fix": "1 + 2 = 3"}, count)
+    items = some(lambda _: {"ask": "Which?", "lines": lines, "wrong": 1, "fix": "1 + 2 = 3"}, count)
     return {"type": "spot", "items": items}
 
 
-def quick(count: int = 10) -> Raw:
-    items = ten(lambda n: {"ask": f"{n} + 0", "choices": ["no", str(n)], "answer": 1}, count)
+def quick(count: int = LEAST["quick"]) -> Raw:
+    items = some(lambda n: {"ask": f"{n} + 0", "choices": ["no", str(n)], "answer": 1}, count)
     return {"type": "quick", "items": items}
 
 
@@ -66,17 +71,17 @@ def with_first(raw: Raw, **changes: Any) -> Raw:
 
 
 @pytest.mark.parametrize("shape", SHAPES)
-@pytest.mark.parametrize("count", [10, 15])
-def test_a_game_that_fits(shape: Callable[..., Raw], count: int) -> None:
-    raw = shape(count)
+@pytest.mark.parametrize("count", [None, MOST])
+def test_a_game_that_fits(shape: Callable[..., Raw], count: int | None) -> None:
+    raw = shape() if count is None else shape(count)
     assert check_content(raw).model_dump(mode="json", exclude_none=True) == raw
 
 
 @pytest.mark.parametrize("shape", SHAPES)
-@pytest.mark.parametrize("count", [0, 9, 16])
-def test_too_few_or_too_many_items(shape: Callable[..., Raw], count: int) -> None:
-    with pytest.raises(ValidationError):
-        check_content(shape(count))
+def test_too_few_or_too_many_items(shape: Callable[..., Raw]) -> None:
+    for count in (0, LEAST[shape.__name__] - 1, MOST + 1):
+        with pytest.raises(ValidationError, match=r"at (least|most)"):
+            check_content(shape(count))
 
 
 @pytest.mark.parametrize(
@@ -157,18 +162,22 @@ def find(type_: str, year: int) -> Sample:
     return sample
 
 
+def reasons(sample: Sample) -> list[str]:
+    content = sample.content
+    return [
+        item.why for item in (content.pairs if isinstance(content, MatchContent) else content.items)
+    ]
+
+
+def away(number: int, by: int, other: int) -> bool:
+    return abs(number - other) == by
+
+
 def test_one_sample_of_each_type_for_two_years() -> None:
     types = {"sort", "match", "order", "spot", "quick"}
     assert {(it.content.type, it.year) for it in SAMPLES} == {(t, y) for t in types for y in (1, 3)}
     assert len({it.title for it in SAMPLES}) == len(SAMPLES) == 10
     assert {it.subject for it in SAMPLES} == {"maths"}
-
-
-@pytest.mark.parametrize("sample", SAMPLES, ids=lambda it: it.title)
-def test_a_sample_for_young_children_is_short(sample: Sample) -> None:
-    content = sample.content
-    items = content.pairs if isinstance(content, MatchContent) else content.items
-    assert len(items) == 10 if sample.year == 1 else 10 <= len(items) <= 15
 
 
 def test_the_rounding_game() -> None:
@@ -234,11 +243,60 @@ def test_the_quick_games(year: int) -> None:
 @pytest.mark.parametrize("sample", SAMPLES, ids=lambda it: it.title)
 def test_every_sum_in_a_reason_is_true(sample: Sample) -> None:
     """A wrong explanation teaches something false too."""
-    content = sample.content
-    items = content.pairs if isinstance(content, MatchContent) else content.items
     sums = [
         found
-        for item in items
-        for found in re.findall(r"\d+(?: [×+\N{MINUS SIGN}] \d+)+ = \d+", item.why)
+        for why in reasons(sample)
+        for found in re.findall(r"\d+(?: [×+\N{MINUS SIGN}] \d+)+ = \d+", why)
     ]
     assert all(is_true(it) for it in sums), sums
+
+
+# How our reasons say something about numbers, and when it's true.
+CLAIMS: list[tuple[str, Callable[..., bool]]] = [
+    (r"[Aa]fter (\d+) comes (\d+)", lambda a, b: b == a + 1),
+    (r"[Jj]ust before (\d+) comes (\d+)", lambda a, b: b == a - 1),
+    (r"^(\d+) comes just before (\d+)", lambda a, b: b == a + 1),
+    (r"number just after (\d+) is (\d+)", lambda a, b: b == a + 1),
+    (r"number just before (\d+) is (\d+)", lambda a, b: b == a - 1),
+    (r"[Dd]ouble (\d+) is (\d+)", lambda a, b: b == 2 * a),
+    (r"(\d+) is (\d+) and (\d+) more", lambda a, b, c: a == b + c),
+    (r"(\d+) and (\d+) more is (\d+)", lambda a, b, c: c == a + b),
+    (r"(\d+) is (?:only |just )?(\d+) (?:away from|more than|less than) (\d+)", away),
+    (r"(\d+) is right in the middle of (\d+) and (\d+)", lambda a, b, c: 2 * a == b + c),
+    (r"(\d+) tens and (\d+) tens make (\d+) tens", lambda a, b, c: c == a + b),
+    (r"(\d+) tens take away (\d+) tens leaves (\d+) tens", lambda a, b, c: c == a - b),
+    (r"^(\d+) tens are (\d+)", lambda a, b: b == 10 * a),
+    (r"We say (\d+) before (\d+) when we count", lambda a, b: a < b),
+    (r"Say (\d+), then count one more: (\d+)", lambda a, b: b == a + 1),
+    (r"^Start at (\d+)\. One more is (\d+)", lambda a, b: b == a + 1),
+    (r"^Count in fives, (\d+) times\. You land on (\d+)", lambda a, b: b == 5 * a),
+    (r"^Count in tens, (\d+) times\. You land on (\d+)", lambda a, b: b == 10 * a),
+]
+
+
+@pytest.mark.parametrize(
+    ("said", "is_so"), CLAIMS, ids=lambda it: it if isinstance(it, str) else ""
+)
+def test_what_a_reason_says_about_numbers_is_true(said: str, is_so: Callable[..., bool]) -> None:
+    found = [
+        (why, [int(number) for number in claim.groups()])
+        for sample in SAMPLES
+        for why in reasons(sample)
+        for claim in re.finditer(said, why)
+    ]
+    assert found, "No sample says this any more."
+    assert [why for why, numbers in found if not is_so(*numbers)] == []
+
+
+@pytest.mark.parametrize("sample", SAMPLES, ids=lambda it: it.title)
+def test_counting_in_a_reason_goes_in_even_steps(sample: Sample) -> None:
+    """ "Start at 4. Count on 3: 5, 6, 7." and "Count in fives, 3 times: 5, 10, 15." """
+    for why in reasons(sample):
+        if steps := re.search(r"Start at (\d+)\. (Count on|Go back) (\d+): ([\d, ]+)", why):
+            start, way, count = int(steps[1]), 1 if steps[2] == "Count on" else -1, int(steps[3])
+            expected = [start + way * (n + 1) for n in range(count)]
+            assert [int(it) for it in steps[4].split(", ")] == expected, why
+        if steps := re.search(r"Count in (fives|tens), (\d+) times: ([\d, ]+)", why):
+            size = {"fives": 5, "tens": 10}[steps[1]]
+            expected = [size * (n + 1) for n in range(int(steps[2]))]
+            assert [int(it) for it in steps[3].split(", ")] == expected, why

@@ -89,6 +89,34 @@
         "right": "27",
         "why": "3 groups of 9: 9 + 9 + 9 = 27.",
         "say": "3 times 9"
+      },
+      {
+        "id": "i13",
+        "left": "7 × 2",
+        "right": "14",
+        "why": "Double 7: 7 + 7 = 14.",
+        "say": "7 times 2"
+      },
+      {
+        "id": "i14",
+        "left": "3 × 3",
+        "right": "9",
+        "why": "3 groups of 3: 3 + 3 + 3 = 9.",
+        "say": "3 times 3"
+      },
+      {
+        "id": "i15",
+        "left": "10 × 6",
+        "right": "60",
+        "why": "Count in tens, 6 times. You land on 60.",
+        "say": "10 times 6"
+      },
+      {
+        "id": "i16",
+        "left": "4 × 8",
+        "right": "32",
+        "why": "Double 8 is 16, and double 16 is 32.",
+        "say": "4 times 8"
       }
     ]
   }

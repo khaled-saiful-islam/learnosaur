@@ -29,7 +29,7 @@ On 2026-12-28 the owner agreed to all five suggestions. Later that day they chos
 - Everything in Phase 1's list still holds.
 - No AI in this phase. The sample games are written by hand and every answer is checked by a test.
 - Sample games never claim to match a syllabus objective. Those arrive in Phase 3, from the checked source.
-- A game has 10 to 15 items and takes 5 to 10 minutes.
+- A game takes 5 to 10 minutes, so it has enough items for that, and at most 24. See "How long a game takes" below.
 - An item's text is at most 80 characters, and its explanation at most 160. All of it is shown as plain text, never as HTML.
 - Nothing is lost by a wrong move. The child sees why, then tries again.
 - Everything can be played by touch, mouse or keyboard alone, with targets of at least 64 px.
@@ -43,6 +43,21 @@ Likely to catch real people out. Each has a test in the task shown.
 3. The connection drops at the end of a round: the result is kept and sent again, and counts once. (Tasks 2 and 3)
 4. The device has no voice, or its sound is off: the game says so and can still be played. (Task 3)
 5. A long word, a big number or 200% text on a phone: nothing is cut off on any board. (Tasks 3 to 5)
+
+## How long a game takes
+
+Worked out on 2026-12-28, when 12 questions turned out to be over in about 3 minutes. These are the lead's estimates, not measurements, until a real child has played.
+
+| Type | Thinking and tapping, each | The game's own movement, each | Fewest items | Our samples: Year 1, Year 3 |
+|---|---|---|---|---|
+| Sort | 12 s (15 s in Years 1 and 2, with listening) | 2 s | 14 | 14, 18 |
+| Match | 12 s (15 s) | 2 s | 14 | 14, 16 |
+| Put in order | 6 s for each card | 3 s | 10 | 12, 10 |
+| Spot the mistake | 6 s for each line | 4 s | 12 | 14, 12 |
+| Quick-fire | 8 s (10 s) | 1.5 s | 20 | 20, 24 |
+
+One question in five is wrong the first time. That one takes its time again, and about 6 s to read why.
+
 
 ## Who does what, and when
 

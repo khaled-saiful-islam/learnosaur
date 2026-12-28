@@ -115,6 +115,50 @@
         "wrong": 1,
         "fix": "6 − 1 = 5",
         "why": "Just before 6 comes 5."
+      },
+      {
+        "id": "i11",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "4 + 2 = 6",
+          "4 + 3 = 8"
+        ],
+        "wrong": 1,
+        "fix": "4 + 3 = 7",
+        "why": "Start at 4. Count on 3: 5, 6, 7."
+      },
+      {
+        "id": "i12",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "7 − 1 = 5",
+          "8 − 1 = 7"
+        ],
+        "wrong": 0,
+        "fix": "7 − 1 = 6",
+        "why": "Just before 7 comes 6."
+      },
+      {
+        "id": "i13",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "1 + 5 = 7",
+          "2 + 5 = 7"
+        ],
+        "wrong": 0,
+        "fix": "1 + 5 = 6",
+        "why": "Start at 5. One more is 6."
+      },
+      {
+        "id": "i14",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "0 + 3 = 3",
+          "3 − 0 = 0"
+        ],
+        "wrong": 1,
+        "fix": "3 − 0 = 3",
+        "why": "Take away nothing, and 3 stays 3."
       }
     ]
   }

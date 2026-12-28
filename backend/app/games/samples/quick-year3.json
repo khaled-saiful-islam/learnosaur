@@ -185,6 +185,114 @@
         ],
         "answer": 2,
         "why": "Count in fives, 8 times. You land on 40."
+      },
+      {
+        "id": "i16",
+        "ask": "6 + 7",
+        "say": "6 plus 7",
+        "choices": [
+          "12",
+          "13",
+          "14"
+        ],
+        "answer": 1,
+        "why": "Double 6 is 12, and one more is 13."
+      },
+      {
+        "id": "i17",
+        "ask": "30 − 5",
+        "say": "30 take away 5",
+        "choices": [
+          "25",
+          "35",
+          "20"
+        ],
+        "answer": 0,
+        "why": "Count back 5 from 30, and you land on 25."
+      },
+      {
+        "id": "i18",
+        "ask": "2 × 7",
+        "say": "2 times 7",
+        "choices": [
+          "9",
+          "12",
+          "14"
+        ],
+        "answer": 2,
+        "why": "Double 7: 7 + 7 = 14."
+      },
+      {
+        "id": "i19",
+        "ask": "60 + 40",
+        "say": "60 plus 40",
+        "choices": [
+          "100",
+          "90",
+          "64"
+        ],
+        "answer": 0,
+        "why": "6 tens and 4 tens make 10 tens."
+      },
+      {
+        "id": "i20",
+        "ask": "10 × 9",
+        "say": "10 times 9",
+        "choices": [
+          "19",
+          "90",
+          "99"
+        ],
+        "answer": 1,
+        "why": "9 tens are 90."
+      },
+      {
+        "id": "i21",
+        "ask": "48 − 10",
+        "say": "48 take away 10",
+        "choices": [
+          "38",
+          "58",
+          "47"
+        ],
+        "answer": 0,
+        "why": "One ten less: 4 tens become 3 tens."
+      },
+      {
+        "id": "i22",
+        "ask": "5 × 6",
+        "say": "5 times 6",
+        "choices": [
+          "11",
+          "25",
+          "30"
+        ],
+        "answer": 2,
+        "why": "Count in fives, 6 times: 5, 10, 15, 20, 25, 30."
+      },
+      {
+        "id": "i23",
+        "ask": "3 × 4",
+        "say": "3 times 4",
+        "choices": [
+          "7",
+          "12",
+          "16"
+        ],
+        "answer": 1,
+        "why": "4 + 4 + 4 = 12."
+      },
+      {
+        "id": "i24",
+        "ask": "1000 − 1",
+        "say": "1000 take away 1",
+        "choices": [
+          "999",
+          "900",
+          "1001"
+        ],
+        "answer": 0,
+        "why": "The number just before 1000 is 999."
       }
     ]
   }

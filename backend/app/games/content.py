@@ -82,13 +82,19 @@ class QuickItem(_Item):
         return self
 
 
-type Items[T: _Item] = Annotated[tuple[T, ...], Field(min_length=10, max_length=15)]
+# At a child's pace, a game takes 5 to 10 minutes (GAME-6). Some types take longer for each item, so
+# they need fewer. How we worked it out is in `docs/plans/phase-2-play-and-share.md`.
+_MOST = 24
+
+
+def _items(least: int) -> Any:
+    return Field(min_length=least, max_length=_MOST)
 
 
 class SortContent(_Part):
     type: Literal["sort"]
     groups: tuple[Group, ...] = Field(min_length=2, max_length=4)
-    items: Items[SortItem]
+    items: tuple[SortItem, ...] = _items(least=14)
 
     @model_validator(mode="after")
     def everything_has_one_place(self) -> Self:
@@ -103,7 +109,7 @@ class SortContent(_Part):
 
 class MatchContent(_Part):
     type: Literal["match"]
-    pairs: Items[Pair]
+    pairs: tuple[Pair, ...] = _items(least=14)
 
     @model_validator(mode="after")
     def each_side_fits_one_other(self) -> Self:
@@ -115,7 +121,7 @@ class MatchContent(_Part):
 
 class OrderContent(_Part):
     type: Literal["order"]
-    items: Items[OrderItem]
+    items: tuple[OrderItem, ...] = _items(least=10)
 
     @model_validator(mode="after")
     def there_is_one_order(self) -> Self:
@@ -127,7 +133,7 @@ class OrderContent(_Part):
 
 class SpotContent(_Part):
     type: Literal["spot"]
-    items: Items[SpotItem]
+    items: tuple[SpotItem, ...] = _items(least=12)
 
     @model_validator(mode="after")
     def ids_are_different(self) -> Self:
@@ -137,7 +143,7 @@ class SpotContent(_Part):
 
 class QuickContent(_Part):
     type: Literal["quick"]
-    items: Items[QuickItem]
+    items: tuple[QuickItem, ...] = _items(least=20)
 
     @model_validator(mode="after")
     def ids_are_different(self) -> Self:

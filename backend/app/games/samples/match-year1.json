@@ -65,6 +65,30 @@
         "left": "1 more than 10",
         "right": "11",
         "why": "Say 10, then count one more: 11."
+      },
+      {
+        "id": "i11",
+        "left": "1 more than 11",
+        "right": "12",
+        "why": "Say 11, then count one more: 12."
+      },
+      {
+        "id": "i12",
+        "left": "1 more than 12",
+        "right": "13",
+        "why": "Say 12, then count one more: 13."
+      },
+      {
+        "id": "i13",
+        "left": "1 more than 13",
+        "right": "14",
+        "why": "Say 13, then count one more: 14."
+      },
+      {
+        "id": "i14",
+        "left": "1 more than 14",
+        "right": "15",
+        "why": "Say 14, then count one more: 15."
       }
     ]
   }

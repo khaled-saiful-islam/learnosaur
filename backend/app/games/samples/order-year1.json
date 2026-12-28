@@ -105,6 +105,26 @@
           "15"
         ],
         "why": "6 comes first. 13 comes before 15."
+      },
+      {
+        "id": "i11",
+        "ask": "Smallest first",
+        "cards": [
+          "7",
+          "8",
+          "9"
+        ],
+        "why": "Count on from 7: 7, 8, 9."
+      },
+      {
+        "id": "i12",
+        "ask": "Smallest first",
+        "cards": [
+          "0",
+          "1",
+          "11"
+        ],
+        "why": "0 means none at all, so it's the smallest. 11 is 10 and 1 more."
       }
     ]
   }

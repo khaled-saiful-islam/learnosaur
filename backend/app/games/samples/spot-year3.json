@@ -133,6 +133,32 @@
         "wrong": 1,
         "fix": "61 + 1 = 62",
         "why": "We took away 1 too many, so add 1 back: 62."
+      },
+      {
+        "id": "i11",
+        "ask": "27 + 35",
+        "say": "27 plus 35",
+        "lines": [
+          "20 + 30 = 50",
+          "7 + 5 = 11",
+          "50 + 12 = 62"
+        ],
+        "wrong": 1,
+        "fix": "7 + 5 = 12",
+        "why": "7 and 3 more is 10, then 2 more is 12."
+      },
+      {
+        "id": "i12",
+        "ask": "5 × 14",
+        "say": "5 times 14",
+        "lines": [
+          "5 × 10 = 50",
+          "5 × 4 = 20",
+          "50 + 20 = 80"
+        ],
+        "wrong": 2,
+        "fix": "50 + 20 = 70",
+        "why": "5 tens and 2 tens make 7 tens."
       }
     ]
   }

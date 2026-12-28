@@ -75,6 +75,30 @@
         "text": "10",
         "group": "more",
         "why": "This nest is for 10 too."
+      },
+      {
+        "id": "i11",
+        "text": "8",
+        "group": "less",
+        "why": "We say 8 before 10 when we count."
+      },
+      {
+        "id": "i12",
+        "text": "11",
+        "group": "more",
+        "why": "11 is 10 and 1 more."
+      },
+      {
+        "id": "i13",
+        "text": "4",
+        "group": "less",
+        "why": "We say 4 before 10 when we count."
+      },
+      {
+        "id": "i14",
+        "text": "17",
+        "group": "more",
+        "why": "17 is 10 and 7 more."
       }
     ]
   }

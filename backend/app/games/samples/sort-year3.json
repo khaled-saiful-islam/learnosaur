@@ -91,6 +91,42 @@
         "text": "54",
         "group": "g50",
         "why": "54 is 4 away from 50, and 6 away from 60. So 50 is closer."
+      },
+      {
+        "id": "i13",
+        "text": "26",
+        "group": "g30",
+        "why": "26 is 4 away from 30, and 6 away from 20. So 30 is closer."
+      },
+      {
+        "id": "i14",
+        "text": "31",
+        "group": "g30",
+        "why": "31 is just 1 more than 30."
+      },
+      {
+        "id": "i15",
+        "text": "39",
+        "group": "g40",
+        "why": "39 is just 1 less than 40."
+      },
+      {
+        "id": "i16",
+        "text": "42",
+        "group": "g40",
+        "why": "42 is only 2 more than 40."
+      },
+      {
+        "id": "i17",
+        "text": "48",
+        "group": "g50",
+        "why": "48 is only 2 away from 50."
+      },
+      {
+        "id": "i18",
+        "text": "53",
+        "group": "g50",
+        "why": "53 is only 3 away from 50, but 7 away from 60."
       }
     ]
   }

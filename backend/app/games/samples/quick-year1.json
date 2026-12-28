@@ -115,6 +115,116 @@
         ],
         "answer": 1,
         "why": "Start at 6. Go back 2: 5, 4."
+      },
+      {
+        "id": "i11",
+        "ask": "1 + 4",
+        "say": "1 plus 4",
+        "choices": [
+          "5",
+          "4"
+        ],
+        "answer": 0,
+        "why": "Start at 4. One more is 5."
+      },
+      {
+        "id": "i12",
+        "ask": "2 + 2",
+        "say": "2 plus 2",
+        "choices": [
+          "3",
+          "4"
+        ],
+        "answer": 1,
+        "why": "Start at 2. Count on 2: 3, 4."
+      },
+      {
+        "id": "i13",
+        "ask": "4 − 2",
+        "say": "4 take away 2",
+        "choices": [
+          "2",
+          "6"
+        ],
+        "answer": 0,
+        "why": "Start at 4. Go back 2: 3, 2."
+      },
+      {
+        "id": "i14",
+        "ask": "3 + 4",
+        "say": "3 plus 4",
+        "choices": [
+          "7",
+          "8"
+        ],
+        "answer": 0,
+        "why": "Start at 3. Count on 4: 4, 5, 6, 7."
+      },
+      {
+        "id": "i15",
+        "ask": "2 − 1",
+        "say": "2 take away 1",
+        "choices": [
+          "3",
+          "1"
+        ],
+        "answer": 1,
+        "why": "Just before 2 comes 1."
+      },
+      {
+        "id": "i16",
+        "ask": "5 + 5",
+        "say": "5 plus 5",
+        "choices": [
+          "10",
+          "9"
+        ],
+        "answer": 0,
+        "why": "5 fingers and 5 fingers make 10."
+      },
+      {
+        "id": "i17",
+        "ask": "6 + 1",
+        "say": "6 plus 1",
+        "choices": [
+          "8",
+          "7"
+        ],
+        "answer": 1,
+        "why": "After 6 comes 7."
+      },
+      {
+        "id": "i18",
+        "ask": "4 − 0",
+        "say": "4 take away 0",
+        "choices": [
+          "4",
+          "0"
+        ],
+        "answer": 0,
+        "why": "Take away nothing, and 4 stays 4."
+      },
+      {
+        "id": "i19",
+        "ask": "7 − 2",
+        "say": "7 take away 2",
+        "choices": [
+          "6",
+          "5"
+        ],
+        "answer": 1,
+        "why": "Start at 7. Go back 2: 6, 5."
+      },
+      {
+        "id": "i20",
+        "ask": "8 + 2",
+        "say": "8 plus 2",
+        "choices": [
+          "9",
+          "10"
+        ],
+        "answer": 1,
+        "why": "Start at 8. Count on 2: 9, 10."
       }
     ]
   }
