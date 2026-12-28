@@ -19,7 +19,7 @@ from app.children.schemas import NewChild
 from app.children.service import FamilyGoneError
 from app.children.service import add_child as add_child_to_family
 from app.db import Base, SessionFactory
-from tests.helpers import PASSWORD, Family, add_child, finish_first, role, sign_in, sign_up
+from tests.helpers import PASSWORD, Family, add_child, finish_first, play, role, sign_in, sign_up
 
 LONGEST = "Muhammad Danish Hakimi bin Azl"
 
@@ -279,9 +279,9 @@ async def count_rows(db: AsyncSession) -> dict[str, int]:
 
 
 async def test_deleting_the_account_removes_everything(
-    parent_client: AsyncClient, db: AsyncSession
+    parent_client: AsyncClient, kids_client: AsyncClient, shared_game: str, db: AsyncSession
 ) -> None:
-    await add_child(parent_client)
+    await play(kids_client, shared_game)
     assert (await delete_account(parent_client, "wrong-one!")).status_code == 401
     before = await count_rows(db)
     assert all(before.values()), f"Add a row to each table first, or this proves nothing: {before}"

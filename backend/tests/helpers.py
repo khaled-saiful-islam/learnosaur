@@ -4,10 +4,14 @@ import asyncio
 from collections.abc import Coroutine
 from dataclasses import dataclass
 from typing import Any
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from httpx import AsyncClient, Response
 from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.db import SessionFactory
+from app.games.samples import SAMPLES, Sample
+from app.games.service import add_game
 
 PASSWORD = "dino-eggs-42"
 
@@ -78,3 +82,52 @@ async def hand_over(client: AsyncClient) -> Response:
 
 async def to_parent(client: AsyncClient, password: str) -> Response:
     return await client.post("/api/parent-session", json={"password": password})
+
+
+def sample(title: str) -> Sample:
+    return next(it for it in SAMPLES if it.title == title)
+
+
+async def new_game(family: Family, title: str = "Rounding nests") -> str:
+    """One of our samples, as if this parent had made it. Returns its ID."""
+    async with SessionFactory() as db:
+        game = await add_game(db, family.id, sample(title))
+        await db.commit()
+        return str(game.id)
+
+
+async def share(client: AsyncClient, game_id: str, *kids: Kid) -> Response:
+    """Share a game with these children and nobody else."""
+    body = {"child_ids": [kid.id for kid in kids]}
+    return await client.put(f"/api/games/{game_id}/shares", json=body)
+
+
+async def start(client: AsyncClient, game_id: str, round_id: str | None = None) -> Response:
+    body = {"id": round_id or str(uuid4())}
+    return await client.post(f"/api/child/games/{game_id}/rounds", json=body)
+
+
+async def finish(client: AsyncClient, round_id: str, tries: Any) -> Response:
+    return await client.put(f"/api/child/rounds/{round_id}", json={"tries": tries})
+
+
+def tries_for(title: str, wrong: int = 0) -> dict[str, int]:
+    """A whole game played, with this many items not right first time."""
+    content = sample(title).content
+    items = content.pairs if content.type == "match" else content.items
+    return {item.id: 2 if number < wrong else 1 for number, item in enumerate(items)}
+
+
+async def play(
+    client: AsyncClient, game_id: str, title: str = "Rounding nests", wrong: int = 0
+) -> Response:
+    """A whole round, from start to finish."""
+    round_id = str(uuid4())
+    await start(client, game_id, round_id)
+    return await finish(client, round_id, tries_for(title, wrong))
+
+
+async def my_games(client: AsyncClient) -> list[dict[str, Any]]:
+    """What a child sees on their home."""
+    games: list[dict[str, Any]] = (await client.get("/api/child/home")).json()["games"]
+    return games

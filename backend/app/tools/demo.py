@@ -4,8 +4,11 @@ Running it again puts the family back to how it started. Other families aren't t
 """
 
 import asyncio
+from collections.abc import Mapping
+from uuid import UUID
 
 from sqlalchemy import delete
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.access.models import SignInFailure
 from app.accounts.models import Parent
@@ -14,6 +17,8 @@ from app.children.schemas import NewChild
 from app.children.service import add_child
 from app.config import settings
 from app.db import SessionFactory, engine
+from app.games.samples import SAMPLES
+from app.games.service import add_game, share_game
 
 EMAIL = "parent@demo.test"
 PASSWORD = "demo1234"  # noqa: S105  (Not a secret: it's in the docs, for testing.)
@@ -21,6 +26,7 @@ CHILDREN = (
     NewChild(nickname="Aina", year=3, avatar="trike", pin="1234"),
     NewChild(nickname="Danish", year=5, avatar="rex", pin="5678"),
 )
+SHARED = {"Rounding nests": ("Aina",), "Times table twins": ("Aina", "Danish")}
 
 
 async def make_demo_family() -> None:
@@ -31,15 +37,25 @@ async def make_demo_family() -> None:
         await db.execute(delete(SignInFailure).where(SignInFailure.email == EMAIL))
         parent = await create_parent(db, EMAIL, PASSWORD)
         await db.commit()
-        for child in CHILDREN:
-            await add_child(db, parent.id, child)
+        children = {it.nickname: await add_child(db, parent.id, it) for it in CHILDREN}
+        await add_samples(db, parent.id, {name: child.id for name, child in children.items()})
+
+
+async def add_samples(db: AsyncSession, parent_id: UUID, children: Mapping[str, UUID]) -> None:
+    """Every sample game, with some of them shared. The rest wait for someone to try sharing."""
+    games = {it.title: await add_game(db, parent_id, it) for it in SAMPLES}
+    await db.commit()
+    for title, names in SHARED.items():
+        await share_game(db, parent_id, games[title].id, {children[name] for name in names})
 
 
 async def main() -> None:
     await make_demo_family()
     await engine.dispose()
     pins = ", ".join(f"{child.nickname} (Year {child.year}) {child.pin}" for child in CHILDREN)
+    shared = ", ".join(f"{title} ({' and '.join(names)})" for title, names in SHARED.items())
     print(f"Demo family ready.\n  Parent: {EMAIL}, password {PASSWORD}\n  PINs: {pins}")
+    print(f"  Games: {len(SAMPLES)}. Shared: {shared}")
 
 
 if __name__ == "__main__":

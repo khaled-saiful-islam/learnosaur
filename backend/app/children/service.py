@@ -41,12 +41,20 @@ async def list_children(db: AsyncSession, parent_id: UUID) -> Sequence[Child]:
     ).all()
 
 
-async def add_child(db: AsyncSession, parent_id: UUID, details: NewChild) -> Child:
-    pin_hash = await asyncio.to_thread(hash_secret, details.pin)
-    # Requests for one family wait in line here, so two can't both take the last place.
+async def lock_family(db: AsyncSession, parent_id: UUID) -> None:
+    """Requests for one family that must not mix wait in line here, until a commit.
+
+    Lock the family before its children.
+    """
     family = await db.scalar(select(Parent.id).where(Parent.id == parent_id).with_for_update())
     if family is None:
         raise FamilyGoneError
+
+
+async def add_child(db: AsyncSession, parent_id: UUID, details: NewChild) -> Child:
+    pin_hash = await asyncio.to_thread(hash_secret, details.pin)
+    # Two requests can't both take the last place.
+    await lock_family(db, parent_id)
     known = await db.get(Child, details.id) if details.id else None
     if known and known.parent_id == parent_id:
         raise AlreadyAddedError(known.id)

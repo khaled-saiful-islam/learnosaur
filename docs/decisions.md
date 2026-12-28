@@ -196,4 +196,5 @@ The owner's words, when asked about confirming a parent's email: "email: dont ne
 | Reading aloud (Phase 2) | `ilmu-tts-v2.1`, with `voice_1`, a warm voice, slowed to 0.8 |
 
 **This replaces** the answer to question 1 of the Phase 2 plan, which was the device's own voice. That voice is now the spare, for when ILMU can't be reached.
+**It gets words only.** ILMU's voice knows many languages: a bare "14" came out in Malay, and so did "3 × 4". So the server turns every number and sign into English words first (`backend/app/voice/words.py`). We checked all 371 texts of the sample games by letting ILMU's speech-to-text model write down what it heard. It has a light Malaysian accent: "thirty" sounds like "terti". Phase 4 needs the same for fractions, clock times and units.
 **Reading aloud:** the server asks for each piece of text once and keeps the sound, so playing again costs nothing. It only reads words from a game the person may play. ILMU never gets a child's name (SAFE-4).

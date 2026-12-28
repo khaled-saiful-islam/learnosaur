@@ -1,0 +1,69 @@
+from typing import Annotated
+from uuid import UUID
+
+from pydantic import BaseModel, ConfigDict, Field
+
+from app.games.content import GameContent
+
+
+class _Seen(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    title: str
+    type: str
+    subject: str
+    level: str
+
+
+class ParentsGame(_Seen):
+    """A game in the parent's list."""
+
+    year: int
+    shared_with: list[UUID]
+
+
+class OpenGame(ParentsGame):
+    content: GameContent
+
+
+class ChildsGame(_Seen):
+    """A game on the child's home. New means never finished, and then there are no best stars."""
+
+    is_new: bool
+    best_stars: int | None
+
+
+class GameToPlay(_Seen):
+    """`id` is the game's. The screen already knows the round's, because it chose it."""
+
+    listen: bool
+    content: GameContent
+
+
+class ShareWith(BaseModel):
+    """Exactly these children, and nobody else."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    child_ids: list[UUID]
+
+
+class NewRound(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    # Chosen by the screen, so starting again after a lost reply is the same round.
+    id: UUID
+
+
+class Tries(BaseModel):
+    """How many tries each item took. 1 is right first time."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    tries: dict[str, Annotated[int, Field(strict=True, ge=1, le=99)]]
+
+
+class Result(BaseModel):
+    stars: int
+    best_stars: int

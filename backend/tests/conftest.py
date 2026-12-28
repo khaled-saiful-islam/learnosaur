@@ -15,7 +15,17 @@ from app.accounts.service import create_parent
 from app.config import settings
 from app.db import Base, SessionFactory, engine
 from app.main import app
-from tests.helpers import PASSWORD, Family, Kid, enter, hand_over, new_kid, sign_in
+from tests.helpers import (
+    PASSWORD,
+    Family,
+    Kid,
+    enter,
+    hand_over,
+    new_game,
+    new_kid,
+    share,
+    sign_in,
+)
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -144,3 +154,47 @@ async def child_client(device_client: AsyncClient, kid: Kid) -> AsyncClient:
     """A device where the child has entered their PIN."""
     await enter(device_client, kid)
     return device_client
+
+
+# For games, a parent and a child use the app at the same time, each on their own device.
+
+
+@pytest.fixture
+async def brother(parent_client: AsyncClient, kid: Kid) -> Kid:
+    return await new_kid(parent_client, "Danish", "5678")
+
+
+@pytest.fixture
+async def kids_client(other_client: AsyncClient, parent: Family, kid: Kid) -> AsyncClient:
+    """The child's own device, beside the parent's."""
+    await sign_in(other_client, parent)
+    await enter(other_client, kid)
+    return other_client
+
+
+@pytest.fixture
+async def brothers_client(parent: Family, brother: Kid) -> AsyncIterator[AsyncClient]:
+    async with new_client() as client:
+        await sign_in(client, parent)
+        await enter(client, brother)
+        yield client
+
+
+@pytest.fixture
+async def strangers_client(other_parent: Family) -> AsyncIterator[AsyncClient]:
+    """The parent of another family."""
+    async with new_client() as client:
+        await sign_in(client, other_parent)
+        yield client
+
+
+@pytest.fixture
+async def game(parent: Family) -> str:
+    """A game that isn't shared with anyone."""
+    return await new_game(parent)
+
+
+@pytest.fixture
+async def shared_game(parent_client: AsyncClient, kid: Kid, game: str) -> str:
+    await share(parent_client, game, kid)
+    return game

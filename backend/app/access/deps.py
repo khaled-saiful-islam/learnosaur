@@ -58,8 +58,13 @@ def require_child(actor: CurrentActor) -> Actor:
     return _require(actor, "child")
 
 
+def require_player(actor: CurrentActor) -> Actor:
+    return _require(actor, "parent", "child")
+
+
 SignedInParent = Annotated[Actor, Depends(require_parent)]
 SignedInChild = Annotated[Actor, Depends(require_child)]
+SignedInPlayer = Annotated[Actor, Depends(require_player)]
 LinkedDevice = Annotated[Actor, Depends(require_device)]
 
 

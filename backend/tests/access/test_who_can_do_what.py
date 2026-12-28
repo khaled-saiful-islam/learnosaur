@@ -10,15 +10,30 @@ import pytest
 from httpx import AsyncClient
 
 from app.main import app
-from tests.helpers import PASSWORD, Family, Kid, enter, hand_over, sign_in
+from tests.helpers import (
+    PASSWORD,
+    Family,
+    Kid,
+    enter,
+    hand_over,
+    sign_in,
+    start,
+    tries_for,
+)
 
 PEOPLE = ("guest", "device", "child", "parent", "stranger")
 NEW_CHILD = {"nickname": "Danish", "year": 5, "avatar": "rex", "pin": "5678"}
 NEW_PARENT = {"email": "new@mail.com", "password": PASSWORD, "consent": True}
 PARENT = {"email": "mum@mail.com", "password": PASSWORD}
 
-# "Stranger" is the parent of another family. KID is a child of the first family.
+TRIES = tries_for("Rounding nests")
+
+# "Stranger" is the parent of another family. KID is a child of the first family. GAME is shared
+# with that child, who has started ROUND.
 KID = "{child_id}"
+GAME = "{game_id}"
+ROUND = "{round_id}"
+ROUND_ID = "6f1d0c0e-3b0a-4c39-9d55-0d1f6d3c8a11"
 TABLE: list[tuple[str, str, Any, tuple[int, int, int, int, int]]] = [
     # method, path, body                                     guest device child parent stranger
     ("GET", "/api/health", None, (200, 200, 200, 200, 200)),
@@ -38,6 +53,13 @@ TABLE: list[tuple[str, str, Any, tuple[int, int, int, int, int]]] = [
     ("POST", "/api/parent-session", {"password": PASSWORD}, (401, 200, 200, 200, 200)),
     ("POST", "/api/handover", None, (401, 204, 204, 204, 204)),
     ("GET", "/api/child/home", None, (401, 403, 200, 403, 403)),
+    ("GET", "/api/games", None, (401, 403, 403, 200, 200)),
+    ("GET", f"/api/games/{GAME}", None, (401, 403, 403, 200, 404)),
+    ("PUT", f"/api/games/{GAME}/shares", {"child_ids": [KID]}, (401, 403, 403, 200, 404)),
+    ("POST", f"/api/child/games/{GAME}/rounds", {"id": ROUND}, (401, 403, 201, 403, 403)),
+    ("PUT", f"/api/child/rounds/{ROUND}", {"tries": TRIES}, (401, 403, 200, 403, 403)),
+    # No voice here: 503 means they may hear it.
+    ("GET", f"/api/voice/{GAME}?text=32", None, (401, 403, 503, 503, 404)),
 ]
 CASES = [
     pytest.param(method, path, body, person, answers[i], id=f"{method} {path} as {person}")
@@ -58,10 +80,24 @@ async def become(client: AsyncClient, person: str, kid: Kid, stranger: Family) -
             await enter(client, kid)
 
 
+def fill_in(what: Any, ids: dict[str, str]) -> Any:
+    """Put the real IDs in a path or a body."""
+    if isinstance(what, dict):
+        return {name: fill_in(value, ids) for name, value in what.items()}
+    if isinstance(what, list):
+        return [fill_in(value, ids) for value in what]
+    if isinstance(what, str):
+        for name, real in ids.items():
+            what = what.replace(name, real)
+    return what
+
+
 @pytest.mark.parametrize(("method", "path", "body", "person", "answer"), CASES)
 async def test_who_can_do_what(
     parent_client: AsyncClient,
+    kids_client: AsyncClient,
     kid: Kid,
+    shared_game: str,
     other_parent: Family,
     method: str,
     path: str,
@@ -69,13 +105,14 @@ async def test_who_can_do_what(
     person: str,
     answer: int,
 ) -> None:
+    ids = {KID: kid.id, GAME: shared_game, ROUND: ROUND_ID}
+    await start(kids_client, shared_game, ROUND_ID)
     await become(parent_client, person, kid, other_parent)
-    if isinstance(body, dict):
-        body = {name: kid.id if value == KID else value for name, value in body.items()}
-    reply = await parent_client.request(method, path.replace(KID, kid.id), json=body)
+    reply = await parent_client.request(method, fill_in(path, ids), json=fill_in(body, ids))
     assert reply.status_code == answer
     if person in {"guest", "stranger"}:
         assert kid.nickname not in reply.text
+        assert "Rounding nests" not in reply.text
 
 
 def test_every_route_is_in_the_table() -> None:
@@ -84,4 +121,4 @@ def test_every_route_is_in_the_table() -> None:
         for path, methods in app.openapi()["paths"].items()
         for method in methods
     }
-    assert routes == {(method, path) for method, path, _, _ in TABLE}
+    assert routes == {(method, path.partition("?")[0]) for method, path, _, _ in TABLE}

@@ -8,6 +8,7 @@ dependencies = [
     "argon2-cffi>=25.1",
     "asyncpg>=0.32",
     "fastapi>=0.169",
+    "httpx>=0.29",
     "pydantic-settings>=2.16",
     "sqlalchemy[asyncio]>=2.1",
     "uvicorn>=0.58",
@@ -15,7 +16,6 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "httpx>=0.29",
     "mypy>=2.5",
     "pytest>=9.2",
     "pytest-asyncio>=1.5",

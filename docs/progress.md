@@ -10,6 +10,8 @@ The owner asked for the whole phase to be finished before the next report. Our A
 
 **Next:** Phase 2, in the order of [its plan](plans/phase-2-play-and-share.md).
 
+**Being built now, not committed yet:** Tasks 6 and 7 are in this folder, on top of a borrowed state of the game frame. Agents work in copies in the session's scratchpad: `learnosaur-fe-task3` (the frame and Sort) and `learnosaur-fe-task5` (Spot and Quick). Task 4 (Match and Order) hasn't started.
+
 ## Waiting for the owner
 
 - **Wrong passwords on a child's tablet:** asked on 2026-12-28. The owner answered how children should log in (D-22), but not this, so ask again in simpler words. Ten of them now stop the parent signing in anywhere for 15 minutes, so a child can lock their parent out. Suggested: on a linked device, only that device pauses. It changes an approved rule and perhaps the database, so ask first. The code is `check_family_password` in `backend/app/access/service.py`, and `test_child_entry.py` expects the shared limit.
@@ -24,6 +26,7 @@ The owner asked for the whole phase to be finished before the next report. Our A
 - The owner prefers small steps they can test and plain language. Helper agents: `qa` checks every task. `reviewer` reads the code at set points (D-19). `backend` and `frontend` work in their own copy when two parts can go on side by side (D-16). The owner expects the lead to do this without being asked. Agents use the session's model unless the owner chooses another.
 - Known small things, left as they are after the review: a new PIN set during a pause doesn't stop the countdown on the child's tablet until they go back; if two families send the same new child ID at the same moment, one gets a server error; a child can sign the family's device out by creating an account of their own, which opens nothing. A parent who leaves during a slow sign-in has to sign in again, and a child who was inside retypes their PIN. With cookies blocked, signing in doesn't say why it can't work.
 - Two test steps are worded too strictly, and stay as they are: the owner didn't see the point of changing them. ACC-7 says 5 digits are refused; in fact the PIN box stops at 4. SAFE-1 leaves out the ID, the date added and the wrong-PIN count.
+- **For Phase 4, from QA:** the voice reads "20-6" without spaces as "twenty-six", so a made game must use the real minus sign (−) with spaces. And no test can tell whether a reason written in words is true ("After 4 comes 6"), so the answer checker has to read the reasons too.
 - Commits use the owner's personal GitHub identity, set for this folder only.
 
 ## Log

@@ -21,6 +21,7 @@ x-web: &web
     - /srv/node_modules
     # For the screen tests only. The app gets its games from the server.
     - ./backend/app/games/samples:/backend/app/games/samples:ro
+    - ./backend/app/voice/phrases.json:/backend/app/voice/phrases.json:ro
   init: true
   healthcheck:
     test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:5173/"]
@@ -86,7 +87,7 @@ services:
       DATABASE_URL: postgresql+asyncpg://learnosaur:learnosaur@db:5432/learnosaur_e2e
       # Safari keeps secure cookies only from https. The server tests check that they're secure.
       COOKIE_SECURE: "false"
-    command: sh -c "alembic downgrade base && alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    command: sh -c "alembic downgrade base && alembic upgrade head && uvicorn tests.app_for_browsers:app --host 0.0.0.0 --port 8000"
 
   web-e2e:
     <<: *web

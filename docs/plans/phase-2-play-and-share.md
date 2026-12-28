@@ -99,7 +99,7 @@ Asked for by the owner on 2026-12-28 (D-22).
 - Produces, for a child: `GET /api/child/home` → `games: [{id, title, type, subject, is_new, best_stars}]`, new ones first; `POST /api/child/games/{id}/rounds {id}` → `content`; `PUT /api/child/rounds/{id} {tries: {item_id: number}}` → `{stars, best_stars}`
 - Produces: `stars_for(first_time_right: int, items: int) -> int`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```python
 @pytest.mark.parametrize(("right", "stars"), [(10, 3), (9, 2), (6, 2), (5, 1), (0, 1)])
@@ -117,8 +117,8 @@ async def test_changing_the_year_keeps_games_and_results(parent_client, played_g
 async def test_a_game_cannot_be_shared_with_another_familys_child(parent_client, other_child): ...
 ```
 
-- [ ] **Step 2:** Implement. The server works out the stars from the tries, and refuses item IDs that aren't in the game. A round belongs to one child. Add every route to `test_who_can_do_what.py`.
-- [ ] **Step 3:** `make demo` gives the demo family all the samples, with two of them shared. Run `make check`. Expected: pass. Commit `feat: add games, sharing and rounds`.
+- [x] **Step 2:** Implement. The server works out the stars from the tries, and refuses item IDs that aren't in the game. A round belongs to one child. Add every route to `test_who_can_do_what.py`.
+- [x] **Step 3:** `make demo` gives the demo family all the samples, with two of them shared. Run `make check`. Expected: pass. Commit `feat: add games, sharing and rounds`.
 
 **The API, agreed on 2026-12-28.** Whatever isn't yours looks missing (404).
 
@@ -127,8 +127,8 @@ async def test_a_game_cannot_be_shared_with_another_familys_child(parent_client,
 | Parent | `GET /api/games` | `[{id, title, type, subject, year, level, shared_with: [child_id]}]`, newest first |
 | Parent | `GET /api/games/{id}` | the same, with `content` |
 | Parent | `PUT /api/games/{id}/shares {child_ids}` | the game, without `content`. An empty list unshares it |
-| Child | `GET /api/child/home` | `{nickname, avatar, games: [{id, title, type, subject, is_new, best_stars}]}`, new ones first. `is_new` means never finished; `best_stars` is then null |
-| Child | `POST /api/child/games/{id}/rounds {id}` | 201 `{id, title, type, subject, listen, content}`. The screen chooses the round's ID, so asking again is safe. `listen` is true if the child or the game is in Year 1 or 2 |
+| Child | `GET /api/child/home` | `{nickname, avatar, games: [{id, title, type, subject, level, is_new, best_stars}]}`, new ones first. `is_new` means never finished; `best_stars` is then null |
+| Child | `POST /api/child/games/{id}/rounds {id}` | 201 `{id, title, type, subject, level, listen, content}`, where `id` is the game's. The screen chooses the round's ID, so asking again is safe. `listen` is true if the child or the game is in Year 1 or 2 |
 | Child | `PUT /api/child/rounds/{id} {tries}` | `{stars, best_stars}`. `tries` has every item's ID and how many tries it took, 1 being right first time. Sending it again changes nothing |
 
 ### Task 2b: The voice (GAME-7)
@@ -139,9 +139,9 @@ async def test_a_game_cannot_be_shared_with_another_familys_child(parent_client,
 - Produces: `GET /api/voice/{game_id}?text=...` → an MP3, for a parent who owns the game, or a child it's shared with or who has started a round of it. 404 if the text isn't in that game or isn't one of our own short phrases. 503 if there's no voice just now.
 - Produces: `aloud(text) -> str`, which turns `3 × 4 = 12` into "3 times 4 equals 12"
 
-- [ ] **Step 1:** Write failing tests: only words from a game this person may play; the same words are asked for once, also when two devices ask together; a slow, failing or missing ILMU gives 503 and nothing half-finished is kept; the key never appears in a reply or a log.
-- [ ] **Step 2:** Build it. Sounds are kept in files, named by what was said and how, on a Docker volume. No new table.
-- [ ] **Step 3:** Listen to it. Run `make check`. Expected: pass. Commit `feat: read games aloud with ILMU (GAME-7)`.
+- [x] **Step 1:** Write failing tests: only words from a game this person may play; the same words are asked for once, also when two devices ask together; a slow, failing or missing ILMU gives 503 and nothing half-finished is kept; the key never appears in a reply or a log.
+- [x] **Step 2:** Build it. Sounds are kept in files, named by what was said and how, on a Docker volume. No new table.
+- [x] **Step 3:** Listen to it. Run `make check`. Expected: pass. Commit `feat: read games aloud with ILMU (GAME-7)`.
 
 ### Task 3: The game frame, and the sorting game (GAME-1, GAME-5 to GAME-8)
 
@@ -214,3 +214,4 @@ async def test_a_game_cannot_be_shared_with_another_familys_child(parent_client,
 | Task | Rounds | Real problems found | Tokens used |
 |---|---|---|---|
 | 0 | 1 | None. One small thing fixed: on a slow line it said "Tap your nest" before there was one. | 172,000 |
+| 1, 2 and 2b | 1 | None that break a requirement. Fixed: later sentences reached the voice without a capital. Two notes for Phase 4 are in [progress.md](../progress.md). | 194,000 for QA, 240,000 for the backend engineer |

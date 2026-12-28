@@ -15,7 +15,9 @@ from app.child_area.routes import router as child_area
 from app.children.routes import router as children
 from app.db import Database
 from app.errors import add_error_replies
+from app.games.routes import router as games
 from app.safety import protect
+from app.voice.routes import router as voice
 
 logger = logging.getLogger(__name__)
 
@@ -27,7 +29,9 @@ app.middleware("http")(protect)
 app.include_router(accounts)
 app.include_router(access)
 app.include_router(children)
+app.include_router(games)
 app.include_router(child_area)
+app.include_router(voice)
 
 
 class Health(BaseModel):
