@@ -19,9 +19,10 @@ Phase 3, the Maths syllabus, is built, checked and committed: 288 learning objec
 
 All copies are in the session's scratchpad, which can disappear. The local branch `backup-phase-4` holds what's in `learnosaur-join`: Phase 4 so far, not checked by QA yet. It has its own history, so take its files and don't merge it. Delete it when Phase 4 is committed.
 
+**More tokens:** on 2026-12-28 at 16:29 the owner allowed 1 million more ILMU tokens, 5 million in all. They're for two checks: the kinds of games that had faults (about 100,000), and all 40 trial games once more (about 500,000). **The owner said: not more than that.** So 5 million is a hard stop. We count from 4.0 million, keep a running total before every run, and leave about 200,000 for the games the owner makes when testing Maths.
+
 ## Waiting for the owner
 
-- **More tokens for trials:** counted on 2026-12-28 at 15:27, between 3.9 and 4.0 of the 4 million are used. Nobody uses the real AI until the owner says yes. Needed: QA's games once more after the fixes (about 100,000), and all 40 trial games (about 500,000).
 - **Phase 6** ([its plan](plans/phase-6-three-more-subjects.md)) has five questions, each with a suggestion. No hurry: it starts after the owner has tested Maths.
 - **For Phase 6 too:** the Humanities list (0065) and the newest Science one (0097) aren't public. Does the owner know a Cambridge school or teacher who can download them?
 
