@@ -9,9 +9,9 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict
 
 from app.children.schemas import Year
-from app.games.content import GameContent, Text
+from app.games.content import GameContent
+from app.values import Subject, Text
 
-Subject = Literal["maths", "english", "science", "computing", "humanities"]
 Level = Literal["easy", "medium", "advanced"]
 
 

@@ -63,6 +63,16 @@ The frame around a game is always the same: the question on paper at the top, sm
 - In Years 1 and 2 everything can be heard, also the stop question and the buttons at the end. What's being read lights up.
 - A word or number on a flower, stone or egg is never split. The letters get smaller first, then the flowers stand in two rows.
 
+## What a child learns
+
+The page **What Aina learns in Maths** is a meadow you read from top to bottom. It opens from the child's nest.
+
+- **A flower is a topic, and each petal is one goal.** So a big flower is a big topic. Tap it and the page walks down to its goals. In Phase 5 the petals will show how it's going.
+- **A leaf is a goal.** One green leaf: a game can practise it. Two yellow leaves, always with the words "Do this one together": it needs hands, real things or talking.
+- **Each area is its own strip of land**, and the name of the topic stays at the top while you read it.
+- Another year is one tap away, but the page always says which year the child is in.
+- Cambridge's codes stand small behind each goal, for a parent who wants to look one up. The page says what they are.
+
 ## No internet
 
 The long-neck stands in front of the sun, on the same hills as the parent's home. There's one page for everyone, because without the internet we can't tell who is holding the device. So the words suit both: "We can't find the internet. Check the Wi-Fi, or ask a grown-up to help. Your page will come back by itself."

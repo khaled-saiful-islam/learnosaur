@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { newParent } from "./family";
+import { newParent, typeIn } from "./family";
 import { expectNothingCutOff, setTextSize } from "./looks";
 
 type Child = { nickname: string; dinosaur: string; year: string; pin: string };
@@ -10,10 +10,10 @@ const WIDEST = "W".repeat(30);
 const AINA = { nickname: "Aina", dinosaur: "Stegosaurus", year: "3", pin: "1234" };
 
 async function fillIn(page: Page, { nickname, dinosaur, year, pin }: Child) {
-  await page.getByLabel("Nickname").fill(nickname);
+  await typeIn(page.getByLabel("Nickname"), nickname);
   await page.getByRole("radio", { name: dinosaur }).check();
   await page.getByRole("radio", { name: year, exact: true }).check();
-  await page.getByLabel("PIN").fill(pin);
+  await typeIn(page.getByLabel("PIN"), pin);
 }
 const save = (page: Page) => page.getByRole("button", { name: "Save" }).click();
 const says = (page: Page, text: string) => expect(page.getByRole("status")).toContainText(text);
@@ -34,8 +34,10 @@ test("a parent adds two children, changes one and deletes the other", async ({ p
   await save(page);
   await says(page, "Saved.");
   await page.reload();
-  await expect(page.getByRole("button", { name: "小明🦖 Year 5" })).toBeVisible();
+  // The nest that was open is open again.
+  await expect(page.getByRole("button", { name: "小明🦖 Year 5", pressed: true })).toBeVisible();
 
+  await page.getByRole("button", { name: "Aina Year 3" }).click();
   await page.getByRole("button", { name: "Delete", exact: true }).click();
   await page.getByRole("button", { name: "Delete Aina" }).click();
   await says(page, "Aina's nest is deleted.");
@@ -57,7 +59,7 @@ test("two parents can change the same child at the same time", async ({ page, br
   await other.getByRole("radio", { name: "4", exact: true }).check();
   await save(other);
   await says(other, "Saved.");
-  await page.getByLabel("Nickname").fill("Aina S");
+  await typeIn(page.getByLabel("Nickname"), "Aina S");
   await save(page);
   await says(page, "Saved.");
   await expect(page.getByRole("button", { name: "Aina S Year 4" })).toBeVisible();
@@ -101,7 +103,8 @@ for (const [width, height] of [
         [2, 0.25],
         [2, 0.75],
       ] as const) {
-        await page.reload();
+        // Without the nest that was open last, so each time starts with Muhammad's.
+        await page.goto("/parent");
         for (const [i, name] of names.entries()) {
           // The app takes typing as a sign that the next press is a new one, so no need to wait.
           await page.evaluate(() => document.dispatchEvent(new Event("input")));
@@ -193,13 +196,13 @@ test("forgetting the device in one tab takes the names away in the other", async
 test("a parent deletes their account, and it's gone", async ({ page }) => {
   const parent = await newParent(page);
   await page.getByRole("button", { name: "Delete account" }).click();
-  await page.getByLabel("Your password").fill(parent.password);
+  await typeIn(page.getByLabel("Your password"), parent.password);
   await page.getByRole("button", { name: "Delete everything" }).click();
   await expect(page.getByRole("heading", { name: "Welcome back" })).toBeVisible();
 
   await page.goto("/sign-in");
-  await page.getByLabel("Your email").fill(parent.email);
-  await page.getByLabel("Your password").fill(parent.password);
+  await typeIn(page.getByLabel("Your email"), parent.email);
+  await typeIn(page.getByLabel("Your password"), parent.password);
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page.getByRole("alert")).toBeVisible();
 });

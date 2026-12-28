@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { AINA, DANISH, enterAs, openChildrensArea, tap } from "./family";
+import { AINA, DANISH, enterAs, openChildrensArea, tap, typeIn } from "./family";
 import { expectNothingCutOff } from "./looks";
 
 const whosPlaying = (page: Page) => page.getByRole("heading", { name: "Who's playing?" });
@@ -15,7 +15,7 @@ const comeBackTo = (page: Page) => page.evaluate(() => window.dispatchEvent(new 
 async function parentInAnotherTab(page: Page, parent: { password: string }) {
   const other = await page.context().newPage();
   await other.goto("/parent");
-  await password(other).fill(parent.password);
+  await typeIn(password(other), parent.password);
   await other.getByRole("button", { name: "Open" }).click();
   await expect(other.getByRole("button", { name: "Sign out" })).toBeVisible();
   return other;
@@ -180,7 +180,7 @@ test("the children's area works with the keyboard alone", async ({ page }) => {
 test("a problem with handing over doesn't move the button away", async ({ page }) => {
   const parent = await openChildrensArea(page, [AINA]);
   await page.goto("/parent");
-  await password(page).fill(parent.password);
+  await typeIn(password(page), parent.password);
   await page.getByRole("button", { name: "Open", exact: true }).click();
   await page.route("**/api/auth/sign-out", (route) => route.abort());
   const button = page.getByRole("button", { name: "Children's area" });

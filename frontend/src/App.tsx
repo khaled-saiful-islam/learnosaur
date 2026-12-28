@@ -10,6 +10,7 @@ import { OpenParentArea } from "./features/parent-area/OpenParentArea";
 import { GamePage } from "./features/parent-area/GamePage";
 import { ParentHome } from "./features/parent-area/ParentHome";
 import { TryGame } from "./features/parent-area/TryGame";
+import { SyllabusPage } from "./features/syllabus/SyllabusPage";
 import { BusyProvider } from "./ui/Busy";
 import { CatchCrash } from "./ui/CatchCrash";
 import { Failed, Waiting } from "./ui/Moments";
@@ -35,6 +36,7 @@ const PAGES: Record<string, Record<Role, ReactNode>> = {
   "/parent": forParents(<ParentHome />),
   "/game": forParents(<GamePage />),
   "/game/play": forParents(<TryGame />),
+  "/syllabus": forParents(<SyllabusPage />),
   "/play": {
     guest: <AskAParent />,
     device: <WhosPlaying />,

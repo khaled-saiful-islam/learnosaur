@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { addChildren, AINA, DANISH, enterAs, newParent, pause } from "./family";
+import { addChildren, AINA, DANISH, enterAs, newParent, pause, typeIn } from "./family";
 import { gameCalled, giveSamples, playThrough, share } from "./games";
 import { expectNothingCutOff, setTextSize } from "./looks";
 
@@ -136,8 +136,8 @@ test("a game taken out while a child plays can be finished once", async ({ page,
   const tablet = await browser.newContext({ reducedMotion: "reduce" });
   const child = await tablet.newPage();
   await child.goto("/sign-in");
-  await child.getByLabel("Your email").fill(parent.email);
-  await child.getByLabel("Your password").fill(parent.password);
+  await typeIn(child.getByLabel("Your email"), parent.email);
+  await typeIn(child.getByLabel("Your password"), parent.password);
   await press(child, "Sign in");
   await press(child, "Children's area");
   await enterAs(child, AINA);

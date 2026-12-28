@@ -1,11 +1,13 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, test, vi } from "vitest";
 import { App } from "../../App";
 import { AINA, DANISH } from "../../test/family";
 import { lookAgain } from "../../test/lookAgain";
+import { SAMPLES } from "../../test/samples";
 import { browserFillsIn } from "../../test/savedPassword";
 import { fakeServer, me } from "../../test/server";
+import { madeUp } from "../../test/syllabus";
 
 type Family = { id: string };
 const LIST = "GET /api/children";
@@ -526,4 +528,82 @@ test("no button is there to tap until it's where it will stay", async () => {
   expect(screen.queryAllByRole("button")).toEqual([]);
   arrive();
   expect(await screen.findByRole("button", { name: "Sign out" })).toBeInTheDocument();
+});
+
+/** What pressing Back does, on the page or in the browser. */
+const WAYS_BACK = {
+  "the page's own button": async (user: ReturnType<typeof userEvent.setup>) =>
+    user.click(await screen.findByRole("button", { name: "Back to nests" })),
+  "the browser's button": () => {
+    act(() => {
+      window.history.back();
+    });
+  },
+};
+const openNest = async () =>
+  (await screen.findAllByRole("button", { pressed: true })).map(({ textContent }) => textContent);
+
+test.each(
+  Object.entries(WAYS_BACK).flatMap(([way, goBack]) =>
+    [/What Danish learns in Maths/, /Rounding nests/].map((to) => ({ way, goBack, to })),
+  ),
+)("Danish's nest is still open after $to and back, with $way", async ({ goBack, to }) => {
+  const [game] = SAMPLES.filter(({ title }) => title === "Rounding nests");
+  const shared = { ...game, id: "g1", type: game?.content.type, shared_with: [DANISH.id] };
+  const { user } = openHome([AINA, DANISH], {
+    "GET /api/games": { body: [shared] },
+    "GET /api/games/g1": { body: { ...shared, listen: false } },
+    "GET /api/syllabus/maths?year=5": { body: madeUp(5) },
+  });
+  await user.click(await nest(/Danish/));
+  await user.click(await screen.findByRole("link", { name: to }));
+  await screen.findByRole("button", { name: "Back to nests" });
+  await goBack(user);
+  expect(await screen.findByRole("heading", { name: "Danish" })).toBeVisible();
+  expect(await openNest()).toEqual([expect.stringMatching(/^Danish/)]);
+});
+
+test("the nest that's open is still open after a reload", async () => {
+  const { user } = openHome([AINA, DANISH]);
+  await user.click(await nest(/Danish/));
+  cleanup();
+  render(<App />);
+  expect(await screen.findByRole("heading", { name: "Danish" })).toBeVisible();
+  // They found it open. Nobody asked to be brought to it.
+  expect(screen.getByRole("heading", { level: 1 })).toHaveFocus();
+});
+
+test("opening nests is no step in the browser's history", async () => {
+  const { user } = openHome([AINA, DANISH]);
+  const before = window.history.length;
+  await user.click(await nest(/Danish/));
+  await user.click(await nest(/Aina/));
+  expect(window.history).toHaveLength(before);
+});
+
+test("an address with a nest that's gone opens the first one", async () => {
+  window.history.replaceState(null, "", "/parent#somebody");
+  openHome([AINA, DANISH]);
+  expect(await openNest()).toEqual([expect.stringMatching(/^Aina/)]);
+  expect(screen.getByRole("status")).toBeEmptyDOMElement();
+});
+
+test("after a child is deleted, a reload opens the other nest", async () => {
+  const { user } = openHome([AINA, DANISH], {
+    [LIST]: [{ body: [AINA, DANISH] }, { body: [AINA] }],
+    "DELETE /api/children/d2": { status: 204 },
+  });
+  await user.click(await nest(/Danish/));
+  await user.click(button("Delete"));
+  await user.click(button("Delete Danish"));
+  expect(await screen.findByText(/nest is deleted/)).toBeVisible();
+  expect(window.location.hash).toBe(`#${AINA.id}`);
+});
+
+test("a new child never gets the ID of a nest that's gone", async () => {
+  window.history.replaceState(null, "", "/parent#somebody");
+  const { sent, user } = openHome([], { "POST /api/children": { status: 201, body: AINA } });
+  await fillIn(user);
+  const added = sent.find(({ route }) => route.startsWith("POST"))?.body;
+  expect(added).toMatchObject({ id: expect.stringMatching(/^[0-9a-f-]{36}$/) as string });
 });

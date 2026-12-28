@@ -47,6 +47,20 @@ The file is `backend/app/syllabus/data/cambridge-primary-maths-0096.json`. It ha
 - **Checked by `qa` on 2026-12-28,** all 288 against the document. The codes were right. 24 wordings changed: 6 said something different (such as "matching halves" for a mirror line), and 18 weren't clear to a parent.
 - **To change a wording,** edit the file and start the server again. Never change or remove a code: games will be linked to it.
 
+## Loading it, and going back
+
+The server loads the files each time it starts (`python -m app.syllabus.load`). If a file is wrong, the server doesn't start, and the message says where the mistake is.
+
+- **Renaming a code or an edition** needs a migration too. The loader sees a new name as something new, and the old one as missing.
+- **A new edition** gets its own file with `"offered": true`, and the old file gets `false`. Both stay, because older games are linked to the old one.
+- **An edition that was only a trial** (`"offered": false`) can simply be removed from the folder.
+- **Going back to code from before a new edition** stops with "No file has this edition any more". First tell the database that it isn't offered, then start again (tried on 2026-12-28):
+
+```bash
+docker compose exec db psql -U learnosaur -d learnosaur \
+  -c "update syllabus_editions set offered = false where edition = 'the new edition'"
+```
+
 ## What this means for the app
 
 - **Humanities isn't set out year by year.** Its objectives come in two groups, Years 1–3 and Years 4–6. Children in the same group share a list, so the game's wording and difficulty must fit the child's year.

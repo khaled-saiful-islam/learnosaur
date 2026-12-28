@@ -109,12 +109,21 @@
   animation: bump 0.6s 2;
   transform-origin: 50% 90%;
 }
+/* A long word in a narrow place gets a hyphen where it breaks. */
+@utility hyphenate {
+  hyphens: auto;
+  hyphenate-limit-chars: 11 4 4;
+  overflow-wrap: anywhere;
+}
+
 /* A phone held sideways: there's no room for things above each other. */
 @custom-variant sideways (@media (max-height: 500px) and (min-width: 560px));
 /* A small phone, with the browser's bars above and below */
 @custom-variant short (@media (max-height: 600px) and (max-width: 639px));
 /* A phone, or a low window. */
 @custom-variant low (@media (max-height: 760px));
+/* One column of text, with enough height to keep its heading on the screen. */
+@custom-variant column (@media (max-width: 63.99rem) and (min-height: 38rem));
 
 /* A new egg moves now and then, so a child knows what to touch. */
 @utility animate-rock {

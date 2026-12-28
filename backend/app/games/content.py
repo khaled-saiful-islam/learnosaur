@@ -18,22 +18,13 @@ from pydantic import (
     model_validator,
 )
 
-
-def _one_spelling(text: str) -> str:
-    """An é can be stored as one letter or as two. They look the same, so they must be the same."""
-    return unicodedata.normalize("NFC", text)
-
+from app.values import Text, one_spelling
 
 Id = Annotated[str, Field(pattern=r"^[a-z0-9-]{1,20}$")]
-Text = Annotated[
-    str,
-    StringConstraints(strip_whitespace=True, min_length=1, max_length=80),
-    AfterValidator(_one_spelling),
-]
 Reason = Annotated[
     str,
     StringConstraints(strip_whitespace=True, min_length=1, max_length=160),
-    AfterValidator(_one_spelling),
+    AfterValidator(one_spelling),
 ]
 # Counted from 0. Strict, so that "1" or true is never taken for a position.
 Position = Annotated[int, Field(strict=True, ge=0)]

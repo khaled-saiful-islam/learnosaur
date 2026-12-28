@@ -5,7 +5,11 @@ import { takeSurprises } from "./server";
 
 beforeEach(() => {
   // jsdom has no media queries. Say "less movement, please", so tests don't wait for animations.
-  vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener: () => undefined }));
+  vi.stubGlobal("matchMedia", () => ({
+    matches: true,
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+  }));
   // It has no sizes either. Everything is measured once, as 0.
   vi.stubGlobal(
     "ResizeObserver",

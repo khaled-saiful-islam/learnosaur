@@ -6,6 +6,7 @@ import { Field } from "../../ui/Field";
 import { Notice } from "../../ui/Notice";
 import { pinProblem, PIN_FIELD } from "./pin";
 import type { FamilyChild } from "./useChildren";
+import { YEARS } from "./years";
 
 export type ChildAnswers = {
   nickname: string;
@@ -15,7 +16,7 @@ export type ChildAnswers = {
 };
 
 const LONGEST_NICKNAME = 30;
-const YEARS = [1, 2, 3, 4, 5, 6].map((year) => ({ value: year, label: String(year) }));
+const YEAR_CHOICES = YEARS.map((year) => ({ value: year, label: String(year) }));
 const AVATARS = (Object.keys(DINOSAURS) as AvatarName[]).map((name) => ({
   value: name,
   label: DINOSAURS[name].called,
@@ -86,7 +87,7 @@ export function ChildForm({ child, save, onPreview, onCancel }: ChildFormProps) 
           <Choices
             legend="Year at school"
             name="year"
-            choices={YEARS}
+            choices={YEAR_CHOICES}
             value={answers.year}
             problem={problemWith("year")}
             onChange={(year) => {

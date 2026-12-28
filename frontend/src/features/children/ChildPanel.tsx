@@ -1,7 +1,10 @@
 import { useState, type ReactNode } from "react";
 import { api } from "../../api/client";
-import { Button } from "../../ui/Button";
+import { Button, LOOKS } from "../../ui/Button";
+import { Bloom } from "../../ui/art/Bloom";
 import { LandHeading } from "../../ui/LandHeading";
+import { Link } from "../../ui/route";
+import { syllabusOf } from "../syllabus/address";
 import { ChildForm, type ChildAnswers } from "./ChildForm";
 import { Nickname } from "./ChildNest";
 import { DeleteChild } from "./DeleteChild";
@@ -95,6 +98,15 @@ export function ChildPanel(props: ChildPanelProps) {
       <p className="mt-2">
         Year {year}, Cambridge Primary.{count && ` ${count}.`}
       </p>
+      <Link
+        to={syllabusOf(id, "maths")}
+        className={`${LOOKS.light} mt-5 inline-flex max-w-full items-center gap-3 font-bold`}
+      >
+        <span className="w-9 shrink-0">
+          <Bloom kind={2} petals={7} />
+        </span>
+        <span>What {name} learns in Maths</span>
+      </Link>
       <div className="mt-5 flex flex-wrap items-center gap-3">
         {(
           [

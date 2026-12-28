@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes } from "react";
+import type { ComponentProps } from "react";
 import { useBusy } from "./Busy";
 
 /** A button that has to wait fades, but only if the wait is long enough to notice. */
@@ -15,7 +15,7 @@ export const LOOKS = {
   light: `${PRESS} min-h-12 bg-shell px-5 py-2.5 text-ink hover:bg-pink`,
 };
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & { look?: keyof typeof LOOKS };
+type ButtonProps = ComponentProps<"button"> & { look?: keyof typeof LOOKS };
 
 /** Does nothing while something is being saved. A form's own button is held back by `useSave`. */
 export function Button({ look = "light", className = "", onClick, ...rest }: ButtonProps) {

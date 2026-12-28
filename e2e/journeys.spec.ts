@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { AINA, DANISH, enterAs, newEmail, pause, type Child } from "./family";
+import { AINA, DANISH, enterAs, newEmail, pause, type Child, typeIn } from "./family";
 import { expectNothingCutOff } from "./looks";
 
 /** The two journeys a family makes, from start to finish. Details are tested in the other files. */
@@ -13,18 +13,18 @@ const says = (page: Page, text: string) =>
 async function signUp(page: Page) {
   const email = newEmail();
   await page.goto("/");
-  await page.getByLabel("Your email").fill(email);
-  await page.getByLabel("Choose a password").fill(PASSWORD);
+  await typeIn(page.getByLabel("Your email"), email);
+  await typeIn(page.getByLabel("Choose a password"), PASSWORD);
   await page.getByRole("checkbox").check();
   await press(page, "Create account");
   await expect(heading(page, "Tell us about your child")).toBeVisible();
   return email;
 }
 async function addChild(page: Page, { nickname, pin }: Child, dinosaur: string, year: string) {
-  await page.getByLabel("Nickname").fill(nickname);
+  await typeIn(page.getByLabel("Nickname"), nickname);
   await page.getByRole("radio", { name: dinosaur }).check();
   await page.getByRole("radio", { name: year, exact: true }).check();
-  await page.getByLabel("PIN").fill(pin);
+  await typeIn(page.getByLabel("PIN"), pin);
   await press(page, "Save");
   await says(page, `${nickname}'s nest is ready.`);
 }
@@ -45,7 +45,7 @@ test("a parent sets up the family, changes it and signs out", async ({ page }) =
   await expect(page.getByRole("button", { name: /Aina.*Year 4/ })).toBeVisible();
 
   await press(page, "New PIN");
-  await page.getByLabel("New PIN").fill("2580");
+  await typeIn(page.getByLabel("New PIN"), "2580");
   await press(page, "Save");
   await says(page, "Aina has a new PIN.");
 
@@ -62,8 +62,8 @@ test("a parent sets up the family, changes it and signs out", async ({ page }) =
   await expect(heading(page, "Ask your parent to sign in")).toBeVisible();
 
   await page.goto("/sign-in");
-  await page.getByLabel("Your email").fill(email);
-  await page.getByLabel("Your password").fill(PASSWORD);
+  await typeIn(page.getByLabel("Your email"), email);
+  await typeIn(page.getByLabel("Your password"), PASSWORD);
   await press(page, "Sign in");
   await press(page, "Children's area");
   await enterAs(page, { ...AINA, pin: "2580" });
@@ -84,7 +84,7 @@ test("a child enters, can't reach the parent area, and loses the internet", asyn
   await page.goBack();
   await expect(heading(page, "For parents")).toBeVisible();
   await expect(page.getByText("Aina")).toHaveCount(0);
-  await page.getByLabel("Your password").fill("let me in");
+  await typeIn(page.getByLabel("Your password"), "let me in");
   await press(page, "Open");
   await expect(page.getByRole("alert")).toHaveText("That password isn't right.");
   expect((await page.request.get("/api/children")).status()).toBe(403);

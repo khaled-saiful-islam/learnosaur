@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { api } from "../../api/client";
 import { newId } from "../../api/newId";
 import { tellOtherTabs } from "../../api/otherTabs";
@@ -8,7 +8,7 @@ import { Button } from "../../ui/Button";
 import { Land } from "../../ui/Land";
 import { Logo } from "../../ui/Logo";
 import { Notice } from "../../ui/Notice";
-import { goTo } from "../../ui/route";
+import { currentStep, goAcross, goTo } from "../../ui/route";
 import { AddChild, NestIsReady } from "../children/AddChild";
 import type { ChildAnswers } from "../children/ChildForm";
 import { ChildNest, Nickname } from "../children/ChildNest";
@@ -16,6 +16,7 @@ import { ChildPanel } from "../children/ChildPanel";
 import { useChildren, type FamilyChild } from "../children/useChildren";
 import { countGames, useGames, type ParentsGame } from "../games/games";
 import { Eggs } from "../games/EggLink";
+import { nestsWith } from "./nestsWith";
 import { ParentSky } from "./ParentSky";
 import { YourAccount } from "./YourAccount";
 
@@ -85,6 +86,11 @@ const nestOf = ({ id }: FamilyChild): View => ({
   draft: null,
   message: null,
 });
+/** The page's address says which nest was open, for whoever comes back or loads the page again. */
+const asTheyLeftIt = (family: FamilyChild[]): View => {
+  const child = family.find(({ id }) => id === currentStep());
+  return { ...(child ? nestOf(child) : newNest()), chosen: null };
+};
 const newNest = (): View => ({ at: newId(), chosen: "new", draft: null, message: null });
 
 const GONE = "That nest was deleted somewhere else.";
@@ -113,12 +119,17 @@ type FamilyProps = {
 };
 
 function Family({ family, reload, games, noGames }: FamilyProps) {
-  const [view, setView] = useState<View>(() => ({ ...newNest(), chosen: null }));
+  const [view, setView] = useState(() => asTheyLeftIt(family));
   const first = family.length === 0;
   const { open, surprise } = findOpen(family, view);
   const kind = open ? "child" : "new";
   const openAt = open?.id ?? view.at;
   const arriving = view.chosen !== null && view.at === openAt;
+  const address = nestsWith(open?.id);
+  useEffect(() => {
+    // Without a new step in the browser's history: Back leaves the page, whatever was open.
+    goAcross(address);
+  }, [address]);
   const draft = arriving && view.chosen === kind && view.draft;
 
   const gamesOf = ({ id }: FamilyChild) =>

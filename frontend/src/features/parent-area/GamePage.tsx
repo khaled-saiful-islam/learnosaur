@@ -2,12 +2,13 @@ import { Button } from "../../ui/Button";
 import { Land } from "../../ui/Land";
 import { Logo } from "../../ui/Logo";
 import { Failed, Waiting } from "../../ui/Moments";
-import { goBack, goTo, useStep } from "../../ui/route";
+import { goTo, useStep } from "../../ui/route";
 import { useChildren, type FamilyChild } from "../children/useChildren";
 import { LEVELS, SUBJECTS, useGame, type OpenGame } from "../games/games";
 import { LookThrough } from "../games/LookThrough";
 import { Share, ShareNews } from "../games/Share";
 import { useShares } from "../games/useShares";
+import { BackToNests } from "./BackToNests";
 import { ParentSky } from "./ParentSky";
 
 /** One game, for the parent: play it, share it, or read every question and answer (SHARE-1). */
@@ -15,10 +16,6 @@ export function GamePage() {
   const id = useStep();
   return <OneGame key={id} id={id} />;
 }
-
-const backToNests = () => {
-  goBack("/parent");
-};
 
 function OneGame({ id }: { id: string }) {
   const game = useGame(id);
@@ -32,7 +29,7 @@ function OneGame({ id }: { id: string }) {
           game.tryAgain();
           family.tryAgain();
         }}
-        leave={<Button onClick={backToNests}>Back to nests</Button>}
+        leave={<BackToNests />}
       />
     );
   if (!game.data || !family.data) return <Waiting />;
@@ -55,7 +52,7 @@ function ReadyGame({ game, family, onSaved }: ReadyGameProps) {
         tab={title}
         header={
           <>
-            <Button onClick={backToNests}>Back to nests</Button>
+            <BackToNests />
             <Logo />
           </>
         }

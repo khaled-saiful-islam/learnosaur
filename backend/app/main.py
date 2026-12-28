@@ -17,6 +17,7 @@ from app.db import Database
 from app.errors import add_error_replies
 from app.games.routes import router as games
 from app.safety import protect
+from app.syllabus.routes import router as syllabus
 from app.voice.routes import router as voice
 
 logger = logging.getLogger(__name__)
@@ -32,6 +33,7 @@ app.include_router(children)
 app.include_router(games)
 app.include_router(child_area)
 app.include_router(voice)
+app.include_router(syllabus)
 
 
 class Health(BaseModel):

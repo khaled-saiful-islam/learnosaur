@@ -4,7 +4,7 @@ import { Scenery } from "../../ui/art/Scenery";
 import { PageHeading } from "../../ui/Page";
 
 type ParentSkyProps = {
-  title: string;
+  title: ReactNode;
   /** What the browser tab says */ tab: string;
   header: ReactNode;
   children: ReactNode;

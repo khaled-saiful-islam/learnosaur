@@ -1,10 +1,10 @@
 import { expect, test, type Page } from "@playwright/test";
-import { newEmail, newParent, pause } from "./family";
+import { newEmail, newParent, pause, typeIn } from "./family";
 import { expectDarkWordsInTheSky, expectNothingCutOff, SCREENS, setTextSize } from "./looks";
 
 async function signIn(page: Page, email: string, password: string) {
-  await page.getByLabel("Your email").fill(email);
-  await page.getByLabel("Your password").fill(password);
+  await typeIn(page.getByLabel("Your email"), email);
+  await typeIn(page.getByLabel("Your password"), password);
   await page.getByRole("button", { name: "Sign in" }).click();
 }
 
@@ -26,8 +26,8 @@ test("an email that already has an account is told to sign in", async ({ page })
   const { email, password } = await newParent(page);
   await page.getByRole("button", { name: "Sign out" }).click();
   await page.goto("/sign-up");
-  await page.getByLabel("Your email").fill(email);
-  await page.getByLabel("Choose a password").fill(password);
+  await typeIn(page.getByLabel("Your email"), email);
+  await typeIn(page.getByLabel("Choose a password"), password);
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: "Create account" }).click();
   await expect(page.getByRole("alert")).toContainText("Sign in instead");

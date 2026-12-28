@@ -130,23 +130,23 @@
 
 **Produces:** the agreed API above, and `python -m app.syllabus.load`.
 
-- [ ] Tests first: a small made-up curriculum loads without changing code (CURR-3), loading twice changes nothing, a corrected wording is replaced, and a code that disappears from the file stops the loading with a clear message.
-- [ ] Tests first: a child and a guest are refused, and an unknown subject or year gives a plain 404 or 422.
-- [ ] Build it. Loading happens when the server starts, after the migrations. An empty data folder is fine.
+- [x] Tests first: a small made-up curriculum loads without changing code (CURR-3), loading twice changes nothing, a corrected wording is replaced, and a code that disappears from the file stops the loading with a clear message.
+- [x] Tests first: a child and a guest are refused, and an unknown subject or year gives a plain 404 or 422.
+- [x] Build it. Loading happens when the server starts, after the migrations. An empty data folder is fine.
 
 ### Task 3: The list a parent reads (`frontend`)
 
 **Files:** `frontend/src/features/syllabus/`, a link on the child's page, `e2e/syllabus.spec.ts`, [design.md](../design.md)
 
-- [ ] Agree the look first: one picture at 390 px and one at 1440 px, sent to the owner.
-- [ ] Tests first, then build: grouped by topic, in plain words, with "Do this one together" where a game can't help. The parent can look at another year.
-- [ ] Check at 390, 768, 1024 and 1440 px, with 200% text, by keyboard, and in the owner's real Chrome.
+- [x] Agree the look first: one picture at 390 px and one at 1440 px, sent to the owner.
+- [x] Tests first, then build: grouped by topic, in plain words, with "Do this one together" where a game can't help. The parent can look at another year.
+- [x] Check at 390, 768, 1024 and 1440 px, with 200% text, by keyboard, and in the owner's real Chrome.
 
 ### Task 4: Finish (lead, `qa`, `reviewer`)
 
-- [ ] QA runs the test steps of CURR-3 and the Maths part of CURR-2 and CURR-8.
-- [ ] The reviewer reads the phase once, on a fixed copy, while QA works.
-- [ ] `make check && make e2e`, then update [progress.md](../progress.md) and draft the steps for Phase 4.
+- [x] QA runs the test steps of CURR-3 and the Maths part of CURR-2 and CURR-8.
+- [x] The reviewer reads the phase once, on a fixed copy, while QA works.
+- [x] `make check && make e2e`, then update [progress.md](../progress.md) and draft the steps for Phase 4.
 
 Tasks 2 and 3 can run side by side with Task 1, using the made-up curriculum from the tests.
 
@@ -162,3 +162,6 @@ Tasks 2 and 3 can run side by side with Task 1, using the made-up curriculum fro
 | Task | Rounds | Real problems found | Tokens used |
 |---|---|---|---|
 | 1: the Maths objectives | 2 | All 288 codes were right. 6 wordings said something different from the document, 18 weren't clear to a parent, 9 labels were too hopeful about what a game can practise, and one topic name was misleading. | 151,000 |
+| 2: loading it | 1 | None that break a requirement. | 158,000 |
+| 3: the page | 1 | Going back from the second child opened the first child's nest; a word broke without a hyphen in very large text; nothing said what the codes are; after **Try again** the keyboard had nowhere to go on; and two mistakes put in on purpose weren't noticed by any test. All fixed. | 274,000 for QA, 216,000 for the frontend engineer |
+| Review of the phase | 1 | Nothing that must be fixed. From its list: how to go back to an older edition is in [curriculum.md](../curriculum.md#loading-it-and-going-back), and two things that were written twice are written once. | 226,000 |

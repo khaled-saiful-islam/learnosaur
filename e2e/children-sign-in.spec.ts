@@ -1,5 +1,14 @@
 import { expect, test, type Page } from "@playwright/test";
-import { addChildren, AINA, DANISH, newParent, openChildrensArea, pause, tap } from "./family";
+import {
+  addChildren,
+  AINA,
+  DANISH,
+  newParent,
+  openChildrensArea,
+  pause,
+  tap,
+  typeIn,
+} from "./family";
 import { expectNothingCutOff, setTextSize } from "./looks";
 import { holdReplyTo } from "./slowLine";
 
@@ -52,8 +61,8 @@ test("after the parent signs out, a child gets in with a PIN and sees no form", 
   expect((await page.request.delete("/api/device")).status()).toBe(403);
   await page.goto("/sign-in");
   await page.getByRole("link", { name: "For parents" }).click();
-  await page.getByLabel("Your email").fill(parent.email);
-  await page.getByLabel("Your password").fill(parent.password);
+  await typeIn(page.getByLabel("Your email"), parent.email);
+  await typeIn(page.getByLabel("Your password"), parent.password);
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
 });

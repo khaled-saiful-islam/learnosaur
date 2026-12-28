@@ -33,6 +33,7 @@ TRIES = tries_for("Rounding nests")
 KID = "{child_id}"
 GAME = "{game_id}"
 ROUND = "{round_id}"
+SUBJECT = "{subject}"
 ROUND_ID = "6f1d0c0e-3b0a-4c39-9d55-0d1f6d3c8a11"
 TABLE: list[tuple[str, str, Any, tuple[int, int, int, int, int]]] = [
     # method, path, body                                     guest device child parent stranger
@@ -65,6 +66,8 @@ TABLE: list[tuple[str, str, Any, tuple[int, int, int, int, int]]] = [
     ("PUT", f"/api/child/rounds/{ROUND}", {"tries": TRIES}, (401, 403, 200, 403, 403)),
     # No voice here: 503 means they may hear it.
     ("GET", f"/api/voice/{GAME}?text=32", None, (401, 403, 503, 503, 404)),
+    # No list is loaded here: 404 means they may read it.
+    ("GET", f"/api/syllabus/{SUBJECT}?year=3", None, (401, 403, 403, 404, 404)),
 ]
 CASES = [
     pytest.param(method, path, body, person, answers[i], id=f"{method} {path} as {person}")
@@ -110,7 +113,7 @@ async def test_who_can_do_what(
     person: str,
     answer: int,
 ) -> None:
-    ids = {KID: kid.id, GAME: shared_game, ROUND: ROUND_ID}
+    ids = {KID: kid.id, GAME: shared_game, ROUND: ROUND_ID, SUBJECT: "maths"}
     await start(kids_client, shared_game, ROUND_ID)
     await become(parent_client, person, kid, other_parent)
     reply = await parent_client.request(method, fill_in(path, ids), json=fill_in(body, ids))

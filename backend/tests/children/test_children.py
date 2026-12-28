@@ -1,6 +1,7 @@
 import asyncio
 import re
 from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 from unittest.mock import AsyncMock
 from uuid import uuid4
@@ -20,8 +21,11 @@ from app.children.service import FamilyGoneError
 from app.children.service import add_child as add_child_to_family
 from app.db import Base, SessionFactory
 from tests.helpers import PASSWORD, Family, add_child, finish_first, play, role, sign_in, sign_up
+from tests.syllabus.dinosaur import load_files, syllabus
 
 LONGEST = "Muhammad Danish Hakimi bin Azl"
+# The same for every family, with nothing about any of them. Every other table must be emptied.
+FOR_EVERYONE = {"syllabus_editions", "objectives"}
 
 
 async def count_children(db: AsyncSession) -> int:
@@ -279,8 +283,13 @@ async def count_rows(db: AsyncSession) -> dict[str, int]:
 
 
 async def test_deleting_the_account_removes_everything(
-    parent_client: AsyncClient, kids_client: AsyncClient, shared_game: str, db: AsyncSession
+    parent_client: AsyncClient,
+    kids_client: AsyncClient,
+    shared_game: str,
+    db: AsyncSession,
+    tmp_path: Path,
 ) -> None:
+    await load_files(tmp_path, dino=syllabus())
     await play(kids_client, shared_game)
     assert (await delete_account(parent_client, "wrong-one!")).status_code == 401
     before = await count_rows(db)
@@ -288,7 +297,8 @@ async def test_deleting_the_account_removes_everything(
     assert (await delete_account(parent_client, PASSWORD)).status_code == 204
     assert await role(parent_client) == "guest"
     after = await count_rows(db)
-    assert not any(after.values()), after
+    left = {name: count for name, count in after.items() if count}
+    assert left == {name: before[name] for name in FOR_EVERYONE}
 
 
 async def test_tapping_delete_account_twice(parent_client: AsyncClient, db: AsyncSession) -> None:

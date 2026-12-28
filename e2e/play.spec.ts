@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { AINA, DANISH, enterAs, openChildrensArea, pause, tap } from "./family";
+import { AINA, DANISH, enterAs, openChildrensArea, pause, tap, typeIn } from "./family";
 import { expectDarkWordsInTheSky, expectNothingCutOff, SCREENS, setTextSize } from "./looks";
 
 const LONGEST = { ...AINA, nickname: "Muhammad Danish Hakimi bin Azl", avatar: "bronto" };
@@ -31,12 +31,12 @@ test("a child needs the parent's password to leave, whichever way they try", asy
   await expect(password(page)).toBeVisible();
   await page.goto("/play");
   await page.getByRole("link", { name: "For parents" }).click();
-  await password(page).fill("wrong-one!");
+  await typeIn(password(page), "wrong-one!");
   await page.getByRole("button", { name: "Open" }).click();
   await expect(page.getByRole("alert")).toHaveText("That password isn't right.");
   expect((await page.request.get("/api/children")).status()).toBe(403);
 
-  await password(page).fill(parent.password);
+  await typeIn(password(page), parent.password);
   await page.getByRole("button", { name: "Open" }).click();
   await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
 });
@@ -70,7 +70,7 @@ test("a device remembers the family, until the parent forgets the device", async
   await later.goto("/");
   await expect(later.getByRole("button", { name: "Aina" })).toBeVisible();
   await later.goto("/parent");
-  await later.getByLabel("Your password").fill(parent.password);
+  await typeIn(later.getByLabel("Your password"), parent.password);
   await later.getByRole("button", { name: "Open" }).click();
   await later.getByRole("button", { name: "Forget this device" }).click();
   await expect(later.getByRole("heading", { name: "Welcome back" })).toBeVisible();

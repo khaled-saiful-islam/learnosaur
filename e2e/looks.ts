@@ -34,10 +34,35 @@ const drawnAgain = () =>
 
 function findProblems(): string[] {
   const root = document.documentElement;
-  const texts = [...document.querySelectorAll<HTMLElement>("h1, h2, p, label, a, button, input")]
+  // From the top, where nothing is held back yet: a name that stays in sight lies over a line then.
+  window.scrollTo(0, 0);
+  const TEXTS = "h1, h2, h3, p, li, label, a, button, input";
+  /** Each line of words to see, without the drawings around them. */
+  const linesOf = (element: HTMLElement) => {
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    const lines: DOMRect[] = [];
+    while (walker.nextNode()) {
+      if (walker.currentNode.parentElement?.closest(".sr-only")) continue;
+      const words = document.createRange();
+      words.selectNodeContents(walker.currentNode);
+      lines.push(...words.getClientRects());
+    }
+    return lines;
+  };
+  /** A line of a list can also be a drawing, such as a plate, and those may touch. */
+  const boxOf = (element: HTMLElement) => {
+    if (element.tagName !== "LI") return element.getBoundingClientRect();
+    const lines = linesOf(element);
+    const left = Math.min(...lines.map((line) => line.left));
+    const top = Math.min(...lines.map((line) => line.top));
+    const right = Math.max(...lines.map((line) => line.right));
+    const bottom = Math.max(...lines.map((line) => line.bottom));
+    return lines.length > 0 ? new DOMRect(left, top, right - left, bottom - top) : new DOMRect();
+  };
+  const texts = [...document.querySelectorAll<HTMLElement>(TEXTS)]
     // Words only for screen readers are hidden on purpose.
     .filter((element) => element.checkVisibility() && !element.matches(".sr-only"))
-    .map((element) => ({ element, box: element.getBoundingClientRect() }));
+    .map((element) => ({ element, box: boxOf(element) }));
   const name = (element: HTMLElement) =>
     `<${element.tagName.toLowerCase()}> ${(element.textContent || element.getAttribute("name") || "").slice(0, 40)}`;
 
@@ -45,7 +70,15 @@ function findProblems(): string[] {
     const { overflowY, display } = getComputedStyle(element);
     const wide = display !== "inline" && element.scrollWidth > element.clientWidth + 1;
     const tall = overflowY !== "visible" && element.scrollHeight > element.clientHeight + 1;
-    return wide || tall;
+    return wide || tall || [...element.querySelectorAll<HTMLElement>("span, b, bdi")].some(hides);
+  };
+  /** Words inside it that end in "…", or just end */
+  const hides = (part: HTMLElement) => {
+    if (getComputedStyle(part).overflow === "visible" || part.matches(".sr-only")) return false;
+    const { bottom, right } = part.getBoundingClientRect();
+    return linesOf(part).some(
+      (line) => line.y + line.height / 2 > bottom || line.right > right + 1,
+    );
   };
 
   /** "100" over two lines reads as 10 and 0. Only a very long word may break. */
@@ -68,9 +101,10 @@ function findProblems(): string[] {
   /** Look at the middle of each line of text. Something else on top means nobody can read it. */
   const isCovered = (element: HTMLElement) => {
     element.scrollIntoView({ block: "center" });
-    const text = document.createRange();
-    text.selectNodeContents(element);
-    return [...text.getClientRects()].some((line) => {
+    const all = document.createRange();
+    all.selectNodeContents(element);
+    const lines = element.tagName === "LI" ? linesOf(element) : [...all.getClientRects()];
+    return lines.some((line) => {
       const top = document.elementFromPoint(line.x + line.width / 2, line.y + line.height / 2);
       return top && !element.contains(top) && !top.contains(element);
     });

@@ -13,6 +13,7 @@ from typing import Any
 import pytest
 
 import app.syllabus
+from app.syllabus.load import read_folder
 
 DATA = Path(app.syllabus.__file__).parent / "data"
 MATHS = "cambridge-primary-maths-0096.json"
@@ -31,6 +32,11 @@ def topics(name: str) -> list[Raw]:
 
 def objectives(name: str) -> list[Raw]:
     return [objective for topic in topics(name) for objective in topic["objectives"]]
+
+
+def test_the_server_accepts_every_file() -> None:
+    """It checks more than the tests below do, and it won't start with a file it refuses."""
+    assert MATHS in read_folder(DATA)
 
 
 def test_maths_has_every_objective_of_every_year() -> None:
@@ -58,25 +64,26 @@ def test_no_number_is_skipped_in_maths() -> None:
 
 def test_a_maths_topic_has_one_kind_of_code() -> None:
     for topic in topics(MATHS):
-        letters = {objective["code"][1:3] for objective in topic["objectives"]}
+        codes = [objective["code"] for objective in topic["objectives"]]
+        assert [code for code in codes if not re.fullmatch(r"[1-6][A-Z][a-z]\.\d{2}", code)] == []
+        letters = {code[1:3] for code in codes}
         assert len(letters) == 1, topic["name"]
 
 
 @pytest.mark.parametrize("name", [path.name for path in sorted(DATA.glob("*.json"))] or [MATHS])
 class TestEveryFile:
-    def test_a_code_is_there_once_and_starts_with_its_year(self, name: str) -> None:
+    def test_a_code_is_there_once(self, name: str) -> None:
         codes = [objective["code"] for objective in objectives(name)]
         assert [code for code, times in Counter(codes).items() if times > 1] == []
-        for objective in objectives(name):
-            assert re.fullmatch(r"[1-6][A-Z][a-z]{1,2}\.\d{2}", objective["code"])
-            assert int(objective["code"][0]) in objective["years"], objective["code"]
 
     def test_the_words_are_short_and_clean(self, name: str) -> None:
         words = [objective["words"] for objective in objectives(name)]
         assert [line for line in words if len(line) > 120] == []
         assert [line for line in words if line != " ".join(line.split())] == []
         assert [line for line in words if line.endswith(".") or not line[0].isupper()] == []
-        assert [line for line, times in Counter(words).items() if times > 1] == []
+        for year in range(1, 7):
+            of_year = Counter(it["words"] for it in objectives(name) if year in it["years"])
+            assert [line for line, times in of_year.items() if times > 1] == []
 
     def test_no_area_or_topic_is_empty(self, name: str) -> None:
         assert all(area["topics"] for area in read(name)["areas"])
@@ -84,6 +91,13 @@ class TestEveryFile:
 
     def test_each_is_for_a_game_or_together(self, name: str) -> None:
         assert {objective["practice"] for objective in objectives(name)} <= {"game", "together"}
+
+
+@pytest.mark.parametrize("name", [path.name for path in sorted(DATA.glob("cambridge-*.json"))])
+class TestEveryCambridgeFile:
+    def test_a_code_starts_with_its_year(self, name: str) -> None:
+        for objective in objectives(name):
+            assert int(objective["code"][0]) in objective["years"], objective["code"]
 
     def test_parents_are_told_whose_words_these_are(self, name: str) -> None:
         """Our own words, and no hint that Cambridge has approved them."""

@@ -327,7 +327,7 @@
       "Load a small made-up curriculum from a data file in the test database. Its subjects and objectives appear without changing any code.",
       "Check that parents are still offered Cambridge Primary only."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "CURR-9",

@@ -1,7 +1,7 @@
 import http from "node:http";
 import type { AddressInfo } from "node:net";
 import { expect, test, type Page } from "@playwright/test";
-import { AINA, newEmail, openChildrensArea } from "./family";
+import { AINA, newEmail, openChildrensArea, typeIn } from "./family";
 import { holdReplyTo } from "./slowLine";
 
 /**
@@ -53,7 +53,7 @@ for (const [way, leave] of Object.entries(WAYS_TO_LEAVE))
     const line = await holdReplyTo("/api/parent-session");
     await page.goto(line.address);
     await link(page, "For parents");
-    await password(page).fill(parent.password);
+    await typeIn(password(page), parent.password);
     await press(page, "Open");
     await line.waiting;
     await leave(page, line.address);
@@ -89,7 +89,7 @@ for (const sent of [true, false])
     const shown = () =>
       line.asked.filter((it) => it.startsWith("/shown")).map((it) => decodeURI(it.slice(7)));
     await page.goto(`${line.address}/parent`);
-    await password(page).fill(parent.password);
+    await typeIn(password(page), parent.password);
     if (sent) {
       await press(page, "Open");
       await line.waiting;
@@ -134,7 +134,7 @@ test("a page the browser kept says so when it's slow to start again", async ({
   const line = await holdReplyTo("/sign-in");
   await page.goto(`${line.address}/sign-up`);
   await link(page, "Sign in");
-  await password(page).fill("dino-eggs-42");
+  await typeIn(password(page), "dino-eggs-42");
   await anotherSite(page);
   await page.evaluate(() => {
     window.history.back();
@@ -154,8 +154,8 @@ test("a late reply to signing in opens nothing after Back", async ({ page }) => 
   const line = await holdReplyTo("/api/auth/sign-in");
   await page.goto(`${line.address}/parent`);
   await link(page, "Use another account");
-  await page.getByLabel("Your email").fill(parent.email);
-  await password(page).fill(parent.password);
+  await typeIn(page.getByLabel("Your email"), parent.email);
+  await typeIn(password(page), parent.password);
   await press(page, "Sign in");
   await line.waiting;
   await page.goBack();
@@ -169,8 +169,8 @@ test("a new account doesn't open after leaving while the egg hatches", async ({
   baseURL,
 }) => {
   await page.goto("/sign-up");
-  await page.getByLabel("Your email").fill(newEmail());
-  await page.getByLabel("Choose a password").fill("dino-eggs-42");
+  await typeIn(page.getByLabel("Your email"), newEmail());
+  await typeIn(page.getByLabel("Choose a password"), "dino-eggs-42");
   await page.getByRole("checkbox").check();
   const made = page.waitForResponse("**/api/auth/sign-up");
   await press(page, "Create account");
@@ -184,7 +184,7 @@ test("a slow line still opens for a parent who waits", async ({ page }) => {
   const parent = await openChildrensArea(page, [AINA]);
   const line = await holdReplyTo("/api/parent-session");
   await page.goto(`${line.address}/parent`);
-  await password(page).fill(parent.password);
+  await typeIn(password(page), parent.password);
   await press(page, "Open");
   await line.waiting;
   // They look at another app, and come back

@@ -235,6 +235,8 @@ for (const kind of KINDS) {
         const game = await openLongest(page, kind, count);
         await expectNothingCutOff(page);
         const { right, wrong } = await now(page, game);
+        // It may lie where Play was a moment ago, and the app holds a second tap back.
+        await pause(page);
         await button(page, wrong).click();
         await expect(page.getByText("Not quite. Have another look.")).toBeVisible();
         await expectNothingCutOff(page);

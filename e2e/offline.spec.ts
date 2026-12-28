@@ -1,5 +1,5 @@
 import { chromium, expect, test, type BrowserContext, type Page } from "@playwright/test";
-import { newParent } from "./family";
+import { newParent, typeIn } from "./family";
 import { expectNothingCutOff, setTextSize } from "./looks";
 
 const noInternet = (page: Page) =>
@@ -21,10 +21,10 @@ async function reloadOffline(page: Page, context: BrowserContext) {
 }
 
 async function fillInChild(page: Page, nickname: string) {
-  await page.getByLabel("Nickname").fill(nickname);
+  await typeIn(page.getByLabel("Nickname"), nickname);
   await page.getByRole("radio", { name: "Stegosaurus" }).check();
   await page.getByRole("radio", { name: "3", exact: true }).check();
-  await page.getByLabel("PIN").fill("1234");
+  await typeIn(page.getByLabel("PIN"), "1234");
 }
 const save = (page: Page) => page.getByRole("button", { name: "Save" }).click();
 
@@ -292,7 +292,7 @@ test.describe("when the page arrives but the app doesn't", () => {
     await page.route("/not-there.js", (route) => route.abort());
     await page.clock.install();
     await page.goto("/sign-in");
-    await page.getByLabel("Your email").fill("mum@mail.com");
+    await typeIn(page.getByLabel("Your email"), "mum@mail.com");
     await page.clock.fastForward(60_000);
     await page.waitForTimeout(500);
     await expect(page.getByLabel("Your email")).toHaveValue("mum@mail.com");
@@ -305,7 +305,7 @@ test.describe("when the page arrives but the app doesn't", () => {
     await addToPage(page, '<script src="https://add-on.example/early.js"></script>');
     await page.clock.install();
     await page.goto("/sign-in");
-    await page.getByLabel("Your email").fill("mum@mail.com");
+    await typeIn(page.getByLabel("Your email"), "mum@mail.com");
     for (const address of ["https://add-on.example/late.js", "/not-there.js"])
       await page.evaluate(
         (src) =>
