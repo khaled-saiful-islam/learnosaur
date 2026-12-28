@@ -40,7 +40,7 @@ export function WhosPlaying() {
       right={<ForParents />}
     >
       <div
-        className={`mx-auto mt-auto grid w-full max-w-[1120px] items-start justify-items-center gap-x-2.5 px-4 pt-6 pb-[6vh] ${children.length > 1 ? "grid-cols-2 md:gap-x-[12vw]" : ""}`}
+        className={`mx-auto mt-auto grid w-full max-w-[1120px] items-start justify-items-center gap-x-2.5 gap-y-6 px-4 pt-6 pb-[6vh] ${children.length > 1 ? "nests md:gap-x-[12vw]" : ""}`}
       >
         {children.map((child) => (
           <ChildNest

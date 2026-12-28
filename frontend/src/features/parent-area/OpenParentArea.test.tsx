@@ -44,7 +44,7 @@ test("the Back button after handing over asks for the password", async () => {
   const { user } = open("/parent", {
     "GET /api/me": [me("parent"), me("device")],
     ...CHILDREN,
-    "POST /api/handover": { status: 204 },
+    "POST /api/auth/sign-out": { status: 204 },
     "GET /api/device/children": { body: [AINA] },
   });
   await user.click(await screen.findByRole("button", { name: "Children's area" }));
@@ -95,6 +95,21 @@ test("a late reply opens nothing for someone who left, even if they came back", 
   expect(storedKey()).toBeUndefined();
 });
 
+test("a late reply to signing in opens nothing after going back to the nests", async () => {
+  const { reply, arrive } = late();
+  const { user } = open("/sign-in", { "GET /api/me": me("device"), [SIGN_IN]: reply });
+  await user.click(await screen.findByRole("link", { name: "For parents" }));
+  await user.type(await screen.findByLabelText("Your email"), "mum@mail.com");
+  await user.type(await password(), "dino-eggs-42");
+  await user.click(screen.getByRole("button", { name: "Sign in" }));
+  window.history.back();
+  await screen.findByRole("link", { name: "For parents" });
+  arrive();
+  await aMoment();
+  expect(parentArea()).not.toBeInTheDocument();
+  expect(storedKey()).toBeUndefined();
+});
+
 test("a page the browser kept alive after they left opens nothing", async () => {
   const { arrive } = await openSlowly();
   window.dispatchEvent(new Event("pagehide"));
@@ -137,7 +152,7 @@ test("nothing opens if they were away for more than a minute, and the password i
   expect(storedKey()).toBeUndefined();
 });
 
-test.each(["/parent", "/sign-in", "/sign-up"])(
+test.each(["/parent", "/sign-in#parents", "/sign-up"])(
   "a typed password doesn't stay at %s when they're away for more than a minute",
   async (path) => {
     const { user } = open(path, { "GET /api/me": me("device") });
@@ -243,9 +258,9 @@ const YOURSELF = /^Type your password yourself\./;
 describe.each(WAYS_TO_FILL_IN)("a password that %s filled in", (_, happened) => {
   test.each([
     ["child", "/parent", "Open", UNLOCK],
-    ["child", "/sign-in", "Sign in", SIGN_IN],
+    ["child", "/sign-in#parents", "Sign in", SIGN_IN],
     // A child can get here too, for example by creating an account and signing out.
-    ["guest", "/sign-in", "Sign in", SIGN_IN],
+    ["guest", "/sign-in#parents", "Sign in", SIGN_IN],
   ] as const)("doesn't count for a %s at %s", async (who, path, button, send) => {
     const { sent, user } = open(path, { "GET /api/me": me(who), [send]: { status: 204 } });
     browserFillsIn(await password(), "dino-eggs-42", happened);
@@ -273,7 +288,7 @@ test("a password may be pasted, and put right", async () => {
 });
 
 test("what one person typed isn't left for the next", async () => {
-  const { user } = open("/sign-in", { "GET /api/me": [me("guest"), me("child")] });
+  const { user } = open("/sign-in#parents", { "GET /api/me": [me("guest"), me("child")] });
   await user.type(await screen.findByLabelText("Your email"), "mum@mail.com");
   await user.type(await password(), "dino-eggs-42");
   lookAgain();

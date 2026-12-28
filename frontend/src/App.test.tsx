@@ -45,16 +45,31 @@ test.each(["/", "/sign-in", "/sign-up"])(
   },
 );
 
-test("signing out goes back to signing in", async () => {
+test("signing out leads to the children's nests, not to a form", async () => {
   const sent = fakeServer({
-    "GET /api/me": [me("parent"), me("guest")],
+    "GET /api/me": [me("parent"), me("device")],
     "GET /api/children": { body: [] },
     "POST /api/auth/sign-out": { status: 204 },
+    "GET /api/device/children": { body: [{ id: "a1", nickname: "Aina", avatar: "trike" }] },
   });
   open("/parent");
   await userEvent.click(await screen.findByRole("button", { name: "Sign out" }));
-  expect(await screen.findByLabelText("Your password")).toBeInTheDocument();
+  expect(await screen.findByRole("button", { name: "Aina" })).toBeInTheDocument();
+  expect(window.location.pathname).toBe("/sign-in");
+  expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
   expect(sent.map(({ route }) => route)).toContain("POST /api/auth/sign-out");
+});
+
+test("a forgotten device goes back to signing in", async () => {
+  const sent = fakeServer({
+    "GET /api/me": [me("parent"), me("guest")],
+    "GET /api/children": { body: [] },
+    "DELETE /api/device": { status: 204 },
+  });
+  open("/parent");
+  await userEvent.click(await screen.findByRole("button", { name: "Forget this device" }));
+  expect(await screen.findByLabelText("Your password")).toBeInTheDocument();
+  expect(sent.map(({ route }) => route)).toContain("DELETE /api/device");
 });
 
 test("says so when signing out didn't work", async () => {

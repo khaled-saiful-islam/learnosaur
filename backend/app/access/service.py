@@ -31,7 +31,7 @@ class TooManyTriesError(Exception):
 
 
 class DeviceGoneError(Exception):
-    """This device was signed out a moment ago, for example in another tab."""
+    """This device was forgotten a moment ago, for example in another tab."""
 
 
 @dataclass(frozen=True)
@@ -156,23 +156,38 @@ async def _email_of(db: AsyncSession, parent_id: UUID) -> str | None:
 async def link_device(
     db: AsyncSession, response: Response, parent: Parent, old_token: str | None
 ) -> str:
-    """Remember this browser as the family's. Returns the page's half of the parent's key."""
-    await db.execute(delete(Device).where(Device.token_hash == hash_token(old_token or "")))
-    token = new_token()
-    device = Device(
-        parent_id=parent.id,
-        token_hash=hash_token(token),
-        expires_at=clock.now() + limits.DEVICE_LASTS,
-    )
-    db.add(device)
-    await db.flush()
+    """Remember this browser as the family's. Returns the page's half of the parent's key.
+
+    A browser that's theirs already stays the same device. If the parent leaves before our reply
+    comes, the browser keeps its old cookie, and the children can still enter with it.
+    """
+    expires_at = clock.now() + limits.DEVICE_LASTS
+    token, device_id = old_token or "", None
+    if old_token:
+        device_id = await db.scalar(
+            update(Device)
+            .where(
+                Device.token_hash == hash_token(old_token),
+                Device.parent_id == parent.id,
+                Device.expires_at > clock.now(),
+            )
+            .values(expires_at=expires_at)
+            .returning(Device.id)
+        )
+    if device_id is None:
+        await db.execute(delete(Device).where(Device.token_hash == hash_token(token)))
+        token = new_token()
+        device = Device(parent_id=parent.id, token_hash=hash_token(token), expires_at=expires_at)
+        db.add(device)
+        await db.flush()
+        device_id = device.id
     max_age = int(limits.DEVICE_LASTS.total_seconds())
     cookies.set_cookie(response, cookies.DEVICE, token, max_age)
-    return await open_for_parent(db, response, device.id)
+    return await open_for_parent(db, response, device_id)
 
 
 async def hold_device(db: AsyncSession, device_id: UUID) -> None:
-    """Make a sign-out wait until we're done. Lock the device before anything it leads to."""
+    """Nobody can forget the device until we're done. Lock it before anything it leads to."""
     device = select(Device.id).where(Device.id == device_id)
     if await db.scalar(device.with_for_update(read=True, key_share=True)) is None:
         raise DeviceGoneError
@@ -235,7 +250,7 @@ async def open_parent_area(
     return pages_half
 
 
-async def unlink_device(db: AsyncSession, response: Response, device_token: str | None) -> None:
-    await db.execute(delete(Device).where(Device.token_hash == hash_token(device_token or "")))
+async def unlink_device(db: AsyncSession, response: Response, device_id: UUID) -> None:
+    await db.execute(delete(Device).where(Device.id == device_id))
     await db.commit()
     cookies.clear_cookies(response)

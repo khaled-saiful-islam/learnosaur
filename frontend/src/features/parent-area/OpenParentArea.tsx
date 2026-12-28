@@ -39,7 +39,7 @@ export function OpenParentArea() {
             {saving ? "Opening…" : "Open"}
           </Button>
           <Link
-            to="/sign-in"
+            to="/sign-in#parents"
             className="grid min-h-12 place-items-center underline decoration-2 underline-offset-4"
           >
             Use another account

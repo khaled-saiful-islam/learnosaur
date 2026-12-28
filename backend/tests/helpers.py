@@ -77,7 +77,8 @@ async def enter(client: AsyncClient, kid: Kid, pin: str | None = None) -> Respon
 
 
 async def hand_over(client: AsyncClient) -> Response:
-    return await client.post("/api/handover")
+    """What both "Children's area" and "Sign out" do."""
+    return await client.post("/api/auth/sign-out")
 
 
 async def to_parent(client: AsyncClient, password: str) -> Response:

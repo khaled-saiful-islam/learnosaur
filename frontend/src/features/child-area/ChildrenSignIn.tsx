@@ -25,7 +25,7 @@ export function ChildrenSignIn() {
       </Section>
     );
   return (
-    <Section lead="First, your parent signs in here. After that, you tap your nest and type your PIN.">
+    <Section lead="First, your parent signs in below. After that, you only need your PIN.">
       <EmptyNest />
     </Section>
   );
@@ -76,8 +76,11 @@ const EmptyNest = () => (
   </div>
 );
 
-/** Half the row, also for an only child, so every nest is the same size. */
-const HALF = "w-[calc(50%-0.5rem)]";
+/**
+ * Half the row, also for an only child, so every nest is the same size. With large text a name needs
+ * more, and then each nest has a row of its own.
+ */
+const HALF = "w-[max(calc(50%-0.5rem),min(100%,8rem))]";
 
 /** It has room for a nest from the start, so the form below doesn't move when the nests arrive. */
 function Section({ lead, children }: { lead: string; children?: ReactNode }) {
@@ -94,7 +97,7 @@ function Section({ lead, children }: { lead: string; children?: ReactNode }) {
         <div className={HALF}>
           <RoomForANest />
         </div>
-        <div className="flex justify-center gap-4">{children}</div>
+        <div className="flex flex-wrap justify-center gap-4">{children}</div>
       </div>
     </section>
   );

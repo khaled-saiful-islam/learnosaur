@@ -171,14 +171,17 @@ test("larger text still fits on the parent's home", async ({ page }) => {
   await expectNothingCutOff(page);
 });
 
-test("signing out in one tab takes the names away in the other", async ({ page, context }) => {
+test("forgetting the device in one tab takes the names away in the other", async ({
+  page,
+  context,
+}) => {
   await newParent(page);
   await fillIn(page, AINA);
   await save(page);
   await says(page, "ready");
   const other = await context.newPage();
   await other.goto("/parent");
-  await other.getByRole("button", { name: "Sign out" }).click();
+  await other.getByRole("button", { name: "Forget this device" }).click();
   await expect(other.getByLabel("Your password")).toBeVisible();
 
   await page.bringToFront();

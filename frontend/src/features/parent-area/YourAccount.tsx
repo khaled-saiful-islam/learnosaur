@@ -7,6 +7,7 @@ import { useSave } from "../../api/useSave";
 import { Button } from "../../ui/Button";
 import { LandHeading } from "../../ui/LandHeading";
 import { Notice } from "../../ui/Notice";
+import { goTo } from "../../ui/route";
 import { passwordProblem } from "../accounts/answers";
 import { PasswordField } from "../accounts/PasswordField";
 
@@ -28,13 +29,26 @@ export function YourAccount() {
       await api("/api/auth/sign-out", { method: "POST" });
       tellOtherTabs();
       await refresh();
+      // The children's way in is there too.
+      goTo("/sign-in");
+    });
+  const forget = () =>
+    save(async () => {
+      await api("/api/device", { method: "DELETE" });
+      tellOtherTabs();
+      await refresh();
     });
   return (
     <div key="look">
       <LandHeading arriving={deleting === "kept"}>Your account</LandHeading>
+      <p className="mt-2 max-w-[38rem]">
+        After you sign out, your children can still play here with their PIN. If this isn't your
+        device, forget it instead: that takes your family's names off it, and deletes nothing else.
+      </p>
       {problem && <Notice>{problem.message}</Notice>}
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <Button onClick={() => void signOut()}>Sign out</Button>
+        <Button onClick={() => void forget()}>Forget this device</Button>
         <Button
           onClick={() => {
             setDeleting("asking");

@@ -12,6 +12,7 @@ from app.access.deps import (
     CurrentActor,
     DeviceToken,
     LinkedDevice,
+    SignedInParent,
     password_replies,
     sign_in_first,
 )
@@ -69,8 +70,16 @@ async def sign_in(
 
 
 @router.post("/auth/sign-out", status_code=status.HTTP_204_NO_CONTENT)
-async def sign_out(db: Database, response: Response, device_token: DeviceToken = None) -> None:
-    await service.unlink_device(db, response, device_token)
+async def sign_out(actor: CurrentActor, db: Database) -> None:
+    """The parent signs out, or gives the device to the children. It stays the family's (D-24)."""
+    if actor:
+        await service.end_session(db, actor.device_id, "parent")
+
+
+@router.delete("/device", status_code=status.HTTP_204_NO_CONTENT)
+async def forget_device(actor: SignedInParent, db: Database, response: Response) -> None:
+    """For a borrowed device. Only the parent may: a child could lock everyone out."""
+    await service.unlink_device(db, response, actor.device_id)
 
 
 @router.get("/device/children", response_model=list[ChildCard])
@@ -103,12 +112,6 @@ async def enter_as_child(
 @router.delete("/child-session", status_code=status.HTTP_204_NO_CONTENT)
 async def leave_childs_area(device: LinkedDevice, db: Database) -> None:
     await service.end_session(db, device.device_id, "child")
-
-
-@router.post("/handover", status_code=status.HTTP_204_NO_CONTENT)
-async def hand_over(device: LinkedDevice, db: Database) -> None:
-    """The parent gives the device to the children. It stays linked to the family."""
-    await service.end_session(db, device.device_id, "parent")
 
 
 @router.post("/parent-session")

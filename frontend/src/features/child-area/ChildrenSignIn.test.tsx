@@ -26,7 +26,10 @@ function openSignIn(routes: Parameters<typeof fakeServer>[0] = {}) {
 const section = () => screen.findByRole("region", { name: "Children" });
 const nest = async (name: string) => within(await section()).findByRole("button", { name });
 
+const forParents = () => screen.findByRole("link", { name: "For parents" });
+
 async function signIn(user: ReturnType<typeof userEvent.setup>) {
+  await user.click(await forParents());
   await user.type(await screen.findByLabelText("Your email"), "mum@mail.com");
   await user.type(screen.getByLabelText("Your password"), "dino-eggs-42");
   await user.click(screen.getByRole("button", { name: "Sign in" }));
@@ -56,15 +59,32 @@ test("Back from the PIN leads to who's playing, and then to the sign-in page", a
   act(() => {
     window.history.back();
   });
-  expect(await screen.findByLabelText("Your email")).toBeInTheDocument();
+  expect(await nest("Aina")).toBeInTheDocument();
+});
+
+test("a child sees no box for an email, until a parent asks for it", async () => {
+  const { user } = openSignIn();
+  await nest("Aina");
+  expect(screen.queryByLabelText("Your email")).not.toBeInTheDocument();
+  expect(screen.queryByLabelText("Your password")).not.toBeInTheDocument();
+  await user.click(await forParents());
+  expect(await screen.findByRole("heading", { name: "Parents" })).toHaveFocus();
+  expect(await nest("Aina")).toBeInTheDocument();
+  act(() => {
+    window.history.back();
+  });
+  expect(await forParents()).toBeInTheDocument();
+  expect(screen.queryByLabelText("Your email")).not.toBeInTheDocument();
 });
 
 test("a device where no parent has signed in shows no names, and says what to do", async () => {
   const { sent } = openSignIn({ "GET /api/me": me("guest") });
   expect(
-    within(await section()).getByText(/^First, your parent signs in here/),
+    within(await section()).getByText(/^First, your parent signs in below/),
   ).toBeInTheDocument();
   expect(within(await section()).queryByRole("button")).not.toBeInTheDocument();
+  // Nothing else can be done here yet, so the form is open.
+  expect(screen.getByLabelText("Your email")).toBeInTheDocument();
   expect(sent.map(({ route }) => route)).toEqual(["GET /api/me"]);
 });
 
@@ -104,22 +124,25 @@ test("a parent can sign in before the nests arrive", async () => {
 
 test("when the nests can't be reached, a child can try again and a parent keeps typing", async () => {
   const { user } = openSignIn({ [LIST]: [{ status: 502 }, { body: [AINA] }] });
+  await user.click(await forParents());
   await user.type(await screen.findByLabelText("Your email"), "mum@mail.com");
   await user.click(await within(await section()).findByRole("button", { name: "Try again" }));
   expect(await nest("Aina")).toBeInTheDocument();
   expect(screen.getByLabelText("Your email")).toHaveValue("mum@mail.com");
 });
 
-test("the names go when the parent signs out in another tab", async () => {
+test("the names go when the parent forgets this device in another tab", async () => {
   const { user } = openSignIn({
     "GET /api/me": [me("device"), me("guest")],
     [LIST]: [{ body: [AINA] }, { status: 401, body: { detail: "Sign in first." } }],
   });
   await nest("Aina");
-  await user.type(screen.getByLabelText("Your email"), "mum@mail.com");
+  await user.click(await forParents());
+  await user.type(await screen.findByLabelText("Your email"), "mum@mail.com");
   act(() => {
     window.dispatchEvent(new Event("focus"));
   });
-  expect(await screen.findByText(/^First, your parent signs in here/)).toBeInTheDocument();
+  expect(await screen.findByText(/^First, your parent signs in below/)).toBeInTheDocument();
   expect(screen.queryByText("Aina")).not.toBeInTheDocument();
+  expect(screen.getByLabelText("Your email")).toHaveValue("mum@mail.com");
 });

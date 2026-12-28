@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { newEmail, newParent } from "./family";
+import { newEmail, newParent, pause } from "./family";
 import { expectDarkWordsInTheSky, expectNothingCutOff, SCREENS, setTextSize } from "./looks";
 
 async function signIn(page: Page, email: string, password: string) {
@@ -14,6 +14,8 @@ test("a parent creates an account, signs out and signs in again", async ({ page 
   await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
   await page.getByRole("button", { name: "Sign out" }).click();
 
+  await pause(page); // It's where "Sign out" was, so a quick second tap doesn't count.
+  await page.getByRole("link", { name: "For parents" }).click();
   await signIn(page, email, "wrong-one!");
   await expect(page.getByRole("alert")).toHaveText("That email and password don't match.");
   await signIn(page, email.toUpperCase(), password);

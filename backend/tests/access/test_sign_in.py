@@ -12,7 +12,17 @@ from app.access import service
 from app.access.models import Device, Session, SignInFailure
 from app.accounts.passwords import verify_secret
 from tests.conftest import Clock
-from tests.helpers import PASSWORD, Family, finish_first, role, sign_in, sign_up
+from tests.helpers import (
+    PASSWORD,
+    Family,
+    enter,
+    finish_first,
+    hand_over,
+    new_kid,
+    role,
+    sign_in,
+    sign_up,
+)
 
 
 async def test_new_device_is_a_guest(client: AsyncClient) -> None:
@@ -67,12 +77,12 @@ async def test_signing_out_in_another_tab_at_the_same_moment(
     keep_open = service.keep_parent_area_open
 
     async def sign_out_first(db: AsyncSession, session: Session) -> bool:
-        await client.post("/api/auth/sign-out")
+        await hand_over(client)
         return await keep_open(db, session)
 
     monkeypatch.setattr(service, "keep_parent_area_open", sign_out_first)
     reply = await client.get("/api/me")
-    assert (reply.status_code, reply.json()["role"]) == (200, "guest")
+    assert (reply.status_code, reply.json()["role"]) == (200, "device")
 
 
 async def test_a_parents_open_tab_never_extends_the_next_persons_session(
@@ -97,20 +107,57 @@ async def test_device_link_ends_after_a_year(
     assert await role(client) == "guest"
 
 
-async def test_sign_out_unlinks_the_device(
+async def test_after_signing_out_the_children_can_still_enter(
+    client: AsyncClient, parent: Family
+) -> None:
+    await sign_in(client, parent)
+    kid = await new_kid(client)
+    assert (await client.post("/api/auth/sign-out")).status_code == 204
+    assert "learnosaur_page" in client.cookies
+    assert await role(client) == "device", "the parent's old key must not work"
+    names = [child["nickname"] for child in (await client.get("/api/device/children")).json()]
+    assert names == [kid.nickname]
+    assert (await enter(client, kid)).status_code == 204
+    assert await role(client) == "child"
+
+
+async def test_signing_out_twice_is_fine(client: AsyncClient, parent: Family) -> None:
+    await sign_in(client, parent)
+    for _ in range(2):
+        assert (await client.post("/api/auth/sign-out")).status_code == 204
+
+
+async def test_a_parents_late_sign_out_does_not_send_out_the_child(
+    client: AsyncClient, parent: Family
+) -> None:
+    await sign_in(client, parent)
+    kid = await new_kid(client)
+    await enter(client, kid)
+    await client.post("/api/auth/sign-out")
+    assert await role(client) == "child"
+
+
+async def test_a_forgotten_device_knows_nobody(
     client: AsyncClient, parent: Family, db: AsyncSession
 ) -> None:
     await sign_in(client, parent)
+    await new_kid(client)
     copied = dict(client.cookies)
-    assert (await client.post("/api/auth/sign-out")).status_code == 204
-    assert await role(client) == "guest"
+    assert (await client.delete("/api/device")).status_code == 204
+    assert not client.cookies
     client.cookies.update(copied)
     assert await role(client) == "guest", "an old copy of the cookies must not work"
+    assert (await client.get("/api/device/children")).status_code == 401
     assert (await db.scalars(select(Device))).all() == []
 
 
-async def test_signing_out_twice_is_fine(client: AsyncClient) -> None:
-    assert (await client.post("/api/auth/sign-out")).status_code == 204
+async def test_forgetting_one_device_leaves_the_familys_others_alone(
+    client: AsyncClient, other_client: AsyncClient, parent: Family
+) -> None:
+    await sign_in(client, parent)
+    await sign_in(other_client, parent)
+    await client.delete("/api/device")
+    assert await role(other_client) == "parent"
 
 
 async def test_signing_in_again_does_not_pile_up_devices(
@@ -118,6 +165,37 @@ async def test_signing_in_again_does_not_pile_up_devices(
 ) -> None:
     for _ in range(3):
         await sign_in(client, parent)
+    assert len((await db.scalars(select(Device))).all()) == 1
+
+
+async def test_a_parent_who_leaves_while_signing_in_again_still_has_the_nests(
+    client: AsyncClient, parent: Family, clock: Clock
+) -> None:
+    """The browser never got the reply, so it has only what it had before."""
+    await sign_in(client, parent)
+    kid = await new_kid(client)
+    await client.post("/api/auth/sign-out")
+    before = dict(client.cookies)
+    clock.move(days=300)
+    await sign_in(client, parent)
+    client.cookies.clear()
+    client.cookies.update(before)
+    assert await role(client) == "device"
+    assert (await enter(client, kid)).status_code == 204
+    clock.move(days=300)
+    assert await role(client) != "guest", "the year begins again with each sign-in"
+
+
+async def test_another_family_signing_in_takes_the_device_over(
+    client: AsyncClient, other_client: AsyncClient, parent: Family, db: AsyncSession
+) -> None:
+    await sign_in(client, parent)
+    await new_kid(client)
+    before = dict(client.cookies)
+    assert (await sign_up(client, email="dad@mail.com")).is_success
+    assert (await client.get("/api/device/children")).json() == []
+    other_client.cookies.update(before)
+    assert await role(other_client) == "guest"
     assert len((await db.scalars(select(Device))).all()) == 1
 
 
@@ -270,12 +348,6 @@ async def test_a_half_from_an_earlier_visit_does_not_fit(
     await sign_in(client, parent)
     client.cookies.set("learnosaur_page", old_half, domain="test.local")
     assert await role(client) == "device"
-
-
-async def test_signing_out_forgets_every_cookie(client: AsyncClient, parent: Family) -> None:
-    await sign_in(client, parent)
-    await client.post("/api/auth/sign-out")
-    assert not client.cookies
 
 
 async def test_made_up_cookies_do_not_work(client: AsyncClient) -> None:
