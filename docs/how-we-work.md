@@ -70,7 +70,8 @@ Browsers allow this, and installing, only on https and on `localhost`. A phone t
 The owner wants what we build tried in a real browser, not a hidden one. Use the Claude in Chrome tools.
 
 - **The lead** uses `localhost:1001`, as the owner chose. Chrome keeps one sign-in per address, so this signs the owner in and out too. Use the demo family, and never touch the owner's own.
-- **An agent with its own copy** uses `127.0.0.1` with the copy's port. All `localhost` ports share one sign-in, so two people testing there would sign each other out.
+- **An agent with its own copy** uses its own name with the copy's port, such as `http://qa.localhost:1111`. Chrome shares a sign-in between all ports of one name, so two people on the same name would sign each other out.
+- **To sign in without Chrome's pop-ups,** run `fetch("/api/auth/sign-in", …)` on the app's own page with the demo parent, and store the `key` it returns in the `learnosaur_page` cookie. Test the real form too when the task touches it.
 - **If taps do nothing:** Chrome has probably opened a pop-up of its own, such as "Save password?" or a warning about the simple demo password. Screenshots don't show it and we can't close it. Ask the owner to.
 - **Phone sizes:** Chrome's window doesn't get as narrow as a phone. Open the app in a frame 390 px wide, on a page of the app itself.
 - `make e2e` still runs before every commit. It repeats many cases, in three browsers, but doesn't replace looking.
@@ -174,6 +175,12 @@ The lead adds a line after a task when something went wrong or took too long. Ev
 | The reviewers found a screens problem that five rounds of QA hadn't, by reading what happens between two steps. | Keep both: QA for what people do, a reviewer for what can happen in between. |
 | The PIN page went "one step back" when it closed, which was right until a second page led to it. Then a child with the right PIN landed on the sign-in page. | When a new page leads somewhere old, follow the whole path to its end, and Back again. |
 | A test robot taps faster than any person, and the app took it for a double tap. | Use `pause` from `e2e/family.ts` between two taps in the same place. |
+| The lead and an engineer each drew the same game egg, and one drawing was thrown away. | A shared drawing gets one owner in the brief, before two people start. |
+| ILMU's voice read "14" in Malay and "18" as "add in". It sounded fine to every test. | For anything a person hears or sees, check what really comes out. Turning the sound back into text found it. |
+| Every board was being built for 10 to 15 questions when the lead worked out that a game was over in 3 minutes, not 5 to 10. | Try each promise with a number in it (minutes, sizes, limits) on the first version, not in the last task. |
+| Tests counted to exactly 12, so longer samples broke 11 of them. | A test works a number out from the data. It writes one down only when the number is the rule. |
+| QA was asked to look at the change with `git diff`, but a new copy has one starting commit, so there was nothing to see. | Name the new and changed files in the brief. |
+| With four sets of tests at once, the server tests took 3½ minutes instead of 1¼, and a test with a 5-second limit failed. | At most three sets at a time, agents included. Give a test that builds the app 30 seconds. |
 
 ## 10. Why the repo is set up this way
 
