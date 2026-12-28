@@ -243,7 +243,7 @@ The lead adds a line after a task when something went wrong or took too long. Ev
 | Trying a change on the AI costs tokens and minutes. | First put all questions of earlier trials through the new code. It's free, takes seconds, and shows good questions that would be lost. |
 | The lead joined an engineer's patch as soon as the file was there. It was unfinished: two fixes were missing, and QA already had a copy with it. | Join a patch only after its owner says it's finished. An unfinished one gets another file name. |
 | QA got three levels for one topic, and most questions fitted all three. Each level had only been read by itself. | Read things that should differ next to each other: three levels, two years, two runs. |
-| Two screen tests failed once on a busy computer. They waited one real second, and got no turn in it. | Start a new test file with `ownClock()` and `newUser()` from `src/test/clock.ts`. To prove such a fix, freeze your own test processes; don't load everyone's computer. |
+| Two screen tests failed once on a busy computer. They waited one real second, and got no turn in it. | Every screen test now has a clock of its own (`frontend/src/test/setup.ts`). To prove such a fix, freeze your own test processes; don't load everyone's computer. |
 | The lead's quick style check looked at one folder, and an unused line elsewhere went by. | A quick check covers everything, or says what it leaves out. `make lint` comes before every commit, also in a scratch copy. |
 
 ## 10. Why the repo is set up this way
