@@ -234,6 +234,9 @@ The lead adds a line after a task when something went wrong or took too long. Ev
 | A tab didn't take clicks or typing after a sign-in: Chrome was asking to save the password. | After signing in through the browser tools, go on in a new tab. It has the same session. |
 | The lead gave an engineer a rule that went further than what the owner had approved. The engineer compared it with the decision, and asked. | Copy the decision's own sentence into the brief. If you have a better idea, ask the owner, don't slip it in. |
 | QA found a bug in files an engineer had open. The lead began to fix it too. | A bug goes to whoever has that file open, with what you found out about it. |
+| "78 days: 11 weeks 1 day, not 10 weeks 8 days" passed the code, the checker and the lead's first reading. Both are 78 days. | When you read a game, look at the wrong answers too: could one of them be right? |
+| A rounding game failed three times in a row, because the AI made ten nests and never heard that four is the most. | Whatever we throw away, tell the AI why, also when it's the whole answer. |
+| Trying a change on the AI costs tokens and minutes. | First put all questions of earlier trials through the new code. It's free, takes seconds, and shows good questions that would be lost. |
 
 ## 10. Why the repo is set up this way
 
