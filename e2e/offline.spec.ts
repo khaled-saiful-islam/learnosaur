@@ -235,7 +235,7 @@ test.describe("when the page arrives but the app doesn't", () => {
   test("it keeps looking, but not in a hurry once opening again didn't help", async ({ page }) => {
     // Ten times as fast: it looks every half second, and then every 3 seconds.
     await page.addInitScript(() => {
-      const { setTimeout } = window;
+      const setTimeout = window.setTimeout.bind(window);
       window.setTimeout = ((then: () => void, ms: number) =>
         setTimeout(then, ms / 10)) as typeof window.setTimeout;
     });
@@ -332,7 +332,7 @@ test.describe("when the internet is back", () => {
   /** The offline page also looks every few seconds, which would hide that something else broke. */
   const stopTimer = (page: Page) =>
     page.addInitScript(() => {
-      window.setInterval = () => 0 as unknown as ReturnType<typeof setInterval>;
+      window.setInterval = (() => 0) as unknown as typeof window.setInterval;
     });
 
   test("the page they were on opens by itself", async ({ page, context }) => {
@@ -361,7 +361,7 @@ test.describe("when the internet is back", () => {
 
   test("a page that opens slowly isn't started again and again", async ({ page, context }) => {
     await page.addInitScript(() => {
-      const { setInterval } = window;
+      const setInterval = window.setInterval.bind(window);
       window.setInterval = ((look: () => void, ms: number) =>
         setInterval(look, ms / 10)) as typeof window.setInterval;
     });
@@ -390,7 +390,8 @@ test.describe("when the internet is back", () => {
     });
     await page.getByRole("status").evaluate((status) => {
       const remember = () => {
-        sessionStorage.said = `${sessionStorage.said ?? ""}${status.textContent}`;
+        const said = sessionStorage.getItem("said") ?? "";
+        sessionStorage.setItem("said", `${said}${status.textContent}`);
       };
       new MutationObserver(remember).observe(status, { childList: true });
     });
@@ -434,10 +435,13 @@ test.describe("what's stored on the device", () => {
       const stores = await Promise.all((await caches.keys()).map((name) => caches.open(name)));
       const files = (await Promise.all(stores.map((store) => store.keys()))).flat();
       const replies = await Promise.all(files.map((file) => caches.match(file)));
-      const texts = await Promise.all(replies.map((reply) => reply?.text()));
+      const texts = await Promise.all(replies.map(async (reply) => reply?.text()));
       return {
         files: files.map(({ url }) => new URL(url).pathname).sort(),
-        text: [...texts, JSON.stringify({ ...localStorage, ...sessionStorage })].join("\n"),
+        text: [
+          ...texts,
+          JSON.stringify([localStorage, sessionStorage].map((it) => Object.entries(it))),
+        ].join("\n"),
         databases: (await indexedDB.databases()).length,
       };
     });

@@ -50,6 +50,10 @@ services:
   api:
     <<: *api
     env_file: .env
+    volumes:
+      - ./backend:/srv
+      # What ILMU has read aloud. Safe to delete: each sound is made again when it's asked for.
+      - sounds:/sounds
     command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --reload-dir app"
     ports:
       - "127.0.0.1:${API_PORT:-1002}:8000"
@@ -107,5 +111,14 @@ services:
       web-e2e:
         condition: service_healthy
 
+  # Checks the browser tests' own code. It needs no browser and nothing else running.
+  e2e-lint:
+    build: ./e2e
+    profiles: [test]
+    volumes:
+      - ./e2e:/tests
+      - /tests/node_modules
+
 volumes:
   db-data:
+  sounds:
