@@ -1,0 +1,2383 @@
+{
+  "curriculum": {
+    "id": "cambridge-primary",
+    "name": "Cambridge Primary"
+  },
+  "offered": true,
+  "subject": "maths",
+  "edition": "Version 2.1, June 2025",
+  "source": "https://resources.pastpapersacademy.com/resources/curriculum/cambridge/0096-Mathematics-Curriculum-Framework.pdf",
+  "read_on": "2026-12-28",
+  "notice": "These are Learnosaur's own words for the goals in Cambridge Primary Mathematics (0096). Cambridge hasn't checked or approved them, or this app.",
+  "areas": [
+    {
+      "name": "Number",
+      "topics": [
+        {
+          "name": "Counting and patterns",
+          "objectives": [
+            {
+              "code": "1Nc.01",
+              "years": [
+                1
+              ],
+              "words": "Count up to 20 things one by one, and know that moving them around doesn't change how many",
+              "practice": "together"
+            },
+            {
+              "code": "1Nc.02",
+              "years": [
+                1
+              ],
+              "words": "See how many are in a familiar pattern, such as dots on a dice, without counting (up to 10)",
+              "practice": "together"
+            },
+            {
+              "code": "1Nc.03",
+              "years": [
+                1
+              ],
+              "words": "Guess how many things or people there are (up to 20), then count to check",
+              "practice": "together"
+            },
+            {
+              "code": "1Nc.04",
+              "years": [
+                1
+              ],
+              "words": "Count on in ones, twos or tens, and back in ones or tens, from any number up to 20",
+              "practice": "game"
+            },
+            {
+              "code": "1Nc.05",
+              "years": [
+                1
+              ],
+              "words": "See that odd and even numbers take turns when you count, up to 20",
+              "practice": "game"
+            },
+            {
+              "code": "1Nc.06",
+              "years": [
+                1
+              ],
+              "words": "Use everyday words to describe things in a row or a pattern",
+              "practice": "together"
+            },
+            {
+              "code": "2Nc.01",
+              "years": [
+                2
+              ],
+              "words": "Count up to 100 things",
+              "practice": "together"
+            },
+            {
+              "code": "2Nc.02",
+              "years": [
+                2
+              ],
+              "words": "See how many are in a pattern you haven't seen before, without counting (up to 10)",
+              "practice": "together"
+            },
+            {
+              "code": "2Nc.03",
+              "years": [
+                2
+              ],
+              "words": "Make a good guess of how many things or people there are, up to 100",
+              "practice": "together"
+            },
+            {
+              "code": "2Nc.04",
+              "years": [
+                2
+              ],
+              "words": "Count on and back in ones, twos, fives or tens, from any number up to 100",
+              "practice": "game"
+            },
+            {
+              "code": "2Nc.05",
+              "years": [
+                2
+              ],
+              "words": "Know what makes a number odd or even, up to 100",
+              "practice": "game"
+            },
+            {
+              "code": "2Nc.06",
+              "years": [
+                2
+              ],
+              "words": "Recognise, describe and carry on number patterns, up to 100",
+              "practice": "game"
+            },
+            {
+              "code": "3Nc.01",
+              "years": [
+                3
+              ],
+              "words": "Make a good guess of how many things or people there are, up to 1000",
+              "practice": "together"
+            },
+            {
+              "code": "3Nc.02",
+              "years": [
+                3
+              ],
+              "words": "Count on and back in steps of 1 to 9, in tens or in hundreds, from any number up to 1000",
+              "practice": "game"
+            },
+            {
+              "code": "3Nc.03",
+              "years": [
+                3
+              ],
+              "words": "Use the odd and even numbers up to 10 to tell if a bigger number is odd or even, and to sort numbers",
+              "practice": "game"
+            },
+            {
+              "code": "3Nc.04",
+              "years": [
+                3
+              ],
+              "words": "Understand that an object can stand for a missing number in adding and taking away",
+              "practice": "game"
+            },
+            {
+              "code": "3Nc.05",
+              "years": [
+                3
+              ],
+              "words": "Recognise and carry on number patterns with equal steps, and describe the rule from one to the next",
+              "practice": "game"
+            },
+            {
+              "code": "3Nc.06",
+              "years": [
+                3
+              ],
+              "words": "Carry on patterns of shapes that grow or shrink by the same amount each time",
+              "practice": "together"
+            },
+            {
+              "code": "4Nc.01",
+              "years": [
+                4
+              ],
+              "words": "Count on and back in steps of 1 to 9, tens, hundreds or thousands, from any number, also below zero",
+              "practice": "game"
+            },
+            {
+              "code": "4Nc.02",
+              "years": [
+                4
+              ],
+              "words": "Recognise and explain what always happens when you add or take away odd and even numbers",
+              "practice": "game"
+            },
+            {
+              "code": "4Nc.03",
+              "years": [
+                4
+              ],
+              "words": "Understand that objects, shapes or symbols can stand for missing numbers in adding and taking away",
+              "practice": "game"
+            },
+            {
+              "code": "4Nc.04",
+              "years": [
+                4
+              ],
+              "words": "Recognise and carry on patterns with equal or changing steps, and describe the rule from one to the next",
+              "practice": "game"
+            },
+            {
+              "code": "4Nc.05",
+              "years": [
+                4
+              ],
+              "words": "Recognise and carry on the growing squares of dots that show square numbers: 1, 4, 9, 16",
+              "practice": "together"
+            },
+            {
+              "code": "5Nc.01",
+              "years": [
+                5
+              ],
+              "words": "Count on and back in equal steps, also below zero",
+              "practice": "game"
+            },
+            {
+              "code": "5Nc.02",
+              "years": [
+                5
+              ],
+              "words": "Understand that objects, shapes or symbols can stand for two missing numbers in adding and taking away",
+              "practice": "game"
+            },
+            {
+              "code": "5Nc.03",
+              "years": [
+                5
+              ],
+              "words": "Use multiplying to find any number in a pattern that goes up in equal steps",
+              "practice": "game"
+            },
+            {
+              "code": "5Nc.04",
+              "years": [
+                5
+              ],
+              "words": "Recognise and carry on the dot patterns for square numbers (1, 4, 9) and triangular numbers (1, 3, 6)",
+              "practice": "together"
+            },
+            {
+              "code": "6Nc.01",
+              "years": [
+                6
+              ],
+              "words": "Count on and back in equal steps, also in fractions and decimals, and below zero",
+              "practice": "game"
+            },
+            {
+              "code": "6Nc.02",
+              "years": [
+                6
+              ],
+              "words": "Understand that letters can stand for amounts that change, in adding and taking away",
+              "practice": "game"
+            },
+            {
+              "code": "6Nc.03",
+              "years": [
+                6
+              ],
+              "words": "Find and use a rule that gives any number in an equal-step pattern from its position",
+              "practice": "game"
+            },
+            {
+              "code": "6Nc.04",
+              "years": [
+                6
+              ],
+              "words": "Use square numbers to find the number at a given position in a pattern",
+              "practice": "game"
+            }
+          ]
+        },
+        {
+          "name": "Whole numbers and calculating",
+          "objectives": [
+            {
+              "code": "1Ni.01",
+              "years": [
+                1
+              ],
+              "words": "Say, read and write numbers and their names, from 0 to 20",
+              "practice": "game"
+            },
+            {
+              "code": "1Ni.02",
+              "years": [
+                1
+              ],
+              "words": "Understand adding as counting on, and as putting two groups together",
+              "practice": "game"
+            },
+            {
+              "code": "1Ni.03",
+              "years": [
+                1
+              ],
+              "words": "Understand taking away as counting back, removing some, and finding the difference",
+              "practice": "game"
+            },
+            {
+              "code": "1Ni.04",
+              "years": [
+                1
+              ],
+              "words": "Know the pairs of numbers that make 10",
+              "practice": "game"
+            },
+            {
+              "code": "1Ni.05",
+              "years": [
+                1
+              ],
+              "words": "Estimate, add and take away whole numbers, with answers from 0 to 20",
+              "practice": "game"
+            },
+            {
+              "code": "1Ni.06",
+              "years": [
+                1
+              ],
+              "words": "Know the double of each number up to 10",
+              "practice": "game"
+            },
+            {
+              "code": "2Ni.01",
+              "years": [
+                2
+              ],
+              "words": "Say, read and write numbers and their names, from 0 to 100",
+              "practice": "game"
+            },
+            {
+              "code": "2Ni.02",
+              "years": [
+                2
+              ],
+              "words": "Understand and explain how adding and taking away are linked",
+              "practice": "game"
+            },
+            {
+              "code": "2Ni.03",
+              "years": [
+                2
+              ],
+              "words": "Know the pairs of numbers that make 20, and those that make 30, 40 and the other tens up to 100",
+              "practice": "game"
+            },
+            {
+              "code": "2Ni.04",
+              "years": [
+                2
+              ],
+              "words": "Estimate, add and take away numbers with up to two digits, without carrying or borrowing",
+              "practice": "game"
+            },
+            {
+              "code": "2Ni.05",
+              "years": [
+                2
+              ],
+              "words": "Understand multiplying as adding the same number again and again, and as rows and columns of things",
+              "practice": "game"
+            },
+            {
+              "code": "2Ni.06",
+              "years": [
+                2
+              ],
+              "words": "Understand dividing as sharing (how many each?) and as grouping (how many groups?)",
+              "practice": "game"
+            },
+            {
+              "code": "2Ni.07",
+              "years": [
+                2
+              ],
+              "words": "Know the 1, 2, 5 and 10 times tables",
+              "practice": "game"
+            },
+            {
+              "code": "3Ni.01",
+              "years": [
+                3
+              ],
+              "words": "Say, read and write numbers and their names, from 0 to 1000",
+              "practice": "game"
+            },
+            {
+              "code": "3Ni.02",
+              "years": [
+                3
+              ],
+              "words": "Know that you can add in any order or grouping, and use it to make adding easier",
+              "practice": "game"
+            },
+            {
+              "code": "3Ni.03",
+              "years": [
+                3
+              ],
+              "words": "Know the pairs of numbers that make 100, and those that make other tens or hundreds up to 1000",
+              "practice": "game"
+            },
+            {
+              "code": "3Ni.04",
+              "years": [
+                3
+              ],
+              "words": "Estimate, add and take away numbers with up to three digits, with carrying or borrowing",
+              "practice": "game"
+            },
+            {
+              "code": "3Ni.05",
+              "years": [
+                3
+              ],
+              "words": "Understand and explain how multiplying and dividing are linked",
+              "practice": "game"
+            },
+            {
+              "code": "3Ni.06",
+              "years": [
+                3
+              ],
+              "words": "Explain that you can multiply in any order or in smaller parts, and use it to make multiplying easier",
+              "practice": "game"
+            },
+            {
+              "code": "3Ni.07",
+              "years": [
+                3
+              ],
+              "words": "Know the 1, 2, 3, 4, 5, 6, 8, 9 and 10 times tables",
+              "practice": "game"
+            },
+            {
+              "code": "3Ni.08",
+              "years": [
+                3
+              ],
+              "words": "Estimate and multiply numbers up to 100 by 2, 3, 4 and 5",
+              "practice": "game"
+            },
+            {
+              "code": "3Ni.09",
+              "years": [
+                3
+              ],
+              "words": "Estimate and divide numbers up to 100 by 2, 3, 4 and 5",
+              "practice": "game"
+            },
+            {
+              "code": "3Ni.10",
+              "years": [
+                3
+              ],
+              "words": "Recognise numbers that 2, 5 or 10 goes into exactly, up to 1000",
+              "practice": "game"
+            },
+            {
+              "code": "4Ni.01",
+              "years": [
+                4
+              ],
+              "words": "Read and write numbers and their names above 1000 and below 0",
+              "practice": "game"
+            },
+            {
+              "code": "4Ni.02",
+              "years": [
+                4
+              ],
+              "words": "Estimate, add and take away numbers with up to three digits",
+              "practice": "game"
+            },
+            {
+              "code": "4Ni.03",
+              "years": [
+                4
+              ],
+              "words": "Know that you can group numbers in any way when multiplying, and use it to make multiplying easier",
+              "practice": "game"
+            },
+            {
+              "code": "4Ni.04",
+              "years": [
+                4
+              ],
+              "words": "Know all the times tables from 1 to 10",
+              "practice": "game"
+            },
+            {
+              "code": "4Ni.05",
+              "years": [
+                4
+              ],
+              "words": "Estimate and multiply numbers up to 1000 by a one-digit number",
+              "practice": "game"
+            },
+            {
+              "code": "4Ni.06",
+              "years": [
+                4
+              ],
+              "words": "Estimate and divide numbers up to 100 by a one-digit number",
+              "practice": "game"
+            },
+            {
+              "code": "4Ni.07",
+              "years": [
+                4
+              ],
+              "words": "Understand how multiples (12 is a multiple of 3) and factors (3 is a factor of 12) are linked",
+              "practice": "game"
+            },
+            {
+              "code": "4Ni.08",
+              "years": [
+                4
+              ],
+              "words": "Use factors and multiples to test if 2, 5, 10, 25, 50 or 100 goes into a number exactly",
+              "practice": "game"
+            },
+            {
+              "code": "5Ni.01",
+              "years": [
+                5
+              ],
+              "words": "Estimate, add and take away whole numbers, also when one of them is below zero",
+              "practice": "game"
+            },
+            {
+              "code": "5Ni.02",
+              "years": [
+                5
+              ],
+              "words": "Know which rule of arithmetic makes a calculation easier, such as changing the order",
+              "practice": "game"
+            },
+            {
+              "code": "5Ni.03",
+              "years": [
+                5
+              ],
+              "words": "Know that calculations have a set order: multiply and divide first, then add and take away",
+              "practice": "game"
+            },
+            {
+              "code": "5Ni.04",
+              "years": [
+                5
+              ],
+              "words": "Estimate and multiply numbers up to 1000 by numbers with one or two digits",
+              "practice": "game"
+            },
+            {
+              "code": "5Ni.05",
+              "years": [
+                5
+              ],
+              "words": "Estimate and divide numbers up to 1000 by a one-digit number",
+              "practice": "game"
+            },
+            {
+              "code": "5Ni.06",
+              "years": [
+                5
+              ],
+              "words": "Explain how prime numbers (exactly two factors) differ from composite numbers (more than two factors)",
+              "practice": "game"
+            },
+            {
+              "code": "5Ni.07",
+              "years": [
+                5
+              ],
+              "words": "Use factors and multiples to test if 4 or 8 goes into a number exactly",
+              "practice": "game"
+            },
+            {
+              "code": "5Ni.08",
+              "years": [
+                5
+              ],
+              "words": "Recognise square numbers from 1 to 100, such as 36, which is 6 × 6",
+              "practice": "game"
+            },
+            {
+              "code": "6Ni.01",
+              "years": [
+                6
+              ],
+              "words": "Estimate, add and take away whole numbers, above and below zero",
+              "practice": "game"
+            },
+            {
+              "code": "6Ni.02",
+              "years": [
+                6
+              ],
+              "words": "Use the rules of arithmetic and the order of operations to make calculations easier",
+              "practice": "game"
+            },
+            {
+              "code": "6Ni.03",
+              "years": [
+                6
+              ],
+              "words": "Know that brackets can change the order in which you calculate",
+              "practice": "game"
+            },
+            {
+              "code": "6Ni.04",
+              "years": [
+                6
+              ],
+              "words": "Estimate and multiply numbers up to 10,000 by numbers with one or two digits",
+              "practice": "game"
+            },
+            {
+              "code": "6Ni.05",
+              "years": [
+                6
+              ],
+              "words": "Estimate and divide numbers up to 1000 by numbers with one or two digits",
+              "practice": "game"
+            },
+            {
+              "code": "6Ni.06",
+              "years": [
+                6
+              ],
+              "words": "Understand multiples and factors that numbers have in common",
+              "practice": "game"
+            },
+            {
+              "code": "6Ni.07",
+              "years": [
+                6
+              ],
+              "words": "Use factors and multiples to test if 3, 6 or 9 goes into a number exactly",
+              "practice": "game"
+            },
+            {
+              "code": "6Ni.08",
+              "years": [
+                6
+              ],
+              "words": "Recognise cube numbers from 1 to 125, such as 64, which is 4 × 4 × 4",
+              "practice": "game"
+            }
+          ]
+        },
+        {
+          "name": "Money",
+          "objectives": [
+            {
+              "code": "1Nm.01",
+              "years": [
+                1
+              ],
+              "words": "Recognise the money used where you live",
+              "practice": "together"
+            },
+            {
+              "code": "2Nm.01",
+              "years": [
+                2
+              ],
+              "words": "Recognise what the money where you live is worth, and how amounts are written",
+              "practice": "together"
+            },
+            {
+              "code": "2Nm.02",
+              "years": [
+                2
+              ],
+              "words": "Compare what different sets of coins or notes are worth",
+              "practice": "game"
+            },
+            {
+              "code": "3Nm.01",
+              "years": [
+                3
+              ],
+              "words": "Understand amounts of money written with a decimal point",
+              "practice": "game"
+            },
+            {
+              "code": "3Nm.02",
+              "years": [
+                3
+              ],
+              "words": "Add and take away amounts of money to work out change",
+              "practice": "game"
+            }
+          ]
+        },
+        {
+          "name": "What digits are worth, order and rounding",
+          "objectives": [
+            {
+              "code": "1Np.01",
+              "years": [
+                1
+              ],
+              "words": "Understand that zero means having none of something",
+              "practice": "game"
+            },
+            {
+              "code": "1Np.02",
+              "years": [
+                1
+              ],
+              "words": "Make numbers from 10 to 20 out of tens and ones, and split them in different ways",
+              "practice": "game"
+            },
+            {
+              "code": "1Np.03",
+              "years": [
+                1
+              ],
+              "words": "Know which amounts are bigger or smaller, and put numbers from 0 to 20 in order",
+              "practice": "game"
+            },
+            {
+              "code": "1Np.04",
+              "years": [
+                1
+              ],
+              "words": "Use 1st, 2nd, 3rd and so on, up to 10th",
+              "practice": "game"
+            },
+            {
+              "code": "2Np.01",
+              "years": [
+                2
+              ],
+              "words": "Explain what each digit in a two-digit number is worth because of its place, and that zero holds a place",
+              "practice": "game"
+            },
+            {
+              "code": "2Np.02",
+              "years": [
+                2
+              ],
+              "words": "Build two-digit numbers from tens and ones, and split them in different ways",
+              "practice": "game"
+            },
+            {
+              "code": "2Np.03",
+              "years": [
+                2
+              ],
+              "words": "Know which amounts are bigger or smaller, and put two-digit numbers in order",
+              "practice": "game"
+            },
+            {
+              "code": "2Np.04",
+              "years": [
+                2
+              ],
+              "words": "Use 1st, 2nd, 3rd and so on for places in an order",
+              "practice": "game"
+            },
+            {
+              "code": "2Np.05",
+              "years": [
+                2
+              ],
+              "words": "Round two-digit numbers to the nearest 10",
+              "practice": "game"
+            },
+            {
+              "code": "3Np.01",
+              "years": [
+                3
+              ],
+              "words": "Explain what each digit in a number is worth because of its place, up to three digits",
+              "practice": "game"
+            },
+            {
+              "code": "3Np.02",
+              "years": [
+                3
+              ],
+              "words": "Multiply whole numbers by 10 by thinking about where the digits go",
+              "practice": "game"
+            },
+            {
+              "code": "3Np.03",
+              "years": [
+                3
+              ],
+              "words": "Build three-digit numbers from hundreds, tens and ones, and split them in different ways",
+              "practice": "game"
+            },
+            {
+              "code": "3Np.04",
+              "years": [
+                3
+              ],
+              "words": "Know which amounts are bigger or smaller, and put three-digit numbers in order, using =, > and <",
+              "practice": "game"
+            },
+            {
+              "code": "3Np.05",
+              "years": [
+                3
+              ],
+              "words": "Round three-digit numbers to the nearest 10 or 100",
+              "practice": "game"
+            },
+            {
+              "code": "4Np.01",
+              "years": [
+                4
+              ],
+              "words": "Explain what each digit in a number is worth because of its place",
+              "practice": "game"
+            },
+            {
+              "code": "4Np.02",
+              "years": [
+                4
+              ],
+              "words": "Multiply and divide whole numbers by 10 and 100 by thinking about where the digits go",
+              "practice": "game"
+            },
+            {
+              "code": "4Np.03",
+              "years": [
+                4
+              ],
+              "words": "Build whole numbers from their parts, and split them in different ways",
+              "practice": "game"
+            },
+            {
+              "code": "4Np.04",
+              "years": [
+                4
+              ],
+              "words": "Compare numbers above and below zero and put them in order, using =, > and <",
+              "practice": "game"
+            },
+            {
+              "code": "4Np.05",
+              "years": [
+                4
+              ],
+              "words": "Round numbers to the nearest 10, 100, 1000, 10,000 or 100,000",
+              "practice": "game"
+            },
+            {
+              "code": "5Np.01",
+              "years": [
+                5
+              ],
+              "words": "Explain what each digit in a decimal is worth, in tenths and hundredths",
+              "practice": "game"
+            },
+            {
+              "code": "5Np.02",
+              "years": [
+                5
+              ],
+              "words": "Multiply and divide whole numbers by 10, 100 and 1000 by thinking about where the digits go",
+              "practice": "game"
+            },
+            {
+              "code": "5Np.03",
+              "years": [
+                5
+              ],
+              "words": "Multiply and divide decimals by 10 and 100 by thinking about where the digits go",
+              "practice": "game"
+            },
+            {
+              "code": "5Np.04",
+              "years": [
+                5
+              ],
+              "words": "Build numbers from their parts and split them in different ways, also decimals with tenths and hundredths",
+              "practice": "game"
+            },
+            {
+              "code": "5Np.05",
+              "years": [
+                5
+              ],
+              "words": "Round numbers with one decimal place, such as 3.7, to the nearest whole number",
+              "practice": "game"
+            },
+            {
+              "code": "6Np.01",
+              "years": [
+                6
+              ],
+              "words": "Explain what each digit in a decimal is worth, in tenths, hundredths and thousandths",
+              "practice": "game"
+            },
+            {
+              "code": "6Np.02",
+              "years": [
+                6
+              ],
+              "words": "Multiply and divide whole numbers and decimals by 10, 100 and 1000 by thinking about where the digits go",
+              "practice": "game"
+            },
+            {
+              "code": "6Np.03",
+              "years": [
+                6
+              ],
+              "words": "Build numbers from their parts and split them in different ways, also decimals down to thousandths",
+              "practice": "game"
+            },
+            {
+              "code": "6Np.04",
+              "years": [
+                6
+              ],
+              "words": "Round numbers with two decimal places, such as 3.47, to the nearest tenth or whole number",
+              "practice": "game"
+            }
+          ]
+        },
+        {
+          "name": "Fractions, decimals and percentages",
+          "objectives": [
+            {
+              "code": "1Nf.01",
+              "years": [
+                1
+              ],
+              "words": "See that a thing or shape can be split into two equal parts, or two parts that aren't equal",
+              "practice": "game"
+            },
+            {
+              "code": "1Nf.02",
+              "years": [
+                1
+              ],
+              "words": "Understand that half of an amount or a group is one of two equal parts",
+              "practice": "game"
+            },
+            {
+              "code": "1Nf.03",
+              "years": [
+                1
+              ],
+              "words": "Find half of an amount, when the answer is a whole number",
+              "practice": "game"
+            },
+            {
+              "code": "1Nf.04",
+              "years": [
+                1
+              ],
+              "words": "Picture how halves go together to make wholes",
+              "practice": "game"
+            },
+            {
+              "code": "2Nf.01",
+              "years": [
+                2
+              ],
+              "words": "See that a thing or shape can be split into four equal parts, or four parts that aren't equal",
+              "practice": "game"
+            },
+            {
+              "code": "2Nf.02",
+              "years": [
+                2
+              ],
+              "words": "Understand that a quarter of an amount or a group is one of four equal parts",
+              "practice": "game"
+            },
+            {
+              "code": "2Nf.03",
+              "years": [
+                2
+              ],
+              "words": "Understand that finding a half or a quarter is a kind of dividing",
+              "practice": "game"
+            },
+            {
+              "code": "2Nf.04",
+              "years": [
+                2
+              ],
+              "words": "Find a half, a quarter or three-quarters of an amount",
+              "practice": "game"
+            },
+            {
+              "code": "2Nf.05",
+              "years": [
+                2
+              ],
+              "words": "Compare the sizes of 1/4, 1/2, 3/4 and 1, and know that 1/2 equals 2/4, and that 2/2 and 4/4 equal 1",
+              "practice": "game"
+            },
+            {
+              "code": "2Nf.06",
+              "years": [
+                2
+              ],
+              "words": "Picture how wholes, halves and quarters go together to make new fractions",
+              "practice": "game"
+            },
+            {
+              "code": "3Nf.01",
+              "years": [
+                3
+              ],
+              "words": "Explain that fractions are equal parts of a thing or shape, and that all the parts together make one whole",
+              "practice": "game"
+            },
+            {
+              "code": "3Nf.02",
+              "years": [
+                3
+              ],
+              "words": "Know that a part's fraction depends on its size next to the whole, not on its shape or which way it's turned",
+              "practice": "game"
+            },
+            {
+              "code": "3Nf.03",
+              "years": [
+                3
+              ],
+              "words": "Explain that a fraction can be equal parts of an amount or a group of things",
+              "practice": "game"
+            },
+            {
+              "code": "3Nf.04",
+              "years": [
+                3
+              ],
+              "words": "Understand a half, a quarter and three-quarters as dividing the top number by the bottom one",
+              "practice": "game"
+            },
+            {
+              "code": "3Nf.05",
+              "years": [
+                3
+              ],
+              "words": "Find a half, a quarter, three-quarters, a third or a tenth of an amount",
+              "practice": "game"
+            },
+            {
+              "code": "3Nf.06",
+              "years": [
+                3
+              ],
+              "words": "See that two fractions can be worth the same (halves, quarters, fifths and tenths)",
+              "practice": "game"
+            },
+            {
+              "code": "3Nf.07",
+              "years": [
+                3
+              ],
+              "words": "Estimate, add and take away fractions with the same bottom number, up to one whole",
+              "practice": "game"
+            },
+            {
+              "code": "3Nf.08",
+              "years": [
+                3
+              ],
+              "words": "Compare and order fractions that have 1 on top or the same bottom number, using =, > and <",
+              "practice": "game"
+            },
+            {
+              "code": "4Nf.01",
+              "years": [
+                4
+              ],
+              "words": "Know that cutting a whole into more equal parts makes each part smaller",
+              "practice": "game"
+            },
+            {
+              "code": "4Nf.02",
+              "years": [
+                4
+              ],
+              "words": "Understand three-quarters, and fractions with 1 on top, as dividing the top number by the bottom one",
+              "practice": "game"
+            },
+            {
+              "code": "4Nf.03",
+              "years": [
+                4
+              ],
+              "words": "Use fractions with 1 on top to find a part of an amount",
+              "practice": "game"
+            },
+            {
+              "code": "4Nf.04",
+              "years": [
+                4
+              ],
+              "words": "See that two fractions smaller than one whole can be worth the same",
+              "practice": "game"
+            },
+            {
+              "code": "4Nf.05",
+              "years": [
+                4
+              ],
+              "words": "Estimate, add and take away fractions with the same bottom number",
+              "practice": "game"
+            },
+            {
+              "code": "4Nf.06",
+              "years": [
+                4
+              ],
+              "words": "Understand a percentage as so many out of each hundred, and use the % sign",
+              "practice": "game"
+            },
+            {
+              "code": "4Nf.07",
+              "years": [
+                4
+              ],
+              "words": "Use fractions that are worth the same to compare and order fractions below one, with =, > and <",
+              "practice": "game"
+            },
+            {
+              "code": "5Nf.01",
+              "years": [
+                5
+              ],
+              "words": "Understand fractions with 1 on top, 3/4, tenths and hundredths as dividing the top number by the bottom one",
+              "practice": "game"
+            },
+            {
+              "code": "5Nf.02",
+              "years": [
+                5
+              ],
+              "words": "Use fractions smaller than one whole to find a part of an amount",
+              "practice": "game"
+            },
+            {
+              "code": "5Nf.03",
+              "years": [
+                5
+              ],
+              "words": "See that a top-heavy fraction and a mixed number can be worth the same, such as 5/4 and 1 1/4",
+              "practice": "game"
+            },
+            {
+              "code": "5Nf.04",
+              "years": [
+                5
+              ],
+              "words": "See that fractions below one, decimals with one place and percentages can be worth the same",
+              "practice": "game"
+            },
+            {
+              "code": "5Nf.05",
+              "years": [
+                5
+              ],
+              "words": "Estimate, add and take away fractions when the bottom numbers are the same, or one is a multiple of the other",
+              "practice": "game"
+            },
+            {
+              "code": "5Nf.06",
+              "years": [
+                5
+              ],
+              "words": "Estimate, multiply and divide fractions with 1 on top by a whole number",
+              "practice": "game"
+            },
+            {
+              "code": "5Nf.07",
+              "years": [
+                5
+              ],
+              "words": "Recognise percentages of shapes, and write a percentage as a fraction out of 100",
+              "practice": "game"
+            },
+            {
+              "code": "5Nf.08",
+              "years": [
+                5
+              ],
+              "words": "Compare and order one-place decimals, fractions below 1 with the same bottom number, and percentages (=, >, <)",
+              "practice": "game"
+            },
+            {
+              "code": "5Nf.09",
+              "years": [
+                5
+              ],
+              "words": "Estimate, add and take away decimals with the same number of decimal places",
+              "practice": "game"
+            },
+            {
+              "code": "5Nf.10",
+              "years": [
+                5
+              ],
+              "words": "Estimate and multiply numbers with one decimal place by a one-digit number",
+              "practice": "game"
+            },
+            {
+              "code": "5Nf.11",
+              "years": [
+                5
+              ],
+              "words": "Know that a proportion compares a part with the whole, and a ratio compares parts with each other",
+              "practice": "game"
+            },
+            {
+              "code": "6Nf.01",
+              "years": [
+                6
+              ],
+              "words": "Understand any fraction, below or above one, as dividing the top number by the bottom one",
+              "practice": "game"
+            },
+            {
+              "code": "6Nf.02",
+              "years": [
+                6
+              ],
+              "words": "Use fractions, below and above one whole, to find that much of an amount",
+              "practice": "game"
+            },
+            {
+              "code": "6Nf.03",
+              "years": [
+                6
+              ],
+              "words": "Write fractions in their simplest form, using fractions that are worth the same",
+              "practice": "game"
+            },
+            {
+              "code": "6Nf.04",
+              "years": [
+                6
+              ],
+              "words": "See that fractions, decimals with one or two places and percentages can be worth the same",
+              "practice": "game"
+            },
+            {
+              "code": "6Nf.05",
+              "years": [
+                6
+              ],
+              "words": "Estimate, add and take away fractions with different bottom numbers",
+              "practice": "game"
+            },
+            {
+              "code": "6Nf.06",
+              "years": [
+                6
+              ],
+              "words": "Estimate, multiply and divide fractions below one by whole numbers",
+              "practice": "game"
+            },
+            {
+              "code": "6Nf.07",
+              "years": [
+                6
+              ],
+              "words": "Recognise percentages of shapes and whole numbers: 1%, and 5%, 10%, 15% and so on up to 100%",
+              "practice": "game"
+            },
+            {
+              "code": "6Nf.08",
+              "years": [
+                6
+              ],
+              "words": "Compare and order decimals (1 or 2 places), fractions below 1 with different bottom numbers, and percentages (=, >, <)",
+              "practice": "game"
+            },
+            {
+              "code": "6Nf.09",
+              "years": [
+                6
+              ],
+              "words": "Estimate, add and take away decimals with the same or a different number of decimal places",
+              "practice": "game"
+            },
+            {
+              "code": "6Nf.10",
+              "years": [
+                6
+              ],
+              "words": "Estimate and multiply decimals with one or two places by whole numbers with one or two digits",
+              "practice": "game"
+            },
+            {
+              "code": "6Nf.11",
+              "years": [
+                6
+              ],
+              "words": "Estimate and divide decimals with one or two places by whole numbers",
+              "practice": "game"
+            },
+            {
+              "code": "6Nf.12",
+              "years": [
+                6
+              ],
+              "words": "Understand direct proportion: when one amount doubles or triples, the other does too",
+              "practice": "game"
+            },
+            {
+              "code": "6Nf.13",
+              "years": [
+                6
+              ],
+              "words": "Understand and use ratios that are worth the same",
+              "practice": "game"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Shapes, measuring and time",
+      "topics": [
+        {
+          "name": "Time",
+          "objectives": [
+            {
+              "code": "1Gt.01",
+              "years": [
+                1
+              ],
+              "words": "Talk about units of time in everyday words",
+              "practice": "game"
+            },
+            {
+              "code": "1Gt.02",
+              "years": [
+                1
+              ],
+              "words": "Know all the days of the week and the months of the year",
+              "practice": "game"
+            },
+            {
+              "code": "1Gt.03",
+              "years": [
+                1
+              ],
+              "words": "Tell the time to the hour and the half hour",
+              "practice": "game"
+            },
+            {
+              "code": "2Gt.01",
+              "years": [
+                2
+              ],
+              "words": "Compare seconds, minutes, hours, days, weeks, months and years, and put them in order",
+              "practice": "game"
+            },
+            {
+              "code": "2Gt.02",
+              "years": [
+                2
+              ],
+              "words": "Read and write the time to five minutes, on a clock with hands and a 12-hour digital clock",
+              "practice": "game"
+            },
+            {
+              "code": "2Gt.03",
+              "years": [
+                2
+              ],
+              "words": "Read a calendar and use what it tells you",
+              "practice": "game"
+            },
+            {
+              "code": "3Gt.01",
+              "years": [
+                3
+              ],
+              "words": "Decide if an activity is best timed in seconds, minutes, hours, days or longer",
+              "practice": "game"
+            },
+            {
+              "code": "3Gt.02",
+              "years": [
+                3
+              ],
+              "words": "Read and write the exact time, on a clock with hands and a 12-hour digital clock",
+              "practice": "game"
+            },
+            {
+              "code": "3Gt.03",
+              "years": [
+                3
+              ],
+              "words": "Read timetables with 12-hour times and use what they tell you",
+              "practice": "game"
+            },
+            {
+              "code": "3Gt.04",
+              "years": [
+                3
+              ],
+              "words": "Know that 3 o'clock is a time but 3 hours is a length of time. Find lengths in days, weeks, months or years",
+              "practice": "game"
+            },
+            {
+              "code": "4Gt.01",
+              "years": [
+                4
+              ],
+              "words": "Know how units of time fit together, and change one into another",
+              "practice": "game"
+            },
+            {
+              "code": "4Gt.02",
+              "years": [
+                4
+              ],
+              "words": "Read and write the exact time, on a clock with hands and on 12-hour and 24-hour digital clocks",
+              "practice": "game"
+            },
+            {
+              "code": "4Gt.03",
+              "years": [
+                4
+              ],
+              "words": "Read timetables with 12-hour and 24-hour times and use what they tell you",
+              "practice": "game"
+            },
+            {
+              "code": "4Gt.04",
+              "years": [
+                4
+              ],
+              "words": "Find lengths of time in mixed units, such as weeks and days, or from 2:10 to 4:30 but not yet 2:50 to 4:10",
+              "practice": "game"
+            },
+            {
+              "code": "5Gt.01",
+              "years": [
+                5
+              ],
+              "words": "Understand lengths of time shorter than a second",
+              "practice": "game"
+            },
+            {
+              "code": "5Gt.02",
+              "years": [
+                5
+              ],
+              "words": "Compare times in different time zones, on a clock with hands and on 12-hour and 24-hour digital clocks",
+              "practice": "game"
+            },
+            {
+              "code": "5Gt.03",
+              "years": [
+                5
+              ],
+              "words": "Find lengths of time where the minutes or seconds go past 60, such as from 2:50 to 4:10",
+              "practice": "game"
+            },
+            {
+              "code": "5Gt.04",
+              "years": [
+                5
+              ],
+              "words": "Know that a length of time can be a decimal or in mixed units, such as 1.5 hours or 1 h 30 min",
+              "practice": "game"
+            },
+            {
+              "code": "6Gt.01",
+              "years": [
+                6
+              ],
+              "words": "Change a length of time between a decimal and mixed units, such as 1.5 hours and 1 h 30 min",
+              "practice": "game"
+            }
+          ]
+        },
+        {
+          "name": "Shapes and measuring",
+          "objectives": [
+            {
+              "code": "1Gg.01",
+              "years": [
+                1
+              ],
+              "words": "Recognise, describe and sort flat shapes by how many sides they have, and if those are straight or curved",
+              "practice": "game"
+            },
+            {
+              "code": "1Gg.02",
+              "years": [
+                1
+              ],
+              "words": "Compare lengths with words such as long, longer, longest, thin, short and tall",
+              "practice": "game"
+            },
+            {
+              "code": "1Gg.03",
+              "years": [
+                1
+              ],
+              "words": "Recognise, describe and sort solid shapes by their faces and edges, and if the faces are flat or curved",
+              "practice": "game"
+            },
+            {
+              "code": "1Gg.04",
+              "years": [
+                1
+              ],
+              "words": "Talk about weight with words such as heavy, light, less and more",
+              "practice": "game"
+            },
+            {
+              "code": "1Gg.05",
+              "years": [
+                1
+              ],
+              "words": "Talk about how much fits in something, with words such as full, empty, less and more",
+              "practice": "game"
+            },
+            {
+              "code": "1Gg.06",
+              "years": [
+                1
+              ],
+              "words": "Tell flat (2D) shapes from solid (3D) shapes",
+              "practice": "game"
+            },
+            {
+              "code": "1Gg.07",
+              "years": [
+                1
+              ],
+              "words": "See when a shape looks the same while it turns",
+              "practice": "together"
+            },
+            {
+              "code": "1Gg.08",
+              "years": [
+                1
+              ],
+              "words": "Explore tools with numbered scales, and pick the best one for length, weight, capacity or temperature",
+              "practice": "game"
+            },
+            {
+              "code": "2Gg.01",
+              "years": [
+                2
+              ],
+              "words": "Name, describe, sort and sketch flat shapes, even turned round, and know regular ones (equal sides and angles)",
+              "practice": "game"
+            },
+            {
+              "code": "2Gg.02",
+              "years": [
+                2
+              ],
+              "words": "Know that a circle has a centre, and that its edge is the same distance from it all the way round",
+              "practice": "game"
+            },
+            {
+              "code": "2Gg.03",
+              "years": [
+                2
+              ],
+              "words": "Know that length is a set distance between two points. Estimate and measure it, in steps or in units like cm",
+              "practice": "together"
+            },
+            {
+              "code": "2Gg.04",
+              "years": [
+                2
+              ],
+              "words": "Draw lines and measure them in units such as centimetres",
+              "practice": "together"
+            },
+            {
+              "code": "2Gg.05",
+              "years": [
+                2
+              ],
+              "words": "Name, describe and sort solid shapes by their edges, corners, and the number and shape of their faces",
+              "practice": "game"
+            },
+            {
+              "code": "2Gg.06",
+              "years": [
+                2
+              ],
+              "words": "Know that mass is how much matter is in a thing. Estimate and measure it, with objects or in units like grams",
+              "practice": "together"
+            },
+            {
+              "code": "2Gg.07",
+              "years": [
+                2
+              ],
+              "words": "Know that capacity is the most a thing can hold. Estimate and measure it, in cups or in units like litres",
+              "practice": "together"
+            },
+            {
+              "code": "2Gg.08",
+              "years": [
+                2
+              ],
+              "words": "Find flat and solid shapes in familiar things",
+              "practice": "game"
+            },
+            {
+              "code": "2Gg.09",
+              "years": [
+                2
+              ],
+              "words": "Find a line across or down a shape or pattern where one half is the mirror image of the other",
+              "practice": "together"
+            },
+            {
+              "code": "2Gg.10",
+              "years": [
+                2
+              ],
+              "words": "Predict and check how many times a shape looks the same in one full turn",
+              "practice": "together"
+            },
+            {
+              "code": "2Gg.11",
+              "years": [
+                2
+              ],
+              "words": "Know that an angle describes a turn: a whole, half or quarter turn, clockwise or the other way",
+              "practice": "game"
+            },
+            {
+              "code": "2Gg.12",
+              "years": [
+                2
+              ],
+              "words": "Understand that a measuring scale is like a number line, and the places between the marks count too",
+              "practice": "game"
+            },
+            {
+              "code": "3Gg.01",
+              "years": [
+                3
+              ],
+              "words": "Name, describe, sort and sketch flat shapes, and tell regular ones (equal sides and angles) from irregular ones",
+              "practice": "game"
+            },
+            {
+              "code": "3Gg.02",
+              "years": [
+                3
+              ],
+              "words": "Estimate and measure lengths in cm, m and km, and know how these units fit together",
+              "practice": "game"
+            },
+            {
+              "code": "3Gg.03",
+              "years": [
+                3
+              ],
+              "words": "Know that perimeter is the distance around a shape, found by adding, and area is the space inside it",
+              "practice": "game"
+            },
+            {
+              "code": "3Gg.04",
+              "years": [
+                3
+              ],
+              "words": "Draw lines, rectangles and squares. Estimate, measure and work out perimeter, and area on squared paper",
+              "practice": "together"
+            },
+            {
+              "code": "3Gg.05",
+              "years": [
+                3
+              ],
+              "words": "Name, describe, sort and sketch solid shapes by their faces, edges and corners",
+              "practice": "game"
+            },
+            {
+              "code": "3Gg.06",
+              "years": [
+                3
+              ],
+              "words": "Estimate and measure mass in grams and kilograms, and know how these units fit together",
+              "practice": "game"
+            },
+            {
+              "code": "3Gg.07",
+              "years": [
+                3
+              ],
+              "words": "Estimate and measure how much things hold in ml and litres, and know how these units fit together",
+              "practice": "game"
+            },
+            {
+              "code": "3Gg.08",
+              "years": [
+                3
+              ],
+              "words": "Recognise solid shapes in pictures, drawings and diagrams",
+              "practice": "together"
+            },
+            {
+              "code": "3Gg.09",
+              "years": [
+                3
+              ],
+              "words": "Find lines both across and down shapes and patterns where one half is the mirror image of the other",
+              "practice": "together"
+            },
+            {
+              "code": "3Gg.10",
+              "years": [
+                3
+              ],
+              "words": "Compare angles with a right angle, and know that a straight line is two right angles or a half turn",
+              "practice": "game"
+            },
+            {
+              "code": "3Gg.11",
+              "years": [
+                3
+              ],
+              "words": "Use tools that measure length, mass, how much things hold, and temperature",
+              "practice": "together"
+            },
+            {
+              "code": "4Gg.01",
+              "years": [
+                4
+              ],
+              "words": "Put shapes together, describe the shapes they make, and find out which ones fit together without gaps",
+              "practice": "together"
+            },
+            {
+              "code": "4Gg.02",
+              "years": [
+                4
+              ],
+              "words": "Estimate and measure perimeter and area, and add two areas to find the area of a joined shape",
+              "practice": "game"
+            },
+            {
+              "code": "4Gg.03",
+              "years": [
+                4
+              ],
+              "words": "Draw and measure rectangles and squares on squared paper, and find and use rules for perimeter and area",
+              "practice": "game"
+            },
+            {
+              "code": "4Gg.04",
+              "years": [
+                4
+              ],
+              "words": "Estimate the area of uneven shapes on squared paper by counting whole and part squares",
+              "practice": "together"
+            },
+            {
+              "code": "4Gg.05",
+              "years": [
+                4
+              ],
+              "words": "Find the flat faces of solid shapes, and describe what they're like",
+              "practice": "game"
+            },
+            {
+              "code": "4Gg.06",
+              "years": [
+                4
+              ],
+              "words": "Match solid shapes to the flat patterns (nets) they fold from",
+              "practice": "together"
+            },
+            {
+              "code": "4Gg.07",
+              "years": [
+                4
+              ],
+              "words": "Find every line across, down or slanted where one half of a shape or pattern is the mirror image of the other",
+              "practice": "together"
+            },
+            {
+              "code": "4Gg.08",
+              "years": [
+                4
+              ],
+              "words": "Estimate, compare and sort angles, with words such as acute, right and obtuse",
+              "practice": "game"
+            },
+            {
+              "code": "4Gg.09",
+              "years": [
+                4
+              ],
+              "words": "Use what you know about fractions to read a measuring scale",
+              "practice": "game"
+            },
+            {
+              "code": "5Gg.01",
+              "years": [
+                5
+              ],
+              "words": "Name, describe, sort and sketch triangles (isosceles, equilateral, scalene) by their angles and symmetry",
+              "practice": "game"
+            },
+            {
+              "code": "5Gg.02",
+              "years": [
+                5
+              ],
+              "words": "Estimate and measure perimeter and area. Know that shapes can share one of them and differ in the other",
+              "practice": "game"
+            },
+            {
+              "code": "5Gg.03",
+              "years": [
+                5
+              ],
+              "words": "Draw shapes made of rectangles and squares. Estimate, measure and work out their perimeter and area",
+              "practice": "together"
+            },
+            {
+              "code": "5Gg.04",
+              "years": [
+                5
+              ],
+              "words": "Recognise, describe and sketch solid shapes, whichever way they're turned",
+              "practice": "together"
+            },
+            {
+              "code": "5Gg.05",
+              "years": [
+                5
+              ],
+              "words": "Find and sketch different flat patterns (nets) that fold into a cube",
+              "practice": "together"
+            },
+            {
+              "code": "5Gg.06",
+              "years": [
+                5
+              ],
+              "words": "Use mirror symmetry to recognise and finish patterns",
+              "practice": "together"
+            },
+            {
+              "code": "5Gg.07",
+              "years": [
+                5
+              ],
+              "words": "Estimate, compare and sort angles, with words such as acute, right, obtuse and reflex",
+              "practice": "game"
+            },
+            {
+              "code": "5Gg.08",
+              "years": [
+                5
+              ],
+              "words": "Know that angles on a straight line add up to 180°, and use it to find missing angles",
+              "practice": "game"
+            },
+            {
+              "code": "6Gg.01",
+              "years": [
+                6
+              ],
+              "words": "Name, describe, sort and sketch four-sided shapes by angles, symmetry, parallel sides and diagonals",
+              "practice": "game"
+            },
+            {
+              "code": "6Gg.02",
+              "years": [
+                6
+              ],
+              "words": "Know the parts of a circle: centre, radius, diameter and circumference",
+              "practice": "game"
+            },
+            {
+              "code": "6Gg.03",
+              "years": [
+                6
+              ],
+              "words": "Use the area of rectangles to estimate and work out the area of right-angled triangles",
+              "practice": "game"
+            },
+            {
+              "code": "6Gg.04",
+              "years": [
+                6
+              ],
+              "words": "Recognise, describe and sketch solid shapes made of other solid shapes",
+              "practice": "together"
+            },
+            {
+              "code": "6Gg.05",
+              "years": [
+                6
+              ],
+              "words": "Know the difference between capacity (what a thing can hold) and volume (the space it takes up)",
+              "practice": "game"
+            },
+            {
+              "code": "6Gg.06",
+              "years": [
+                6
+              ],
+              "words": "Find and sketch different flat patterns (nets) for cubes, cuboids, prisms and pyramids",
+              "practice": "together"
+            },
+            {
+              "code": "6Gg.07",
+              "years": [
+                6
+              ],
+              "words": "Understand how the area of flat shapes is linked to the surface area of solid shapes",
+              "practice": "game"
+            },
+            {
+              "code": "6Gg.08",
+              "years": [
+                6
+              ],
+              "words": "Find how many times (up to 4) a familiar shape or pattern looks the same in one turn, and call that its order",
+              "practice": "together"
+            },
+            {
+              "code": "6Gg.09",
+              "years": [
+                6
+              ],
+              "words": "Sort, estimate, measure and draw angles",
+              "practice": "together"
+            },
+            {
+              "code": "6Gg.10",
+              "years": [
+                6
+              ],
+              "words": "Know that the angles in a triangle add up to 180°, and use it to find missing angles",
+              "practice": "game"
+            },
+            {
+              "code": "6Gg.11",
+              "years": [
+                6
+              ],
+              "words": "Draw circles of a given radius or diameter",
+              "practice": "together"
+            }
+          ]
+        },
+        {
+          "name": "Position and movement",
+          "objectives": [
+            {
+              "code": "1Gp.01",
+              "years": [
+                1
+              ],
+              "words": "Use everyday words for where things are and which way they go",
+              "practice": "together"
+            },
+            {
+              "code": "2Gp.01",
+              "years": [
+                2
+              ],
+              "words": "Describe how something moves, using what you know about place and direction",
+              "practice": "together"
+            },
+            {
+              "code": "2Gp.02",
+              "years": [
+                2
+              ],
+              "words": "Sketch a shape's reflection in an upright mirror line, also when the mirror is the shape's own edge",
+              "practice": "together"
+            },
+            {
+              "code": "3Gp.01",
+              "years": [
+                3
+              ],
+              "words": "Follow and give descriptions of place, direction and movement, with north, south, east and west",
+              "practice": "game"
+            },
+            {
+              "code": "3Gp.02",
+              "years": [
+                3
+              ],
+              "words": "Sketch a shape's reflection in a mirror line across or down, also when the mirror is the shape's own edge",
+              "practice": "together"
+            },
+            {
+              "code": "4Gp.01",
+              "years": [
+                4
+              ],
+              "words": "Follow and describe place, direction and movement with all eight compass points, such as N and NE",
+              "practice": "game"
+            },
+            {
+              "code": "4Gp.02",
+              "years": [
+                4
+              ],
+              "words": "Know that coordinates describe a place. Read and mark them on a grid, with numbers from zero up",
+              "practice": "together"
+            },
+            {
+              "code": "4Gp.03",
+              "years": [
+                4
+              ],
+              "words": "Reflect shapes on squared paper in a mirror line across or down, also when the mirror is the shape's own edge",
+              "practice": "together"
+            },
+            {
+              "code": "5Gp.01",
+              "years": [
+                5
+              ],
+              "words": "Compare where points are by their coordinates, with or without a grid",
+              "practice": "game"
+            },
+            {
+              "code": "5Gp.02",
+              "years": [
+                5
+              ],
+              "words": "Use coordinates from zero up, and what you know about shapes, to mark points that make lines and shapes",
+              "practice": "game"
+            },
+            {
+              "code": "5Gp.03",
+              "years": [
+                5
+              ],
+              "words": "Slide a shape on squared paper, and find which points match before and after",
+              "practice": "together"
+            },
+            {
+              "code": "5Gp.04",
+              "years": [
+                5
+              ],
+              "words": "Make patterns on squared paper by reflecting shapes in mirror lines both across and down",
+              "practice": "together"
+            },
+            {
+              "code": "6Gp.01",
+              "years": [
+                6
+              ],
+              "words": "Read and mark coordinates on a grid that goes above and below zero, also with fractions and decimals",
+              "practice": "together"
+            },
+            {
+              "code": "6Gp.02",
+              "years": [
+                6
+              ],
+              "words": "Use coordinates above and below zero, and what you know about shapes, to mark lines and shapes",
+              "practice": "game"
+            },
+            {
+              "code": "6Gp.03",
+              "years": [
+                6
+              ],
+              "words": "Slide a shape on a grid with coordinates, and find which points match before and after",
+              "practice": "game"
+            },
+            {
+              "code": "6Gp.04",
+              "years": [
+                6
+              ],
+              "words": "Reflect shapes on squared paper in a mirror line that goes across, down or slanted",
+              "practice": "together"
+            },
+            {
+              "code": "6Gp.05",
+              "years": [
+                6
+              ],
+              "words": "Turn a shape a quarter turn (90°) around one of its corners, clockwise or the other way",
+              "practice": "together"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Data and chance",
+      "topics": [
+        {
+          "name": "Collecting and reading data",
+          "objectives": [
+            {
+              "code": "1Ss.01",
+              "years": [
+                1
+              ],
+              "words": "Answer questions that have one answer, using things sorted into groups, such as 'What is your favourite colour?'",
+              "practice": "together"
+            },
+            {
+              "code": "1Ss.02",
+              "years": [
+                1
+              ],
+              "words": "Sort things into groups and show them with objects, drawings, lists, tables, sorting diagrams, graphs or pictograms",
+              "practice": "together"
+            },
+            {
+              "code": "1Ss.03",
+              "years": [
+                1
+              ],
+              "words": "Describe data with words such as more, less, most and least, to answer questions and say what you found out",
+              "practice": "game"
+            },
+            {
+              "code": "2Ss.01",
+              "years": [
+                2
+              ],
+              "words": "Do a survey on things you can sort, such as colours. Ask questions with one answer, and some where answers vary",
+              "practice": "together"
+            },
+            {
+              "code": "2Ss.02",
+              "years": [
+                2
+              ],
+              "words": "Show groups in lists, tables, tally charts, sorting diagrams, block graphs or pictograms, and say why you chose it",
+              "practice": "together"
+            },
+            {
+              "code": "2Ss.03",
+              "years": [
+                2
+              ],
+              "words": "Describe what's alike and what varies in the data, answer questions with it and talk about what it shows",
+              "practice": "game"
+            },
+            {
+              "code": "3Ss.01",
+              "years": [
+                3
+              ],
+              "words": "Do a survey where you sort or count things. Ask questions with one answer, and some where answers vary",
+              "practice": "together"
+            },
+            {
+              "code": "3Ss.02",
+              "years": [
+                3
+              ],
+              "words": "Show data in sorting diagrams, tally charts, frequency tables, pictograms or bar charts, and say why you chose it",
+              "practice": "together"
+            },
+            {
+              "code": "3Ss.03",
+              "years": [
+                3
+              ],
+              "words": "Find what's alike and what varies in the data, answer questions with it and talk about what it shows",
+              "practice": "game"
+            },
+            {
+              "code": "4Ss.01",
+              "years": [
+                4
+              ],
+              "words": "Plan and do a survey on a question where the answers will vary, and decide what to sort or count",
+              "practice": "together"
+            },
+            {
+              "code": "4Ss.02",
+              "years": [
+                4
+              ],
+              "words": "Show data in sorting diagrams, tally charts, tables, pictograms, bar charts or dot plots, and say why you chose it",
+              "practice": "together"
+            },
+            {
+              "code": "4Ss.03",
+              "years": [
+                4
+              ],
+              "words": "Find what's alike and what varies in and between sets of data, answer questions, and talk about why it varies",
+              "practice": "game"
+            },
+            {
+              "code": "5Ss.01",
+              "years": [
+                5
+              ],
+              "words": "Plan and do a survey for a set of linked questions, and decide what to group, count or measure",
+              "practice": "together"
+            },
+            {
+              "code": "5Ss.02",
+              "years": [
+                5
+              ],
+              "words": "Show data in tables, sorting diagrams, dot plots, or bar, line, waffle or frequency charts, and say why you chose it",
+              "practice": "together"
+            },
+            {
+              "code": "5Ss.03",
+              "years": [
+                5
+              ],
+              "words": "Find the mode and median, know what they say about the data, and think about whether they suit it",
+              "practice": "game"
+            },
+            {
+              "code": "5Ss.04",
+              "years": [
+                5
+              ],
+              "words": "Find patterns in and between sets of data, answer questions with them, and talk about why the data varies",
+              "practice": "game"
+            },
+            {
+              "code": "6Ss.01",
+              "years": [
+                6
+              ],
+              "words": "Plan and do a survey for linked questions, predict the answers, and decide what to group, count or measure",
+              "practice": "together"
+            },
+            {
+              "code": "6Ss.02",
+              "years": [
+                6
+              ],
+              "words": "Show data in the best way, such as tables, bar charts, pie charts, line graphs or scatter graphs, and say why",
+              "practice": "together"
+            },
+            {
+              "code": "6Ss.03",
+              "years": [
+                6
+              ],
+              "words": "Find the mode (there can be two), median, mean and range, say what they mean, and which suits the data best",
+              "practice": "game"
+            },
+            {
+              "code": "6Ss.04",
+              "years": [
+                6
+              ],
+              "words": "Find patterns in and between sets of data, answer questions, say why the data varies, and check predictions",
+              "practice": "game"
+            }
+          ]
+        },
+        {
+          "name": "Chance",
+          "objectives": [
+            {
+              "code": "2Sp.01",
+              "years": [
+                2
+              ],
+              "words": "Use everyday words for patterns, and say if one is regular or random",
+              "practice": "game"
+            },
+            {
+              "code": "2Sp.02",
+              "years": [
+                2
+              ],
+              "words": "Try something with two possible results, such as tossing a coin, then show and describe what happened",
+              "practice": "together"
+            },
+            {
+              "code": "3Sp.01",
+              "years": [
+                3
+              ],
+              "words": "Talk about chance with words such as it will happen, it won't happen and it might happen",
+              "practice": "game"
+            },
+            {
+              "code": "3Sp.02",
+              "years": [
+                3
+              ],
+              "words": "Try out chance, such as rolling a dice, then show and describe what happened",
+              "practice": "together"
+            },
+            {
+              "code": "4Sp.01",
+              "years": [
+                4
+              ],
+              "words": "Talk about the chance of familiar events with words such as maybe, likely, certain and impossible",
+              "practice": "game"
+            },
+            {
+              "code": "4Sp.02",
+              "years": [
+                4
+              ],
+              "words": "Try out chance a few times and many times, then show and describe the results with words about chance",
+              "practice": "together"
+            },
+            {
+              "code": "5Sp.01",
+              "years": [
+                5
+              ],
+              "words": "Describe and compare how likely or risky familiar events are, also when the chances are equal",
+              "practice": "game"
+            },
+            {
+              "code": "5Sp.02",
+              "years": [
+                5
+              ],
+              "words": "See by trying things out that some results are equally likely, and others more or less likely",
+              "practice": "together"
+            },
+            {
+              "code": "5Sp.03",
+              "years": [
+                5
+              ],
+              "words": "Test chance a few times and many times, with dice or a computer. Show and describe it in words about chance",
+              "practice": "together"
+            },
+            {
+              "code": "6Sp.01",
+              "years": [
+                6
+              ],
+              "words": "Describe and compare possible results with words about chance and proportion",
+              "practice": "game"
+            },
+            {
+              "code": "6Sp.02",
+              "years": [
+                6
+              ],
+              "words": "Know when two things can happen together and when they can't, and that those are called mutually exclusive",
+              "practice": "game"
+            },
+            {
+              "code": "6Sp.03",
+              "years": [
+                6
+              ],
+              "words": "Know that some chances can only be worked out by trying many times",
+              "practice": "game"
+            },
+            {
+              "code": "6Sp.04",
+              "years": [
+                6
+              ],
+              "words": "Test chance a few times and many times, with dice or a computer. Predict, explain and describe how often results come",
+              "practice": "together"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

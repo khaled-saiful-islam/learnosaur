@@ -1,0 +1,92 @@
+"""The syllabus files themselves: is every objective there, once, in words a parent can read?
+
+The counts come from the document, taken with a script. What each objective means can't be
+tested here: QA compares every one with the document (docs/curriculum.md).
+"""
+
+import json
+import re
+from collections import Counter
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+import app.syllabus
+
+DATA = Path(app.syllabus.__file__).parent / "data"
+MATHS = "cambridge-primary-maths-0096.json"
+
+Raw = dict[str, Any]
+
+
+def read(name: str) -> Raw:
+    raw: Raw = json.loads((DATA / name).read_text(encoding="utf-8"))
+    return raw
+
+
+def topics(name: str) -> list[Raw]:
+    return [topic for area in read(name)["areas"] for topic in area["topics"]]
+
+
+def objectives(name: str) -> list[Raw]:
+    return [objective for topic in topics(name) for objective in topic["objectives"]]
+
+
+def test_maths_has_every_objective_of_every_year() -> None:
+    years = Counter(year for objective in objectives(MATHS) for year in objective["years"])
+    assert years == {1: 36, 2: 48, 3: 53, 4: 46, 5: 51, 6: 54}
+
+
+def test_maths_has_every_objective_of_every_topic() -> None:
+    """The two letters after the year are the topic: Nc is counting, Gt is time."""
+    letters = Counter(objective["code"][1:3] for objective in objectives(MATHS))
+    assert letters == {
+        **{"Nc": 31, "Ni": 47, "Nm": 5, "Np": 28, "Nf": 49},
+        **{"Gt": 19, "Gg": 59, "Gp": 17, "Ss": 20, "Sp": 13},
+    }
+
+
+def test_no_number_is_skipped_in_maths() -> None:
+    """The document numbers the objectives of a topic 01, 02, 03 in each year."""
+    numbers: dict[str, list[int]] = {}
+    for objective in objectives(MATHS):
+        start, number = objective["code"].split(".")
+        numbers.setdefault(start, []).append(int(number))
+    assert {k: v for k, v in numbers.items() if v != list(range(1, len(v) + 1))} == {}
+
+
+def test_a_maths_topic_has_one_kind_of_code() -> None:
+    for topic in topics(MATHS):
+        letters = {objective["code"][1:3] for objective in topic["objectives"]}
+        assert len(letters) == 1, topic["name"]
+
+
+@pytest.mark.parametrize("name", [path.name for path in sorted(DATA.glob("*.json"))] or [MATHS])
+class TestEveryFile:
+    def test_a_code_is_there_once_and_starts_with_its_year(self, name: str) -> None:
+        codes = [objective["code"] for objective in objectives(name)]
+        assert [code for code, times in Counter(codes).items() if times > 1] == []
+        for objective in objectives(name):
+            assert re.fullmatch(r"[1-6][A-Z][a-z]{1,2}\.\d{2}", objective["code"])
+            assert int(objective["code"][0]) in objective["years"], objective["code"]
+
+    def test_the_words_are_short_and_clean(self, name: str) -> None:
+        words = [objective["words"] for objective in objectives(name)]
+        assert [line for line in words if len(line) > 120] == []
+        assert [line for line in words if line != " ".join(line.split())] == []
+        assert [line for line in words if line.endswith(".") or not line[0].isupper()] == []
+        assert [line for line, times in Counter(words).items() if times > 1] == []
+
+    def test_no_area_or_topic_is_empty(self, name: str) -> None:
+        assert all(area["topics"] for area in read(name)["areas"])
+        assert all(topic["objectives"] for topic in topics(name))
+
+    def test_each_is_for_a_game_or_together(self, name: str) -> None:
+        assert {objective["practice"] for objective in objectives(name)} <= {"game", "together"}
+
+    def test_parents_are_told_whose_words_these_are(self, name: str) -> None:
+        """Our own words, and no hint that Cambridge has approved them."""
+        notice = read(name)["notice"]
+        assert "own words" in notice
+        assert "hasn't checked or approved" in notice
