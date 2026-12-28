@@ -241,6 +241,8 @@ The lead adds a line after a task when something went wrong or took too long. Ev
 | The lead read 61 games and found no answer that couldn't be given. Then QA got "4 + ?" with 6, under a title that didn't say 10. The same pairs were in the lead's games, where the title did. | Ask of every question: what if the title, or the one before it, weren't there? And let somebody else than the maker look at real games. |
 | The checker found a second right answer 3 times out of 5. Told to judge each choice by itself, it was 5 out of 5. | One try with an AI proves little. Ask the same thing five times, before and after a change. |
 | Trying a change on the AI costs tokens and minutes. | First put all questions of earlier trials through the new code. It's free, takes seconds, and shows good questions that would be lost. |
+| The lead joined an engineer's patch as soon as the file was there. It was unfinished: two fixes were missing, and QA already had a copy with it. | Join a patch only after its owner says it's finished. An unfinished one gets another file name. |
+| QA got three levels for one topic, and most questions fitted all three. Each level had only been read by itself. | Read things that should differ next to each other: three levels, two years, two runs. |
 
 ## 10. Why the repo is set up this way
 
