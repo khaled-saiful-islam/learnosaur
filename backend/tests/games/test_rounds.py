@@ -35,6 +35,7 @@ async def count_rounds(db: AsyncSession) -> int:
 
 def test_only_the_agreed_result_is_stored() -> None:
     """SAFE-1. Adding a column here means collecting something new, so ask the owner first."""
+    # How it went for each goal is in `GoalPlay` (D-28).
     agreed = {"started_at", "finished_at", "first_time_right", "items", "stars"}
     assert set(Round.__table__.columns.keys()) == agreed | {"id", "game_id", "child_id"}
 

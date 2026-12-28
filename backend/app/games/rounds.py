@@ -1,5 +1,6 @@
 """A child's side of games: the ones shared with them, the rounds they play and their stars."""
 
+from collections import Counter
 from collections.abc import Mapping
 from uuid import UUID
 
@@ -9,11 +10,13 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app import clock
 from app.children.models import Child
-from app.games.content import GameContent, read_content
-from app.games.models import Game, Round, Share
+from app.games.content import GameContent, questions, read_content, without_goals
+from app.games.models import Game, GameGoal, Round, Share
 from app.games.schemas import ChildsGame, GameToPlay, Result
 from app.games.service import GAME_TYPE, GameNotFoundError, is_for_listening
 from app.games.stars import stars_for
+from app.progress.models import GoalPlay
+from app.syllabus.models import Objective
 
 
 class WrongItemsError(Exception):
@@ -75,7 +78,7 @@ async def start_round(
         # Another child or another game has this ID.
         raise GameNotFoundError
     await db.commit()
-    content = read_content(game.content)
+    content = without_goals(read_content(game.content))
     return GameToPlay(
         id=game.id,
         title=game.title,
@@ -94,6 +97,10 @@ async def finish_round(
 
     The game may have been unshared meanwhile (SHARE-6).
     """
+    # Nobody can delete the child until we've finished. They come before the round, as they do when
+    # a family is deleted, so the two can't end up waiting for each other.
+    this_child = select(Child.id).where(Child.id == child_id)
+    await db.execute(this_child.with_for_update(read=True, key_share=True))
     found = await db.execute(
         select(Round, Game.content)
         .join(Game, Game.id == Round.game_id)
@@ -103,13 +110,15 @@ async def finish_round(
     played, content = found.one_or_none() or (None, None)
     if played is None or content is None:
         raise GameNotFoundError
-    if tries.keys() != _item_ids(read_content(content)):
+    game = read_content(content)
+    if tries.keys() != {it.id for it in questions(game)}:
         raise WrongItemsError
     if played.finished_at is None:
         played.finished_at = clock.now()
         played.first_time_right = sum(number == 1 for number in tries.values())
         played.items = len(tries)
         played.stars = stars_for(played.first_time_right, played.items)
+        db.add_all(await _goals_played(db, played, game, tries))
         await db.flush()
     best = await db.scalar(
         select(func.max(Round.stars)).where(
@@ -120,6 +129,27 @@ async def finish_round(
     return Result.model_validate({"stars": played.stars, "best_stars": best})
 
 
-def _item_ids(content: GameContent) -> set[str]:
-    items = content.pairs if content.type == "match" else content.items
-    return {item.id for item in items}
+async def _goals_played(
+    db: AsyncSession, played: Round, game: GameContent, tries: Mapping[str, int]
+) -> list[GoalPlay]:
+    """How many were asked for each goal, and how many of those were right first time."""
+    asked = Counter(it.goal for it in questions(game) if it.goal)
+    right = Counter(it.goal for it in questions(game) if it.goal and tries[it.id] == 1)
+    goals = await db.execute(
+        select(Objective.code, Objective.id)
+        .join(GameGoal, GameGoal.objective_id == Objective.id)
+        .where(GameGoal.game_id == played.game_id, Objective.code.in_(asked))
+    )
+    return [
+        GoalPlay(
+            round_id=played.id,
+            objective_id=objective_id,
+            child_id=played.child_id,
+            # A result can arrive days later, when the tablet has internet again. By then the child
+            # may have played on, and this is still the older play.
+            played_at=played.started_at,
+            asked=asked[code],
+            got_right=right[code],
+        )
+        for code, objective_id in goals
+    ]

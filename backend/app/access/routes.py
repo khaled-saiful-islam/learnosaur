@@ -63,7 +63,7 @@ async def sign_in(
     details: SignIn, db: Database, response: Response, device_token: DeviceToken = None
 ) -> PagesHalf:
     with password_replies(wrong="That email and password don't match."):
-        parent = await service.check_password(db, details.email, details.password)
+        parent = await service.check_password(db, details.email, details.password, device_token)
     key = await service.link_device(db, response, parent, device_token)
     await db.commit()
     return PagesHalf(key=key)

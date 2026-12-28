@@ -124,6 +124,21 @@ async def test_a_subject_without_a_list_yet(tmp_path: Path, parent_client: Async
     assert reply.json() == {"detail": "The list for this subject isn't ready yet."}
 
 
+async def test_a_subject_on_trial_answers_like_one_without_a_file(
+    tmp_path: Path, parent_client: AsyncClient
+) -> None:
+    """Its list is loaded, and nothing tells a parent so: not in any year, nor beside Maths."""
+    trial = syllabus(subject="english", offered=False, edition="Second egg", notice="A trial.")
+    await load_files(tmp_path, dino=syllabus(), trial=trial)
+    for year in range(1, 7):
+        on_trial = await parent_client.get("/api/syllabus/english", params={"year": year})
+        no_file = await parent_client.get("/api/syllabus/science", params={"year": year})
+        assert (on_trial.status_code, on_trial.json()) == (no_file.status_code, no_file.json())
+        assert on_trial.status_code == 404
+        maths = await parent_client.get(MATHS, params={"year": year})
+        assert (maths.json()["subject"], maths.json()["edition"]) == ("maths", "First egg, 2026")
+
+
 async def test_a_second_curriculum_needs_no_code_and_parents_do_not_see_it(
     tmp_path: Path, parent_client: AsyncClient, db: AsyncSession
 ) -> None:

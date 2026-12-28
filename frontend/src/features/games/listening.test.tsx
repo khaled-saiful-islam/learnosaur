@@ -2,6 +2,7 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { StrictMode } from "react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { pass } from "../../test/clock";
 import { fakePhone } from "../../test/phone";
 import { asked, nest, question, sortRight } from "../../test/play";
 import { SAMPLES } from "../../test/samples";
@@ -108,6 +109,10 @@ test("everything can be heard, and heard again, without moving an egg", async ()
 test("the end is spoken too, with the stars, and can be heard again", async () => {
   const { phone, user } = await start();
   await sortRight(user, YEAR_1, YEAR_1.items.length - 1);
+  // The last egg is said a moment after it comes. That mustn't be heard as part of the end.
+  await waitFor(() => {
+    expect(phone.texts().at(-1)).toBe(question());
+  });
   phone.clear();
   await user.click(nest(asked(YEAR_1).right));
   await screen.findByRole("heading", { name: PHRASES.everyEggIsHome });
@@ -251,7 +256,7 @@ test("with the sound off nothing speaks by itself, but a tap on Hear still does"
   phone.clear();
   await user.click(nest(asked(YEAR_1).wrong));
   await user.click(nest(asked(YEAR_1).right));
-  await new Promise((resolve) => setTimeout(resolve, 20));
+  await pass(20);
   expect(phone.heard).toEqual([]);
   await user.click(button("Hear the question"));
   await waitFor(() => {

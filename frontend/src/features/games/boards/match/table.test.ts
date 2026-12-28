@@ -6,7 +6,7 @@ const here = (row: Table["tops"]) => row.filter((id) => id !== null);
 
 /** Play to the end, bringing together a pair that's there, and look at the table after each move. */
 function play(count: number, places: number, look: (now: Table, before: Table | null) => void) {
-  let table = deal(IDS.slice(0, count), places);
+  let table = deal([IDS.slice(0, count)], places);
   look(table, null);
   while (here(table.tops).length > 0) {
     const tops = here(table.tops);
@@ -80,7 +80,7 @@ test("two pairs come at a time, so what's new doesn't show what belongs together
 
 test("a shell that has just hatched doesn't come straight back", () => {
   for (let time = 0; time < 15; time++) {
-    let table = deal(IDS.slice(0, 14), 4);
+    let table = deal([IDS.slice(0, 14)], 4);
     while (here(table.tops).length > 0) {
       const id = here(table.tops)[0] ?? "";
       table = refill(takeAway(table, id));
@@ -93,7 +93,7 @@ test("where a half lies says nothing about its other half", () => {
   const times = 2_000;
   const under = [0, 0, 0, 0];
   for (let time = 0; time < times; time++) {
-    const { tops, bottoms } = deal(IDS, 4);
+    const { tops, bottoms } = deal([IDS], 4);
     const at = bottoms.indexOf(tops[0] ?? "");
     under[at] = (under[at] ?? 0) + 1;
   }
@@ -101,8 +101,45 @@ test("where a half lies says nothing about its other half", () => {
 });
 
 test("a very short game puts all it has on the table", () => {
-  const { tops, bottoms, waiting } = deal(["a", "b"], 4);
+  const { tops, bottoms, waiting } = deal([["a", "b"]], 4);
   expect(here(tops).toSorted()).toEqual(["a", "b"]);
   expect(here(bottoms).toSorted()).toEqual(["a", "b"]);
   expect(waiting).toEqual([]);
+});
+
+test("what lies on one table never meets the next", () => {
+  for (let time = 0; time < 15; time++) {
+    const all = [IDS.slice(0, 6), IDS.slice(6, 10), IDS.slice(10, 24)];
+    const seen: string[] = [];
+    let table = deal(all, 4);
+    while (here(table.tops).length > 0) {
+      const there = [...here(table.tops), ...here(table.bottoms)];
+      expect(all.filter((ids) => ids.some((id) => there.includes(id)))).toHaveLength(1);
+      const tops = here(table.tops);
+      const id = tops[Math.floor(Math.random() * tops.length)] ?? "";
+      seen.push(id);
+      table = refill(takeAway(table, id));
+    }
+    expect(seen.slice(0, 6).toSorted()).toEqual(all[0]?.toSorted());
+    expect(seen.slice(6, 10).toSorted()).toEqual(all[1]?.toSorted());
+    expect(seen).toHaveLength(24);
+  }
+});
+
+test("a new table comes only when the last one is empty", () => {
+  let table = deal(
+    [
+      ["a", "b"],
+      ["c", "d"],
+    ],
+    4,
+  );
+  table = refill(takeAway(table, "a"));
+  expect(here(table.tops)).toEqual(["b"]);
+  // The empty shell of the first one is there again, so the last top isn't given away.
+  table = takeAway(table, "b");
+  expect(here(table.tops)).toEqual([]);
+  table = refill(table);
+  expect(here(table.tops).toSorted()).toEqual(["c", "d"]);
+  expect(here(table.bottoms).toSorted()).toEqual(["c", "d"]);
 });

@@ -23,11 +23,25 @@ class ParentsGame(_Seen):
     shared_with: list[UUID]
 
 
+class GoalOut(BaseModel):
+    """What a game practises, in words for a parent."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    code: str
+    words: str
+
+
 class OpenGame(ParentsGame):
-    """`listen` is for trying it the way a child of that year plays it."""
+    """`listen` is for trying it the way a child of that year plays it.
+
+    The prompt is only there if AI made the game from one.
+    """
 
     listen: bool
     content: GameContent
+    prompt: str | None
+    goals: list[GoalOut]
 
 
 class ChildsGame(_Seen):

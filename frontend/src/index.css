@@ -38,8 +38,13 @@
 }
 
 @layer base {
+  /*
+   * Whatever is brought into view, such as the next stop of the keyboard, has room for the line
+   * around it, and never ends up behind a bar at the bottom. `useStays` says how high that is.
+   */
   html {
     color-scheme: light;
+    scroll-padding-block: 12px calc(12px + var(--bar, 0px));
   }
   body {
     @apply bg-sky font-read text-ink;
@@ -93,9 +98,12 @@
   padding-inline: max(20px, 5vw);
 }
 
-/* Two nests side by side, or below each other when someone's large text needs the width. */
+/*
+ * Two nests side by side, or below each other when someone's large text needs the width. Each takes
+ * more than a third, so there's never an empty third place that would push them off the middle.
+ */
 @utility nests {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8rem, 34%)), 1fr));
 }
 
 @utility animate-paint {

@@ -144,7 +144,10 @@ export async function playThrough(page: Page, { content }: Game, mistakes = 0) {
           await wordsIn(page, "Top halves"),
           await wordsIn(page, "Bottom halves"),
         ];
-        const pair = content.pairs.find((it) => tops.includes(it.left));
+        const pair = content.pairs.find(
+          // 1/2 can be there twice: once with 0.5, and later with 50%.
+          (it) => tops.includes(it.left) && bottoms.includes(it.right),
+        );
         const wrong = bottoms.find((text) => text !== pair?.right);
         if (!pair) throw new Error(`No such pair among ${tops.join()}`);
         if (wrong && wrongLeft-- > 0) {

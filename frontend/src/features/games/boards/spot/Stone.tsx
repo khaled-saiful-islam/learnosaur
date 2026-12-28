@@ -5,11 +5,11 @@ import { Hear } from "../../Hear";
 import { PHRASES } from "../../phrases";
 import { CRACKS, edgeOf, PIECES } from "./shapes";
 
-const SANDS = [C.sun, C.pink, C.ray, C.pink];
+export const SANDS = [C.sun, C.pink, C.ray, C.pink];
 
 type RockProps = { stone: number; fill: string; edge: string };
-/** A flat stone of any size, with its thickness under it */
-const Rock = ({ stone, fill, edge }: RockProps) => (
+/** A flat stone of any size, with its thickness under it. The page Change a question has them too. */
+export const Rock = ({ stone, fill, edge }: RockProps) => (
   <svg
     viewBox="0 0 100 100"
     preserveAspectRatio="none"

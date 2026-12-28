@@ -52,24 +52,28 @@ export function Share({ game, family, sharing, children }: ShareProps) {
     </div>
   );
   return (
-    <div className="mx-auto mt-5 grid nests max-w-[1120px] items-end justify-items-center gap-x-2.5 gap-y-7 px-4 md:grid-cols-[1fr_auto_1fr] md:items-start">
-      <div className="col-span-full grid justify-items-center gap-4 md:order-2 md:col-span-1">
-        <div className="w-[clamp(120px,17vw,200px)]">
-          <GameEgg {...game} />
+    // In rem, so large text counts too: a name must fit on its sign.
+    <div className="@container mt-5">
+      <div className="mx-auto grid nests max-w-[1120px] items-end justify-items-center gap-x-2.5 gap-y-7 px-4 @[46rem]:grid-cols-[1fr_auto_1fr] @[46rem]:items-start">
+        <div className="col-span-full grid justify-items-center gap-4 @[46rem]:order-2 @[46rem]:col-span-1">
+          <div className="w-[clamp(120px,17vw,200px)]">
+            <GameEgg {...game} />
+          </div>
+          {children}
+          {first && second && !has(first) && !has(second) && (
+            <Button
+              onClick={() => {
+                start({ put: [first, second] });
+              }}
+            >
+              Put in both nests
+            </Button>
+          )}
         </div>
-        {children}
-        {first && second && !has(first) && !has(second) && (
-          <Button
-            onClick={() => {
-              start({ put: [first, second] });
-            }}
-          >
-            Put in both nests
-          </Button>
-        )}
+        {first &&
+          nest(first, second ? "@[46rem]:order-1" : "@max-[46rem]:col-span-full @[46rem]:order-1")}
+        {second && nest(second, "@[46rem]:order-3")}
       </div>
-      {first && nest(first, second ? "md:order-1" : "max-md:col-span-full md:order-1")}
-      {second && nest(second, "md:order-3")}
     </div>
   );
 }

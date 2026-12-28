@@ -1,4 +1,4 @@
-import { useEffect, useSyncExternalStore, type AnchorHTMLAttributes, type MouseEvent } from "react";
+import { useEffect, useSyncExternalStore, type ComponentProps, type MouseEvent } from "react";
 
 const watchers = new Set<() => void>();
 const tellAll = () => {
@@ -49,7 +49,7 @@ export const usePath = () => useSyncExternalStore(onMove, () => window.location.
 export const currentStep = () => window.location.hash.slice(1);
 export const useStep = () => useSyncExternalStore(onMove, currentStep);
 
-type LinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { to: string; go?: typeof goTo };
+type LinkProps = ComponentProps<"a"> & { to: string; go?: typeof goTo };
 
 export function Link({ to, go: open = goTo, ...rest }: LinkProps) {
   function follow(event: MouseEvent) {

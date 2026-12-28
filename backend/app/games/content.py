@@ -15,6 +15,7 @@ from pydantic import (
     Field,
     StringConstraints,
     TypeAdapter,
+    ValidationInfo,
     model_validator,
 )
 
@@ -28,6 +29,8 @@ Reason = Annotated[
 ]
 # Counted from 0. Strict, so that "1" or true is never taken for a position.
 Position = Annotated[int, Field(strict=True, ge=0)]
+# As in the syllabus. Whether it's in the list is checked when a game is added.
+GoalCode = Annotated[str, Field(pattern=r"^\S{1,20}$")]
 
 
 class _Part(BaseModel):
@@ -40,6 +43,8 @@ class _Item(_Part):
     """Shown after a wrong move: short, kind, and true."""
     say: Reason | None = None
     """Read aloud instead of the item's first text, when that doesn't read well."""
+    goal: GoalCode | None = Field(default=None, exclude_if=lambda goal: goal is None)
+    """The objective it practises (CURR-10). Games stored before Phase 4 have none."""
 
 
 class Group(_Part):
@@ -52,9 +57,16 @@ class SortItem(_Item):
     group: Id
 
 
+FEWEST_ON_A_TABLE = 4
+"""So many the screen shows at once. With fewer, the last ones would be given away."""
+
+
 class Pair(_Item):
     left: Text
     right: Text
+    table: int = Field(default=1, ge=1, le=9, exclude_if=lambda table: table == 1)
+    """Pairs lie together only on the same table. 1/2 goes with 2/4 and with 5/10: that's right, but
+    not at the same time."""
 
 
 class OrderItem(_Item):
@@ -74,7 +86,7 @@ class SpotItem(_Item):
         _all_different("lines", self.lines)
         _is_one_of("wrong", self.wrong, self.lines)
         if self.fix in self.lines:
-            raise ValueError("The fix is already one of the lines.")
+            raise ValueError("What it should say is already one of the lines.")
         return self
 
 
@@ -85,7 +97,7 @@ class QuickItem(_Item):
 
     @model_validator(mode="after")
     def one_choice_is_right(self) -> Self:
-        _all_different("choices", self.choices)
+        _all_different("answers", self.choices)
         _is_one_of("answer", self.answer, self.choices)
         return self
 
@@ -99,10 +111,10 @@ class SortContent(_Part):
     def everything_has_one_place(self) -> Self:
         _different_ids(self.groups)
         _different_ids(self.items)
-        _all_different("groups", [group.label for group in self.groups])
-        _all_different("items", [item.text for item in self.items])
+        _all_different("nests", [group.label for group in self.groups])
+        _all_different("eggs", [item.text for item in self.items])
         if {item.group for item in self.items} != {group.id for group in self.groups}:
-            raise ValueError("Each item needs a group that exists, and each group an item.")
+            raise ValueError("Each nest needs at least one egg.")
         return self
 
 
@@ -113,8 +125,15 @@ class MatchContent(_Part):
     @model_validator(mode="after")
     def each_side_fits_one_other(self) -> Self:
         _different_ids(self.pairs)
-        _all_different("left sides", [pair.left for pair in self.pairs])
-        _all_different("right sides", [pair.right for pair in self.pairs])
+        tables = [
+            [it for it in self.pairs if it.table == number]
+            for number in sorted({it.table for it in self.pairs})
+        ]
+        for pairs in tables:
+            _all_different("top halves", [pair.left for pair in pairs])
+            _all_different("bottom halves", [pair.right for pair in pairs])
+            if len(tables) > 1 and len(pairs) < FEWEST_ON_A_TABLE:
+                raise ValueError("There are too few pairs on one of the tables.")
         return self
 
 
@@ -126,7 +145,7 @@ class OrderContent(_Part):
     def there_is_one_order(self) -> Self:
         _different_ids(self.items)
         for item in self.items:
-            _all_different("cards", item.cards)
+            _all_different("plates", item.cards)
         return self
 
 
@@ -150,6 +169,7 @@ class QuickContent(_Part):
         return self
 
 
+Question = SortItem | Pair | OrderItem | SpotItem | QuickItem
 GameContent = Annotated[
     SortContent | MatchContent | OrderContent | SpotContent | QuickContent,
     Field(discriminator="type"),
@@ -158,14 +178,33 @@ GameContent = Annotated[
 # At a child's pace, a game takes 5 to 10 minutes (GAME-6). Some types take longer for each item, so
 # they need fewer. How we worked it out is in `docs/plans/phase-2-play-and-share.md`.
 _LEAST = {"sort": 14, "match": 16, "order": 10, "spot": 12, "quick": 20}
-_MOST = 24
+# From Year 3 on, children are quicker at these.
+_LEAST_WHEN_OLDER = {**_LEAST, "sort": 18, "match": 18, "quick": 24}
+_OLDER_FROM_YEAR = 3
+MOST_QUESTIONS = 24
 
 
-def _has_enough(content: GameContent) -> GameContent:
-    items = content.pairs if isinstance(content, MatchContent) else content.items
-    least = _LEAST[content.type]
-    if not least <= len(items) <= _MOST:
-        raise ValueError(f"It needs {least} to {_MOST} items, not {len(items)}.")
+def least_questions(type_: str, year: int) -> int:
+    """How many questions a new game of this type needs, so that it lasts long enough."""
+    return (_LEAST_WHEN_OLDER if year >= _OLDER_FROM_YEAR else _LEAST)[type_]
+
+
+def questions(content: GameContent) -> tuple[Question, ...]:
+    """What a child answers one by one, whatever this type calls them."""
+    return content.pairs if isinstance(content, MatchContent) else content.items
+
+
+def without_goals(content: GameContent) -> GameContent:
+    """A child's copy. What a question is for is only for their parent."""
+    name = "pairs" if isinstance(content, MatchContent) else "items"
+    plain = tuple(it.model_copy(update={"goal": None}) for it in questions(content))
+    return content.model_copy(update={name: plain})
+
+
+def _has_enough(content: GameContent, info: ValidationInfo) -> GameContent:
+    least, count = least_questions(content.type, (info.context or {})["year"]), questions(content)
+    if not least <= len(count) <= MOST_QUESTIONS:
+        raise ValueError(f"It needs {least} to {MOST_QUESTIONS} items, not {len(count)}.")
     return content
 
 
@@ -185,13 +224,18 @@ _FLAG = re.compile(
 )
 
 
+def nothing_hidden(text: str) -> str:
+    rest = _FLAG.sub("", _HELPERS.sub("", text))
+    if _NOTHING_THERE.search(rest) or any(unicodedata.category(it)[0] == "C" for it in rest):
+        raise ValueError("There's a hidden character in this. Type it again.")
+    return text
+
+
 def _can_be_seen(content: GameContent) -> GameContent:
     """Nothing invisible, and no two answers that only a computer can tell apart."""
     raw = content.model_dump()
-    for text in _texts_in(raw):
-        rest = _FLAG.sub("", _HELPERS.sub("", text))
-        if _NOTHING_THERE.search(rest) or any(unicodedata.category(it)[0] == "C" for it in rest):
-            raise ValueError(f"There's a character nobody can see in {text!r}.")
+    for text in texts_in(raw):
+        nothing_hidden(text)
     _stored.validate_python(_as_seen(raw))
     return content
 
@@ -207,26 +251,37 @@ def _as_seen(part: object) -> object:
     return part
 
 
-def _texts_in(part: object) -> Iterator[str]:
+def texts_in(part: object) -> Iterator[str]:
     if isinstance(part, str):
         yield part
     elif isinstance(part, dict):
         for value in part.values():
-            yield from _texts_in(value)
+            yield from texts_in(value)
     elif isinstance(part, (list, tuple)):
         for value in part:
-            yield from _texts_in(value)
+            yield from texts_in(value)
 
 
 _stored: TypeAdapter[GameContent] = TypeAdapter(GameContent)
+_changed: TypeAdapter[GameContent] = TypeAdapter(
+    Annotated[GameContent, AfterValidator(_can_be_seen)]
+)
 _new: TypeAdapter[GameContent] = TypeAdapter(
     Annotated[GameContent, AfterValidator(_has_enough), AfterValidator(_can_be_seen)]
 )
 
 
-def check_content(raw: dict[str, Any]) -> GameContent:
-    """Refuse a new game that doesn't fit, with a ValidationError. Nothing is guessed."""
-    return _new.validate_python(raw)
+def check_content(raw: dict[str, Any], year: int = 1) -> GameContent:
+    """Refuse a new game that doesn't fit, with a ValidationError. Nothing is guessed.
+
+    Give the year: from Year 3 on, some types need more questions.
+    """
+    return _new.validate_python(raw, context={"year": year})
+
+
+def check_changed(raw: dict[str, Any]) -> GameContent:
+    """The same for a game with a changed question. It may be shorter than new ones are now."""
+    return _changed.validate_python(raw)
 
 
 def read_content(raw: dict[str, Any]) -> GameContent:
@@ -247,7 +302,10 @@ def _different_ids(parts: Iterable[_HasId]) -> None:
 
 
 def _all_different(what: str, texts: Sequence[str]) -> None:
-    """Capital letters count: a game about them needs both "London" and "london"."""
+    """Capital letters count: a game about them needs both "London" and "london".
+
+    A parent who changes a question reads this, so `what` is the page's word for it.
+    """
     if len({" ".join(text.split()) for text in texts}) < len(texts):
         raise ValueError(f"Two {what} are the same.")
 

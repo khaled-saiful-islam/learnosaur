@@ -13,6 +13,7 @@ export type Sent = { route: string; body: unknown };
 
 /**
  * Stand in for the server. Give each route its answers in order; the last one repeats.
+ * A route may end with "*", for an address that has a new ID each time.
  * A route that isn't listed fails the test, so nothing is called by accident. Only the parent's
  * games have an answer already, because every test that ends on the parent's home asks for them.
  */
@@ -25,7 +26,9 @@ export function fakeServer(routes: Record<string, Answer | Answer[]>): Sent[] {
   );
   vi.stubGlobal("fetch", async (path: string, options: RequestInit = {}) => {
     const route = `${options.method ?? "GET"} ${path}`;
-    const queue = queues.get(route);
+    const queue =
+      queues.get(route) ??
+      [...queues].find(([it]) => it.endsWith("*") && route.startsWith(it.slice(0, -1)))?.[1];
     const next = queue && queue.length > 1 ? queue.shift() : queue?.[0];
     if (!next) {
       surprises.push(route);

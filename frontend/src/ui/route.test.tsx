@@ -12,7 +12,7 @@ test("a link changes the page without loading it again, and Back returns", async
       <Link to="/next">Next</Link>
     </>,
   );
-  await userEvent.click(screen.getByRole("link", { name: "Next" }));
+  await userEvent.setup().click(screen.getByRole("link", { name: "Next" }));
   expect(screen.getByText("/next")).toBeInTheDocument();
   act(() => {
     window.history.replaceState(null, "", "/");

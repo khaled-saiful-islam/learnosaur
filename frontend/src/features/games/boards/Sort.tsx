@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { useLayoutEffect, useMemo, useState } from "react";
 import { LongBody, LongHead, type Mood } from "../../../ui/art/LongNeck";
+import { Neck } from "../../../ui/art/Neck";
 import type { BoardProps } from "../Board";
 import { PHRASES } from "../phrases";
 import { Question } from "../Question";
@@ -15,13 +16,6 @@ import { usePlace } from "./sort/usePlace";
 import { useSecondTap } from "./useSecondTap";
 
 /** How the neck is painted: stripes along its length, in the dinosaur's own size. */
-const STRIPES = [
-  { colour: "stroke-plum", width: 48, dashes: [], cap: "round" },
-  { colour: "stroke-verm", width: 48, dashes: [0, 58, 5, 9, 5, 13], cap: "butt" },
-  { colour: "stroke-yolk", width: 48, dashes: [0, 65, 5, 20], cap: "butt" },
-  { colour: "stroke-pink", width: 9, dashes: [0, 45], shift: -39, cap: "round" },
-] as const;
-
 type News = { nest: string; at: number; isRight: boolean };
 
 /** A long-neck carries each egg to its nest: tap the nest, or drag the egg. */
@@ -178,17 +172,7 @@ export function Sort({
           className="pointer-events-none absolute inset-0 size-full overflow-visible"
           fill="none"
         >
-          {STRIPES.map(({ colour, width, dashes, cap, ...rest }) => (
-            <motion.path
-              key={colour}
-              d={neck.neck}
-              className={colour}
-              strokeWidth={width * scale}
-              strokeLinecap={cap}
-              strokeDasharray={dashes.map((dash) => dash * scale).join(" ")}
-              strokeDashoffset={"shift" in rest ? rest.shift * scale : undefined}
-            />
-          ))}
+          <Neck path={neck.neck} scale={scale} />
           <motion.g style={{ transform: neck.head }}>
             <LongHead mood={phase === "finished" ? "happy" : mood} />
           </motion.g>

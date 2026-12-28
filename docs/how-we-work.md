@@ -64,6 +64,8 @@ Browsers allow this, and installing, only on https and on `localhost`. A phone t
 - **Unit:** scoring, levels and answer checks.
 - **API and database:** especially who can see what.
 - **Browser:** the two main journeys in the requirements, start to finish.
+- **Screen:** every test has a clock of its own, which only moves when the test waits, taps or types (`frontend/src/test/setup.ts`). So tap with `userEvent.setup()`, never with `userEvent.click()` alone, and let time go by with `pass(ms)` from `frontend/src/test/clock.ts`: a `setTimeout` that the test itself waits for never ends.
+- `make test-api` runs the server tests with six workers side by side, each with a new database of its own (`backend/conftest.py`). One file alone is quicker without them: `docker compose run --rm api-test pytest -q --no-cov <file>`.
 
 ### Trying it in real Chrome
 

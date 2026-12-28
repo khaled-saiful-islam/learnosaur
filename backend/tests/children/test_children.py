@@ -1,7 +1,6 @@
 import asyncio
 import re
 from collections.abc import Callable
-from pathlib import Path
 from typing import Any
 from unittest.mock import AsyncMock
 from uuid import uuid4
@@ -12,7 +11,7 @@ from sqlalchemy import delete, func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.access.models import SignInFailure
-from app.access.service import check_password
+from app.access.service import Actor, check_password
 from app.accounts.models import Parent
 from app.accounts.service import delete_account as delete_family
 from app.children.models import Child
@@ -20,8 +19,21 @@ from app.children.schemas import NewChild
 from app.children.service import FamilyGoneError
 from app.children.service import add_child as add_child_to_family
 from app.db import Base, SessionFactory
-from tests.helpers import PASSWORD, Family, add_child, finish_first, play, role, sign_in, sign_up
-from tests.syllabus.dinosaur import load_files, syllabus
+from tests.helpers import (
+    PASSWORD,
+    Family,
+    Kid,
+    add_child,
+    finish,
+    finish_first,
+    play,
+    role,
+    share,
+    sign_in,
+    sign_up,
+    start,
+)
+from tests.making.builds import UseParts, made_game
 
 LONGEST = "Muhammad Danish Hakimi bin Azl"
 # The same for every family, with nothing about any of them. Every other table must be emptied.
@@ -285,12 +297,20 @@ async def count_rows(db: AsyncSession) -> dict[str, int]:
 async def test_deleting_the_account_removes_everything(
     parent_client: AsyncClient,
     kids_client: AsyncClient,
+    kid: Kid,
     shared_game: str,
     db: AsyncSession,
-    tmp_path: Path,
+    dinosaur_list: None,
+    stand_in: UseParts,
 ) -> None:
-    await load_files(tmp_path, dino=syllabus())
     await play(kids_client, shared_game)
+    made = await made_game(parent_client)
+    await share(parent_client, made, kid)
+    # Only a game with goals leaves something for the progress.
+    round_id = str(uuid4())
+    items = (await start(kids_client, made, round_id)).json()["content"]["items"]
+    finished = await finish(kids_client, round_id, {it["id"]: 1 for it in items})
+    assert finished.status_code == 200
     assert (await delete_account(parent_client, "wrong-one!")).status_code == 401
     before = await count_rows(db)
     assert all(before.values()), f"Add a row to each table first, or this proves nothing: {before}"
@@ -313,8 +333,9 @@ async def test_deleting_an_account_that_is_being_deleted_already(
 ) -> None:
     await db.delete(await check_password(db, parent.email, PASSWORD))
     await db.flush()
+    them = Actor(role="parent", parent_id=parent.id, device_id=uuid4())
     async with SessionFactory() as second_tap:
-        await finish_first(db, delete_family(second_tap, parent.id, PASSWORD))
+        await finish_first(db, delete_family(second_tap, them, PASSWORD))
     assert (await db.scalars(select(SignInFailure.email))).all() == []
 
 

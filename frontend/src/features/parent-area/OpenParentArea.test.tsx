@@ -2,6 +2,7 @@ import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vitest";
 import { App } from "../../App";
+import { pass } from "../../test/clock";
 import { AINA } from "../../test/family";
 import { lookAgain } from "../../test/lookAgain";
 import { browserFillsIn, WAYS_TO_FILL_IN } from "../../test/savedPassword";
@@ -65,7 +66,6 @@ function late() {
   });
   return { reply: () => reply, arrive };
 }
-const aMoment = (ms = 50) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** Someone types the password at /parent, and the reply takes its time. */
 async function openSlowly() {
@@ -90,7 +90,7 @@ test("a late reply opens nothing for someone who left, even if they came back", 
   await user.click(screen.getByRole("link", { name: "For parents" }));
   await password();
   arrive();
-  await aMoment();
+  await pass(50);
   expect(parentArea()).not.toBeInTheDocument();
   expect(storedKey()).toBeUndefined();
 });
@@ -105,7 +105,7 @@ test("a late reply to signing in opens nothing after going back to the nests", a
   window.history.back();
   await screen.findByRole("link", { name: "For parents" });
   arrive();
-  await aMoment();
+  await pass(50);
   expect(parentArea()).not.toBeInTheDocument();
   expect(storedKey()).toBeUndefined();
 });
@@ -114,7 +114,7 @@ test("a page the browser kept alive after they left opens nothing", async () => 
   const { arrive } = await openSlowly();
   window.dispatchEvent(new Event("pagehide"));
   arrive();
-  await aMoment();
+  await pass(50);
   expect(parentArea()).not.toBeInTheDocument();
   expect(storedKey()).toBeUndefined();
 });
@@ -124,7 +124,7 @@ test("nothing opens behind another tab, until they come back to this one", async
   const { arrive } = await openSlowly();
   document.dispatchEvent(new Event("visibilitychange"));
   arrive();
-  await aMoment();
+  await pass(50);
   expect(storedKey()).toBeUndefined();
   hidden.mockRestore();
   document.dispatchEvent(new Event("visibilitychange"));
@@ -139,7 +139,7 @@ test("nothing opens if they were away for more than a minute, and the password i
   const { arrive } = await openSlowly();
   document.dispatchEvent(new Event("visibilitychange"));
   arrive();
-  await aMoment();
+  await pass(50);
   hidden.mockRestore();
   const now = Date.now();
   vi.spyOn(Date, "now").mockReturnValue(now + 61_000);
@@ -188,7 +188,7 @@ test("leaving while the egg hatches opens nothing", async () => {
     expect(sent.map(({ route }) => route)).toContain(SIGN_UP);
   });
   await user.click(screen.getByRole("link", { name: "Sign in" }));
-  await aMoment(1500);
+  await pass(1500);
   expect(screen.getByRole("heading", { name: "Welcome back" })).toBeInTheDocument();
   expect(storedKey()).toBeUndefined();
 });

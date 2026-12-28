@@ -10,8 +10,11 @@ from httpx import AsyncClient, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db import SessionFactory
+from app.games.content import questions
 from app.games.samples import SAMPLES, Sample
-from app.games.service import add_game
+from app.games.service import add_sample
+from app.syllabus.load import DATA, load
+from app.syllabus.service import goals_for_games
 
 PASSWORD = "dino-eggs-42"
 
@@ -92,7 +95,11 @@ def sample(title: str) -> Sample:
 async def new_game(family: Family, title: str = "Rounding nests") -> str:
     """One of our samples, as if this parent had made it. Returns its ID."""
     async with SessionFactory() as db:
-        game = await add_game(db, family.id, sample(title))
+        details = sample(title)
+        has_goals = any(it.goal for it in questions(details.content))
+        if has_goals and not await goals_for_games(db, "maths", details.year):
+            await load(db, DATA)
+        game = await add_sample(db, family.id, details)
         await db.commit()
         return str(game.id)
 
@@ -121,8 +128,7 @@ async def finish(client: AsyncClient, round_id: str, tries: Any) -> Response:
 def tries_for(title: str, wrong: int = 0) -> dict[str, int]:
     """A whole game played, with this many items not right first time."""
     content = sample(title).content
-    items = content.pairs if content.type == "match" else content.items
-    return {item.id: 2 if number < wrong else 1 for number, item in enumerate(items)}
+    return {it.id: 2 if number < wrong else 1 for number, it in enumerate(questions(content))}
 
 
 async def play(

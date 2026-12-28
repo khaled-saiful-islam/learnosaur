@@ -5,6 +5,8 @@ const SIZES = {
   small: "text-[min(clamp(1.625rem,5.4vw,3.75rem),13vw)]",
   large: "text-[min(clamp(2.25rem,5.4vw,3.75rem),13vw)]",
   huge: "text-[min(clamp(3.125rem,9vw,6.5rem),17vw)]",
+  /** A sentence with words to tap. They need room above and below. */
+  sentence: "text-[min(clamp(1.875rem,3.6vw,2.875rem),9vw)] leading-[1.5] text-wrap",
 };
 
 type PageHeadingProps = { children: ReactNode; tab: string; size?: keyof typeof SIZES };

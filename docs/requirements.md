@@ -151,12 +151,12 @@ Version 1 is deliberately simple: parents can make games, and nothing else. More
 | QUAL-4 | It's in English only. | Confirmed |
 | QUAL-5 | Playing needs an internet connection. Offline, the app shows a friendly message. | Confirmed |
 | QUAL-6 | A game is ready in about a minute. | Confirmed |
-| SAFE-1 | For each child we store only a nickname, year, curriculum, avatar, PIN and play results. No surname, birthday, photo or school. | Confirmed |
+| SAFE-1 | For each child we store only a nickname, year, curriculum, avatar, PIN and play results, also for each learning goal. What they practised stays when a game is deleted, and goes with the child or the account. No surname, birthday, photo or school. | Confirmed |
 | SAFE-2 | PINs and passwords are stored hashed, never as readable text. | Confirmed |
 | SAFE-3 | The parent gives consent at sign-up, and can delete a child or the whole account with all its data. | Confirmed |
 | SAFE-4 | AI models receive only the year, subject, level and topic or prompt, never a child's name or results. | Confirmed |
 | SAFE-5 | Children's privacy laws get a legal check before public launch, including COPPA (US) and GDPR (EU and UK). | Confirmed |
-| COST-1 | Version 1 is free, with a limit of 10 new games per family per day: each one comes back 24 hours after it was made. Making a game again counts. Failed builds don't. | Confirmed |
+| COST-1 | Version 1 is free, with a limit of 10 new games per family per day: each one comes back 24 hours after it was made. Making a game again counts. Failed builds don't, but a family can ask at most 30 times in 24 hours, whatever comes of it. | Confirmed |
 
 ## 7. How we'll know version 1 works
 
@@ -204,3 +204,4 @@ Version 1 is deliberately simple: parents can make games, and nothing else. More
 | 2026-12-27 | 1.1 | Owner added optional learning objectives before making a game, used later to check progress |
 | 2026-12-27 | 1.2 | Owner said email isn't needed now, so the email check and password reset wait until before launch |
 | 2026-12-28 | 1.3 | Owner decided when the ten games come back, and that making a game again counts (COST-1, D-26) |
+| 2026-12-28 | 1.3 | Owner agreed to at most 30 tries in 24 hours (COST-1), and that progress stays when a game is deleted (SAFE-1), both in D-28 |

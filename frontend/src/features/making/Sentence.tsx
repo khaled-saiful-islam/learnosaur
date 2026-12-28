@@ -1,0 +1,175 @@
+import { useId, useRef, useState, type ReactNode } from "react";
+import { Smile } from "../../ui/art/Smile";
+import { useBusy } from "../../ui/Busy";
+import { PageHeading } from "../../ui/Page";
+import { goAcross } from "../../ui/route";
+import { Nickname } from "../children/ChildNest";
+import type { FamilyChild } from "../children/useChildren";
+import { tapTime, useSecondTap } from "../games/boards/useSecondTap";
+import type { GameType, Level } from "../games/content";
+import { LEVELS, SUBJECTS } from "../games/games";
+import { makeFor } from "./address";
+import type { MakingWork } from "./draft";
+import { ANY_WAY, READY_SUBJECTS, WAYS } from "./words";
+
+type Word = "subject" | "child" | "level" | "way";
+type Choice = { key: string; words: ReactNode; chosen: boolean; choose: () => void };
+
+const keysOf = <K extends string>(of: Record<K, string>) => Object.keys(of) as K[];
+
+type SentenceProps = {
+  child: FamilyChild;
+  family: FamilyChild[];
+  work: MakingWork;
+};
+
+/** Making a game is finishing a sentence. Tap a word to change it. */
+export function Sentence({ child, family, work }: SentenceProps) {
+  // While something is on its way, nothing may change.
+  const { busy } = useBusy();
+  const { draft, change } = work;
+  const [open, setOpen] = useState<Word | null>(null);
+  const tray = useId();
+  const words = useRef(new Map<Word, HTMLButtonElement | null>());
+  const isSecondTap = useSecondTap();
+
+  function close(back: Word) {
+    setOpen(null);
+    words.current.get(back)?.focus();
+  }
+
+  const choices: Record<Word, { label: string; note?: string; all: Choice[] }> = {
+    subject: {
+      label: "Subject",
+      note: READY_SUBJECTS.length === 1 ? "It's the only subject for now." : undefined,
+      all: READY_SUBJECTS.map((subject) => ({
+        key: subject,
+        words: SUBJECTS[subject],
+        chosen: subject === draft.subject,
+        choose: () => {
+          change({ subject, goals: subject === draft.subject ? draft.goals : [] });
+        },
+      })),
+    },
+    child: {
+      label: "Who it's for",
+      all: family.map(({ id, nickname, year }) => ({
+        key: id,
+        words: (
+          <>
+            <Nickname>{nickname}</Nickname>, Year {year}
+          </>
+        ),
+        chosen: id === child.id,
+        choose: () => {
+          goAcross(makeFor(id));
+        },
+      })),
+    },
+    level: {
+      label: "Level",
+      note: `Advanced is harder, but still Year ${String(child.year)} work.`,
+      all: keysOf<Level>(LEVELS).map((level) => ({
+        key: level,
+        words: LEVELS[level],
+        chosen: level === draft.level,
+        choose: () => {
+          change({ level });
+        },
+      })),
+    },
+    way: {
+      label: "How it's played",
+      all: [null, ...keysOf<GameType>(WAYS)].map((type) => ({
+        key: type ?? "any",
+        words: type ? WAYS[type] : ANY_WAY,
+        chosen: type === draft.type,
+        choose: () => {
+          change({ type });
+        },
+      })),
+    },
+  };
+
+  const word = (name: Word, text: ReactNode) => (
+    <button
+      type="button"
+      ref={(button) => {
+        words.current.set(name, button);
+      }}
+      aria-expanded={open === name}
+      aria-controls={open === name ? tray : undefined}
+      aria-disabled={busy}
+      onClick={(tap) => {
+        if (busy || isSecondTap(name, tapTime(tap))) return;
+        setOpen(open === name ? null : name);
+      }}
+      className="cut inline-block max-w-full bg-shell px-[0.32em] pb-[0.04em] text-left leading-[1.22] transition-colors duration-150 hover:bg-pink aria-expanded:bg-yolk"
+    >
+      {text}
+      <span className="ml-[0.28em] inline-block align-[0.14em] leading-none">
+        <Smile up={open === name} />
+      </span>
+    </button>
+  );
+
+  return (
+    <div>
+      <PageHeading tab="Make a game" size="sentence">
+        Make a {word("subject", SUBJECTS[draft.subject])} game for{" "}
+        {word("child", <Nickname>{child.nickname}</Nickname>)} at{" "}
+        {word("level", LEVELS[draft.level])} level,{" "}
+        <span className="whitespace-nowrap">played by</span>{" "}
+        {word("way", draft.type ? WAYS[draft.type] : ANY_WAY)}
+      </PageHeading>
+      {open && (
+        <Tray
+          key={open}
+          id={tray}
+          {...choices[open]}
+          onClose={() => {
+            close(open);
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+type TrayProps = {
+  id: string;
+  label: string;
+  note?: string | undefined;
+  all: Choice[];
+  onClose: () => void;
+};
+
+/** What one word can be. The keyboard starts at the one it is now. */
+const Tray = ({ id, label, note, all, onClose }: TrayProps) => (
+  <div
+    id={id}
+    role="group"
+    aria-label={label}
+    onKeyDown={({ key }) => {
+      if (key === "Escape") onClose();
+    }}
+    className="mt-4 flex animate-note flex-wrap items-center gap-2.5"
+  >
+    {all.map(({ key, words, chosen, choose }) => (
+      <button
+        key={key}
+        type="button"
+        autoFocus={chosen}
+        aria-pressed={chosen}
+        onClick={() => {
+          if (!chosen) choose();
+          onClose();
+        }}
+        className="cut min-h-12 max-w-full bg-ink px-5 py-2.5 text-left text-shell transition-[background,scale] duration-150 wrap-anywhere hover:bg-hill active:scale-97 aria-pressed:bg-yolk aria-pressed:text-ink"
+      >
+        {words}
+      </button>
+    ))}
+    {note && <p>{note}</p>}
+  </div>
+);

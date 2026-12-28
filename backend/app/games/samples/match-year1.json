@@ -8,96 +8,112 @@
     "pairs": [
       {
         "id": "i1",
+        "goal": "1Nc.04",
         "left": "1 more than 1",
         "right": "2",
         "why": "Say 1, then count one more: 2."
       },
       {
         "id": "i2",
+        "goal": "1Nc.04",
         "left": "1 more than 2",
         "right": "3",
         "why": "Say 2, then count one more: 3."
       },
       {
         "id": "i3",
+        "goal": "1Nc.04",
         "left": "1 more than 3",
         "right": "4",
         "why": "Say 3, then count one more: 4."
       },
       {
         "id": "i4",
+        "goal": "1Nc.04",
         "left": "1 more than 4",
         "right": "5",
         "why": "Say 4, then count one more: 5."
       },
       {
         "id": "i5",
+        "goal": "1Nc.04",
         "left": "1 more than 5",
         "right": "6",
         "why": "Say 5, then count one more: 6."
       },
       {
         "id": "i6",
+        "goal": "1Nc.04",
         "left": "1 more than 6",
         "right": "7",
         "why": "Say 6, then count one more: 7."
       },
       {
         "id": "i7",
+        "goal": "1Nc.04",
         "left": "1 more than 7",
         "right": "8",
         "why": "Say 7, then count one more: 8."
       },
       {
         "id": "i8",
+        "goal": "1Nc.04",
         "left": "1 more than 8",
         "right": "9",
         "why": "Say 8, then count one more: 9."
       },
       {
         "id": "i9",
+        "goal": "1Nc.04",
         "left": "1 more than 9",
         "right": "10",
         "why": "Say 9, then count one more: 10."
       },
       {
         "id": "i10",
+        "goal": "1Nc.04",
         "left": "1 more than 10",
         "right": "11",
         "why": "Say 10, then count one more: 11."
       },
       {
         "id": "i11",
+        "goal": "1Nc.04",
         "left": "1 more than 11",
         "right": "12",
         "why": "Say 11, then count one more: 12."
       },
       {
         "id": "i12",
+        "goal": "1Nc.04",
         "left": "1 more than 12",
         "right": "13",
         "why": "Say 12, then count one more: 13."
       },
       {
         "id": "i13",
+        "goal": "1Nc.04",
         "left": "1 more than 13",
         "right": "14",
         "why": "Say 13, then count one more: 14."
       },
       {
         "id": "i14",
+        "goal": "1Nc.04",
         "left": "1 more than 14",
         "right": "15",
         "why": "Say 14, then count one more: 15."
       },
       {
         "id": "i15",
+        "goal": "1Nc.04",
         "left": "1 more than 15",
         "right": "16",
         "why": "Say 15, then count one more: 16."
       },
       {
         "id": "i16",
+        "goal": "1Nc.04",
         "left": "1 more than 16",
         "right": "17",
         "why": "Say 16, then count one more: 17."

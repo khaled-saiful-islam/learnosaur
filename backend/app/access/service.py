@@ -105,20 +105,59 @@ async def one_at_a_time(db: AsyncSession, email: str) -> None:
     await db.execute(text("select pg_advisory_xact_lock(hashtext(:email))"), {"email": email})
 
 
-async def check_password(db: AsyncSession, email: str, password: str) -> Parent:
+async def check_password(
+    db: AsyncSession, email: str, password: str, device_token: str | None = None
+) -> Parent:
     """Return the parent if the password is right. A wrong try is counted straight away.
 
     Commit when you've done what the password was for. Until then, no one else can sign in with
     this email or delete the account.
     """
     await one_at_a_time(db, email)
-    wrong_tries = await db.scalars(
-        select(SignInFailure.happened_at)
-        .where(SignInFailure.email == email)
-        .order_by(SignInFailure.happened_at.desc())
-        .limit(limits.WRONG_PASSWORDS_ALLOWED)
+    return await _check(db, email, password, await _linked_device(db, email, device_token))
+
+
+async def _linked_device(db: AsyncSession, email: str, token: str | None) -> UUID | None:
+    """The device, if it's linked to the family with this email. It can't be forgotten meanwhile.
+
+    A device of another family doesn't count: a stranger could link as many as they like.
+    """
+    device_id: UUID | None = await db.scalar(
+        select(Device.id)
+        .join(Parent, Parent.id == Device.parent_id)
+        .where(
+            Device.token_hash == hash_token(token or ""),
+            Device.expires_at > clock.now(),
+            Parent.email == email,
+        )
+        .with_for_update(read=True, key_share=True, of=Device)
     )
-    if limits.is_paused(wrong_tries.all(), clock.now()):
+    return device_id
+
+
+async def _is_paused(db: AsyncSession, email: str, device_id: UUID | None) -> bool:
+    """Tries on a linked device pause only that device. All others pause the email everywhere.
+
+    The owner decided that (D-28). The two never add up.
+    """
+    counts = [SignInFailure.email == email]
+    if device_id:
+        counts.append(SignInFailure.device_id == device_id)
+    for whose in counts:
+        wrong_tries = await db.scalars(
+            select(SignInFailure.happened_at)
+            .where(whose)
+            .order_by(SignInFailure.happened_at.desc())
+            .limit(limits.WRONG_PASSWORDS_ALLOWED)
+        )
+        if limits.is_paused(wrong_tries.all(), clock.now()):
+            return True
+    return False
+
+
+async def _check(db: AsyncSession, email: str, password: str, device_id: UUID | None) -> Parent:
+    """Call `one_at_a_time` first."""
+    if await _is_paused(db, email, device_id):
         raise TooManyTriesError
     parent = await db.scalar(select(Parent).where(Parent.email == email))
     hashed = parent.password_hash if parent else _NOBODYS_HASH
@@ -126,26 +165,30 @@ async def check_password(db: AsyncSession, email: str, password: str) -> Parent:
     too_old = clock.now() - limits.KEEP_WRONG_PASSWORDS
     await db.execute(delete(SignInFailure).where(SignInFailure.happened_at <= too_old))
     if parent is None or not right:
-        db.add(SignInFailure(email=email, happened_at=clock.now()))
+        whose = {"device_id": device_id} if device_id else {"email": email}
+        db.add(SignInFailure(happened_at=clock.now(), **whose))
         await db.commit()
         raise WrongPasswordError
-    await db.execute(delete(SignInFailure).where(SignInFailure.email == email))
+    # Only this count. Someone who's guessing elsewhere mustn't get ten more.
+    mine = SignInFailure.device_id == device_id if device_id else SignInFailure.email == email
+    await db.execute(delete(SignInFailure).where(mine))
     return parent
 
 
-async def check_family_password(db: AsyncSession, parent_id: UUID, password: str) -> Parent | None:
+async def check_family_password(db: AsyncSession, actor: Actor, password: str) -> Parent | None:
     """The same check when we already know the family. None if it was deleted a moment ago.
 
     That mustn't count as a wrong password: it would keep the email we've just been asked to
-    forget.
+    forget. Nor does it count on a device that was forgotten a moment ago.
     """
-    email = await _email_of(db, parent_id)
+    email = await _email_of(db, actor.parent_id)
     if email is None:
         return None
     await one_at_a_time(db, email)
-    if await _email_of(db, parent_id) is None:
+    if await _email_of(db, actor.parent_id) is None:
         return None
-    return await check_password(db, email, password)
+    await hold_device(db, actor.device_id)
+    return await _check(db, email, password, actor.device_id)
 
 
 async def _email_of(db: AsyncSession, parent_id: UUID) -> str | None:
@@ -242,9 +285,8 @@ async def open_parent_area(
     db: AsyncSession, response: Response, actor: Actor, password: str
 ) -> str:
     """The way from the children's area to the parent's. Returns the page's half of the key."""
-    if await check_family_password(db, actor.parent_id, password) is None:
+    if await check_family_password(db, actor, password) is None:
         raise DeviceGoneError
-    await hold_device(db, actor.device_id)
     pages_half = await open_for_parent(db, response, actor.device_id)
     await db.commit()
     return pages_half

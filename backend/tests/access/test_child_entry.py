@@ -227,16 +227,6 @@ async def test_a_child_can_enter_where_a_page_still_has_an_old_half(
     assert await role(device_client) == "child"
 
 
-async def test_guessing_there_counts_towards_the_same_limit_as_sign_in(
-    child_client: AsyncClient, other_client: AsyncClient, parent: Family
-) -> None:
-    for _ in range(5):
-        await to_parent(child_client, "wrong-one!")
-        await sign_in(other_client, parent, password="wrong-one!")
-    assert (await to_parent(child_client, PASSWORD)).status_code == 429
-    assert (await sign_in(other_client, parent)).status_code == 429
-
-
 async def test_two_devices_work_at_the_same_time(
     parent_client: AsyncClient, other_client: AsyncClient, parent: Family
 ) -> None:

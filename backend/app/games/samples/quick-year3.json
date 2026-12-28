@@ -32,6 +32,7 @@
       },
       {
         "id": "i3",
+        "goal": "3Ni.07",
         "ask": "5 × 3",
         "say": "5 times 3",
         "choices": [
@@ -68,6 +69,7 @@
       },
       {
         "id": "i6",
+        "goal": "3Ni.07",
         "ask": "2 × 8",
         "say": "2 times 8",
         "choices": [
@@ -92,6 +94,7 @@
       },
       {
         "id": "i8",
+        "goal": "3Ni.07",
         "ask": "10 × 6",
         "say": "10 times 6",
         "choices": [
@@ -116,6 +119,7 @@
       },
       {
         "id": "i10",
+        "goal": "3Ni.07",
         "ask": "4 × 4",
         "say": "4 times 4",
         "choices": [
@@ -128,6 +132,7 @@
       },
       {
         "id": "i11",
+        "goal": "3Ni.04",
         "ask": "50 − 25",
         "say": "50 take away 25",
         "choices": [
@@ -140,6 +145,7 @@
       },
       {
         "id": "i12",
+        "goal": "3Ni.07",
         "ask": "6 × 3",
         "say": "6 times 3",
         "choices": [
@@ -152,6 +158,7 @@
       },
       {
         "id": "i13",
+        "goal": "3Nc.02",
         "ask": "199 + 1",
         "say": "199 plus 1",
         "choices": [
@@ -176,6 +183,7 @@
       },
       {
         "id": "i15",
+        "goal": "3Ni.07",
         "ask": "8 × 5",
         "say": "8 times 5",
         "choices": [
@@ -200,6 +208,7 @@
       },
       {
         "id": "i17",
+        "goal": "3Ni.04",
         "ask": "30 − 5",
         "say": "30 take away 5",
         "choices": [
@@ -212,6 +221,7 @@
       },
       {
         "id": "i18",
+        "goal": "3Ni.07",
         "ask": "2 × 7",
         "say": "2 times 7",
         "choices": [
@@ -224,6 +234,7 @@
       },
       {
         "id": "i19",
+        "goal": "3Ni.03",
         "ask": "60 + 40",
         "say": "60 plus 40",
         "choices": [
@@ -236,6 +247,7 @@
       },
       {
         "id": "i20",
+        "goal": "3Ni.07",
         "ask": "10 × 9",
         "say": "10 times 9",
         "choices": [
@@ -260,6 +272,7 @@
       },
       {
         "id": "i22",
+        "goal": "3Ni.07",
         "ask": "5 × 6",
         "say": "5 times 6",
         "choices": [
@@ -272,6 +285,7 @@
       },
       {
         "id": "i23",
+        "goal": "3Ni.07",
         "ask": "3 × 4",
         "say": "3 times 4",
         "choices": [
@@ -284,6 +298,7 @@
       },
       {
         "id": "i24",
+        "goal": "3Nc.02",
         "ask": "1000 − 1",
         "say": "1000 take away 1",
         "choices": [

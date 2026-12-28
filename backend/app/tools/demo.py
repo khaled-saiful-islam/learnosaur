@@ -18,7 +18,8 @@ from app.children.service import add_child
 from app.config import settings
 from app.db import SessionFactory, engine
 from app.games.samples import SAMPLES
-from app.games.service import add_game, share_game
+from app.games.service import add_sample, share_game
+from app.tools.demo_progress import add_progress
 
 EMAIL = "parent@demo.test"
 PASSWORD = "demo1234"  # noqa: S105  (Not a secret: it's in the docs, for testing.)
@@ -37,17 +38,20 @@ async def make_demo_family() -> None:
         await db.execute(delete(SignInFailure).where(SignInFailure.email == EMAIL))
         parent = await create_parent(db, EMAIL, PASSWORD)
         await db.commit()
-        children = {it.nickname: await add_child(db, parent.id, it) for it in CHILDREN}
-        await add_samples(db, parent.id, {name: child.id for name, child in children.items()})
+        children = {it.nickname: (await add_child(db, parent.id, it)).id for it in CHILDREN}
+        games = {it.title: (await add_sample(db, parent.id, it)).id for it in SAMPLES}
+        await db.commit()
+        await add_progress(db, parent.id, games, children)
+        await share_some(db, parent.id, games, children)
 
 
-async def add_samples(db: AsyncSession, parent_id: UUID, children: Mapping[str, UUID]) -> None:
-    """Every sample game, with some of them shared. The rest wait for someone to try sharing."""
-    games = {it.title: await add_game(db, parent_id, it) for it in SAMPLES}
-    await db.commit()
+async def share_some(
+    db: AsyncSession, parent_id: UUID, games: Mapping[str, UUID], children: Mapping[str, UUID]
+) -> None:
+    """They're new for the children. The other games wait for someone to try sharing."""
     for title, names in SHARED.items():
         await share_game(
-            db, parent_id, games[title].id, {children[name] for name in names}, instead_of=set()
+            db, parent_id, games[title], {children[name] for name in names}, instead_of=set()
         )
 
 

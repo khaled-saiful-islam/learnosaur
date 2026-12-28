@@ -8,6 +8,7 @@
     "pairs": [
       {
         "id": "i1",
+        "goal": "3Ni.07",
         "left": "3 × 4",
         "right": "12",
         "why": "3 groups of 4: 4 + 4 + 4 = 12.",
@@ -15,6 +16,7 @@
       },
       {
         "id": "i2",
+        "goal": "3Ni.07",
         "left": "2 × 9",
         "right": "18",
         "why": "Double 9: 9 + 9 = 18.",
@@ -22,6 +24,7 @@
       },
       {
         "id": "i3",
+        "goal": "3Ni.07",
         "left": "5 × 5",
         "right": "25",
         "why": "Count in fives, 5 times: 5, 10, 15, 20, 25.",
@@ -29,6 +32,7 @@
       },
       {
         "id": "i4",
+        "goal": "3Ni.07",
         "left": "4 × 6",
         "right": "24",
         "why": "Double 6 is 12, and double 12 is 24.",
@@ -36,6 +40,7 @@
       },
       {
         "id": "i5",
+        "goal": "3Ni.07",
         "left": "8 × 2",
         "right": "16",
         "why": "Double 8: 8 + 8 = 16.",
@@ -43,6 +48,7 @@
       },
       {
         "id": "i6",
+        "goal": "3Ni.07",
         "left": "10 × 3",
         "right": "30",
         "why": "Count in tens, 3 times: 10, 20, 30.",
@@ -50,6 +56,7 @@
       },
       {
         "id": "i7",
+        "goal": "3Ni.07",
         "left": "6 × 6",
         "right": "36",
         "why": "5 × 6 = 30, and one more 6 makes 36.",
@@ -57,6 +64,7 @@
       },
       {
         "id": "i8",
+        "goal": "3Ni.07",
         "left": "5 × 8",
         "right": "40",
         "why": "Count in fives, 8 times. You land on 40.",
@@ -64,6 +72,7 @@
       },
       {
         "id": "i9",
+        "goal": "3Ni.07",
         "left": "9 × 5",
         "right": "45",
         "why": "10 × 5 = 50. Take away one 5, and it's 45.",
@@ -71,6 +80,7 @@
       },
       {
         "id": "i10",
+        "goal": "3Ni.07",
         "left": "1 × 7",
         "right": "7",
         "why": "One group of 7 is just 7.",
@@ -78,6 +88,7 @@
       },
       {
         "id": "i11",
+        "goal": "3Ni.07",
         "left": "4 × 5",
         "right": "20",
         "why": "Count in fives, 4 times: 5, 10, 15, 20.",
@@ -85,6 +96,7 @@
       },
       {
         "id": "i12",
+        "goal": "3Ni.07",
         "left": "3 × 9",
         "right": "27",
         "why": "3 groups of 9: 9 + 9 + 9 = 27.",
@@ -92,6 +104,7 @@
       },
       {
         "id": "i13",
+        "goal": "3Ni.07",
         "left": "7 × 2",
         "right": "14",
         "why": "Double 7: 7 + 7 = 14.",
@@ -99,6 +112,7 @@
       },
       {
         "id": "i14",
+        "goal": "3Ni.07",
         "left": "3 × 3",
         "right": "9",
         "why": "3 groups of 3: 3 + 3 + 3 = 9.",
@@ -106,6 +120,7 @@
       },
       {
         "id": "i15",
+        "goal": "3Ni.07",
         "left": "10 × 6",
         "right": "60",
         "why": "Count in tens, 6 times. You land on 60.",
@@ -113,6 +128,7 @@
       },
       {
         "id": "i16",
+        "goal": "3Ni.07",
         "left": "4 × 8",
         "right": "32",
         "why": "Double 8 is 16, and double 16 is 32.",
@@ -120,6 +136,7 @@
       },
       {
         "id": "i17",
+        "goal": "3Ni.07",
         "left": "7 × 5",
         "right": "35",
         "why": "Count in fives, 7 times: 5, 10, 15, 20, 25, 30, 35.",
@@ -127,6 +144,7 @@
       },
       {
         "id": "i18",
+        "goal": "3Ni.07",
         "left": "8 × 10",
         "right": "80",
         "why": "8 tens are 80.",

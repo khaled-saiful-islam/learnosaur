@@ -1,7 +1,8 @@
-import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { beforeEach, expect, test, vi } from "vitest";
 import { App } from "../../App";
+import { pass } from "../../test/clock";
 import { AINA, DANISH } from "../../test/family";
 import { lookAgain } from "../../test/lookAgain";
 import { fakeServer, me, type Sent } from "../../test/server";
@@ -17,9 +18,6 @@ const eggs = () => screen.getByRole("status", { name: "PIN" }).textContent;
 
 beforeEach(() => {
   window.history.replaceState(null, "", "/play");
-});
-afterEach(() => {
-  vi.useRealTimers();
 });
 
 /** Open the children's area on a device that belongs to a family. */
@@ -131,24 +129,11 @@ test("a PIN is sent once, however fast the taps are", async () => {
 const PAUSED = { status: 429, body: { detail: "Too many tries. Wait 1 minute." } };
 const FOR_A_MINUTE = { headers: { "Retry-After": "60" } };
 
-/** The same as openPlay, with a clock that the test can move. */
-function openPlayWithClock(routes: Parameters<typeof fakeServer>[0]) {
-  vi.useFakeTimers();
-  const { sent } = openPlay(routes);
-  const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime.bind(vi) });
-  const wait = (seconds: number) => {
-    act(() => {
-      vi.advanceTimersByTime(seconds * 1000);
-    });
-  };
-  return { sent, user, wait };
-}
-
 test.each([
   ["the fifth wrong try", { ...WRONG, ...FOR_A_MINUTE }],
   ["a try during a pause", { ...PAUSED, ...FOR_A_MINUTE }],
 ])("after %s, the pad counts down and then works", async (_, paused) => {
-  const { sent, user, wait } = openPlayWithClock({ [ENTER]: paused });
+  const { sent, user } = openPlay({ [ENTER]: paused });
   await tapPin(user);
   expect(await screen.findByRole("alert")).toHaveTextContent(
     /^Too many tries. Wait (60|59) seconds.$/,
@@ -157,9 +142,9 @@ test.each([
   await user.click(screen.getByRole("button", { name: "1" }));
   expect(pinsSent(sent)).toHaveLength(1);
   expect(eggs()).toBe("0 of 4");
-  wait(30);
+  await pass(30_000);
   expect(screen.getByRole("timer")).toHaveTextContent(/^(30|29) seconds$/);
-  wait(31);
+  await pass(31_000);
   expect(screen.queryByRole("timer")).not.toBeInTheDocument();
   expect(screen.getByRole("alert")).toHaveTextContent("You can try again now.");
   await user.keyboard("1234");
@@ -167,7 +152,7 @@ test.each([
 });
 
 test("a countdown is read out once, not every second", async () => {
-  const { user } = openPlayWithClock({ [ENTER]: { ...PAUSED, ...FOR_A_MINUTE } });
+  const { user } = openPlay({ [ENTER]: { ...PAUSED, ...FOR_A_MINUTE } });
   await tapPin(user);
   const alert = await screen.findByRole("alert");
   const number = within(alert).getByRole("timer");
@@ -176,29 +161,29 @@ test("a countdown is read out once, not every second", async () => {
 });
 
 test("a countdown is right after the device has slept", async () => {
-  const { user, wait } = openPlayWithClock({ [ENTER]: { ...PAUSED, ...FOR_A_MINUTE } });
+  const { user } = openPlay({ [ENTER]: { ...PAUSED, ...FOR_A_MINUTE } });
   await tapPin(user);
   await screen.findByRole("timer");
   // Timers stand still while a device sleeps. The clock doesn't.
   vi.setSystemTime(Date.now() + 40_000);
-  wait(1);
+  await pass(1_000);
   expect(screen.getByRole("timer")).toHaveTextContent(/^(19|18) seconds$/);
   vi.setSystemTime(Date.now() + 40_000);
-  wait(1);
+  await pass(1_000);
   expect(screen.queryByRole("timer")).not.toBeInTheDocument();
 });
 
 test("a countdown goes on when someone sets the device's clock back", async () => {
-  const { user, wait } = openPlayWithClock({ [ENTER]: { ...PAUSED, ...FOR_A_MINUTE } });
+  const { user } = openPlay({ [ENTER]: { ...PAUSED, ...FOR_A_MINUTE } });
   await tapPin(user);
   await screen.findByRole("timer");
   vi.setSystemTime(Date.now() - 3_600_000);
-  wait(20);
+  await pass(20_000);
   expect(screen.getByRole("timer")).toHaveTextContent(/^(40|39) seconds$/);
 });
 
 test("a countdown ends with 1 second, not 1 seconds", async () => {
-  const { user } = openPlayWithClock({ [ENTER]: { ...PAUSED, headers: { "Retry-After": "1" } } });
+  const { user } = openPlay({ [ENTER]: { ...PAUSED, headers: { "Retry-After": "1" } } });
   await tapPin(user);
   expect(await screen.findByRole("alert")).toHaveTextContent(/^Too many tries. Wait 1 second.$/);
 });
@@ -258,7 +243,7 @@ test("Back while the PIN is being checked doesn't go too far", async () => {
   slow.arrive();
   expect(await screen.findByText(/No games yet/)).toBeInTheDocument();
   // Going back takes the browser a moment.
-  await new Promise((done) => setTimeout(done, 50));
+  await pass(50);
   expect(window.location.pathname).toBe("/play");
   expect(screen.getByRole("heading", { name: "Hi Aina!" })).toBeInTheDocument();
 });
@@ -446,7 +431,7 @@ test("a visit that has ended goes back to who's playing, without a warning", asy
   await waitFor(() => {
     expect(screen.getByText("Opening…")).toBeInTheDocument();
   });
-  await act(() => new Promise((resolve) => setTimeout(resolve, 20)));
+  await pass(20);
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   slow.arrive();
   expect(await nest("Aina")).toBeInTheDocument();

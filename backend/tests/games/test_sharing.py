@@ -87,11 +87,15 @@ async def test_the_list_does_not_load_what_is_inside_each_game(
 
 
 @pytest.mark.parametrize(
-    ("title", "listen"),
-    [("Rounding nests", False), ("Times table twins", False), ("Little nest, big nest", True)],
+    ("title", "listen", "goals"),
+    [
+        ("Rounding nests", False, []),
+        ("Times table twins", False, ["3Ni.07"]),
+        ("Little nest, big nest", True, ["1Np.03"]),
+    ],
 )
 async def test_opening_a_game_shows_what_is_inside(
-    parent_client: AsyncClient, parent: Family, title: str, listen: bool
+    parent_client: AsyncClient, parent: Family, title: str, listen: bool, goals: list[str]
 ) -> None:
     game = await new_game(parent, title)
     reply = await parent_client.get(f"/api/games/{game}")
@@ -99,6 +103,8 @@ async def test_opening_a_game_shows_what_is_inside(
     opened = reply.json()
     assert check_content(opened.pop("content")) == sample(title).content
     assert opened.pop("listen") is listen
+    assert opened.pop("prompt") is None  # We wrote it ourselves.
+    assert [it["code"] for it in opened.pop("goals")] == goals
     assert [opened] == (await parent_client.get("/api/games")).json()
 
 

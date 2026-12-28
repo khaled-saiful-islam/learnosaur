@@ -212,9 +212,10 @@ test("the password can be shown and hidden without sending the form", async () =
   render(<App />);
   const password = await screen.findByLabelText("Choose a password");
   expect(password).toHaveAttribute("type", "password");
-  await userEvent.click(screen.getByRole("button", { name: "Show password" }));
+  const user = userEvent.setup();
+  await user.click(screen.getByRole("button", { name: "Show password" }));
   expect(password).toHaveAttribute("type", "text");
-  await userEvent.click(screen.getByRole("button", { name: "Hide password" }));
+  await user.click(screen.getByRole("button", { name: "Hide password" }));
   expect(password).toHaveAttribute("type", "password");
   expect(password).toBeValid();
 });

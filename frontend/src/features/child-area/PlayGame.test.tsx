@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { StrictMode } from "react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { App } from "../../App";
+import { pass } from "../../test/clock";
 import { fakePhone } from "../../test/phone";
 import { sortRight } from "../../test/play";
 import { SAMPLES } from "../../test/samples";
@@ -237,7 +238,7 @@ test("hearing late that a game is gone doesn't move a child who already went bac
   });
   expect(await screen.findByText("Tap an egg to play.")).toBeVisible();
   answer(GONE);
-  await act(() => new Promise((later) => setTimeout(later, 50)));
+  await pass(50);
   expect(window.location.pathname).toBe("/play");
 });
 

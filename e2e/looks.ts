@@ -36,7 +36,7 @@ function findProblems(): string[] {
   const root = document.documentElement;
   // From the top, where nothing is held back yet: a name that stays in sight lies over a line then.
   window.scrollTo(0, 0);
-  const TEXTS = "h1, h2, h3, p, li, label, a, button, input";
+  const TEXTS = "h1, h2, h3, p, li, label, a, button, input, textarea";
   /** Each line of words to see, without the drawings around them. */
   const linesOf = (element: HTMLElement) => {
     const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
@@ -59,10 +59,15 @@ function findProblems(): string[] {
     const bottom = Math.max(...lines.map((line) => line.bottom));
     return lines.length > 0 ? new DOMRect(left, top, right - left, bottom - top) : new DOMRect();
   };
+  // A bar that stays at the bottom of the screen lies over the page on purpose. Measure it where
+  // it ends up, below everything.
+  const bars = document.querySelectorAll<HTMLElement>("[data-held]");
+  bars.forEach((bar) => (bar.style.position = "static"));
   const texts = [...document.querySelectorAll<HTMLElement>(TEXTS)]
     // Words only for screen readers are hidden on purpose.
     .filter((element) => element.checkVisibility() && !element.matches(".sr-only"))
     .map((element) => ({ element, box: boxOf(element) }));
+  bars.forEach((bar) => (bar.style.position = ""));
   const name = (element: HTMLElement) =>
     `<${element.tagName.toLowerCase()}> ${(element.textContent || element.getAttribute("name") || "").slice(0, 40)}`;
 
@@ -98,15 +103,28 @@ function findProblems(): string[] {
     return split;
   };
 
-  /** Look at the middle of each line of text. Something else on top means nobody can read it. */
+  /** Look along each line of text. Something else on top means nobody can read it. */
   const isCovered = (element: HTMLElement) => {
+    const lines = () => {
+      if (element.tagName === "LI") return linesOf(element);
+      const all = document.createRange();
+      all.selectNodeContents(element);
+      return [...all.getClientRects()];
+    };
+    const isUnder = (line?: DOMRect) =>
+      line !== undefined &&
+      // A drawing beside the words may only touch the end of a line.
+      [0.02, 0.25, 0.5, 0.75, 0.98].some((part) => {
+        const x = line.x + line.width * part;
+        const top = document.elementFromPoint(x, line.y + line.height / 2);
+        return top !== null && !element.contains(top) && !top.contains(element);
+      });
     element.scrollIntoView({ block: "center" });
-    const all = document.createRange();
-    all.selectNodeContents(element);
-    const lines = element.tagName === "LI" ? linesOf(element) : [...all.getClientRects()];
-    return lines.some((line) => {
-      const top = document.elementFromPoint(line.x + line.width / 2, line.y + line.height / 2);
-      return top && !element.contains(top) && !top.contains(element);
+    return lines().some((line, i) => {
+      if (!isUnder(line)) return false;
+      // Large text can be taller than the screen, and then it's read line by line.
+      window.scrollBy(0, (lines()[i]?.y ?? 0) - window.innerHeight / 2);
+      return isUnder(lines()[i]);
     });
   };
 

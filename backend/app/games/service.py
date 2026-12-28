@@ -5,7 +5,7 @@ from typing import Any
 from uuid import UUID
 
 from fastapi import HTTPException, status
-from sqlalchemy import ARRAY, Select, Uuid, delete, exists, func, or_, select
+from sqlalchemy import ARRAY, Select, Uuid, delete, exists, func, or_, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -13,10 +13,14 @@ from app import clock
 from app.access.service import Actor
 from app.children.models import Child
 from app.children.service import ChildNotFoundError, lock_family
-from app.games.content import GameContent, check_content, read_content
-from app.games.models import Game, Round, Share
-from app.games.samples import Sample
-from app.games.schemas import OpenGame, ParentsGame
+from app.games.content import GameContent, check_content, questions, read_content
+from app.games.models import Game, GameGoal, Round, Share
+from app.games.samples import NewGame, Sample
+from app.games.schemas import GoalOut, OpenGame, ParentsGame
+from app.making.models import Build
+from app.syllabus.models import Objective
+from app.syllabus.service import goals_for_games
+from app.voice.words import words_in
 
 LISTEN_UP_TO_YEAR = 2
 
@@ -31,6 +35,10 @@ class GameNotFoundError(HTTPException):
 
     def __init__(self) -> None:
         super().__init__(status.HTTP_404_NOT_FOUND, "We can't find that game.")
+
+
+class GoalError(Exception):
+    """A question without a goal, or one with a goal that isn't in the list (CURR-10)."""
 
 
 class SharingChangedError(HTTPException):
@@ -61,12 +69,29 @@ def _games_of(parent_id: UUID) -> Select[*tuple[Any, ...]]:
     return select(*facts).where(Game.parent_id == parent_id)
 
 
-async def add_game(db: AsyncSession, parent_id: UUID, details: Sample) -> Game:
-    """Add a game without committing."""
+async def add_game(db: AsyncSession, parent_id: UUID, details: NewGame) -> Game:
+    """Add a game without committing. Each question needs a goal of its year and subject."""
+    if not all(it.goal for it in questions(details.content)):
+        raise GoalError
+    return await _store(db, parent_id, details)
+
+
+async def add_sample(db: AsyncSession, parent_id: UUID, sample: Sample) -> Game:
+    """Add one of our own games without committing. Some of its questions may have no goal."""
+    return await _store(db, parent_id, sample)
+
+
+async def _store(db: AsyncSession, parent_id: UUID, details: NewGame) -> Game:
     content = details.content.model_dump(mode="json")
-    check_content(content)  # A new game must be right, and what we store must be readable.
+    # A new game must be right, and what we store must be readable.
+    codes = {it.goal for it in questions(check_content(content, details.year)) if it.goal}
+    offered = await goals_for_games(db, details.subject, details.year) if codes else {}
+    if not codes <= offered.keys():
+        raise GoalError
     game = Game(parent_id=parent_id, content=content, **details.model_dump(exclude={"content"}))
     db.add(game)
+    await db.flush()
+    db.add_all(GameGoal(game_id=game.id, objective_id=offered[code].id) for code in codes)
     await db.flush()
     return game
 
@@ -85,10 +110,38 @@ async def find_game(db: AsyncSession, parent_id: UUID, game_id: UUID) -> Parents
 
 
 async def open_game(db: AsyncSession, parent: Actor, game_id: UUID) -> OpenGame:
-    """The same facts as in the list, and what's inside."""
+    """The same facts as in the list, what's inside, and what it was made for."""
     game = await find_game(db, parent.parent_id, game_id)
     content = await content_for_player(db, parent, game_id)
-    return OpenGame(**game.model_dump(), listen=is_for_listening(game.year), content=content)
+    prompt = await db.scalar(select(Build.prompt).where(Build.game_id == game_id))
+    goals = await db.execute(
+        select(Objective.code, Objective.words)
+        .join(GameGoal, GameGoal.objective_id == Objective.id)
+        .where(GameGoal.game_id == game_id)
+        .order_by(Objective.position)
+    )
+    return OpenGame(
+        **game.model_dump(),
+        listen=is_for_listening(game.year),
+        content=content,
+        prompt=prompt or None,
+        goals=[GoalOut.model_validate(it) for it in goals],
+    )
+
+
+async def delete_game(db: AsyncSession, parent_id: UUID, game_id: UUID) -> frozenset[str]:
+    """Delete a game, its shares and its rounds, and the prompt it was made from (D-26).
+
+    Its build stays, without the prompt: deleting a game doesn't give a new one. Returns the words
+    it had, because their sounds can go too.
+    """
+    await lock_family(db, parent_id)
+    await find_game(db, parent_id, game_id)
+    await db.execute(update(Build).where(Build.game_id == game_id).values(prompt=""))
+    theirs = delete(Game).where(Game.id == game_id, Game.parent_id == parent_id)
+    [content] = await db.scalars(theirs.returning(Game.content))
+    await db.commit()
+    return words_in(read_content(content))
 
 
 async def share_game(

@@ -23,7 +23,7 @@ const OURS: { [T in GameType]: Extract<GameContent, { type: T }> } = {
 function shapeOf(value: unknown): unknown {
   if (Array.isArray(value)) return [...new Set(value.map((it) => JSON.stringify(shapeOf(it))))];
   if (typeof value !== "object" || value === null) return typeof value;
-  const fields = Object.entries(value).filter(([name]) => name !== "say");
+  const fields = Object.entries(value).filter(([name]) => name !== "say" && name !== "goal");
   return Object.fromEntries(
     fields.sort(([a], [b]) => a.localeCompare(b)).map(([name, it]) => [name, shapeOf(it)]),
   );

@@ -9,6 +9,8 @@ type Item = {
   why: string;
   /** Read aloud instead of the item's first text, when that doesn't read well, such as "3 × 4" */
   say?: string | null;
+  /** The code of the goal it practises. Only a parent gets it, and older games have none. */
+  goal?: string;
 };
 
 export type SortContent = {
@@ -19,7 +21,11 @@ export type SortContent = {
 
 export type MatchContent = {
   type: "match";
-  pairs: (Item & { left: string; right: string })[];
+  /**
+   * Only pairs with the same `table` lie there together. 1/2 goes with 2/4 and with 5/10: both are
+   * right, but not at the same time. Without a number it's the first table.
+   */
+  pairs: (Item & { left: string; right: string; table?: number })[];
 };
 
 export type OrderContent = {

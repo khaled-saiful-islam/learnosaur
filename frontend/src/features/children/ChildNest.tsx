@@ -17,10 +17,12 @@ type ChildNestProps = {
   /** Leave out where opening a nest leads to another page. */
   open?: boolean;
   onOpen: () => void;
+  className?: string;
 };
 
 /** A child's place on the parent's home, or an empty nest for the next child. */
-export function ChildNest({ nickname, avatar, year, eggs = [], open, onOpen }: ChildNestProps) {
+export function ChildNest(props: ChildNestProps) {
+  const { nickname, avatar, year, eggs = [], open, onOpen, className = "" } = props;
   const { busy } = useBusy();
   return (
     <button
@@ -28,7 +30,7 @@ export function ChildNest({ nickname, avatar, year, eggs = [], open, onOpen }: C
       aria-pressed={open}
       aria-disabled={busy}
       onClick={busy ? undefined : onOpen}
-      className="group grid w-full max-w-[340px] justify-items-center outline-offset-8"
+      className={`group grid w-full max-w-[340px] justify-items-center outline-offset-8 ${className}`}
     >
       <NestAndSign avatar={avatar} note={year ? noteFor(year, eggs.length) : null} eggs={eggs}>
         {nickname.trim() ? <Nickname>{nickname}</Nickname> : "Add a child"}

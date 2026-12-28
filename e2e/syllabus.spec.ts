@@ -44,9 +44,10 @@ test("a parent reads what their child learns this year, looks at another, and go
   for (const { name, objectives } of third.topics) {
     const lines = topic(page, name).getByRole("listitem");
     await expect(lines).toHaveText(
-      objectives.map(
-        ({ words, code, practice }) =>
-          `${words} ${code}${practice === "together" ? "Do this one together" : ""}`,
+      objectives.map(({ words, code, practice }) =>
+        practice === "together"
+          ? `${words} ${code}Do this one together`
+          : `Make a game: ${words} Not practised yet ${code}`,
       ),
     );
   }
@@ -98,7 +99,9 @@ for (const percent of [100, 200])
     await setTextSize(page, percent);
     for (const { name } of topics) {
       await pause(page); // The next flower may be where the last one was.
-      await meadow(page).getByRole("button", { name, exact: true }).click();
+      await meadow(page)
+        .getByRole("button", { name: `${name} ` })
+        .click();
       const heading = page.getByRole("heading", { level: 3, name, exact: true });
       await expect(heading).toBeFocused();
       await expect(heading).toBeInViewport({ ratio: 1 });
@@ -143,7 +146,8 @@ test("the keyboard is enough", async ({ page }) => {
   const first = page.getByRole("heading", { level: 3, name: topics[0]?.name ?? "", exact: true });
   await expect(first).toBeFocused();
   await page.keyboard.press("Tab");
-  await expect(page.getByRole("button", { name: "All topics" }).first()).toBeFocused();
+  // Each line that a game can practise leads to one.
+  await expect(page.getByRole("link", { name: /^Make a game:/ }).first()).toBeFocused();
 });
 
 test("nothing is cut off in any year, also with large text", async ({ page }) => {

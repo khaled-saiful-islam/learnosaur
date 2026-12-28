@@ -236,3 +236,60 @@ test("a pair's ID may be a number, like the number of an empty place", async () 
   await screen.findByRole("heading", { name: PHRASES.familyIsHere });
   expect(errors).not.toHaveBeenCalled();
 });
+
+const FRACTIONS: MatchContent = {
+  type: "match",
+  pairs: [
+    ["1/2", "2/4"],
+    ["1/4", "2/8"],
+    ["1/5", "2/10"],
+    ["1/3", "2/6"],
+    ["1/2", "5/10"],
+    ["1/4", "3/12"],
+    ["1/5", "3/15"],
+    ["1/3", "3/9"],
+  ].map(([left = "", right = ""], n) => ({
+    id: `p${String(n)}`,
+    left,
+    right,
+    why: "Look.",
+    ...(n < 4 ? {} : { table: 2 }),
+  })),
+};
+
+test("two halves that would both fit are never there together", async () => {
+  const { user, onFinish } = await start(FRACTIONS);
+  for (const last of [
+    ["2/4", "2/8", "2/10", "2/6"],
+    ["5/10", "3/12", "3/15", "3/9"],
+  ]) {
+    await waitFor(() => {
+      expect(halves(TOPS)).toHaveLength(4);
+    });
+    expect(halves(BOTTOMS).toSorted()).toEqual(last.toSorted());
+    for (let count = 0; count < 4; count++) {
+      const { left, right } = pairThere(FRACTIONS).pair;
+      await user.click(half(TOPS, left));
+      await user.click(half(BOTTOMS, right));
+    }
+  }
+  await waitFor(() => {
+    expect(onFinish).toHaveBeenCalledTimes(1);
+  });
+  expect(Object.keys(onFinish.mock.calls[0]?.[0] ?? {})).toHaveLength(8);
+});
+
+test("with a keyboard, the first half of the next table gets the focus", async () => {
+  const { user } = await start(FRACTIONS);
+  for (let count = 0; count < 4; count++) {
+    const { left, right } = pairThere(FRACTIONS).pair;
+    half(TOPS, left).focus();
+    await user.keyboard("{Enter}");
+    half(BOTTOMS, right).focus();
+    await user.keyboard("{Enter}");
+  }
+  await waitFor(() => {
+    expect(halves(TOPS)).toHaveLength(4);
+  });
+  expect(document.activeElement).toHaveAttribute("data-half", "top");
+});

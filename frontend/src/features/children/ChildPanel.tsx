@@ -13,6 +13,8 @@ import type { FamilyChild } from "./useChildren";
 
 type ChildPanelProps = {
   child: FamilyChild;
+  /** The way to a new game, if the egg between the nests isn't one */
+  makeGame: ReactNode;
   /** What's in this nest, or null if we don't know. */ games: ReactNode;
   /** How many, in words */ count: string | null;
   /** The parent has just opened this nest, rather than found it open. */
@@ -27,7 +29,8 @@ type ChildPanelProps = {
 
 /** What the parent can see and change about one child. */
 export function ChildPanel(props: ChildPanelProps) {
-  const { child, games, count, arriving, onTurn, onPreview, onSaved, onDeleted } = props;
+  const { child, makeGame, games, count, arriving } = props;
+  const { onTurn, onPreview, onSaved, onDeleted } = props;
   const [doing, setDoing] = useState<"details" | "pin" | "delete" | null>(null);
   const [returning, setReturning] = useState(false);
   const { id, nickname, year } = child;
@@ -98,15 +101,18 @@ export function ChildPanel(props: ChildPanelProps) {
       <p className="mt-2">
         Year {year}, Cambridge Primary.{count && ` ${count}.`}
       </p>
-      <Link
-        to={syllabusOf(id, "maths")}
-        className={`${LOOKS.light} mt-5 inline-flex max-w-full items-center gap-3 font-bold`}
-      >
-        <span className="w-9 shrink-0">
-          <Bloom kind={2} petals={7} />
-        </span>
-        <span>What {name} learns in Maths</span>
-      </Link>
+      <div className="mt-5 flex flex-wrap gap-3">
+        <Link
+          to={syllabusOf(id, "maths")}
+          className={`${LOOKS.light} inline-flex max-w-full items-center gap-3 font-bold`}
+        >
+          <span className="w-9 shrink-0">
+            <Bloom kind={2} petals={7} />
+          </span>
+          <span>What {name} learns in Maths</span>
+        </Link>
+        {makeGame}
+      </div>
       <div className="mt-5 flex flex-wrap items-center gap-3">
         {(
           [

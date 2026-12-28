@@ -1,28 +1,26 @@
-import { useState } from "react";
 import { Avatar } from "../../ui/art/Avatar";
-import { Fossil } from "../../ui/art/Fossils";
-import { Button } from "../../ui/Button";
-import { Land } from "../../ui/Land";
 import { Logo } from "../../ui/Logo";
 import { Failed, Waiting } from "../../ui/Moments";
-import { Notice } from "../../ui/Notice";
 import { Redirect, useStep } from "../../ui/route";
-import { useGoOnFrom } from "../../ui/useGoOnFrom";
 import { Nickname } from "../children/ChildNest";
 import { useChildren, type FamilyChild } from "../children/useChildren";
 import type { Subject } from "../games/content";
 import { SUBJECTS } from "../games/games";
+import { makeWith } from "../making/address";
 import { BackToNests } from "../parent-area/BackToNests";
 import { ParentSky } from "../parent-area/ParentSky";
-import { readAddress } from "./address";
-import { AreaOfLand, groundOf } from "./AreaOfLand";
+import { HowItGoes } from "../progress/HowItGoes";
+import { ProgressContext, useProgress, type Progress } from "../progress/marks";
+import { countOf } from "../progress/progress";
+import { readAddress, syllabusOf } from "./address";
+import { LeadsContext, type Leads } from "./picking";
 import { useSyllabus, type Syllabus } from "./syllabus";
-import { TopicMeadow } from "./TopicMeadow";
+import { SyllabusList } from "./SyllabusList";
 import { Years } from "./Years";
 
 /** What a child learns in one subject this year, for their parent to read (CURR-2). */
 export function SyllabusPage() {
-  const { childId, subject, year } = readAddress(useStep());
+  const { childId, subject, year, code } = readAddress(useStep());
   const family = useChildren();
   if (family.problem)
     return (
@@ -31,19 +29,37 @@ export function SyllabusPage() {
   if (!family.data) return <Waiting />;
   const child = family.data.find(({ id }) => id === childId);
   if (!child || !subject) return <Redirect to="/parent" />;
-  return <OneSubject child={child} subject={subject} year={year ?? child.year} />;
+  return <OneSubject child={child} subject={subject} year={year ?? child.year} at={code} />;
 }
 
-type OneSubjectProps = { child: FamilyChild; subject: Subject; year: number };
+type OneSubjectProps = {
+  child: FamilyChild;
+  subject: Subject;
+  year: number;
+  /** The goal they've just been away from */ at: string | null;
+};
 
-function OneSubject({ child, subject, year }: OneSubjectProps) {
-  const name = <Nickname>{child.nickname}</Nickname>;
+function OneSubject({ child, subject, year, at }: OneSubjectProps) {
+  const progress = useProgress(child.id, subject);
+  const list = useSyllabus(subject, year);
+  // A game is always for the child's own year, so the goals of another one lead nowhere.
+  const leads: Leads | null =
+    year === child.year
+      ? {
+          subject,
+          at,
+          to: (code) => makeWith(child.id, subject, code),
+          here: (code) => syllabusOf(child.id, subject, year, code),
+        }
+      : null;
   return (
     <main className="flex min-h-dvh flex-col">
       <ParentSky
         title={
           <>
-            What {year === child.year ? name : `Year ${String(year)}`} learns in {SUBJECTS[subject]}
+            What{" "}
+            {year === child.year ? <Nickname>{child.nickname}</Nickname> : `Year ${String(year)}`}{" "}
+            learns in {SUBJECTS[subject]}
           </>
         }
         tab={`${SUBJECTS[subject]}, Year ${String(year)}`}
@@ -54,110 +70,40 @@ function OneSubject({ child, subject, year }: OneSubjectProps) {
           </>
         }
       >
-        <p className="gutter mt-2 text-center text-lg text-balance">
-          {name} is in Year&nbsp;{child.year}. Look at any year you like.
-        </p>
+        <InOneSentence child={child} progress={progress} list={list.data} />
         <Years child={child} subject={subject} year={year} />
         <div className="mx-auto mt-3 h-[clamp(96px,13vw,170px)] w-[clamp(140px,19vw,240px)]">
           <Avatar name={child.avatar} />
         </div>
       </ParentSky>
       {/* A new one for each year, so nobody reads last year's list under this year's name. */}
-      <List key={`${subject} ${String(year)}`} subject={subject} year={year} />
+      <ProgressContext value={progress}>
+        <LeadsContext value={leads}>
+          <SyllabusList key={`${subject} ${String(year)}`} list={list} />
+        </LeadsContext>
+      </ProgressContext>
     </main>
   );
 }
 
-function List({ subject, year }: { subject: Subject; year: number }) {
-  const { data, problem, tryAgain } = useSyllabus(subject, year);
-  // The button goes while we ask again. Then go on from the list, or from the button.
-  const [asked, setAsked] = useState(false);
-  const button = useGoOnFrom<HTMLButtonElement>(asked && problem !== null);
-  if (data) return <ReadyList list={data} asked={asked} />;
-  return (
-    <Land ground="hill" className="flex-1 pt-6 pb-24">
-      <div className="grid justify-items-center gap-5 text-center">
-        {!problem && (
-          <p role="status" className="animate-late">
-            Opening…
-          </p>
-        )}
-        {problem?.status === 404 && (
-          <>
-            <span className="w-[120px]">
-              <Fossil kind={0} state="stone" />
-            </span>
-            <p role="status" className="text-lg">
-              {problem.message}
-            </p>
-          </>
-        )}
-        {problem && problem.status !== 404 && (
-          <>
-            <Notice>{problem.message}</Notice>
-            <Button
-              look="main"
-              ref={button}
-              onClick={() => {
-                setAsked(true);
-                tryAgain();
-              }}
-            >
-              Try again
-            </Button>
-          </>
-        )}
-      </div>
-    </Land>
-  );
-}
+type InOneSentenceProps = { child: FamilyChild; progress: Progress; list: Syllabus | null };
 
-function ReadyList({ list, asked }: { list: Syllabus; asked: boolean }) {
-  const { areas, year, notice, curriculum, edition } = list;
-  const topicsIn = (some: typeof areas) => some.flatMap(({ topics }) => topics);
-  const heading = useGoOnFrom<HTMLHeadingElement>(asked);
+/**
+ * How it's going, once we know. The place keeps its height until then, and from year to year.
+ * Otherwise the years below it would move under a finger.
+ */
+function InOneSentence({ child, progress: { marks, isMissing }, list }: InOneSentenceProps) {
+  const name = <Nickname>{child.nickname}</Nickname>;
+  const goals = list?.areas.flatMap(({ topics }) => topics).flatMap(({ objectives }) => objectives);
   return (
-    <>
-      {areas.length > 0 ? (
-        <TopicMeadow topics={topicsIn(areas)} heading={heading} />
+    <div className="mt-3 grid min-h-[min(9.75rem,42vw)] content-center justify-items-center sm:min-h-[7rem] xl:min-h-[3.75rem]">
+      {marks && goals ? (
+        <HowItGoes name={name} count={countOf(goals, marks)} />
       ) : (
-        <Land ground="hill" className="pt-6 pb-24 text-center">
-          <p className="text-lg">Nothing is on the list for Year {year}.</p>
-        </Land>
-      )}
-      {areas.map((area, i) => (
-        <AreaOfLand
-          key={area.name}
-          area={area}
-          layer={i}
-          first={topicsIn(areas.slice(0, i)).length}
-          note={i === 0 && <HowToRead list={list} />}
-        />
-      ))}
-      <Land ground={groundOf(areas.length)} className="flex-1 pt-4 pb-14">
-        <p className="max-w-[60ch]">{notice}</p>
-        <p className="mt-2 text-[0.9375rem]">
-          {curriculum}, {edition}
-        </p>
-      </Land>
-    </>
-  );
-}
-
-/** Above the first lines, where a parent meets a code and the leaves. */
-function HowToRead({ list: { areas, curriculum } }: { list: Syllabus }) {
-  const lines = areas.flatMap(({ topics }) => topics).flatMap(({ objectives }) => objectives);
-  const [first] = lines;
-  const anyTogether = lines.some(({ practice }) => practice === "together");
-  return (
-    <div className="mt-3 grid max-w-[62ch] gap-2">
-      {first && (
-        <p>
-          The code after each line, such as {first.code}, is {curriculum}'s own number for it. You
-          only need it if you want to look it up.
+        <p className={`gutter text-center text-lg text-balance ${isMissing ? "" : "animate-late"}`}>
+          {name} is in Year&nbsp;{child.year}. Look at any year you like.
         </p>
       )}
-      {anyTogether && <p>Two yellow leaves mean a game can't help, so do that one together.</p>}
     </div>
   );
 }

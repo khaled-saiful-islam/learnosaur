@@ -23,6 +23,9 @@ export type Place = {
   ground: number;
 };
 
+/** Enough to draw a neck */
+type Neck = Pick<Place, "shoulder" | "scale">;
+
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /** Where the drawing's neck begins, from the corner of its body */
@@ -97,13 +100,13 @@ export const mouthOf = ({ scale }: Place, head: Point, face: number): Point => (
 });
 
 /** 0 when the head is up in the sky, 1 when it's down at the nests */
-const howLow = ({ shoulder, scale }: Place, head: Point) =>
+const howLow = ({ shoulder, scale }: Neck, head: Point) =>
   clamp(0, (head.y - shoulder.y) / (260 * scale) + 0.75, 1);
 
 const NECK_LENGTH = 330;
 
 /** The neck: one long curve from the shoulder to the head. When they're close, it arches up. */
-export function neckPath(place: Place, head: Point, face: number): string {
+export function neckPath(place: Neck, head: Point, face: number): string {
   const { shoulder, scale } = place;
   const low = howLow(place, head);
   const reach = Math.abs(head.x - shoulder.x);
@@ -123,7 +126,7 @@ export function neckPath(place: Place, head: Point, face: number): string {
   return `M${String(shoulder.x)} ${String(shoulder.y)}C${points.join(" ")}`;
 }
 
-export const headTurn = (place: Place, head: Point, face: number) =>
+export const headTurn = (place: Neck, head: Point, face: number) =>
   mix(0, 32, howLow(place, head)) * face;
 
 /** The nest someone means when they let go here. Nothing in the open sky. */

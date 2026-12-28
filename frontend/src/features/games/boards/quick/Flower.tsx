@@ -48,7 +48,8 @@ type HeadProps = {
   width: number;
   height: number;
 };
-const Head = ({ i, state, width, height }: HeadProps) => {
+/** The petals around a piece of paper. The page Change a question has them too. */
+export const Head = ({ i, state, width, height }: HeadProps) => {
   const [outer, shade, inner] = coloursOf(state, i);
   return (
     <svg

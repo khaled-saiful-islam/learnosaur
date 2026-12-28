@@ -6,6 +6,7 @@ from app.access.service import link_device
 from app.accounts import service
 from app.accounts.schemas import ConfirmPassword, PagesHalf, SignUp
 from app.db import Database
+from app.voice.sounds import OurVoice, forget
 
 router = APIRouter(prefix="/api", tags=["accounts"])
 
@@ -27,9 +28,14 @@ async def sign_up(
 
 @router.delete("/account", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_account(
-    confirm: ConfirmPassword, actor: SignedInParent, db: Database, response: Response
+    confirm: ConfirmPassword,
+    actor: SignedInParent,
+    db: Database,
+    response: Response,
+    voice: OurVoice,
 ) -> None:
     """The password is asked again, in case someone else has picked up the device."""
     with password_replies(wrong="That password isn't right."):
-        await service.delete_account(db, actor.parent_id, confirm.password)
+        words = await service.delete_account(db, actor, confirm.password)
     cookies.clear_cookies(response)
+    await forget(db, voice, words)

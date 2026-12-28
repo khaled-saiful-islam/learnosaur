@@ -8,6 +8,7 @@
     "items": [
       {
         "id": "i1",
+        "goal": "1Ni.05",
         "ask": "1 + 2",
         "say": "1 plus 2",
         "choices": [
@@ -19,6 +20,7 @@
       },
       {
         "id": "i2",
+        "goal": "1Ni.05",
         "ask": "2 + 3",
         "say": "2 plus 3",
         "choices": [
@@ -30,6 +32,7 @@
       },
       {
         "id": "i3",
+        "goal": "1Ni.05",
         "ask": "4 + 1",
         "say": "4 plus 1",
         "choices": [
@@ -41,6 +44,7 @@
       },
       {
         "id": "i4",
+        "goal": "1Ni.05",
         "ask": "3 − 1",
         "say": "3 take away 1",
         "choices": [
@@ -52,6 +56,7 @@
       },
       {
         "id": "i5",
+        "goal": "1Ni.05",
         "ask": "3 + 3",
         "say": "3 plus 3",
         "choices": [
@@ -63,6 +68,7 @@
       },
       {
         "id": "i6",
+        "goal": "1Ni.05",
         "ask": "5 − 1",
         "say": "5 take away 1",
         "choices": [
@@ -74,6 +80,7 @@
       },
       {
         "id": "i7",
+        "goal": "1Ni.05",
         "ask": "5 + 2",
         "say": "5 plus 2",
         "choices": [
@@ -85,6 +92,7 @@
       },
       {
         "id": "i8",
+        "goal": "1Ni.05",
         "ask": "0 + 4",
         "say": "0 plus 4",
         "choices": [
@@ -96,6 +104,7 @@
       },
       {
         "id": "i9",
+        "goal": "1Ni.05",
         "ask": "4 + 4",
         "say": "4 plus 4",
         "choices": [
@@ -107,6 +116,7 @@
       },
       {
         "id": "i10",
+        "goal": "1Ni.05",
         "ask": "6 − 2",
         "say": "6 take away 2",
         "choices": [
@@ -118,6 +128,7 @@
       },
       {
         "id": "i11",
+        "goal": "1Ni.05",
         "ask": "1 + 4",
         "say": "1 plus 4",
         "choices": [
@@ -129,6 +140,7 @@
       },
       {
         "id": "i12",
+        "goal": "1Ni.05",
         "ask": "2 + 2",
         "say": "2 plus 2",
         "choices": [
@@ -140,6 +152,7 @@
       },
       {
         "id": "i13",
+        "goal": "1Ni.05",
         "ask": "4 − 2",
         "say": "4 take away 2",
         "choices": [
@@ -151,6 +164,7 @@
       },
       {
         "id": "i14",
+        "goal": "1Ni.05",
         "ask": "3 + 4",
         "say": "3 plus 4",
         "choices": [
@@ -162,6 +176,7 @@
       },
       {
         "id": "i15",
+        "goal": "1Ni.05",
         "ask": "2 − 1",
         "say": "2 take away 1",
         "choices": [
@@ -173,6 +188,7 @@
       },
       {
         "id": "i16",
+        "goal": "1Ni.05",
         "ask": "5 + 5",
         "say": "5 plus 5",
         "choices": [
@@ -184,6 +200,7 @@
       },
       {
         "id": "i17",
+        "goal": "1Ni.05",
         "ask": "6 + 1",
         "say": "6 plus 1",
         "choices": [
@@ -195,6 +212,7 @@
       },
       {
         "id": "i18",
+        "goal": "1Ni.05",
         "ask": "4 − 0",
         "say": "4 take away 0",
         "choices": [
@@ -206,6 +224,7 @@
       },
       {
         "id": "i19",
+        "goal": "1Ni.05",
         "ask": "7 − 2",
         "say": "7 take away 2",
         "choices": [
@@ -217,6 +236,7 @@
       },
       {
         "id": "i20",
+        "goal": "1Ni.05",
         "ask": "8 + 2",
         "say": "8 plus 2",
         "choices": [

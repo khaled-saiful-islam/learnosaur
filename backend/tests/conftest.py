@@ -1,8 +1,12 @@
 """Shared test setup. Every test starts with empty tables in a database of its own."""
 
 import logging
-from collections.abc import AsyncIterator, Callable
+import re
+from collections.abc import AsyncIterator, Callable, Iterator
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from typing import Any
 
 import pytest
 from alembic import command
@@ -15,6 +19,8 @@ from app.accounts.service import create_parent
 from app.config import settings
 from app.db import Base, SessionFactory, engine
 from app.main import app
+from app.making.running import stop_all
+from app.making.wiring import get_parts
 from tests.helpers import (
     PASSWORD,
     Family,
@@ -26,12 +32,15 @@ from tests.helpers import (
     share,
     sign_in,
 )
+from tests.making.builds import UseParts
+from tests.making.stand_in import STAND_IN
+from tests.syllabus.dinosaur import load_files, syllabus
 
 
 @pytest.fixture(scope="session", autouse=True)
 def migrated_database() -> None:
-    name = make_url(settings.database_url).database
-    if name != "learnosaur_test":
+    name = make_url(settings.database_url).database or ""
+    if not re.fullmatch(r"learnosaur_test(_gw\d+)?", name):
         pytest.exit(f"Tests would wipe the database '{name}'. Run them with `make test`.")
     config = Config("alembic.ini")
     command.downgrade(config, "base")
@@ -41,6 +50,7 @@ def migrated_database() -> None:
 @pytest.fixture(autouse=True)
 async def empty_tables(migrated_database: None) -> AsyncIterator[None]:
     yield
+    await stop_all()  # A build that's still going would meet tables that are being emptied.
     names = ", ".join(f'"{table.name}"' for table in Base.metadata.sorted_tables)
     if names:
         async with engine.begin() as connection:
@@ -198,3 +208,21 @@ async def game(parent: Family) -> str:
 async def shared_game(parent_client: AsyncClient, kid: Kid, game: str) -> str:
     await share(parent_client, game, kid)
     return game
+
+
+@pytest.fixture
+async def dinosaur_list(tmp_path: Path) -> None:
+    """A small made-up list for Maths. Year 1 has two goals for games, and Year 3 has one."""
+    await load_files(tmp_path, dino=syllabus())
+
+
+@pytest.fixture
+def stand_in() -> Iterator[UseParts]:
+    """Games are made without AI. Call it to give the app another reader, maker or checker."""
+
+    def use(**parts: Any) -> None:
+        app.dependency_overrides[get_parts] = lambda: replace(STAND_IN, **parts)
+
+    use()
+    yield use
+    app.dependency_overrides.pop(get_parts)

@@ -127,6 +127,30 @@ test("nests full of games fit, also with large text", async ({ page }) => {
   await fits();
 });
 
+test("the egg and the nests stand in the middle, also with large text", async ({ page }) => {
+  await newFamily(page);
+  const middle = async (role: "link" | "button", name: string | RegExp) => {
+    const box = await page.getByRole(role, { name }).first().boundingBox();
+    if (!box) throw new Error(`${String(name)} isn't on the page`);
+    return box.x + box.width / 2;
+  };
+  for (const percent of [100, 200]) {
+    await setTextSize(page, percent);
+    for (const width of [390, 768, 1024, 1440, 2560]) {
+      await page.setViewportSize({ width, height: 900 });
+      const half = await page.evaluate(() => document.documentElement.clientWidth / 2);
+      const where = `${String(width)} px, text at ${String(percent)}%`;
+      const [egg, left, right] = [
+        await middle("link", "Make a game"),
+        await middle("button", /^Aina/),
+        await middle("button", /^Danish/),
+      ];
+      expect(Math.abs(egg - half), `the egg, ${where}`).toBeLessThan(2);
+      expect(Math.abs((left + right) / 2 - half), `the nests, ${where}`).toBeLessThan(2);
+    }
+  }
+});
+
 test("a game taken out while a child plays can be finished once", async ({ page, browser }) => {
   test.setTimeout(90_000); // Every question, at the pace of a child
   const { parent, aina, games } = await newFamily(page);

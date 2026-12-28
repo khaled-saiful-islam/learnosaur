@@ -41,7 +41,7 @@ One page for both, in two parts (D-22, D-24). Signing out leads here.
 
 A game is always the same egg, wherever it's shown: its colour and pattern are the subject, and more paint is a harder level.
 
-- **The parent's home:** the eggs lie in the children's nests, up to four in each. Games nobody has yet are under **Waiting for a nest**. Tapping an egg opens the game's own page.
+- **The parent's home:** the eggs lie in the children's nests, up to four in each. Games nobody has yet are under **Waiting for a nest**. Tapping an egg opens the game's own page. While the egg between the nests leads to one child's game, the other child's open nest has its own **Make a game for …**.
 - **A game's page:** the egg stands between the nests. **Play it**, or put it in one nest or both, and it drops in. Every question with its answer is below. Questions and messages appear on the ground, so the sky never moves.
 - **The child's home:** the eggs stand on hills, new ones first and biggest. An egg is whole when new, cracked when played, and hatched with three stars. Tap one, and the child's own dinosaur hops onto it.
 
@@ -63,11 +63,28 @@ The frame around a game is always the same: the question on paper at the top, sm
 - In Years 1 and 2 everything can be heard, also the stop question and the buttons at the end. What's being read lights up.
 - A word or number on a flower, stone or egg is never split. The letters get smaller first, then the flowers stand in two rows.
 
+## Making a game
+
+- **Making a game is finishing a sentence:** "A Maths game for Aina, at Medium level, played by whatever fits best." The sentence is the page's heading. Tap a word, and its choices open right under it.
+- **What it's about** is written on paper: the parent's own words, a suggestion they can change, or up to three goals picked from the flowers of **What a child learns**. Picking goals is never needed.
+- **While it's made,** the parent sees the real step: reading, writing, checking. There's no made-up percentage. They can leave, and it goes on without them.
+- **When it's ready,** the same address shows the game's own page: play it first, then share it.
+- **When it can't be made,** the parent is back at their sentence with every word still there, the reason, and something close they can use instead.
+
+### Changing a question
+
+The parent changes the words on the same drawing the child sees: on the flowers, the egg halves, the plates or the stones. The right answer is `yolk`. The reason and **Save** are on the ground below. AI checks the answer first, and says why if it isn't saved. The parent may go back meanwhile.
+
 ## What a child learns
 
 The page **What Aina learns in Maths** is a meadow you read from top to bottom. It opens from the child's nest.
 
-- **A flower is a topic, and each petal is one goal.** So a big flower is a big topic. Tap it and the page walks down to its goals. In Phase 5 the petals will show how it's going.
+- **A flower is a topic, and each petal is one goal.** So a big flower is a big topic. Tap it and the page walks down to its goals.
+- **A goal grows.** A leaf: not practised yet. A bud: practising. In bloom: doing well. The words beside it say the same.
+- **A topic's flower has a petal for each goal a game can practise,** the best first: full, half painted, or only drawn. With one to three goals each has more petals, so it's still a flower.
+- **One sentence at the top** says how it's going, each part beside its own plant.
+- **Until we know, petals are only drawn.** So a flower can open but never wilts. If the marks don't come, the page says so and the list still works.
+- **A line with an egg** makes a game for that goal. Without an egg nothing can be tapped.
 - **A leaf is a goal.** One green leaf: a game can practise it. Two yellow leaves, always with the words "Do this one together": it needs hands, real things or talking.
 - **Each area is its own strip of land**, and the name of the topic stays at the top while you read it.
 - Another year is one tap away, but the page always says which year the child is in.

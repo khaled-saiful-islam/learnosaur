@@ -81,7 +81,9 @@
     "steps": [
       "As a child, open the parent area with the button, the direct address and the Back button. Each asks for the parent's password.",
       "Enter a wrong password. It stays closed. Enter the right one. It opens.",
-      "Call a parent API while a child is signed in. It's refused."
+      "Call a parent API while a child is signed in. It's refused.",
+      "On the child's device, enter ten wrong passwords for the parent area. Both it and the sign-in page there now say to wait 15 minutes. The parent can still sign in on another device.",
+      "On a device where the family never signed in, enter ten wrong passwords for the parent's email. Now every device has to wait 15 minutes, also the child's."
     ],
     "passes": true
   },
@@ -336,7 +338,7 @@
       "Compare 20 English objectives across all six years with the Cambridge Primary English (0058) document. The codes and meaning match.",
       "Check that nothing from English as a Second Language (0057) is included."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "MAKE-1",
@@ -344,7 +346,7 @@
     "steps": [
       "Make a game for a Year 1 and a Year 6 child in the same subject. Each one suits its year."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "MAKE-2",
@@ -352,7 +354,7 @@
     "steps": [
       "Make one game from a syllabus topic and another from a prompt typed by hand. Both work."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "MAKE-3",
@@ -361,7 +363,7 @@
       "Pick a child, subject and level, then tap 'Suggest a prompt'. A prompt that fits them appears in a box that can be edited, and nothing is built yet.",
       "Edit it and run it. The game follows the edited words."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "MAKE-4",
@@ -385,7 +387,7 @@
     "steps": [
       "Type prompts in a parent's own words. Each is matched to an objective from that year and subject, and the parent sees which."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "MAKE-7",
@@ -404,7 +406,7 @@
       "Make games on five different topics without choosing a type. Each type suits its topic.",
       "Change the type and run it again. The game uses the chosen type."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "MAKE-9",
@@ -413,7 +415,7 @@
       "Watch a game being built. The screen says what's happening at each stage.",
       "Make the build fail on purpose. A clear message appears, the prompt is still there, and trying again works."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "MAKE-10",
@@ -422,7 +424,7 @@
       "Open 'Make a game'. The objectives for that child's year and subject can be seen and picked.",
       "Pick none, write a prompt and run it. The game is built as normal."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "MAKE-12",
@@ -440,7 +442,7 @@
       "Make a game without picking an objective. The app shows the closest one it linked.",
       "Change it. The game and its questions follow the new choice."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "GAME-2",
@@ -449,7 +451,7 @@
       "Send AI content that doesn't fit the game type's shape. It's rejected.",
       "Send AI content containing HTML and script. It shows as plain text and never runs."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "GAME-4",
@@ -467,7 +469,7 @@
       "Change a question, then play the game. The change is there, and its answer was checked again.",
       "Rebuild, unshare and delete a game. Each does what it says, and deleting asks first."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "CURR-6",
@@ -476,7 +478,7 @@
       "Make games from topics, prompts and picked objectives. Every saved game has at least one objective from its own year and subject.",
       "Try to save a game with an unknown objective code. It's refused."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "CURR-10",
@@ -501,7 +503,7 @@
       "Record everything sent to the AI model while making and rebuilding games for a child with results. It has the year, subject, level and topic or prompt, and never a nickname or result.",
       "Type the child's nickname into a prompt. It's removed before the prompt is sent."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "COST-1",
@@ -509,9 +511,10 @@
     "steps": [
       "Make 10 games in one day. The 11th is refused, with a message saying when more can be made.",
       "Make a build fail. It doesn't use up one of the 10.",
+      "Ask for 30 games in one day, most of them refused. The next one isn't started, with a message saying when more can be made.",
       "Start several builds at the same moment near the limit. The family still can't pass 10."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "MAKE-11",
@@ -520,7 +523,7 @@
       "Open the objectives for a child who has played some games. They're in plain words and grouped by topic, and each shows that child's progress.",
       "Switch to the other child. The progress shown is theirs."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "CURR-7",
@@ -529,7 +532,7 @@
       "Play games as a child, then open their syllabus map. It shows what's practised, what's left and how they're doing.",
       "Compare it with the answers given. They match."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "CURR-11",
@@ -539,7 +542,7 @@
       "Get 10 out of 10 in a single play. It still says Practising.",
       "Answer badly after Doing well. It goes back to Practising."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "CURR-1",

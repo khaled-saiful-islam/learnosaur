@@ -31,6 +31,13 @@ const REFILL_MS = 1_000;
 /** The last baby is home on the hill. */
 const HOME_MS = 1_900;
 
+/** One table after the other, each in the order of this round. */
+function tablesOf(pairs: BoardProps<"match">["content"]["pairs"], order: readonly string[]) {
+  const numberOf = new Map(pairs.map(({ id, table = 1 }) => [id, table]));
+  const numbers = [...new Set(numberOf.values())].toSorted((a, b) => a - b);
+  return numbers.map((number) => order.filter((id) => numberOf.get(id) === number));
+}
+
 /** Two halves of an egg belong together: tap one and then the other, or drag. Then it hatches. */
 export function Match(props: BoardProps<"match">) {
   const { content, order, onTry, phase, listen, voice, calm, egg } = props;
@@ -40,7 +47,7 @@ export function Match(props: BoardProps<"match">) {
   const [places] = useState(() =>
     placesFor(texts, { width: window.innerWidth, height: window.innerHeight, listen }),
   );
-  const [table, setTable] = useState(() => deal(order, places));
+  const [table, setTable] = useState(() => deal(tablesOf(pairs, order), places));
   const [picked, setPicked] = useState<Half | null>(null);
   /** The one that's being moved, by a finger or by itself */
   const [held, setHeld] = useState<Half | null>(null);
@@ -82,7 +89,8 @@ export function Match(props: BoardProps<"match">) {
 
   useLayoutEffect(() => {
     if (!focusNext.current) return;
-    const next = stage.current?.querySelector<HTMLElement>("[data-half]");
+    // Between two tables only empty shells lie there, and they're about to go.
+    const next = stage.current?.querySelector<HTMLElement>('[data-half="top"]');
     if (document.activeElement !== document.body || !next) return;
     focusNext.current = false;
     next.focus({ preventScroll: true });

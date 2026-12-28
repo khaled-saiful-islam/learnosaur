@@ -554,6 +554,7 @@ test.each(
     "GET /api/games": { body: [shared] },
     "GET /api/games/g1": { body: { ...shared, listen: false } },
     "GET /api/syllabus/maths?year=5": { body: madeUp(5) },
+    [`GET /api/children/${DANISH.id}/progress?subject=maths`]: { body: { goals: [] } },
   });
   await user.click(await nest(/Danish/));
   await user.click(await screen.findByRole("link", { name: to }));

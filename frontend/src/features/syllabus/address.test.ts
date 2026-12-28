@@ -10,10 +10,23 @@ test("an address leads back to what it was made from", () => {
       childId: "a1",
       subject: "maths",
       year,
+      code: null,
     });
+  // A goal they came from, to go on from there
+  expect(readAddress(stepOf(syllabusOf("a1", "maths", 3, "3Nc.02")))).toEqual({
+    childId: "a1",
+    subject: "maths",
+    year: 3,
+    code: "3Nc.02",
+  });
   // Without a year it's the child's own, so a bookmark moves on with them.
   expect(syllabusOf("a1", "maths")).toBe("/syllabus#a1/maths");
-  expect(readAddress("a1/maths")).toEqual({ childId: "a1", subject: "maths", year: null });
+  expect(readAddress("a1/maths")).toEqual({
+    childId: "a1",
+    subject: "maths",
+    year: null,
+    code: null,
+  });
 });
 
 test.each([

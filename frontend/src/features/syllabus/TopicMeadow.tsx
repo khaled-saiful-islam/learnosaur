@@ -1,7 +1,11 @@
 import type { Ref } from "react";
-import { Bloom } from "../../ui/art/Bloom";
+import { Bloom, type Petal } from "../../ui/art/Bloom";
 import { C, Leaf, Stroke } from "../../ui/art/paint";
 import { Land } from "../../ui/Land";
+import { useGoOnFrom } from "../../ui/useGoOnFrom";
+import { useProgressHere } from "../progress/marks";
+import { NoMarks } from "../progress/NoMarks";
+import { countOf, petalsOf, topicWords } from "../progress/progress";
 import { bringTo } from "./bringTo";
 import { MEADOW, placeOf } from "./places";
 import type { Topic } from "./syllabus";
@@ -13,9 +17,19 @@ type TopicMeadowProps = { topics: Topic[]; heading?: Ref<HTMLHeadingElement> };
 
 /** Every topic at once: a flower with a petal for each thing to learn. Tap one to go there. */
 export function TopicMeadow({ topics, heading }: TopicMeadowProps) {
+  const progress = useProgressHere();
+  const marks = progress?.marks;
+  // The button goes when it worked.
+  const meadow = useGoOnFrom<HTMLElement>(Boolean(progress?.wasAsked && !progress.isMissing));
   return (
     <Land ground="hill" className="pt-1 pb-[clamp(56px,8vw,110px)]">
-      <nav id={MEADOW} aria-labelledby={`${MEADOW}-name`} className="scroll-mt-6">
+      <nav
+        id={MEADOW}
+        ref={meadow}
+        tabIndex={-1}
+        aria-labelledby={`${MEADOW}-name`}
+        className="scroll-mt-6"
+      >
         <h2
           id={`${MEADOW}-name`}
           ref={heading}
@@ -24,7 +38,10 @@ export function TopicMeadow({ topics, heading }: TopicMeadowProps) {
         >
           Tap a flower to find a topic
         </h2>
-        <p className="mt-2 sm:text-center">Each petal is one thing to learn.</p>
+        {(!progress || progress.isMissing) && (
+          <p className="mt-2 sm:text-center">Each petal is one thing to learn.</p>
+        )}
+        {progress?.isMissing && <NoMarks {...progress} />}
         <ul className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-x-2.5 gap-y-1.5 sm:mt-6 sm:flex sm:flex-wrap sm:justify-center sm:gap-x-3 sm:gap-y-6">
           {topics.map(({ name, objectives }, i) => (
             <li key={placeOf(i)} className="sm:w-[min(100%,max(160px,9rem))]">
@@ -35,9 +52,24 @@ export function TopicMeadow({ topics, heading }: TopicMeadowProps) {
                 }}
                 className="group flex h-full min-h-12 w-full items-center gap-2 outline-offset-2 sm:flex-col sm:gap-1 sm:outline-offset-4"
               >
-                <Growing kind={i} petals={objectives.length} />
-                <span className="hyphenate min-w-0 text-left leading-tight font-bold underline-offset-4 group-hover:underline max-sm:text-base sm:text-center">
-                  {name}
+                <Growing kind={i} petals={petalsOf(objectives, progress)} />
+                <span className="min-w-0 text-left leading-tight sm:text-center">
+                  <span className="hyphenate font-bold underline-offset-4 group-hover:underline max-sm:text-base">
+                    {name}
+                  </span>
+                  {progress && !progress.isMissing && (
+                    <span
+                      className={`mt-1 block text-[0.9375rem] ${marks ? "" : "min-h-[2lh] sm:min-h-[1lh]"}`}
+                    >
+                      {/* Until we know, a line stays free, so the flowers don't move then. */}
+                      {marks &&
+                        topicWords(countOf(objectives, marks)).map((part) => (
+                          <span key={part} className="inline-block">
+                            {part}&nbsp;
+                          </span>
+                        ))}
+                    </span>
+                  )}
                 </span>
               </button>
             </li>
@@ -49,7 +81,7 @@ export function TopicMeadow({ topics, heading }: TopicMeadowProps) {
 }
 
 /** On a phone there's only room for the flower itself. */
-function Growing({ kind, petals }: { kind: number; petals: number }) {
+function Growing({ kind, petals }: { kind: number; petals: number | Petal[] }) {
   const stem = STEMS[kind % STEMS.length] ?? 34;
   return (
     <span className="shrink-0 sm:flex sm:h-[136px] sm:flex-col sm:items-center sm:justify-end">

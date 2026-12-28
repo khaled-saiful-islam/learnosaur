@@ -83,7 +83,7 @@ test.each([20, 90])("if the browser takes the finger away after %i px, nothing c
 test("after a drag, a key or a screen reader is still a tap", async () => {
   slide([90]);
   egg().focus();
-  await userEvent.keyboard("{Enter}");
+  await userEvent.setup().keyboard("{Enter}");
   expect(onTap.mock.calls).toEqual([[0]]);
 });
 

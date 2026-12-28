@@ -17,6 +17,7 @@ from app.syllabus.load import read_folder
 
 DATA = Path(app.syllabus.__file__).parent / "data"
 MATHS = "cambridge-primary-maths-0096.json"
+ENGLISH = "cambridge-primary-english-0058.json"
 
 Raw = dict[str, Any]
 
@@ -34,9 +35,23 @@ def objectives(name: str) -> list[Raw]:
     return [objective for topic in topics(name) for objective in topic["objectives"]]
 
 
+def letters_of(code: str) -> str:
+    """Nc in 1Nc.01, and SLm in 1SLm.01."""
+    return code[1:].split(".")[0]
+
+
+def skipped_in(name: str) -> dict[str, list[int]]:
+    """Where a topic isn't numbered 01, 02, 03 in a year, as the documents do."""
+    numbers: dict[str, list[int]] = {}
+    for objective in objectives(name):
+        start, number = objective["code"].split(".")
+        numbers.setdefault(start, []).append(int(number))
+    return {k: v for k, v in numbers.items() if v != list(range(1, len(v) + 1))}
+
+
 def test_the_server_accepts_every_file() -> None:
     """It checks more than the tests below do, and it won't start with a file it refuses."""
-    assert MATHS in read_folder(DATA)
+    assert {MATHS, ENGLISH} <= read_folder(DATA).keys()
 
 
 def test_maths_has_every_objective_of_every_year() -> None:
@@ -46,7 +61,7 @@ def test_maths_has_every_objective_of_every_year() -> None:
 
 def test_maths_has_every_objective_of_every_topic() -> None:
     """The two letters after the year are the topic: Nc is counting, Gt is time."""
-    letters = Counter(objective["code"][1:3] for objective in objectives(MATHS))
+    letters = Counter(letters_of(objective["code"]) for objective in objectives(MATHS))
     assert letters == {
         **{"Nc": 31, "Ni": 47, "Nm": 5, "Np": 28, "Nf": 49},
         **{"Gt": 19, "Gg": 59, "Gp": 17, "Ss": 20, "Sp": 13},
@@ -54,20 +69,57 @@ def test_maths_has_every_objective_of_every_topic() -> None:
 
 
 def test_no_number_is_skipped_in_maths() -> None:
-    """The document numbers the objectives of a topic 01, 02, 03 in each year."""
-    numbers: dict[str, list[int]] = {}
-    for objective in objectives(MATHS):
-        start, number = objective["code"].split(".")
-        numbers.setdefault(start, []).append(int(number))
-    assert {k: v for k, v in numbers.items() if v != list(range(1, len(v) + 1))} == {}
+    assert skipped_in(MATHS) == {}
 
 
 def test_a_maths_topic_has_one_kind_of_code() -> None:
     for topic in topics(MATHS):
         codes = [objective["code"] for objective in topic["objectives"]]
         assert [code for code in codes if not re.fullmatch(r"[1-6][A-Z][a-z]\.\d{2}", code)] == []
-        letters = {code[1:3] for code in codes}
+        assert len({letters_of(code) for code in codes}) == 1, topic["name"]
+
+
+def test_english_has_every_objective_of_every_year() -> None:
+    years = Counter(year for objective in objectives(ENGLISH) for year in objective["years"])
+    assert years == {1: 90, 2: 99, 3: 102, 4: 106, 5: 92, 6: 92}
+
+
+def test_english_has_every_objective_of_every_topic() -> None:
+    """R is reading, W is writing and SL is speaking and listening."""
+    letters = Counter(letters_of(objective["code"]) for objective in objectives(ENGLISH))
+    assert letters == {
+        **{"Rw": 21, "Rv": 38, "Rg": 48, "Rs": 21, "Ri": 98, "Ra": 28},
+        **{"Ww": 49, "Wv": 32, "Wg": 50, "Ws": 20, "Wc": 42, "Wp": 32},
+        **{"SLm": 30, "SLs": 9, "SLg": 24, "SLp": 26, "SLr": 13},
+    }
+
+
+def test_no_number_is_skipped_in_english() -> None:
+    assert skipped_in(ENGLISH) == {}
+
+
+def test_reading_words_ends_with_year_4_in_english() -> None:
+    """5Rw.01 is in the document, but only to show what a code looks like."""
+    codes = [objective["code"] for objective in objectives(ENGLISH)]
+    assert {code[0] for code in codes if letters_of(code) == "Rw"} == {"1", "2", "3", "4"}
+
+
+def test_an_english_topic_has_one_kind_of_code() -> None:
+    seen: list[str] = []
+    for topic in topics(ENGLISH):
+        codes = [objective["code"] for objective in topic["objectives"]]
+        wrong = [it for it in codes if not re.fullmatch(r"[1-6]([RW][a-z]|SL[a-z])\.\d{2}", it)]
+        assert wrong == []
+        letters = {letters_of(code) for code in codes}
         assert len(letters) == 1, topic["name"]
+        seen.extend(letters)
+    assert len(set(seen)) == len(seen)
+
+
+def test_no_game_says_it_practises_speaking() -> None:
+    """Speaking and listening to each other is for a parent and a child together (CURR-8)."""
+    spoken = [it for it in objectives(ENGLISH) if letters_of(it["code"]).startswith("SL")]
+    assert {objective["practice"] for objective in spoken} == {"together"}
 
 
 @pytest.mark.parametrize("name", [path.name for path in sorted(DATA.glob("*.json"))] or [MATHS])

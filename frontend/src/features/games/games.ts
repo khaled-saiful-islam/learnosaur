@@ -12,8 +12,15 @@ export type ParentsGame = {
   /** The children who may play it */
   shared_with: string[];
 };
-/** `listen`: a child of this game's year hears every word. */
-export type OpenGame = ParentsGame & { listen: boolean; content: GameContent };
+/** Something from the syllabus that a game practises */
+export type Goal = { code: string; words: string };
+/** `listen`: a child of this game's year hears every word. Only a parent sees its goals and prompt. */
+export type OpenGame = ParentsGame & {
+  listen: boolean;
+  content: GameContent;
+  goals?: Goal[];
+  /** What its parent asked for. Our own games have none. */ prompt?: string | null;
+};
 
 export const useGames = () => useGuarded<ParentsGame[]>("/api/games");
 export const useGame = (id: string) => useGuarded<OpenGame>(`/api/games/${encodeURIComponent(id)}`);

@@ -5,17 +5,22 @@ accident.
 """
 
 from typing import Any
+from uuid import uuid4
 
 import pytest
 from httpx import AsyncClient
+from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.games.content import questions
 from app.main import app
+from app.making.models import Build
 from tests.helpers import (
     PASSWORD,
     Family,
     Kid,
     enter,
     hand_over,
+    sample,
     sign_in,
     start,
     tries_for,
@@ -27,12 +32,18 @@ NEW_PARENT = {"email": "new@mail.com", "password": PASSWORD, "consent": True}
 PARENT = {"email": "mum@mail.com", "password": PASSWORD}
 
 TRIES = tries_for("Rounding nests")
+FIRST_QUESTION = questions(sample("Rounding nests").content)[0].model_dump(mode="json")
+SAME_QUESTION = {**FIRST_QUESTION, "instead_of": FIRST_QUESTION}
+FOR_WHAT = {"year": 1, "subject": "maths", "level": "easy", "goals": ["1Dd.01"]}
+NEW_BUILD = {**FOR_WHAT, "id": "0b3a8c52-6a8e-4a53-8a0c-3f1f6e2f9d10", "type": None, "prompt": ""}
 
 # "Stranger" is the parent of another family. KID is a child of the first family. GAME is shared
-# with that child, who has started ROUND.
+# with that child, who has started ROUND. The first family has asked for BUILD.
 KID = "{child_id}"
 GAME = "{game_id}"
 ROUND = "{round_id}"
+BUILD = "{build_id}"
+ITEM = "{item_id}"
 SUBJECT = "{subject}"
 ROUND_ID = "6f1d0c0e-3b0a-4c39-9d55-0d1f6d3c8a11"
 TABLE: list[tuple[str, str, Any, tuple[int, int, int, int, int]]] = [
@@ -48,6 +59,7 @@ TABLE: list[tuple[str, str, Any, tuple[int, int, int, int, int]]] = [
     ("PATCH", f"/api/children/{KID}", {"year": 4}, (401, 403, 403, 200, 404)),
     ("DELETE", f"/api/children/{KID}", None, (401, 403, 403, 204, 404)),
     ("PUT", f"/api/children/{KID}/pin", {"pin": "0000"}, (401, 403, 403, 204, 404)),
+    ("GET", f"/api/children/{KID}/progress?subject=maths", None, (401, 403, 403, 200, 404)),
     ("GET", "/api/device/children", None, (401, 200, 200, 200, 200)),
     ("DELETE", "/api/device", None, (401, 403, 403, 204, 204)),
     ("POST", "/api/child-session", {"child_id": KID, "pin": "1234"}, (401, 204, 204, 204, 404)),
@@ -62,12 +74,17 @@ TABLE: list[tuple[str, str, Any, tuple[int, int, int, int, int]]] = [
         {"child_ids": [KID], "instead_of": [KID]},
         (401, 403, 403, 200, 404),
     ),
+    ("PUT", f"/api/games/{GAME}/items/{ITEM}", SAME_QUESTION, (401, 403, 403, 200, 404)),
+    ("DELETE", f"/api/games/{GAME}", None, (401, 403, 403, 204, 404)),
+    ("POST", "/api/builds", NEW_BUILD, (401, 403, 403, 201, 201)),
+    ("GET", "/api/builds/left", None, (401, 403, 403, 200, 200)),
+    ("GET", f"/api/builds/{BUILD}", None, (401, 403, 403, 200, 404)),
+    ("POST", "/api/prompts", FOR_WHAT, (401, 403, 403, 200, 200)),
     ("POST", f"/api/child/games/{GAME}/rounds", {"id": ROUND}, (401, 403, 201, 403, 403)),
     ("PUT", f"/api/child/rounds/{ROUND}", {"tries": TRIES}, (401, 403, 200, 403, 403)),
     # No voice here: 503 means they may hear it.
     ("GET", f"/api/voice/{GAME}?text=32", None, (401, 403, 503, 503, 404)),
-    # No list is loaded here: 404 means they may read it.
-    ("GET", f"/api/syllabus/{SUBJECT}?year=3", None, (401, 403, 403, 404, 404)),
+    ("GET", f"/api/syllabus/{SUBJECT}?year=3", None, (401, 403, 403, 200, 200)),
 ]
 CASES = [
     pytest.param(method, path, body, person, answers[i], id=f"{method} {path} as {person}")
@@ -106,14 +123,27 @@ async def test_who_can_do_what(
     kids_client: AsyncClient,
     kid: Kid,
     shared_game: str,
+    parent: Family,
     other_parent: Family,
+    dinosaur_list: None,
+    db: AsyncSession,
     method: str,
     path: str,
     body: Any,
     person: str,
     answer: int,
 ) -> None:
-    ids = {KID: kid.id, GAME: shared_game, ROUND: ROUND_ID, SUBJECT: "maths"}
+    build_id = uuid4()
+    db.add(Build(**{**NEW_BUILD, "id": build_id}, parent_id=parent.id, step="failed"))
+    await db.commit()
+    ids = {
+        KID: kid.id,
+        GAME: shared_game,
+        ROUND: ROUND_ID,
+        SUBJECT: "maths",
+        BUILD: str(build_id),
+        ITEM: "i1",
+    }
     await start(kids_client, shared_game, ROUND_ID)
     await become(parent_client, person, kid, other_parent)
     reply = await parent_client.request(method, fill_in(path, ids), json=fill_in(body, ids))

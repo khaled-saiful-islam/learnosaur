@@ -31,6 +31,20 @@ class Game(Base):
     )
 
 
+class GameGoal(Base):
+    """This game practises this objective (CURR-6). Each question says which one it's for."""
+
+    __tablename__ = "game_goals"
+
+    game_id: Mapped[UUID] = mapped_column(
+        ForeignKey("games.id", ondelete="CASCADE"), primary_key=True
+    )
+    # No cascade: an objective that a game is linked to can't be deleted by accident.
+    objective_id: Mapped[UUID] = mapped_column(
+        ForeignKey("objectives.id"), primary_key=True, index=True
+    )
+
+
 class Share(Base):
     """This child may see and play this game. Removing it keeps their rounds."""
 
@@ -50,7 +64,8 @@ class Share(Base):
 class Round(Base):
     """One time a child played one game. The result is empty until they finish.
 
-    It's all we store about how they did (SAFE-1). Ask the owner before adding a column.
+    With `GoalPlay`, it's all we store about how they did (SAFE-1). Ask the owner before adding a
+    column.
     """
 
     __tablename__ = "rounds"

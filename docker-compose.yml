@@ -77,7 +77,8 @@ services:
       ENVIRONMENT: development
       SECRET_KEY: only-for-tests-never-used-anywhere-else
       DATABASE_URL: postgresql+asyncpg://learnosaur:learnosaur@db:5432/learnosaur_test
-    command: pytest
+    # Six workers, each with a database of its own (`backend/conftest.py`)
+    command: pytest -n 6
 
   api-e2e:
     <<: *api

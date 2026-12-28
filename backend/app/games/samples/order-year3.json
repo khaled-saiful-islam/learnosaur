@@ -8,6 +8,7 @@
     "items": [
       {
         "id": "i1",
+        "goal": "3Np.04",
         "ask": "Smallest first",
         "cards": [
           "178",
@@ -19,6 +20,7 @@
       },
       {
         "id": "i2",
+        "goal": "3Np.04",
         "ask": "Smallest first",
         "cards": [
           "407",
@@ -30,6 +32,7 @@
       },
       {
         "id": "i3",
+        "goal": "3Np.04",
         "ask": "Biggest first",
         "cards": [
           "860",
@@ -41,6 +44,7 @@
       },
       {
         "id": "i4",
+        "goal": "3Np.04",
         "ask": "Smallest first",
         "cards": [
           "99",
@@ -52,6 +56,7 @@
       },
       {
         "id": "i5",
+        "goal": "3Np.04",
         "ask": "Biggest first",
         "cards": [
           "735",
@@ -63,6 +68,7 @@
       },
       {
         "id": "i6",
+        "goal": "3Np.04",
         "ask": "Smallest first",
         "cards": [
           "250",
@@ -74,6 +80,7 @@
       },
       {
         "id": "i7",
+        "goal": "3Np.04",
         "ask": "Biggest first",
         "cards": [
           "999",
@@ -85,6 +92,7 @@
       },
       {
         "id": "i8",
+        "goal": "3Np.04",
         "ask": "Smallest first",
         "cards": [
           "64",
@@ -96,6 +104,7 @@
       },
       {
         "id": "i9",
+        "goal": "3Np.04",
         "ask": "Biggest first",
         "cards": [
           "321",
@@ -107,6 +116,7 @@
       },
       {
         "id": "i10",
+        "goal": "3Np.04",
         "ask": "Smallest first",
         "cards": [
           "598",

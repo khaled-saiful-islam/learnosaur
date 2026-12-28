@@ -12,7 +12,9 @@ export type Table = {
   tops: (string | null)[];
   bottoms: (string | null)[];
   waiting: string[];
-  /** Brought together, in this order */
+  /** The tables after this one. The same text can lie on both, so they never mix. */
+  later: string[][];
+  /** Brought together on this table, in this order */
   hatched: string[];
 };
 
@@ -39,13 +41,14 @@ function add(table: Table, count: number): Table {
   };
 }
 
-/** The start of a round, with room for so many pairs. */
-export const deal = (order: readonly string[], places: number): Table =>
+/** The start of the first of these tables, with room for so many pairs. */
+export const deal = ([now = [], ...later]: string[][], places: number): Table =>
   add(
     {
       tops: Array<null>(places).fill(null),
       bottoms: Array<null>(places).fill(null),
-      waiting: [...order],
+      waiting: now,
+      later,
       hatched: [],
     },
     places,
@@ -63,6 +66,7 @@ export function refill(table: Table): Table {
   const places = table.tops.length;
   const left = table.tops.filter(isId).length;
   const next = places - left >= AT_A_TIME ? add(table, AT_A_TIME) : table;
+  if (!next.tops.some(isId) && next.later.length > 0) return deal(next.later, places);
   if (next.waiting.length > 0 || !next.tops.some(isId)) return next;
   // Not the one that hatched a moment ago: the child would see where it came from.
   const empty = next.hatched.slice(0, -1).filter((id) => !next.bottoms.includes(id));

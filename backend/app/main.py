@@ -2,6 +2,8 @@
 
 import asyncio
 import logging
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from typing import Literal
 
 from fastapi import FastAPI, Response, status
@@ -16,24 +18,49 @@ from app.children.routes import router as children
 from app.db import Database
 from app.errors import add_error_replies
 from app.games.routes import router as games
+from app.logs import keep_words_out
+from app.making.routes import router as making
+from app.making.running import stop_all
+from app.progress.routes import router as progress
 from app.safety import protect
 from app.syllabus.routes import router as syllabus
 from app.voice.routes import router as voice
+from app.voice.sounds import get_voice, keep_forgetting
 
 logger = logging.getLogger(__name__)
 
 DATABASE_REPLY_SECONDS = 3.0
 
-app = FastAPI(title="Learnosaur", openapi_url="/api/openapi.json", docs_url="/api/docs")
+
+keep_words_out()
+
+
+@asynccontextmanager
+async def until_we_stop(_: FastAPI) -> AsyncIterator[None]:
+    forgetting = asyncio.create_task(keep_forgetting(get_voice()))
+    yield
+    # Nobody else ends these: the web server just leaves them.
+    forgetting.cancel()
+    await stop_all()
+
+
+app = FastAPI(
+    title="Learnosaur",
+    openapi_url="/api/openapi.json",
+    docs_url="/api/docs",
+    lifespan=until_we_stop,
+)
 add_error_replies(app)
 app.middleware("http")(protect)
 app.include_router(accounts)
 app.include_router(access)
 app.include_router(children)
 app.include_router(games)
+app.include_router(making)
 app.include_router(child_area)
 app.include_router(voice)
 app.include_router(syllabus)
+app.include_router(progress)
 
 
 class Health(BaseModel):

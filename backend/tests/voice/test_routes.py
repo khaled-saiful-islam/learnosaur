@@ -8,7 +8,7 @@ from httpx import AsyncClient, Response
 
 from app.main import app
 from app.voice.ilmu import NoVoiceError, Voice
-from app.voice.routes import get_voice
+from app.voice.sounds import get_voice
 from tests.helpers import Kid, share
 
 

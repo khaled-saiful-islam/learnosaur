@@ -1,5 +1,6 @@
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, expect, test, vi } from "vitest";
+import { pass } from "../../test/clock";
 import { fakePhone } from "../../test/phone";
 import { asked, nest, question } from "../../test/play";
 import { SAMPLES } from "../../test/samples";
@@ -15,7 +16,6 @@ const SORTING = SAMPLES.find(({ content, year }) => content.type === "sort" && y
 /** Two eggs, so the end comes soon */
 const SHORT: SortContent = { ...SORTING, items: SORTING.items.slice(0, 2) };
 
-const wait = (ms: number) => act(() => new Promise((resolve) => setTimeout(resolve, ms)));
 /** In a browser, events use this clock too. */
 const clock = () => performance.now();
 /** A tap, and when the finger came down */
@@ -63,9 +63,9 @@ test("a tap that came with the new egg was meant for the last one", async () => 
   start(SORTING);
   const cameAt = await bringHome(SORTING);
   // The dinosaur is ready again before the child has had a look.
-  await wait(400);
+  await pass(400);
   tapAt(nest(asked(SORTING).wrong), cameAt + 300);
-  await wait(800);
+  await pass(800);
   expect(screen.queryByText(PHRASES.notQuite)).toBeNull();
   tapAt(nest(asked(SORTING).wrong), cameAt + 700);
   expect(await screen.findByText(PHRASES.notQuite)).toBeInTheDocument();
@@ -85,7 +85,7 @@ test("hearing something is never too soon", async () => {
 test("after the last egg nothing more goes into a nest", async () => {
   const onFinish = start(SHORT);
   await bringHome(SHORT);
-  await wait(400);
+  await pass(400);
   const last = nest(asked(SHORT).right);
   tapAt(last, clock() + 1_000);
   await waitFor(() => {
@@ -94,9 +94,9 @@ test("after the last egg nothing more goes into a nest", async () => {
   /** Each one has its own place in the pile, also once it has hatched. */
   const eggs = () => document.querySelectorAll("[data-bowl] [style*='z-index']").length;
   expect(eggs()).toBe(2);
-  await wait(60);
+  await pass(60);
   tapAt(last, clock() + 1_000);
-  await wait(900);
+  await pass(900);
   expect(eggs()).toBe(2);
   expect(onFinish).toHaveBeenCalledTimes(1);
 });

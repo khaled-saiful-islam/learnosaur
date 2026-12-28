@@ -1,0 +1,4762 @@
+{
+  "curriculum": {
+    "id": "cambridge-primary",
+    "name": "Cambridge Primary"
+  },
+  "offered": false,
+  "subject": "english",
+  "edition": "Version 2.1, June 2025",
+  "source": "https://resources.pastpapersacademy.com/resources/curriculum/cambridge/0058-English-Curriculum-Framework.pdf",
+  "read_on": "2026-12-28",
+  "notice": "These are Learnosaur's own words for the goals in Cambridge Primary English (0058). Cambridge hasn't checked or approved them, or this app.",
+  "areas": [
+    {
+      "name": "Reading",
+      "topics": [
+        {
+          "name": "Letters, sounds and reading words",
+          "objectives": [
+            {
+              "code": "1Rw.01",
+              "years": [
+                1
+              ],
+              "words": "Know every letter of the alphabet by name, and the sound each one makes most often",
+              "practice": "game"
+            },
+            {
+              "code": "1Rw.02",
+              "years": [
+                1
+              ],
+              "words": "Know the sounds that two or three letters make together, such as sh, th, ch, ai, ee and igh (digraphs, trigraphs)",
+              "practice": "game"
+            },
+            {
+              "code": "1Rw.03",
+              "years": [
+                1
+              ],
+              "words": "Run two consonants next to each other together when reading, such as br in 'bread' and nd in 'hand' (blending)",
+              "practice": "game"
+            },
+            {
+              "code": "1Rw.04",
+              "years": [
+                1
+              ],
+              "words": "Read verbs (doing words) that end in -s, -ed or -ing, such as jumps, jumped and jumping",
+              "practice": "game"
+            },
+            {
+              "code": "1Rw.05",
+              "years": [
+                1
+              ],
+              "words": "Read words that can be worked out from the sounds of their letters (phonics)",
+              "practice": "game"
+            },
+            {
+              "code": "1Rw.06",
+              "years": [
+                1
+              ],
+              "words": "Use the sounds of letters to work out some parts of a new word",
+              "practice": "game"
+            },
+            {
+              "code": "1Rw.07",
+              "years": [
+                1
+              ],
+              "words": "Start to read common words at a glance, also those that don't follow the rules, such as 'said' (exception words)",
+              "practice": "game"
+            },
+            {
+              "code": "2Rw.01",
+              "years": [
+                2
+              ],
+              "words": "Know common letters that can sound different, such as ow in 'cow' and 'snow', or o in 'hot' and 'cold'",
+              "practice": "game"
+            },
+            {
+              "code": "2Rw.02",
+              "years": [
+                2
+              ],
+              "words": "Read words where two letters that make one sound are split by another, such as a-e in 'cake' (split digraphs)",
+              "practice": "game"
+            },
+            {
+              "code": "2Rw.03",
+              "years": [
+                2
+              ],
+              "words": "Read words built with parts like un-, dis-, re- (prefixes) or -er, -est, -ly, -y, -ful (suffixes), and other common ones",
+              "practice": "game"
+            },
+            {
+              "code": "2Rw.04",
+              "years": [
+                2
+              ],
+              "words": "Read words you know quickly and correctly, mostly without sounding them out loud",
+              "practice": "game"
+            },
+            {
+              "code": "2Rw.05",
+              "years": [
+                2
+              ],
+              "words": "Use the sounds of letters (phonics) to work out new words",
+              "practice": "game"
+            },
+            {
+              "code": "2Rw.06",
+              "years": [
+                2
+              ],
+              "words": "Read long words, and words made of other words such as 'bedtime', by splitting them into syllables",
+              "practice": "game"
+            },
+            {
+              "code": "2Rw.07",
+              "years": [
+                2
+              ],
+              "words": "Know more common words at a glance, including homophones (they sound the same) and ones that sound nearly the same",
+              "practice": "game"
+            },
+            {
+              "code": "3Rw.01",
+              "years": [
+                3
+              ],
+              "words": "Know less common ways the same letters can sound, such as ou in 'young' and 'could', or o in 'move' and 'love'",
+              "practice": "game"
+            },
+            {
+              "code": "3Rw.02",
+              "years": [
+                3
+              ],
+              "words": "Read short forms with an apostrophe where letters are left out, such as can't and don't",
+              "practice": "game"
+            },
+            {
+              "code": "3Rw.03",
+              "years": [
+                3
+              ],
+              "words": "Use ways that work to read new words, including their sounds, splitting them up, and the words around them",
+              "practice": "together"
+            },
+            {
+              "code": "3Rw.04",
+              "years": [
+                3
+              ],
+              "words": "Know more common words at a glance, including homophones (they sound the same) and ones that sound nearly the same",
+              "practice": "game"
+            },
+            {
+              "code": "4Rw.01",
+              "years": [
+                4
+              ],
+              "words": "Read new words correctly and confidently, using sounds, word parts, grammar, splitting up and the words around them",
+              "practice": "together"
+            },
+            {
+              "code": "4Rw.02",
+              "years": [
+                4
+              ],
+              "words": "Know which syllables of a longer word are said strongly (stressed) and which aren't, as in 'baNAna'",
+              "practice": "game"
+            },
+            {
+              "code": "4Rw.03",
+              "years": [
+                4
+              ],
+              "words": "Know more common words at a glance, including homophones (they sound the same) and ones that sound nearly the same",
+              "practice": "game"
+            }
+          ]
+        },
+        {
+          "name": "What words mean",
+          "objectives": [
+            {
+              "code": "1Rv.01",
+              "years": [
+                1
+              ],
+              "words": "Start to show that you understand the words and sentences you read",
+              "practice": "game"
+            },
+            {
+              "code": "1Rv.02",
+              "years": [
+                1
+              ],
+              "words": "Use the pictures in a book or text to help understand words you don't know",
+              "practice": "together"
+            },
+            {
+              "code": "1Rv.03",
+              "years": [
+                1
+              ],
+              "words": "Find interesting and important words in what you read, and write them down to use in your own writing",
+              "practice": "together"
+            },
+            {
+              "code": "1Rv.04",
+              "years": [
+                1
+              ],
+              "words": "Know the letters of the alphabet in order",
+              "practice": "game"
+            },
+            {
+              "code": "1Rv.05",
+              "years": [
+                1
+              ],
+              "words": "Notice sounds and words in what you read, such as words that rhyme, or a beat (rhythm)",
+              "practice": "game"
+            },
+            {
+              "code": "2Rv.01",
+              "years": [
+                2
+              ],
+              "words": "Find what a new word might mean when you meet it in reading",
+              "practice": "game"
+            },
+            {
+              "code": "2Rv.02",
+              "years": [
+                2
+              ],
+              "words": "Find interesting and important words in what you read, and write them down to use in your own writing",
+              "practice": "together"
+            },
+            {
+              "code": "2Rv.03",
+              "years": [
+                2
+              ],
+              "words": "Put words in ABC order by their first letter, and look them up that way in a simple dictionary or glossary",
+              "practice": "game"
+            },
+            {
+              "code": "2Rv.04",
+              "years": [
+                2
+              ],
+              "words": "Notice and talk about sounds and words in what you read, including describing words (adjectives)",
+              "practice": "game"
+            },
+            {
+              "code": "2Rv.05",
+              "years": [
+                2
+              ],
+              "words": "Notice different ways to start a sentence in what you read, including with words about time, such as 'Later'",
+              "practice": "game"
+            },
+            {
+              "code": "3Rv.01",
+              "years": [
+                3
+              ],
+              "words": "Work out what a new word means from the words around it",
+              "practice": "game"
+            },
+            {
+              "code": "3Rv.02",
+              "years": [
+                3
+              ],
+              "words": "Note interesting and important words you read, and words that mean the same (synonyms), to use in your own writing",
+              "practice": "together"
+            },
+            {
+              "code": "3Rv.03",
+              "years": [
+                3
+              ],
+              "words": "Put words in ABC order by their first two letters, and look them up that way in a dictionary or glossary",
+              "practice": "game"
+            },
+            {
+              "code": "3Rv.04",
+              "years": [
+                3
+              ],
+              "words": "Find words that make a text stronger for the reader, including adjectives and noun phrases, and talk about them",
+              "practice": "game"
+            },
+            {
+              "code": "3Rv.05",
+              "years": [
+                3
+              ],
+              "words": "See and talk about how the verb before or after speech, such as 'whispered', adds to the meaning",
+              "practice": "game"
+            },
+            {
+              "code": "3Rv.06",
+              "years": [
+                3
+              ],
+              "words": "See what different sentence openings do, including telling when ('After lunch'), where ('Upstairs') or how ('Quietly')",
+              "practice": "game"
+            },
+            {
+              "code": "3Rv.07",
+              "years": [
+                3
+              ],
+              "words": "Spot simple imaginative (figurative) language, including sound effects and sound words such as 'buzz' (onomatopoeia)",
+              "practice": "game"
+            },
+            {
+              "code": "4Rv.01",
+              "years": [
+                4
+              ],
+              "words": "Use the words around a new word to suggest another with the same meaning (a synonym)",
+              "practice": "game"
+            },
+            {
+              "code": "4Rv.02",
+              "years": [
+                4
+              ],
+              "words": "Look at words that share a root, such as 'port' in 'transport' and 'export', and compare what they mean",
+              "practice": "game"
+            },
+            {
+              "code": "4Rv.03",
+              "years": [
+                4
+              ],
+              "words": "Note interesting and important words you read, and words that mean the same (synonyms), to use in your own writing",
+              "practice": "together"
+            },
+            {
+              "code": "4Rv.04",
+              "years": [
+                4
+              ],
+              "words": "Put words in ABC order by as many letters as it takes, and look them up that way in a dictionary or glossary",
+              "practice": "game"
+            },
+            {
+              "code": "4Rv.05",
+              "years": [
+                4
+              ],
+              "words": "See and talk about how a writer's words, including verbs, have more effect, such as 'dashed' instead of 'went'",
+              "practice": "game"
+            },
+            {
+              "code": "4Rv.06",
+              "years": [
+                4
+              ],
+              "words": "See and talk about how a writer's words, including adjectives and adverbs, add fine differences in meaning",
+              "practice": "game"
+            },
+            {
+              "code": "4Rv.07",
+              "years": [
+                4
+              ],
+              "words": "Spot figurative language and what it means, including similes ('as quiet as a mouse') and alliteration ('big bad bear')",
+              "practice": "game"
+            },
+            {
+              "code": "4Rv.08",
+              "years": [
+                4
+              ],
+              "words": "Talk about the effect of figurative language in a text, including similes ('as quiet as a mouse') and alliteration",
+              "practice": "together"
+            },
+            {
+              "code": "5Rv.01",
+              "years": [
+                5
+              ],
+              "words": "Work out what new words mean, including from the words around them and from their root, beginning and ending",
+              "practice": "game"
+            },
+            {
+              "code": "5Rv.02",
+              "years": [
+                5
+              ],
+              "words": "Look at common sayings that don't mean exactly what they say (idioms), such as 'a piece of cake', and what they mean",
+              "practice": "game"
+            },
+            {
+              "code": "5Rv.03",
+              "years": [
+                5
+              ],
+              "words": "Note interesting and important words you read, and words that mean the same (synonyms), to use in your own writing",
+              "practice": "together"
+            },
+            {
+              "code": "5Rv.04",
+              "years": [
+                5
+              ],
+              "words": "Find words quickly in lists that are in ABC order",
+              "practice": "game"
+            },
+            {
+              "code": "5Rv.05",
+              "years": [
+                5
+              ],
+              "words": "Talk about why a writer chose certain words, including how they create feeling and mood",
+              "practice": "together"
+            },
+            {
+              "code": "5Rv.06",
+              "years": [
+                5
+              ],
+              "words": "Spot figurative language, including metaphors ('a blanket of snow') and personification ('the wind sang')",
+              "practice": "game"
+            },
+            {
+              "code": "5Rv.07",
+              "years": [
+                5
+              ],
+              "words": "Start to explain how figurative language paints pictures in your mind and means more than the words alone say",
+              "practice": "together"
+            },
+            {
+              "code": "6Rv.01",
+              "years": [
+                6
+              ],
+              "words": "Work out what new phrases mean from the words around them, including old ones that people rarely use now",
+              "practice": "game"
+            },
+            {
+              "code": "6Rv.02",
+              "years": [
+                6
+              ],
+              "words": "Find out where words come from, including words taken from other languages",
+              "practice": "game"
+            },
+            {
+              "code": "6Rv.03",
+              "years": [
+                6
+              ],
+              "words": "Note interesting and important words you read, and words that mean the same (synonyms), to use in your own writing",
+              "practice": "together"
+            },
+            {
+              "code": "6Rv.04",
+              "years": [
+                6
+              ],
+              "words": "Talk about why a writer chose certain words, showing that you see some of the effect on the reader",
+              "practice": "together"
+            },
+            {
+              "code": "6Rv.05",
+              "years": [
+                6
+              ],
+              "words": "Look at common figurative sayings, such as 'as light as a feather' or 'a heart of gold'",
+              "practice": "game"
+            },
+            {
+              "code": "6Rv.06",
+              "years": [
+                6
+              ],
+              "words": "Start to explain how figurative language paints pictures in your mind and means more than the words alone say",
+              "practice": "together"
+            }
+          ]
+        },
+        {
+          "name": "Noticing grammar and punctuation",
+          "objectives": [
+            {
+              "code": "1Rg.01",
+              "years": [
+                1
+              ],
+              "words": "Read a text again, showing you know that capitals and full stops mark sentences, and which words belong together",
+              "practice": "together"
+            },
+            {
+              "code": "1Rg.02",
+              "years": [
+                1
+              ],
+              "words": "Notice full stops and the different uses of capital letters in what you read, and understand them",
+              "practice": "game"
+            },
+            {
+              "code": "1Rg.03",
+              "years": [
+                1
+              ],
+              "words": "Spot where each sentence begins and ends in what you read",
+              "practice": "game"
+            },
+            {
+              "code": "1Rg.04",
+              "years": [
+                1
+              ],
+              "words": "Look at sentences with 'and' in what you read",
+              "practice": "game"
+            },
+            {
+              "code": "1Rg.05",
+              "years": [
+                1
+              ],
+              "words": "See how sentences that tell us something (statements) work, and why the verb and the order of words matter",
+              "practice": "game"
+            },
+            {
+              "code": "1Rg.06",
+              "years": [
+                1
+              ],
+              "words": "Find naming words (nouns) and doing words (verbs) in what you read",
+              "practice": "game"
+            },
+            {
+              "code": "1Rg.07",
+              "years": [
+                1
+              ],
+              "words": "Understand when a sentence needs 'the' and when it needs 'a' or 'an'",
+              "practice": "game"
+            },
+            {
+              "code": "2Rg.01",
+              "years": [
+                2
+              ],
+              "words": "Read a text again, showing that you understand simple grammar and punctuation, including speech marks",
+              "practice": "together"
+            },
+            {
+              "code": "2Rg.02",
+              "years": [
+                2
+              ],
+              "words": "See when a sentence in a text ends in a full stop and when in a question mark, and understand why",
+              "practice": "game"
+            },
+            {
+              "code": "2Rg.03",
+              "years": [
+                2
+              ],
+              "words": "Look at sentences with 'and', 'but', 'because', 'if' or 'when' in what you read",
+              "practice": "game"
+            },
+            {
+              "code": "2Rg.04",
+              "years": [
+                2
+              ],
+              "words": "Understand how questions, and sentences that tell you what to do (commands, instructions), are built in what you read",
+              "practice": "game"
+            },
+            {
+              "code": "2Rg.05",
+              "years": [
+                2
+              ],
+              "words": "Find nouns and noun phrases when reading, such as 'all my old shoes', with common adjectives and words for how many",
+              "practice": "game"
+            },
+            {
+              "code": "2Rg.06",
+              "years": [
+                2
+              ],
+              "words": "Look at pronouns such as 'she' and 'they' in what you read: what they do, and which verb form goes with them",
+              "practice": "game"
+            },
+            {
+              "code": "3Rg.01",
+              "years": [
+                3
+              ],
+              "words": "Use what you know about punctuation and grammar to understand texts you know as you read",
+              "practice": "together"
+            },
+            {
+              "code": "3Rg.02",
+              "years": [
+                3
+              ],
+              "words": "Notice exclamation marks in what you read, and understand why they're used",
+              "practice": "game"
+            },
+            {
+              "code": "3Rg.03",
+              "years": [
+                3
+              ],
+              "words": "Notice apostrophes that stand for missing letters in short forms, such as can't and isn't, and understand them",
+              "practice": "game"
+            },
+            {
+              "code": "3Rg.04",
+              "years": [
+                3
+              ],
+              "words": "See how punctuation is alike and different when a story is told and when someone speaks (direct speech)",
+              "practice": "game"
+            },
+            {
+              "code": "3Rg.05",
+              "years": [
+                3
+              ],
+              "words": "Understand what statements, questions, commands (or instructions) and exclamations are for, and how they're built",
+              "practice": "game"
+            },
+            {
+              "code": "3Rg.06",
+              "years": [
+                3
+              ],
+              "words": "Understand how sentences with more than one part (clauses) are built, including 'if' sentences (conditional)",
+              "practice": "game"
+            },
+            {
+              "code": "3Rg.07",
+              "years": [
+                3
+              ],
+              "words": "Find out what nouns, verbs and adjectives do in a sentence, and how they work",
+              "practice": "game"
+            },
+            {
+              "code": "3Rg.08",
+              "years": [
+                3
+              ],
+              "words": "Spot which words are nouns, pronouns, verbs or adjectives in what you read",
+              "practice": "game"
+            },
+            {
+              "code": "3Rg.09",
+              "years": [
+                3
+              ],
+              "words": "Find out the different things prepositions do, such as telling where ('under') or when ('after')",
+              "practice": "game"
+            },
+            {
+              "code": "3Rg.10",
+              "years": [
+                3
+              ],
+              "words": "Look for verbs about the past and the present in what you read, including irregular ones, such as 'went'",
+              "practice": "game"
+            },
+            {
+              "code": "3Rg.11",
+              "years": [
+                3
+              ],
+              "words": "Spot common verbs with an irregular past form, and link it to the present, such as 'ran' and 'run'",
+              "practice": "game"
+            },
+            {
+              "code": "4Rg.01",
+              "years": [
+                4
+              ],
+              "words": "Use what you know about punctuation and grammar to understand new texts as you read",
+              "practice": "together"
+            },
+            {
+              "code": "4Rg.02",
+              "years": [
+                4
+              ],
+              "words": "Notice commas and apostrophes in what you read, and understand how they're used",
+              "practice": "game"
+            },
+            {
+              "code": "4Rg.03",
+              "years": [
+                4
+              ],
+              "words": "Understand the standard way to set out and punctuate someone's exact words (direct speech) in what you read",
+              "practice": "game"
+            },
+            {
+              "code": "4Rg.04",
+              "years": [
+                4
+              ],
+              "words": "See how different linking words (connectives) are used in sentences with more than one part (clauses)",
+              "practice": "game"
+            },
+            {
+              "code": "4Rg.05",
+              "years": [
+                4
+              ],
+              "words": "Spot the linking words (connectives) in what you read",
+              "practice": "game"
+            },
+            {
+              "code": "4Rg.06",
+              "years": [
+                4
+              ],
+              "words": "Look at different words for how many or how much in what you read, such as 'either', 'neither' and 'both'",
+              "practice": "game"
+            },
+            {
+              "code": "4Rg.07",
+              "years": [
+                4
+              ],
+              "words": "Look at adverbs and adverbial phrases in what you read, such as 'slowly' or 'in the evening', and what they do",
+              "practice": "game"
+            },
+            {
+              "code": "4Rg.08",
+              "years": [
+                4
+              ],
+              "words": "Spot the adverbs in what you read, such as 'quickly' and 'often'",
+              "practice": "game"
+            },
+            {
+              "code": "4Rg.09",
+              "years": [
+                4
+              ],
+              "words": "Understand how verbs are used for the past, the present and the future in what you read",
+              "practice": "game"
+            },
+            {
+              "code": "4Rg.10",
+              "years": [
+                4
+              ],
+              "words": "See how the verb changes to fit who or what does it, such as 'she runs' but 'they run', and understand why",
+              "practice": "game"
+            },
+            {
+              "code": "5Rg.01",
+              "years": [
+                5
+              ],
+              "words": "Compare someone's exact words (direct speech) with reported speech, and understand how grammar and punctuation differ",
+              "practice": "game"
+            },
+            {
+              "code": "5Rg.02",
+              "years": [
+                5
+              ],
+              "words": "See which parts of a sentence are clauses (each has a verb), and which words link them (connectives)",
+              "practice": "game"
+            },
+            {
+              "code": "5Rg.03",
+              "years": [
+                5
+              ],
+              "words": "Discuss kinds of nouns, including abstract ones (love), and amounts you can count (fewer coins) or can't (less money)",
+              "practice": "game"
+            },
+            {
+              "code": "5Rg.04",
+              "years": [
+                5
+              ],
+              "words": "See how pronouns, including 'mine' and 'theirs' (possessive), save repeating nouns but keep the meaning clear",
+              "practice": "game"
+            },
+            {
+              "code": "5Rg.05",
+              "years": [
+                5
+              ],
+              "words": "See how verbs such as 'should', 'would' and 'could' (modal verbs) show how possible something is",
+              "practice": "game"
+            },
+            {
+              "code": "5Rg.06",
+              "years": [
+                5
+              ],
+              "words": "Look at the rules of standard English in what you read",
+              "practice": "game"
+            },
+            {
+              "code": "6Rg.01",
+              "years": [
+                6
+              ],
+              "words": "Understand the uses of colons, semi-colons, ellipses (...), and commas, dashes or brackets around extra information",
+              "practice": "game"
+            },
+            {
+              "code": "6Rg.02",
+              "years": [
+                6
+              ],
+              "words": "Find the main part of a complex sentence (main clause) and its other parts (subordinate clauses)",
+              "practice": "game"
+            },
+            {
+              "code": "6Rg.03",
+              "years": [
+                6
+              ],
+              "words": "Start to notice what effect a writer gets from how long sentences are and how they're built",
+              "practice": "together"
+            },
+            {
+              "code": "6Rg.04",
+              "years": [
+                6
+              ],
+              "words": "See how words such as 'who', 'which' and 'that' (relative pronouns) add extra detail in what you read",
+              "practice": "game"
+            },
+            {
+              "code": "6Rg.05",
+              "years": [
+                6
+              ],
+              "words": "Recognise different kinds of words in a text (word classes), such as nouns and adverbs, and know what they're for",
+              "practice": "game"
+            },
+            {
+              "code": "6Rg.06",
+              "years": [
+                6
+              ],
+              "words": "Understand how active verbs ('Sam ate the cake') and passive verbs ('The cake was eaten') are used",
+              "practice": "game"
+            },
+            {
+              "code": "6Rg.07",
+              "years": [
+                6
+              ],
+              "words": "See how written and spoken English differ, by comparing how a story is told with what its characters say",
+              "practice": "game"
+            },
+            {
+              "code": "6Rg.08",
+              "years": [
+                6
+              ],
+              "words": "Look at and discuss grammar in different texts, such as verb forms, types of sentence and kinds of words",
+              "practice": "game"
+            }
+          ]
+        },
+        {
+          "name": "How texts are built",
+          "objectives": [
+            {
+              "code": "1Rs.01",
+              "years": [
+                1
+              ],
+              "words": "Talk about the order in which things happen in a text, such as the beginning, middle and end of a story",
+              "practice": "game"
+            },
+            {
+              "code": "1Rs.02",
+              "years": [
+                1
+              ],
+              "words": "Recognise how different stories, non-fiction and simple poems are built",
+              "practice": "game"
+            },
+            {
+              "code": "1Rs.03",
+              "years": [
+                1
+              ],
+              "words": "Know what's what in a book, including the cover, the title and the list of what's inside (contents)",
+              "practice": "game"
+            },
+            {
+              "code": "1Rs.04",
+              "years": [
+                1
+              ],
+              "words": "See that texts look different when they have different purposes, such as in how they use pictures",
+              "practice": "together"
+            },
+            {
+              "code": "2Rs.01",
+              "years": [
+                2
+              ],
+              "words": "Talk about what comes first, next and last in a text, whether events or ideas",
+              "practice": "game"
+            },
+            {
+              "code": "2Rs.02",
+              "years": [
+                2
+              ],
+              "words": "Recognise how different stories, non-fiction and simple poems are built",
+              "practice": "game"
+            },
+            {
+              "code": "2Rs.03",
+              "years": [
+                2
+              ],
+              "words": "Know what helps you find information in a text, including subheadings and diagrams with labels",
+              "practice": "game"
+            },
+            {
+              "code": "3Rs.01",
+              "years": [
+                3
+              ],
+              "words": "Describe how an event or idea in a text fits with what came before it or comes after it",
+              "practice": "together"
+            },
+            {
+              "code": "3Rs.02",
+              "years": [
+                3
+              ],
+              "words": "Recognise the key features of how different stories, non-fiction, poems and playscripts are built",
+              "practice": "game"
+            },
+            {
+              "code": "3Rs.03",
+              "years": [
+                3
+              ],
+              "words": "Recognise how texts organise information, including paragraphs, sections, chapters, bullet points and numbered lists",
+              "practice": "game"
+            },
+            {
+              "code": "3Rs.04",
+              "years": [
+                3
+              ],
+              "words": "See how the start of a sentence can link it to other sentences, such as 'After that' or 'The next day'",
+              "practice": "game"
+            },
+            {
+              "code": "4Rs.01",
+              "years": [
+                4
+              ],
+              "words": "Describe how a text moves from its introduction to its ending, through the main stages",
+              "practice": "together"
+            },
+            {
+              "code": "4Rs.02",
+              "years": [
+                4
+              ],
+              "words": "Recognise the key features of how different stories, non-fiction, poems and playscripts are built",
+              "practice": "game"
+            },
+            {
+              "code": "4Rs.03",
+              "years": [
+                4
+              ],
+              "words": "See how paragraphs and sections organise ideas",
+              "practice": "game"
+            },
+            {
+              "code": "4Rs.04",
+              "years": [
+                4
+              ],
+              "words": "See how points are ordered and linked to develop ideas, inside a paragraph and from one to the next",
+              "practice": "together"
+            },
+            {
+              "code": "5Rs.01",
+              "years": [
+                5
+              ],
+              "words": "Describe how ideas develop through a text, and compare this in different texts",
+              "practice": "together"
+            },
+            {
+              "code": "5Rs.02",
+              "years": [
+                5
+              ],
+              "words": "Recognise the key features of how different stories, non-fiction, poems and playscripts are built",
+              "practice": "game"
+            },
+            {
+              "code": "5Rs.03",
+              "years": [
+                5
+              ],
+              "words": "See how putting sections and paragraphs in a different order can change the effect of a text",
+              "practice": "together"
+            },
+            {
+              "code": "6Rs.01",
+              "years": [
+                6
+              ],
+              "words": "Describe how ideas develop through a text, including how it handles time, such as going back to the past (flashbacks)",
+              "practice": "together"
+            },
+            {
+              "code": "6Rs.02",
+              "years": [
+                6
+              ],
+              "words": "Recognise the key features of how different stories, non-fiction, poems and playscripts are built",
+              "practice": "game"
+            },
+            {
+              "code": "6Rs.03",
+              "years": [
+                6
+              ],
+              "words": "See what organises a text and links its ideas, such as a new chapter for a flashback, or 'however' for the other side",
+              "practice": "together"
+            }
+          ]
+        },
+        {
+          "name": "Understanding texts",
+          "objectives": [
+            {
+              "code": "1Ri.01",
+              "years": [
+                1
+              ],
+              "words": "Read different simple stories and poems, and see what pictures or other visuals add to them",
+              "practice": "together"
+            },
+            {
+              "code": "1Ri.02",
+              "years": [
+                1
+              ],
+              "words": "Know what simple stories usually have in them, such as characters",
+              "practice": "game"
+            },
+            {
+              "code": "1Ri.03",
+              "years": [
+                1
+              ],
+              "words": "Read different kinds of simple non-fiction (texts that aren't made up)",
+              "practice": "together"
+            },
+            {
+              "code": "1Ri.04",
+              "years": [
+                1
+              ],
+              "words": "Start to see that kinds of non-fiction have different purposes, such as to explain, and to spot their features",
+              "practice": "game"
+            },
+            {
+              "code": "1Ri.05",
+              "years": [
+                1
+              ],
+              "words": "Find and understand what a simple text says directly",
+              "practice": "game"
+            },
+            {
+              "code": "1Ri.06",
+              "years": [
+                1
+              ],
+              "words": "Tell a story you know out loud, with most of what matters in it",
+              "practice": "together"
+            },
+            {
+              "code": "1Ri.07",
+              "years": [
+                1
+              ],
+              "words": "Say who a story is mostly about, and what happens to those characters",
+              "practice": "together"
+            },
+            {
+              "code": "1Ri.08",
+              "years": [
+                1
+              ],
+              "words": "Read labels, lists and the words under pictures (captions) to find something out",
+              "practice": "game"
+            },
+            {
+              "code": "1Ri.09",
+              "years": [
+                1
+              ],
+              "words": "Work out what a simple text means but doesn't say directly",
+              "practice": "game"
+            },
+            {
+              "code": "1Ri.10",
+              "years": [
+                1
+              ],
+              "words": "Guess the next thing to happen in a story",
+              "practice": "game"
+            },
+            {
+              "code": "1Ri.11",
+              "years": [
+                1
+              ],
+              "words": "Work out simple things a text doesn't say from what happens in it",
+              "practice": "game"
+            },
+            {
+              "code": "1Ri.12",
+              "years": [
+                1
+              ],
+              "words": "Answer simple questions out loud about something you've read or heard",
+              "practice": "together"
+            },
+            {
+              "code": "1Ri.13",
+              "years": [
+                1
+              ],
+              "words": "Answer questions about a text, and explain a little of how you thought of the answer",
+              "practice": "together"
+            },
+            {
+              "code": "1Ri.14",
+              "years": [
+                1
+              ],
+              "words": "Join in when reading simple stories and poems you know, and show that you notice rhymes and repeated words",
+              "practice": "together"
+            },
+            {
+              "code": "2Ri.01",
+              "years": [
+                2
+              ],
+              "words": "Start to tell made-up texts (fiction) from texts about real things (non-fiction)",
+              "practice": "game"
+            },
+            {
+              "code": "2Ri.02",
+              "years": [
+                2
+              ],
+              "words": "Read different simple stories and poems, and see what pictures or other visuals add to them",
+              "practice": "together"
+            },
+            {
+              "code": "2Ri.03",
+              "years": [
+                2
+              ],
+              "words": "Know what simple stories usually have in them, such as characters",
+              "practice": "game"
+            },
+            {
+              "code": "2Ri.04",
+              "years": [
+                2
+              ],
+              "words": "Read different kinds of simple non-fiction (texts that aren't made up)",
+              "practice": "together"
+            },
+            {
+              "code": "2Ri.05",
+              "years": [
+                2
+              ],
+              "words": "Start to see that kinds of non-fiction have different purposes, such as to explain, and to spot their features",
+              "practice": "game"
+            },
+            {
+              "code": "2Ri.06",
+              "years": [
+                2
+              ],
+              "words": "Find and understand what a simple text says directly",
+              "practice": "game"
+            },
+            {
+              "code": "2Ri.07",
+              "years": [
+                2
+              ],
+              "words": "Find the main events of a story and use them to tell it again out loud",
+              "practice": "together"
+            },
+            {
+              "code": "2Ri.08",
+              "years": [
+                2
+              ],
+              "words": "Describe the characters in a story, and where and when it takes place",
+              "practice": "together"
+            },
+            {
+              "code": "2Ri.09",
+              "years": [
+                2
+              ],
+              "words": "Find information in simple pictures and charts, including tables and diagrams with labels",
+              "practice": "together"
+            },
+            {
+              "code": "2Ri.10",
+              "years": [
+                2
+              ],
+              "words": "Work out what a simple text means but doesn't say directly",
+              "practice": "game"
+            },
+            {
+              "code": "2Ri.11",
+              "years": [
+                2
+              ],
+              "words": "Guess how a story will end",
+              "practice": "together"
+            },
+            {
+              "code": "2Ri.12",
+              "years": [
+                2
+              ],
+              "words": "Work out simple things a text doesn't say from what someone says or does in it",
+              "practice": "game"
+            },
+            {
+              "code": "2Ri.13",
+              "years": [
+                2
+              ],
+              "words": "Read a short text, then answer simple questions about it",
+              "practice": "game"
+            },
+            {
+              "code": "2Ri.14",
+              "years": [
+                2
+              ],
+              "words": "Find the information you need in a text, also by using the contents page",
+              "practice": "game"
+            },
+            {
+              "code": "2Ri.15",
+              "years": [
+                2
+              ],
+              "words": "Answer questions about a text, and explain a little of how you thought of the answer",
+              "practice": "together"
+            },
+            {
+              "code": "2Ri.16",
+              "years": [
+                2
+              ],
+              "words": "Talk about the patterns you find in simple stories and poems, such as rhymes and repeated words",
+              "practice": "together"
+            },
+            {
+              "code": "3Ri.01",
+              "years": [
+                3
+              ],
+              "words": "Understand how made-up (fiction) and factual (non-fiction) texts differ, and find books by how they're grouped",
+              "practice": "game"
+            },
+            {
+              "code": "3Ri.02",
+              "years": [
+                3
+              ],
+              "words": "Read different kinds of stories, poems and playscripts, and see what any pictures, sound or video add",
+              "practice": "together"
+            },
+            {
+              "code": "3Ri.03",
+              "years": [
+                3
+              ],
+              "words": "Recognise, discuss and compare kinds of stories (genres), such as adventure or mystery, and what's typical of each",
+              "practice": "game"
+            },
+            {
+              "code": "3Ri.04",
+              "years": [
+                3
+              ],
+              "words": "Read different kinds of non-fiction (texts that aren't made up)",
+              "practice": "together"
+            },
+            {
+              "code": "3Ri.05",
+              "years": [
+                3
+              ],
+              "words": "Recognise, discuss and compare what kinds of non-fiction are for, their features and how they hold your interest",
+              "practice": "game"
+            },
+            {
+              "code": "3Ri.06",
+              "years": [
+                3
+              ],
+              "words": "Find and understand what different texts say directly",
+              "practice": "game"
+            },
+            {
+              "code": "3Ri.07",
+              "years": [
+                3
+              ],
+              "words": "Find the main points of a text, or what it's about overall (the gist)",
+              "practice": "together"
+            },
+            {
+              "code": "3Ri.08",
+              "years": [
+                3
+              ],
+              "words": "Explain how the characters and places in a story are built up",
+              "practice": "together"
+            },
+            {
+              "code": "3Ri.09",
+              "years": [
+                3
+              ],
+              "words": "Do an activity by reading the instructions and following them",
+              "practice": "together"
+            },
+            {
+              "code": "3Ri.10",
+              "years": [
+                3
+              ],
+              "words": "Work out what different texts mean but don't say directly",
+              "practice": "game"
+            },
+            {
+              "code": "3Ri.11",
+              "years": [
+                3
+              ],
+              "words": "Guess how a story will end from other stories you know",
+              "practice": "together"
+            },
+            {
+              "code": "3Ri.12",
+              "years": [
+                3
+              ],
+              "words": "Work out what a text doesn't say, including what characters feel and think, and why they do things",
+              "practice": "game"
+            },
+            {
+              "code": "3Ri.13",
+              "years": [
+                3
+              ],
+              "words": "Start to tell facts from opinions in what you read",
+              "practice": "game"
+            },
+            {
+              "code": "3Ri.14",
+              "years": [
+                3
+              ],
+              "words": "Look quickly through a text for one piece of information, and use it to answer a question (scanning)",
+              "practice": "together"
+            },
+            {
+              "code": "3Ri.15",
+              "years": [
+                3
+              ],
+              "words": "Find the information you need in a text, also by using the index",
+              "practice": "game"
+            },
+            {
+              "code": "3Ri.16",
+              "years": [
+                3
+              ],
+              "words": "Answer questions about a text, and sometimes point to one place in it that shows why",
+              "practice": "game"
+            },
+            {
+              "code": "3Ri.17",
+              "years": [
+                3
+              ],
+              "words": "Recognise the big idea (theme) of a text, such as friendship, and see when other texts share it",
+              "practice": "game"
+            },
+            {
+              "code": "4Ri.01",
+              "years": [
+                4
+              ],
+              "words": "Understand how made-up (fiction) and factual (non-fiction) texts differ, and find books by how they're grouped",
+              "practice": "game"
+            },
+            {
+              "code": "4Ri.02",
+              "years": [
+                4
+              ],
+              "words": "Read different kinds of stories, poems and playscripts, and see what any pictures, sound or video add",
+              "practice": "together"
+            },
+            {
+              "code": "4Ri.03",
+              "years": [
+                4
+              ],
+              "words": "Recognise, discuss and compare kinds of stories (genres), such as adventure or mystery, and what's typical of each",
+              "practice": "game"
+            },
+            {
+              "code": "4Ri.04",
+              "years": [
+                4
+              ],
+              "words": "Read different kinds of non-fiction (texts that aren't made up)",
+              "practice": "together"
+            },
+            {
+              "code": "4Ri.05",
+              "years": [
+                4
+              ],
+              "words": "Recognise, discuss and compare what kinds of non-fiction are for, their features and how they persuade you",
+              "practice": "game"
+            },
+            {
+              "code": "4Ri.06",
+              "years": [
+                4
+              ],
+              "words": "Find and understand what different texts say directly",
+              "practice": "game"
+            },
+            {
+              "code": "4Ri.07",
+              "years": [
+                4
+              ],
+              "words": "Find the words and phrases in a text that tell you its main points",
+              "practice": "together"
+            },
+            {
+              "code": "4Ri.08",
+              "years": [
+                4
+              ],
+              "words": "Explain how characters and places in a story are built up, and find the words and phrases that do it",
+              "practice": "together"
+            },
+            {
+              "code": "4Ri.09",
+              "years": [
+                4
+              ],
+              "words": "Work out what different texts mean but don't say directly",
+              "practice": "game"
+            },
+            {
+              "code": "4Ri.10",
+              "years": [
+                4
+              ],
+              "words": "Predict what will happen next in a story from what has happened so far",
+              "practice": "together"
+            },
+            {
+              "code": "4Ri.11",
+              "years": [
+                4
+              ],
+              "words": "Work out what a text doesn't say, including about the characters and where a story takes place",
+              "practice": "game"
+            },
+            {
+              "code": "4Ri.12",
+              "years": [
+                4
+              ],
+              "words": "Start to tell facts from opinions in what you read",
+              "practice": "game"
+            },
+            {
+              "code": "4Ri.13",
+              "years": [
+                4
+              ],
+              "words": "Look over a text quickly to get the general idea (skimming)",
+              "practice": "together"
+            },
+            {
+              "code": "4Ri.14",
+              "years": [
+                4
+              ],
+              "words": "Find the information in a text that answers a question, and use it",
+              "practice": "game"
+            },
+            {
+              "code": "4Ri.15",
+              "years": [
+                4
+              ],
+              "words": "Answer questions about a text, and sometimes point to one place in it that shows why",
+              "practice": "game"
+            },
+            {
+              "code": "4Ri.16",
+              "years": [
+                4
+              ],
+              "words": "Recognise the themes (big ideas) and features of texts, and see what's alike or different between them",
+              "practice": "together"
+            },
+            {
+              "code": "4Ri.17",
+              "years": [
+                4
+              ],
+              "words": "Know who is telling a story, such as one of the characters or someone outside it (viewpoint)",
+              "practice": "game"
+            },
+            {
+              "code": "5Ri.01",
+              "years": [
+                5
+              ],
+              "words": "Understand how made-up (fiction) and factual (non-fiction) texts differ, and find books by how they're grouped",
+              "practice": "game"
+            },
+            {
+              "code": "5Ri.02",
+              "years": [
+                5
+              ],
+              "words": "Read different kinds of stories, poems and playscripts, and see what any pictures, sound or video add",
+              "practice": "together"
+            },
+            {
+              "code": "5Ri.03",
+              "years": [
+                5
+              ],
+              "words": "Recognise, discuss and compare kinds of stories (genres), such as adventure or mystery, and what's typical of each",
+              "practice": "game"
+            },
+            {
+              "code": "5Ri.04",
+              "years": [
+                5
+              ],
+              "words": "Read different kinds of non-fiction (texts that aren't made up)",
+              "practice": "together"
+            },
+            {
+              "code": "5Ri.05",
+              "years": [
+                5
+              ],
+              "words": "Compare kinds of non-fiction by aim and features, judge if a text is clear and does its job, and spot a personal style",
+              "practice": "game"
+            },
+            {
+              "code": "5Ri.06",
+              "years": [
+                5
+              ],
+              "words": "Find and understand what different texts say directly",
+              "practice": "game"
+            },
+            {
+              "code": "5Ri.07",
+              "years": [
+                5
+              ],
+              "words": "Pick out the main points of a text, then group and link the ideas in it",
+              "practice": "together"
+            },
+            {
+              "code": "5Ri.08",
+              "years": [
+                5
+              ],
+              "words": "Recognise and compare the usual ways playscripts and films tell a story, including how these build characters and places",
+              "practice": "together"
+            },
+            {
+              "code": "5Ri.09",
+              "years": [
+                5
+              ],
+              "words": "Work out what different texts mean but don't say directly",
+              "practice": "game"
+            },
+            {
+              "code": "5Ri.10",
+              "years": [
+                5
+              ],
+              "words": "Predict what might happen next in a story from different kinds of clues, such as what the characters are like",
+              "practice": "together"
+            },
+            {
+              "code": "5Ri.11",
+              "years": [
+                5
+              ],
+              "words": "Work out what a text doesn't say, including about the relationships between characters in a story",
+              "practice": "game"
+            },
+            {
+              "code": "5Ri.12",
+              "years": [
+                5
+              ],
+              "words": "Tell facts from opinions in different texts",
+              "practice": "game"
+            },
+            {
+              "code": "5Ri.13",
+              "years": [
+                5
+              ],
+              "words": "Skim for the general idea or scan for a detail, depending on what you need to know",
+              "practice": "together"
+            },
+            {
+              "code": "5Ri.14",
+              "years": [
+                5
+              ],
+              "words": "Find and use the information you need, from one text or from different ones",
+              "practice": "together"
+            },
+            {
+              "code": "5Ri.15",
+              "years": [
+                5
+              ],
+              "words": "Back up your answers with one or more places in the text, by saying where they are or quoting the exact words",
+              "practice": "game"
+            },
+            {
+              "code": "5Ri.16",
+              "years": [
+                5
+              ],
+              "words": "Recognise the themes (big ideas), features and language of texts, and see what's alike or different between them",
+              "practice": "together"
+            },
+            {
+              "code": "5Ri.17",
+              "years": [
+                5
+              ],
+              "words": "Talk about how a point of view comes across in stories and in non-fiction",
+              "practice": "together"
+            },
+            {
+              "code": "6Ri.01",
+              "years": [
+                6
+              ],
+              "words": "Understand how made-up (fiction) and factual (non-fiction) texts differ, and find books by how they're grouped",
+              "practice": "game"
+            },
+            {
+              "code": "6Ri.02",
+              "years": [
+                6
+              ],
+              "words": "Read different kinds of stories, poems and playscripts, and see what any pictures, sound or video add",
+              "practice": "together"
+            },
+            {
+              "code": "6Ri.03",
+              "years": [
+                6
+              ],
+              "words": "Recognise, discuss and compare kinds of stories (genres), such as adventure or mystery, and what's typical of each",
+              "practice": "game"
+            },
+            {
+              "code": "6Ri.04",
+              "years": [
+                6
+              ],
+              "words": "Read different kinds of non-fiction (texts that aren't made up)",
+              "practice": "together"
+            },
+            {
+              "code": "6Ri.05",
+              "years": [
+                6
+              ],
+              "words": "Recognise, discuss and compare what kinds of non-fiction are for and their features, including balanced arguments",
+              "practice": "game"
+            },
+            {
+              "code": "6Ri.06",
+              "years": [
+                6
+              ],
+              "words": "Find and understand what different texts say directly",
+              "practice": "game"
+            },
+            {
+              "code": "6Ri.07",
+              "years": [
+                6
+              ],
+              "words": "Take what a text says directly in two or more places, and sum it up",
+              "practice": "together"
+            },
+            {
+              "code": "6Ri.08",
+              "years": [
+                6
+              ],
+              "words": "Work out what different texts mean but don't say directly",
+              "practice": "game"
+            },
+            {
+              "code": "6Ri.09",
+              "years": [
+                6
+              ],
+              "words": "Back up what you think might happen later in a story with clues from more than one place in it",
+              "practice": "together"
+            },
+            {
+              "code": "6Ri.10",
+              "years": [
+                6
+              ],
+              "words": "Work out different things a text doesn't say, but that are likely from what it does say",
+              "practice": "game"
+            },
+            {
+              "code": "6Ri.11",
+              "years": [
+                6
+              ],
+              "words": "Talk about how a writer shapes your reaction, including through characters, places and moods such as excitement",
+              "practice": "together"
+            },
+            {
+              "code": "6Ri.12",
+              "years": [
+                6
+              ],
+              "words": "Tell facts from opinions in different texts",
+              "practice": "game"
+            },
+            {
+              "code": "6Ri.13",
+              "years": [
+                6
+              ],
+              "words": "Find and use the information you need quickly and with confidence, from one or more places in a text or several texts",
+              "practice": "together"
+            },
+            {
+              "code": "6Ri.14",
+              "years": [
+                6
+              ],
+              "words": "Back up your answers with one or more places in the text, by saying where they are or quoting the exact words",
+              "practice": "game"
+            },
+            {
+              "code": "6Ri.15",
+              "years": [
+                6
+              ],
+              "words": "Recognise how a text shows its theme (big idea), both directly and between the lines",
+              "practice": "together"
+            },
+            {
+              "code": "6Ri.16",
+              "years": [
+                6
+              ],
+              "words": "Talk about how different points of view come across in stories and in non-fiction",
+              "practice": "together"
+            },
+            {
+              "code": "6Ri.17",
+              "years": [
+                6
+              ],
+              "words": "Tell texts in the writer's own voice from texts told by a narrator, a storyteller the writer made up",
+              "practice": "game"
+            }
+          ]
+        },
+        {
+          "name": "Enjoying and discussing books",
+          "objectives": [
+            {
+              "code": "1Ra.01",
+              "years": [
+                1
+              ],
+              "words": "Enjoy simple stories, poems and non-fiction of different kinds, both reading them and listening to them",
+              "practice": "together"
+            },
+            {
+              "code": "1Ra.02",
+              "years": [
+                1
+              ],
+              "words": "Say some of the words along with others when you read simple stories and poems you know",
+              "practice": "together"
+            },
+            {
+              "code": "1Ra.03",
+              "years": [
+                1
+              ],
+              "words": "Read simple texts aloud without help",
+              "practice": "together"
+            },
+            {
+              "code": "1Ra.04",
+              "years": [
+                1
+              ],
+              "words": "Talk about texts you read or hear, also how they fit your own life and what you like or dislike",
+              "practice": "together"
+            },
+            {
+              "code": "1Ra.05",
+              "years": [
+                1
+              ],
+              "words": "Start to pick your own books for fun, to read or to listen to",
+              "practice": "together"
+            },
+            {
+              "code": "1Ra.06",
+              "years": [
+                1
+              ],
+              "words": "Start to see how situations and events in stories are like real life or different from it",
+              "practice": "game"
+            },
+            {
+              "code": "2Ra.01",
+              "years": [
+                2
+              ],
+              "words": "Enjoy simple stories, poems and non-fiction of different kinds, both reading them and listening to them",
+              "practice": "together"
+            },
+            {
+              "code": "2Ra.02",
+              "years": [
+                2
+              ],
+              "words": "Start to read in your head as well as out loud",
+              "practice": "together"
+            },
+            {
+              "code": "2Ra.03",
+              "years": [
+                2
+              ],
+              "words": "Talk with others about what you've read or heard, including why you like it or don't",
+              "practice": "together"
+            },
+            {
+              "code": "2Ra.04",
+              "years": [
+                2
+              ],
+              "words": "Choose books to read for fun",
+              "practice": "together"
+            },
+            {
+              "code": "2Ra.05",
+              "years": [
+                2
+              ],
+              "words": "Understand that a story can come from another time or another place",
+              "practice": "game"
+            },
+            {
+              "code": "3Ra.01",
+              "years": [
+                3
+              ],
+              "words": "Enjoy reading different kinds of stories, poems, playscripts and non-fiction, alone and with others",
+              "practice": "together"
+            },
+            {
+              "code": "3Ra.02",
+              "years": [
+                3
+              ],
+              "words": "Read in your head, without saying the words",
+              "practice": "together"
+            },
+            {
+              "code": "3Ra.03",
+              "years": [
+                3
+              ],
+              "words": "Share a review: sum up what a text is about, and say what you think of it",
+              "practice": "together"
+            },
+            {
+              "code": "3Ra.04",
+              "years": [
+                3
+              ],
+              "words": "Choose books to read for fun, also by what the back cover (blurb) and reviews say",
+              "practice": "together"
+            },
+            {
+              "code": "3Ra.05",
+              "years": [
+                3
+              ],
+              "words": "Compare versions of one story, such as a myth or legend, and how the time and place they were written changed them",
+              "practice": "together"
+            },
+            {
+              "code": "4Ra.01",
+              "years": [
+                4
+              ],
+              "words": "Enjoy reading different kinds of stories, poems, playscripts and non-fiction, alone and with others",
+              "practice": "together"
+            },
+            {
+              "code": "4Ra.02",
+              "years": [
+                4
+              ],
+              "words": "Say what a text means to you, including how its characters, places and events link to your own life",
+              "practice": "together"
+            },
+            {
+              "code": "4Ra.03",
+              "years": [
+                4
+              ],
+              "words": "Find out which books you like best, and share with others what you recommend",
+              "practice": "together"
+            },
+            {
+              "code": "4Ra.04",
+              "years": [
+                4
+              ],
+              "words": "Say how a story shows the time or situation it's set in",
+              "practice": "together"
+            },
+            {
+              "code": "5Ra.01",
+              "years": [
+                5
+              ],
+              "words": "Enjoy reading different kinds of stories, poems, playscripts and non-fiction, alone and with others",
+              "practice": "together"
+            },
+            {
+              "code": "5Ra.02",
+              "years": [
+                5
+              ],
+              "words": "Say what you think of a text, including what you expect to happen, your opinions and your thoughts about it",
+              "practice": "together"
+            },
+            {
+              "code": "5Ra.03",
+              "years": [
+                5
+              ],
+              "words": "Find out which writers you like best, and share with others what you recommend",
+              "practice": "together"
+            },
+            {
+              "code": "5Ra.04",
+              "years": [
+                5
+              ],
+              "words": "Start to think about how people might react to one text in different ways because of where or when they read it",
+              "practice": "together"
+            },
+            {
+              "code": "6Ra.01",
+              "years": [
+                6
+              ],
+              "words": "Enjoy reading different kinds of stories, poems, playscripts and non-fiction, alone and with others",
+              "practice": "together"
+            },
+            {
+              "code": "6Ra.02",
+              "years": [
+                6
+              ],
+              "words": "Say what you think of a text, including which language, style and themes you prefer",
+              "practice": "together"
+            },
+            {
+              "code": "6Ra.03",
+              "years": [
+                6
+              ],
+              "words": "Start to choose a wider mix of books, including writers or kinds that are like earlier ones or very different",
+              "practice": "together"
+            },
+            {
+              "code": "6Ra.04",
+              "years": [
+                6
+              ],
+              "words": "Talk about how people might react to one text in different ways because of where or when they read it",
+              "practice": "together"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Writing",
+      "topics": [
+        {
+          "name": "Spelling",
+          "objectives": [
+            {
+              "code": "1Ww.01",
+              "years": [
+                1
+              ],
+              "words": "Know which letter or letters are used most often for each sound in English",
+              "practice": "game"
+            },
+            {
+              "code": "1Ww.02",
+              "years": [
+                1
+              ],
+              "words": "Know the letters for two consonants in a row (br, nd) and for pairs that make one sound, including th, ch and sh",
+              "practice": "game"
+            },
+            {
+              "code": "1Ww.03",
+              "years": [
+                1
+              ],
+              "words": "See how words that rhyme can share a spelling pattern, such as night, light and right",
+              "practice": "game"
+            },
+            {
+              "code": "1Ww.04",
+              "years": [
+                1
+              ],
+              "words": "Make words for more than one thing (plurals) with -s or -es, and know how this changes the meaning",
+              "practice": "game"
+            },
+            {
+              "code": "1Ww.05",
+              "years": [
+                1
+              ],
+              "words": "Choose letters that fit the sounds, to write simple words that follow the rules and to have a go at others",
+              "practice": "game"
+            },
+            {
+              "code": "1Ww.06",
+              "years": [
+                1
+              ],
+              "words": "Spell words you know correctly, also common ones that don't follow the rules, such as 'was' (exception words)",
+              "practice": "game"
+            },
+            {
+              "code": "1Ww.07",
+              "years": [
+                1
+              ],
+              "words": "Ask for help to spell new words, and use your own spelling list when you write later",
+              "practice": "together"
+            },
+            {
+              "code": "2Ww.01",
+              "years": [
+                2
+              ],
+              "words": "Find and use different spellings of a common sound, including long vowels, such as ay, ai and a-e, or -le, -el and -al",
+              "practice": "game"
+            },
+            {
+              "code": "2Ww.02",
+              "years": [
+                2
+              ],
+              "words": "Spell words where two letters that make one sound are split by another, such as i-e in 'bike' (split digraphs)",
+              "practice": "game"
+            },
+            {
+              "code": "2Ww.03",
+              "years": [
+                2
+              ],
+              "words": "Link words that rhyme to spelling patterns you know, even if they differ, as in 'tale' and 'snail'",
+              "practice": "game"
+            },
+            {
+              "code": "2Ww.04",
+              "years": [
+                2
+              ],
+              "words": "Use common words for more than one that don't follow the rule, such as 'mice' and 'sheep' (irregular plurals)",
+              "practice": "game"
+            },
+            {
+              "code": "2Ww.05",
+              "years": [
+                2
+              ],
+              "words": "Add -s, -ed or -ing to verbs that stay the same, such as 'jump', and know how each changes the meaning",
+              "practice": "game"
+            },
+            {
+              "code": "2Ww.06",
+              "years": [
+                2
+              ],
+              "words": "Spell some words built with parts like un-, dis- (prefixes) or -er, -est, -ful, -ly (suffixes), and other common ones",
+              "practice": "game"
+            },
+            {
+              "code": "2Ww.07",
+              "years": [
+                2
+              ],
+              "words": "Use words that sound the same but spell a long vowel differently, such as 'tail' and 'tale' (homophones)",
+              "practice": "game"
+            },
+            {
+              "code": "2Ww.08",
+              "years": [
+                2
+              ],
+              "words": "Use sounds and spelling patterns to spell different common words that follow the rules",
+              "practice": "game"
+            },
+            {
+              "code": "2Ww.09",
+              "years": [
+                2
+              ],
+              "words": "Spell different common words that don't follow the rules, such as 'because' (exception words)",
+              "practice": "game"
+            },
+            {
+              "code": "2Ww.10",
+              "years": [
+                2
+              ],
+              "words": "Ask for help to spell new words, and use your own spelling list when you write later",
+              "practice": "together"
+            },
+            {
+              "code": "3Ww.01",
+              "years": [
+                3
+              ],
+              "words": "Find and use common spellings of a consonant sound, such as 'jar', 'giant', 'cage' and 'badge', or c, k and ck",
+              "practice": "game"
+            },
+            {
+              "code": "3Ww.02",
+              "years": [
+                3
+              ],
+              "words": "Listen for a long or short vowel to add -s, -ed or -ing correctly: 'hope' to 'hoping', but 'hop' to 'hopping'",
+              "practice": "game"
+            },
+            {
+              "code": "3Ww.03",
+              "years": [
+                3
+              ],
+              "words": "Spell words built with parts like re-, in- (prefixes) or -ment, -ness, -less (suffixes), and other common ones",
+              "practice": "game"
+            },
+            {
+              "code": "3Ww.04",
+              "years": [
+                3
+              ],
+              "words": "Spell common homophones (words that sound the same) by what they mean, including to/two/too and right/write",
+              "practice": "game"
+            },
+            {
+              "code": "3Ww.05",
+              "years": [
+                3
+              ],
+              "words": "Spell some new words, regular, irregular or compound, using patterns, how they look, memory tricks and splitting them",
+              "practice": "game"
+            },
+            {
+              "code": "3Ww.06",
+              "years": [
+                3
+              ],
+              "words": "Find spellings in books and on a screen, keep and use a list of words you got wrong, and see which ones to learn",
+              "practice": "together"
+            },
+            {
+              "code": "4Ww.01",
+              "years": [
+                4
+              ],
+              "words": "Spell words with silent letters (lamb), short vowels in other spellings (young, love) and long vowels after w (water)",
+              "practice": "game"
+            },
+            {
+              "code": "4Ww.02",
+              "years": [
+                4
+              ],
+              "words": "Spell words for more than one (plurals), including -s, -es, -y to -ies (babies) and -f to -ves (leaves)",
+              "practice": "game"
+            },
+            {
+              "code": "4Ww.03",
+              "years": [
+                4
+              ],
+              "words": "Spell words built with parts like trans-, pre- (prefixes) or -ion, -ation, -ous (suffixes), and other common ones",
+              "practice": "game"
+            },
+            {
+              "code": "4Ww.04",
+              "years": [
+                4
+              ],
+              "words": "Explore and build word families with a shared root and linked meanings, such as 'act', 'actor' and 'action'",
+              "practice": "game"
+            },
+            {
+              "code": "4Ww.05",
+              "years": [
+                4
+              ],
+              "words": "Spell common homophones (they sound the same) to fit their job in the sentence, including they're, their and there",
+              "practice": "game"
+            },
+            {
+              "code": "4Ww.06",
+              "years": [
+                4
+              ],
+              "words": "Spell words with the same group of letters but different sounds, such as 'cough', 'though' and 'through'",
+              "practice": "game"
+            },
+            {
+              "code": "4Ww.07",
+              "years": [
+                4
+              ],
+              "words": "Work out a spelling rule from a pattern, and test if it's right",
+              "practice": "game"
+            },
+            {
+              "code": "4Ww.08",
+              "years": [
+                4
+              ],
+              "words": "Spell different new words, regular or irregular, using splitting, spelling rules, how they look and memory tricks",
+              "practice": "game"
+            },
+            {
+              "code": "4Ww.09",
+              "years": [
+                4
+              ],
+              "words": "Find spellings in books and on a screen, keep and use a list of words you got wrong, and see which ones to learn",
+              "practice": "together"
+            },
+            {
+              "code": "5Ww.01",
+              "years": [
+                5
+              ],
+              "words": "Find and use spellings of the weak vowel sounds at the end of words, such as -er in 'butter' and -y in 'city'",
+              "practice": "game"
+            },
+            {
+              "code": "5Ww.02",
+              "years": [
+                5
+              ],
+              "words": "Spell long words with a vowel or syllable you hardly hear, such as the second o in 'chocolate'",
+              "practice": "game"
+            },
+            {
+              "code": "5Ww.03",
+              "years": [
+                5
+              ],
+              "words": "Find and use rules for when a consonant is single or double, such as in 'full', 'helpful' and 'helpfully'",
+              "practice": "game"
+            },
+            {
+              "code": "5Ww.04",
+              "years": [
+                5
+              ],
+              "words": "Spell words with many common beginnings and endings (prefixes, suffixes), and make opposites, such as 'impolite'",
+              "practice": "game"
+            },
+            {
+              "code": "5Ww.05",
+              "years": [
+                5
+              ],
+              "words": "Use the spelling rules for endings (suffixes) that start with a vowel, such as -ing, or a consonant, such as -ness",
+              "practice": "game"
+            },
+            {
+              "code": "5Ww.06",
+              "years": [
+                5
+              ],
+              "words": "Use words correctly that are spelt the same but mean different things (homonyms), such as 'bark' of a dog or tree",
+              "practice": "game"
+            },
+            {
+              "code": "5Ww.07",
+              "years": [
+                5
+              ],
+              "words": "Spell words with less common groups of letters that can sound different, such as our in 'pour' and 'hour'",
+              "practice": "game"
+            },
+            {
+              "code": "5Ww.08",
+              "years": [
+                5
+              ],
+              "words": "Find words that break the spelling rules you know",
+              "practice": "game"
+            },
+            {
+              "code": "5Ww.09",
+              "years": [
+                5
+              ],
+              "words": "Spell different words correctly in ways that work, including rules, exceptions and related words you can already spell",
+              "practice": "game"
+            },
+            {
+              "code": "5Ww.10",
+              "years": [
+                5
+              ],
+              "words": "Find spellings in books and on a screen, keep and use a list of words you got wrong, and see which ones to learn",
+              "practice": "together"
+            },
+            {
+              "code": "6Ww.01",
+              "years": [
+                6
+              ],
+              "words": "Find and use different spellings of consonant sounds, such as -ck, -ke and -que for k, -tch for ch, or -dge for j",
+              "practice": "game"
+            },
+            {
+              "code": "6Ww.02",
+              "years": [
+                6
+              ],
+              "words": "Spell words with different endings that sound alike, such as -tion and -cian, or -ance and -ence",
+              "practice": "game"
+            },
+            {
+              "code": "6Ww.03",
+              "years": [
+                6
+              ],
+              "words": "Learn more about adding beginnings and endings (prefixes, suffixes) to a root word, and when that word changes",
+              "practice": "game"
+            },
+            {
+              "code": "6Ww.04",
+              "years": [
+                6
+              ],
+              "words": "Spell words people often mix up, such as 'advice' and 'advise', and homophones you know, such as 'past' and 'passed'",
+              "practice": "game"
+            },
+            {
+              "code": "6Ww.05",
+              "years": [
+                6
+              ],
+              "words": "Look at different spelling rules, and words that break them",
+              "practice": "game"
+            },
+            {
+              "code": "6Ww.06",
+              "years": [
+                6
+              ],
+              "words": "Use ways that work to spell many different words correctly",
+              "practice": "game"
+            },
+            {
+              "code": "6Ww.07",
+              "years": [
+                6
+              ],
+              "words": "Find spellings in books and on a screen, keep and use a list of words you got wrong, and see which ones to learn",
+              "practice": "together"
+            }
+          ]
+        },
+        {
+          "name": "Choosing words",
+          "objectives": [
+            {
+              "code": "1Wv.01",
+              "years": [
+                1
+              ],
+              "words": "Use words that belong to a topic you know well",
+              "practice": "game"
+            },
+            {
+              "code": "1Wv.02",
+              "years": [
+                1
+              ],
+              "words": "Start to use some set phrases that many texts share, such as 'Once upon a time'",
+              "practice": "game"
+            },
+            {
+              "code": "1Wv.03",
+              "years": [
+                1
+              ],
+              "words": "Use your own lists of interesting and important words to widen the words you write with",
+              "practice": "together"
+            },
+            {
+              "code": "2Wv.01",
+              "years": [
+                2
+              ],
+              "words": "Use words that belong to a topic you know well",
+              "practice": "game"
+            },
+            {
+              "code": "2Wv.02",
+              "years": [
+                2
+              ],
+              "words": "Use different adjectives (describing words) for the characters and places when writing a story",
+              "practice": "together"
+            },
+            {
+              "code": "2Wv.03",
+              "years": [
+                2
+              ],
+              "words": "Start to begin sentences in different ways, also with words about time, such as 'Suddenly' or 'The next day'",
+              "practice": "together"
+            },
+            {
+              "code": "2Wv.04",
+              "years": [
+                2
+              ],
+              "words": "Pick interesting words and phrases for your writing, also when you describe people and places",
+              "practice": "together"
+            },
+            {
+              "code": "2Wv.05",
+              "years": [
+                2
+              ],
+              "words": "Use your own lists of interesting and important words to widen the words you write with",
+              "practice": "together"
+            },
+            {
+              "code": "3Wv.01",
+              "years": [
+                3
+              ],
+              "words": "Use the special words of a topic you know well, and use them correctly",
+              "practice": "game"
+            },
+            {
+              "code": "3Wv.02",
+              "years": [
+                3
+              ],
+              "words": "Find and use other words with the same meaning (synonyms) for very common ones, such as 'big' and 'good'",
+              "practice": "game"
+            },
+            {
+              "code": "3Wv.03",
+              "years": [
+                3
+              ],
+              "words": "Find and use different verbs before or after what someone says, such as 'said', 'asked' and 'shouted'",
+              "practice": "game"
+            },
+            {
+              "code": "3Wv.04",
+              "years": [
+                3
+              ],
+              "words": "Begin sentences in many ways, including telling when ('After lunch'), where ('Upstairs') or how ('Quietly')",
+              "practice": "together"
+            },
+            {
+              "code": "3Wv.05",
+              "years": [
+                3
+              ],
+              "words": "Make your writing stronger through the words and phrases you pick, including noun phrases",
+              "practice": "together"
+            },
+            {
+              "code": "3Wv.06",
+              "years": [
+                3
+              ],
+              "words": "Use simple imaginative (figurative) language in writing, including sound effects and words like 'splash' (onomatopoeia)",
+              "practice": "together"
+            },
+            {
+              "code": "3Wv.07",
+              "years": [
+                3
+              ],
+              "words": "Use your own lists of interesting and important words, dictionaries and thesauruses to widen the words you write with",
+              "practice": "together"
+            },
+            {
+              "code": "4Wv.01",
+              "years": [
+                4
+              ],
+              "words": "Use the special words of a topic you know well, and use them correctly",
+              "practice": "game"
+            },
+            {
+              "code": "4Wv.02",
+              "years": [
+                4
+              ],
+              "words": "Find and use other words and phrases for ones that are used too often, such as 'nice'",
+              "practice": "game"
+            },
+            {
+              "code": "4Wv.03",
+              "years": [
+                4
+              ],
+              "words": "Know small differences between adjectives or between adverbs, such as warm and hot, and use the right ones in writing",
+              "practice": "game"
+            },
+            {
+              "code": "4Wv.04",
+              "years": [
+                4
+              ],
+              "words": "Choose words that make your writing stronger, including verbs, such as 'dashed' instead of 'went'",
+              "practice": "together"
+            },
+            {
+              "code": "4Wv.05",
+              "years": [
+                4
+              ],
+              "words": "Use simple figurative language, including similes ('as brave as a lion') and alliteration ('six slimy snakes')",
+              "practice": "together"
+            },
+            {
+              "code": "4Wv.06",
+              "years": [
+                4
+              ],
+              "words": "Use your own lists of interesting and important words, dictionaries and thesauruses to widen the words you write with",
+              "practice": "together"
+            },
+            {
+              "code": "5Wv.01",
+              "years": [
+                5
+              ],
+              "words": "Use the special words of a topic you know well, and use them correctly",
+              "practice": "game"
+            },
+            {
+              "code": "5Wv.02",
+              "years": [
+                5
+              ],
+              "words": "Know words with the same or nearly the same meaning ('walk', 'stroll'), and pick the right one in your own writing",
+              "practice": "game"
+            },
+            {
+              "code": "5Wv.03",
+              "years": [
+                5
+              ],
+              "words": "Show feeling and mood in your writing through carefully chosen words and phrases",
+              "practice": "together"
+            },
+            {
+              "code": "5Wv.04",
+              "years": [
+                5
+              ],
+              "words": "Start to use figurative language, such as metaphors, to make the reader imagine things",
+              "practice": "together"
+            },
+            {
+              "code": "5Wv.05",
+              "years": [
+                5
+              ],
+              "words": "Use your own lists of interesting and important words, dictionaries and thesauruses to widen the words you write with",
+              "practice": "together"
+            },
+            {
+              "code": "6Wv.01",
+              "years": [
+                6
+              ],
+              "words": "Use the special words of a topic you know well, and use them correctly",
+              "practice": "game"
+            },
+            {
+              "code": "6Wv.02",
+              "years": [
+                6
+              ],
+              "words": "Find and use words and phrases with just the right shade of meaning for the situation",
+              "practice": "game"
+            },
+            {
+              "code": "6Wv.03",
+              "years": [
+                6
+              ],
+              "words": "Change what words mean with beginnings and endings (prefixes, suffixes), such as 'misuse' and 'useless'",
+              "practice": "game"
+            },
+            {
+              "code": "6Wv.04",
+              "years": [
+                6
+              ],
+              "words": "Choose words with care to build imaginative detail in your writing",
+              "practice": "together"
+            },
+            {
+              "code": "6Wv.05",
+              "years": [
+                6
+              ],
+              "words": "Start to use figurative language, such as metaphors, to make the reader imagine things",
+              "practice": "together"
+            },
+            {
+              "code": "6Wv.06",
+              "years": [
+                6
+              ],
+              "words": "Use your own lists of interesting and important words, dictionaries and thesauruses to widen the words you write with",
+              "practice": "together"
+            }
+          ]
+        },
+        {
+          "name": "Using grammar and punctuation",
+          "objectives": [
+            {
+              "code": "1Wg.01",
+              "years": [
+                1
+              ],
+              "words": "Start a sentence with a capital letter and end it with a full stop",
+              "practice": "game"
+            },
+            {
+              "code": "1Wg.02",
+              "years": [
+                1
+              ],
+              "words": "End some of the sentences with a full stop when writing something longer",
+              "practice": "together"
+            },
+            {
+              "code": "1Wg.03",
+              "years": [
+                1
+              ],
+              "words": "Write 'I' and names (proper nouns) with a capital letter, and start some sentences with one in longer writing",
+              "practice": "game"
+            },
+            {
+              "code": "1Wg.04",
+              "years": [
+                1
+              ],
+              "words": "Write short sentences with one main idea (simple sentences)",
+              "practice": "game"
+            },
+            {
+              "code": "1Wg.05",
+              "years": [
+                1
+              ],
+              "words": "Join words, and parts of sentences, with 'and'",
+              "practice": "game"
+            },
+            {
+              "code": "1Wg.06",
+              "years": [
+                1
+              ],
+              "words": "Pick the right one of 'the', 'a' and 'an' for each sentence",
+              "practice": "game"
+            },
+            {
+              "code": "2Wg.01",
+              "years": [
+                2
+              ],
+              "words": "Write simple sentences with each capital letter, full stop and question mark in its place",
+              "practice": "game"
+            },
+            {
+              "code": "2Wg.02",
+              "years": [
+                2
+              ],
+              "words": "Find out how commas separate the things in a list, and use them",
+              "practice": "game"
+            },
+            {
+              "code": "2Wg.03",
+              "years": [
+                2
+              ],
+              "words": "Start to write down the exact words people say (direct speech), with a new line when the speaker changes",
+              "practice": "together"
+            },
+            {
+              "code": "2Wg.04",
+              "years": [
+                2
+              ],
+              "words": "Write clear sentences that tell, ask, or say what to do (statements, questions, commands or instructions)",
+              "practice": "game"
+            },
+            {
+              "code": "2Wg.05",
+              "years": [
+                2
+              ],
+              "words": "Write simple sentences, and longer ones that join two or more parts with 'and', 'but' or 'or'",
+              "practice": "game"
+            },
+            {
+              "code": "2Wg.06",
+              "years": [
+                2
+              ],
+              "words": "Start to write longer sentences, joining the parts with simple linking words such as 'because', 'if' or 'when'",
+              "practice": "game"
+            },
+            {
+              "code": "2Wg.07",
+              "years": [
+                2
+              ],
+              "words": "Start to use -s, -ing and -ed correctly in sentences, to show if something happens now or in the past",
+              "practice": "game"
+            },
+            {
+              "code": "2Wg.08",
+              "years": [
+                2
+              ],
+              "words": "Use simple words for how many or how much that fit the sentence, such as 'some', 'most' and 'all'",
+              "practice": "game"
+            },
+            {
+              "code": "2Wg.09",
+              "years": [
+                2
+              ],
+              "words": "Use pronouns such as 'he' and 'they', and make nouns and pronouns fit their verbs, as in 'they are'",
+              "practice": "game"
+            },
+            {
+              "code": "2Wg.10",
+              "years": [
+                2
+              ],
+              "words": "Use common adjectives that fit the sentence, including simple forms for comparing, such as 'taller' and 'tallest'",
+              "practice": "game"
+            },
+            {
+              "code": "3Wg.01",
+              "years": [
+                3
+              ],
+              "words": "End each type of sentence correctly, with a full stop, a question mark or an exclamation mark",
+              "practice": "game"
+            },
+            {
+              "code": "3Wg.02",
+              "years": [
+                3
+              ],
+              "words": "Put the apostrophe where letters are missing in short forms, such as can't and I'm",
+              "practice": "game"
+            },
+            {
+              "code": "3Wg.03",
+              "years": [
+                3
+              ],
+              "words": "Put speech marks around the exact words someone says (direct speech)",
+              "practice": "game"
+            },
+            {
+              "code": "3Wg.04",
+              "years": [
+                3
+              ],
+              "words": "Use statements, questions, commands (or instructions) and exclamations where they fit, with the right grammar",
+              "practice": "game"
+            },
+            {
+              "code": "3Wg.05",
+              "years": [
+                3
+              ],
+              "words": "Write longer sentences, joining parts with simple words for when, where and why, such as 'before' and 'because'",
+              "practice": "game"
+            },
+            {
+              "code": "3Wg.06",
+              "years": [
+                3
+              ],
+              "words": "Use the right form of regular verbs, and keep to the present or the past all through a text",
+              "practice": "game"
+            },
+            {
+              "code": "3Wg.07",
+              "years": [
+                3
+              ],
+              "words": "Use the right past form of common irregular verbs, such as 'went' and 'caught'",
+              "practice": "game"
+            },
+            {
+              "code": "3Wg.08",
+              "years": [
+                3
+              ],
+              "words": "Use different prepositions correctly, such as 'in', 'between' and 'during'",
+              "practice": "game"
+            },
+            {
+              "code": "4Wg.01",
+              "years": [
+                4
+              ],
+              "words": "End every sentence with the right punctuation mark",
+              "practice": "game"
+            },
+            {
+              "code": "4Wg.02",
+              "years": [
+                4
+              ],
+              "words": "Start to put commas where they help the reader understand a sentence",
+              "practice": "game"
+            },
+            {
+              "code": "4Wg.03",
+              "years": [
+                4
+              ],
+              "words": "Use apostrophes to show who owns something, for one owner (girl's) or more (girls')",
+              "practice": "game"
+            },
+            {
+              "code": "4Wg.04",
+              "years": [
+                4
+              ],
+              "words": "Start to use other punctuation along with speech marks for the exact words someone says (direct speech)",
+              "practice": "game"
+            },
+            {
+              "code": "4Wg.05",
+              "years": [
+                4
+              ],
+              "words": "Write sentences with more than one part (clauses), using different linking words (connectives)",
+              "practice": "game"
+            },
+            {
+              "code": "4Wg.06",
+              "years": [
+                4
+              ],
+              "words": "Use the right verb forms for the past, the present and the future",
+              "practice": "game"
+            },
+            {
+              "code": "4Wg.07",
+              "years": [
+                4
+              ],
+              "words": "Try out different verb forms in your writing, also in what people say (direct speech)",
+              "practice": "together"
+            },
+            {
+              "code": "4Wg.08",
+              "years": [
+                4
+              ],
+              "words": "Use the verb 'to be' correctly, so it fits the subject in each form, such as 'I am', 'we are' and 'they were'",
+              "practice": "game"
+            },
+            {
+              "code": "4Wg.09",
+              "years": [
+                4
+              ],
+              "words": "Use different words for how many or how much that fit the sentence, such as 'either', 'neither' and 'both'",
+              "practice": "game"
+            },
+            {
+              "code": "4Wg.10",
+              "years": [
+                4
+              ],
+              "words": "Use adverbs and adverbial phrases that fit, such as 'carefully' or 'after school'",
+              "practice": "game"
+            },
+            {
+              "code": "5Wg.01",
+              "years": [
+                5
+              ],
+              "words": "Start to use commas between the parts (clauses) of a sentence, and to make complex sentences clear",
+              "practice": "game"
+            },
+            {
+              "code": "5Wg.02",
+              "years": [
+                5
+              ],
+              "words": "Use apostrophes correctly, for missing letters and to show who owns something",
+              "practice": "game"
+            },
+            {
+              "code": "5Wg.03",
+              "years": [
+                5
+              ],
+              "words": "Use all the right punctuation for the exact words someone says (direct speech)",
+              "practice": "game"
+            },
+            {
+              "code": "5Wg.04",
+              "years": [
+                5
+              ],
+              "words": "Make longer sentences by joining simple ones or moving clauses around, and use simple, compound and complex ones",
+              "practice": "game"
+            },
+            {
+              "code": "5Wg.05",
+              "years": [
+                5
+              ],
+              "words": "Use many different modal verbs correctly to show how possible something is, such as 'might', 'could' and 'must'",
+              "practice": "game"
+            },
+            {
+              "code": "5Wg.06",
+              "years": [
+                5
+              ],
+              "words": "Use pronouns, including 'mine' and 'theirs' (possessive), so it's clear who or what they stand for",
+              "practice": "game"
+            },
+            {
+              "code": "5Wg.07",
+              "years": [
+                5
+              ],
+              "words": "Use the right forms of adjectives and adverbs for comparing, such as 'smaller', 'smallest', 'better' and 'most quickly'",
+              "practice": "game"
+            },
+            {
+              "code": "5Wg.08",
+              "years": [
+                5
+              ],
+              "words": "Use many different adverbs and adverbial phrases, such as 'rarely' or 'with great care'",
+              "practice": "game"
+            },
+            {
+              "code": "6Wg.01",
+              "years": [
+                6
+              ],
+              "words": "Use commas, dashes and brackets around extra information in a sentence",
+              "practice": "game"
+            },
+            {
+              "code": "6Wg.02",
+              "years": [
+                6
+              ],
+              "words": "Use the right punctuation for someone's exact words (direct speech) and for reported speech",
+              "practice": "game"
+            },
+            {
+              "code": "6Wg.03",
+              "years": [
+                6
+              ],
+              "words": "Use punctuation well, so that complex sentences are clear",
+              "practice": "game"
+            },
+            {
+              "code": "6Wg.04",
+              "years": [
+                6
+              ],
+              "words": "Mix simple, compound and complex sentences, and choose them for their effect",
+              "practice": "together"
+            },
+            {
+              "code": "6Wg.05",
+              "years": [
+                6
+              ],
+              "words": "Use active verbs ('Sam ate the cake') and passive verbs ('The cake was eaten') in sentences",
+              "practice": "game"
+            },
+            {
+              "code": "6Wg.06",
+              "years": [
+                6
+              ],
+              "words": "Match words for amounts to nouns you can or can't count, such as 'fewer coins' but 'less money'",
+              "practice": "game"
+            },
+            {
+              "code": "6Wg.07",
+              "years": [
+                6
+              ],
+              "words": "Use words such as 'who', 'which' and 'that' (relative pronouns) to add extra detail",
+              "practice": "game"
+            },
+            {
+              "code": "6Wg.08",
+              "years": [
+                6
+              ],
+              "words": "Follow the rules of standard English in writing, also for different kinds of text, such as the right verb forms",
+              "practice": "game"
+            }
+          ]
+        },
+        {
+          "name": "Organising your writing",
+          "objectives": [
+            {
+              "code": "1Ws.01",
+              "years": [
+                1
+              ],
+              "words": "Build up familiar actions or events in order, such as by putting sentences in order and then adding to them",
+              "practice": "game"
+            },
+            {
+              "code": "1Ws.02",
+              "years": [
+                1
+              ],
+              "words": "Organise a text in simple ways that suit its kind, such as subheadings or diagrams with labels",
+              "practice": "together"
+            },
+            {
+              "code": "2Ws.01",
+              "years": [
+                2
+              ],
+              "words": "Write about things that happen, or ideas, in order, including stories with a start, a middle and an end",
+              "practice": "together"
+            },
+            {
+              "code": "2Ws.02",
+              "years": [
+                2
+              ],
+              "words": "Put sentences about similar ideas together",
+              "practice": "game"
+            },
+            {
+              "code": "2Ws.03",
+              "years": [
+                2
+              ],
+              "words": "Organise a text in simple ways that suit its kind, such as subheadings or diagrams with labels",
+              "practice": "together"
+            },
+            {
+              "code": "3Ws.01",
+              "years": [
+                3
+              ],
+              "words": "Write events or ideas in an order that makes sense, such as to build the plot of a story",
+              "practice": "together"
+            },
+            {
+              "code": "3Ws.02",
+              "years": [
+                3
+              ],
+              "words": "Start to sort your ideas into paragraphs and sections, with similar ones together",
+              "practice": "game"
+            },
+            {
+              "code": "3Ws.03",
+              "years": [
+                3
+              ],
+              "words": "Start sentences in a way that links their ideas, such as 'Because of this' or 'The next morning'",
+              "practice": "game"
+            },
+            {
+              "code": "3Ws.04",
+              "years": [
+                3
+              ],
+              "words": "Organise a text in ways that suit its kind, such as lists with bullet points or numbers",
+              "practice": "together"
+            },
+            {
+              "code": "4Ws.01",
+              "years": [
+                4
+              ],
+              "words": "Build ideas in an order that makes sense, and make clear how they're connected",
+              "practice": "together"
+            },
+            {
+              "code": "4Ws.02",
+              "years": [
+                4
+              ],
+              "words": "Give each idea its place in a paragraph or section, all through your writing",
+              "practice": "together"
+            },
+            {
+              "code": "4Ws.03",
+              "years": [
+                4
+              ],
+              "words": "Link paragraphs with connectives, such as 'if' or 'although'",
+              "practice": "together"
+            },
+            {
+              "code": "4Ws.04",
+              "years": [
+                4
+              ],
+              "words": "Organise a text in ways that suit its kind, such as lists with bullet points or numbers",
+              "practice": "together"
+            },
+            {
+              "code": "5Ws.01",
+              "years": [
+                5
+              ],
+              "words": "Start to build ideas that hang together when you write something longer",
+              "practice": "together"
+            },
+            {
+              "code": "5Ws.02",
+              "years": [
+                5
+              ],
+              "words": "Arrange your ideas in paragraphs and sections that create the right effect",
+              "practice": "together"
+            },
+            {
+              "code": "5Ws.03",
+              "years": [
+                5
+              ],
+              "words": "Organise a text in ways that suit its kind, such as lists with bullet points or numbers",
+              "practice": "together"
+            },
+            {
+              "code": "6Ws.01",
+              "years": [
+                6
+              ],
+              "words": "Carry an idea through a long piece of writing, such as by coming back at the end to how it began",
+              "practice": "together"
+            },
+            {
+              "code": "6Ws.02",
+              "years": [
+                6
+              ],
+              "words": "Organise a text and hold it together with paragraphs, sections and chapters, such as a new chapter for a flashback",
+              "practice": "together"
+            },
+            {
+              "code": "6Ws.03",
+              "years": [
+                6
+              ],
+              "words": "Link paragraphs and sections clearly with different connectives, such as 'however' to bring in the other side",
+              "practice": "together"
+            },
+            {
+              "code": "6Ws.04",
+              "years": [
+                6
+              ],
+              "words": "Organise a text in ways that suit its kind, such as lists with bullet points or numbers",
+              "practice": "together"
+            }
+          ]
+        },
+        {
+          "name": "Writing stories and other texts",
+          "objectives": [
+            {
+              "code": "1Wc.01",
+              "years": [
+                1
+              ],
+              "words": "Start to write your own simple stories and poems, also by borrowing the pattern of ones you know",
+              "practice": "together"
+            },
+            {
+              "code": "1Wc.02",
+              "years": [
+                1
+              ],
+              "words": "Plan your writing out loud, such as by saying the sentences or telling what happens in order first",
+              "practice": "together"
+            },
+            {
+              "code": "1Wc.03",
+              "years": [
+                1
+              ],
+              "words": "Write a short version of a story you know, such as by writing sentences to go with pictures",
+              "practice": "together"
+            },
+            {
+              "code": "1Wc.04",
+              "years": [
+                1
+              ],
+              "words": "Start to write for a purpose, with simple language and features that fit that kind of text",
+              "practice": "together"
+            },
+            {
+              "code": "1Wc.05",
+              "years": [
+                1
+              ],
+              "words": "Put in some information that matters when writing simple non-fiction for real situations you know",
+              "practice": "together"
+            },
+            {
+              "code": "2Wc.01",
+              "years": [
+                2
+              ],
+              "words": "Start to write your own simple stories and poems, also by borrowing the pattern of ones you know",
+              "practice": "together"
+            },
+            {
+              "code": "2Wc.02",
+              "years": [
+                2
+              ],
+              "words": "Plan your writing by talking about it, such as who is in the story and where it happens before you write it",
+              "practice": "together"
+            },
+            {
+              "code": "2Wc.03",
+              "years": [
+                2
+              ],
+              "words": "Add simple descriptions of the characters and places to the stories you write",
+              "practice": "together"
+            },
+            {
+              "code": "2Wc.04",
+              "years": [
+                2
+              ],
+              "words": "Start to write for a purpose, with simple language and features that fit that kind of text",
+              "practice": "together"
+            },
+            {
+              "code": "2Wc.05",
+              "years": [
+                2
+              ],
+              "words": "Add more information to build up some of the ideas when writing non-fiction",
+              "practice": "together"
+            },
+            {
+              "code": "3Wc.01",
+              "years": [
+                3
+              ],
+              "words": "Get better at creative writing, in different kinds of stories and poems",
+              "practice": "together"
+            },
+            {
+              "code": "3Wc.02",
+              "years": [
+                3
+              ],
+              "words": "Plan before you write, and note your main points and ideas",
+              "practice": "together"
+            },
+            {
+              "code": "3Wc.03",
+              "years": [
+                3
+              ],
+              "words": "Build up descriptions of characters and places in the stories you write",
+              "practice": "together"
+            },
+            {
+              "code": "3Wc.04",
+              "years": [
+                3
+              ],
+              "words": "Turn a story you're given into a simple playscript",
+              "practice": "together"
+            },
+            {
+              "code": "3Wc.05",
+              "years": [
+                3
+              ],
+              "words": "Get better at writing for a purpose, with language and features that suit different kinds of text",
+              "practice": "together"
+            },
+            {
+              "code": "3Wc.06",
+              "years": [
+                3
+              ],
+              "words": "Get better at writing different kinds of text for certain readers, with content and language that suit them",
+              "practice": "together"
+            },
+            {
+              "code": "4Wc.01",
+              "years": [
+                4
+              ],
+              "words": "Get better at creative writing, in different kinds of stories and poems",
+              "practice": "together"
+            },
+            {
+              "code": "4Wc.02",
+              "years": [
+                4
+              ],
+              "words": "Try different ways of planning, and use one that suits what you're writing",
+              "practice": "together"
+            },
+            {
+              "code": "4Wc.03",
+              "years": [
+                4
+              ],
+              "words": "Write notes about a character (a profile) to help you write a story",
+              "practice": "together"
+            },
+            {
+              "code": "4Wc.04",
+              "years": [
+                4
+              ],
+              "words": "Build up descriptions of characters and places that catch the reader's imagination",
+              "practice": "together"
+            },
+            {
+              "code": "4Wc.05",
+              "years": [
+                4
+              ],
+              "words": "Give stories a different beginning or ending of your own",
+              "practice": "together"
+            },
+            {
+              "code": "4Wc.06",
+              "years": [
+                4
+              ],
+              "words": "Start to show a point of view in a story through what a character thinks of a place or of other characters",
+              "practice": "together"
+            },
+            {
+              "code": "4Wc.07",
+              "years": [
+                4
+              ],
+              "words": "Make up and write a simple playscript of your own",
+              "practice": "together"
+            },
+            {
+              "code": "4Wc.08",
+              "years": [
+                4
+              ],
+              "words": "Get better at writing for a purpose, with language and features that suit different kinds of text",
+              "practice": "together"
+            },
+            {
+              "code": "4Wc.09",
+              "years": [
+                4
+              ],
+              "words": "Get better at writing different kinds of text for certain readers, with content and language that suit them",
+              "practice": "together"
+            },
+            {
+              "code": "4Wc.10",
+              "years": [
+                4
+              ],
+              "words": "Take a point of view in non-fiction writing that suits its purpose and readers",
+              "practice": "together"
+            },
+            {
+              "code": "5Wc.01",
+              "years": [
+                5
+              ],
+              "words": "Get better at creative writing, in different kinds of stories and poems",
+              "practice": "together"
+            },
+            {
+              "code": "5Wc.02",
+              "years": [
+                5
+              ],
+              "words": "Plan well, so you know what to write and how to build it up, such as in paragraphs or sections",
+              "practice": "together"
+            },
+            {
+              "code": "5Wc.03",
+              "years": [
+                5
+              ],
+              "words": "Add new scenes or characters to a story, and tell events again from another character's point of view",
+              "practice": "together"
+            },
+            {
+              "code": "5Wc.04",
+              "years": [
+                5
+              ],
+              "words": "Show a point of view in a story through what a character thinks of a place or of other characters",
+              "practice": "together"
+            },
+            {
+              "code": "5Wc.05",
+              "years": [
+                5
+              ],
+              "words": "Write a playscript with notes for the production and stage directions, so that others can perform it",
+              "practice": "together"
+            },
+            {
+              "code": "5Wc.06",
+              "years": [
+                5
+              ],
+              "words": "Get better at writing for a purpose, with language and features that suit different kinds of text",
+              "practice": "together"
+            },
+            {
+              "code": "5Wc.07",
+              "years": [
+                5
+              ],
+              "words": "Get better at writing different kinds of text for certain readers, with content and language that suit them",
+              "practice": "together"
+            },
+            {
+              "code": "5Wc.08",
+              "years": [
+                5
+              ],
+              "words": "Keep to one point of view when writing non-fiction, and give reasons for it",
+              "practice": "together"
+            },
+            {
+              "code": "6Wc.01",
+              "years": [
+                6
+              ],
+              "words": "Get better at creative writing, in different kinds of stories and poems",
+              "practice": "together"
+            },
+            {
+              "code": "6Wc.02",
+              "years": [
+                6
+              ],
+              "words": "Plan well before longer writing, so you know what to write and how to build it up, such as in chapters",
+              "practice": "together"
+            },
+            {
+              "code": "6Wc.03",
+              "years": [
+                6
+              ],
+              "words": "Interest and entertain readers with how you describe places, characters and action in your stories",
+              "practice": "together"
+            },
+            {
+              "code": "6Wc.04",
+              "years": [
+                6
+              ],
+              "words": "Show different points of view in a story, such as when writing one with flashbacks",
+              "practice": "together"
+            },
+            {
+              "code": "6Wc.05",
+              "years": [
+                6
+              ],
+              "words": "Write a playscript that builds up characters and places through language, production notes and stage directions",
+              "practice": "together"
+            },
+            {
+              "code": "6Wc.06",
+              "years": [
+                6
+              ],
+              "words": "Get better at writing for a purpose, with language and features that suit different kinds of text",
+              "practice": "together"
+            },
+            {
+              "code": "6Wc.07",
+              "years": [
+                6
+              ],
+              "words": "Get better at writing different kinds of text for certain readers, with content and language that suit them",
+              "practice": "together"
+            },
+            {
+              "code": "6Wc.08",
+              "years": [
+                6
+              ],
+              "words": "Write balanced arguments, with points that follow logically and convince the reader",
+              "practice": "together"
+            }
+          ]
+        },
+        {
+          "name": "Handwriting, layout and checking",
+          "objectives": [
+            {
+              "code": "1Wp.01",
+              "years": [
+                1
+              ],
+              "words": "Hold a pencil in a comfortable way that works well",
+              "practice": "together"
+            },
+            {
+              "code": "1Wp.02",
+              "years": [
+                1
+              ],
+              "words": "Write small letters and capital letters with the right shape",
+              "practice": "together"
+            },
+            {
+              "code": "1Wp.03",
+              "years": [
+                1
+              ],
+              "words": "Join some letters in handwriting, also to help with letters that make one sound together, such as sh",
+              "practice": "together"
+            },
+            {
+              "code": "1Wp.04",
+              "years": [
+                1
+              ],
+              "words": "Write down answers to simple questions about a text, such as in a list",
+              "practice": "together"
+            },
+            {
+              "code": "1Wp.05",
+              "years": [
+                1
+              ],
+              "words": "Show text in different ways, such as a diagram with typed labels or a story in pictures with handwritten captions",
+              "practice": "together"
+            },
+            {
+              "code": "1Wp.06",
+              "years": [
+                1
+              ],
+              "words": "Read what you wrote out loud, and talk about it",
+              "practice": "together"
+            },
+            {
+              "code": "2Wp.01",
+              "years": [
+                2
+              ],
+              "words": "Keep the shape, size and proportions of your letters even, and the gaps between words too",
+              "practice": "together"
+            },
+            {
+              "code": "2Wp.02",
+              "years": [
+                2
+              ],
+              "words": "Know how letters join up in handwriting, and which ones should stay apart",
+              "practice": "together"
+            },
+            {
+              "code": "2Wp.03",
+              "years": [
+                2
+              ],
+              "words": "Write down the most important information from a non-fiction text, such as a list of the main topic words",
+              "practice": "together"
+            },
+            {
+              "code": "2Wp.04",
+              "years": [
+                2
+              ],
+              "words": "Show text in different ways, such as a diagram with typed labels or a story in pictures with handwritten captions",
+              "practice": "together"
+            },
+            {
+              "code": "2Wp.05",
+              "years": [
+                2
+              ],
+              "words": "Read what you wrote to others, and share ideas about how to make it better",
+              "practice": "together"
+            },
+            {
+              "code": "2Wp.06",
+              "years": [
+                2
+              ],
+              "words": "Start to check your own writing by reading it aloud again, for mistakes such as in punctuation or verb forms",
+              "practice": "together"
+            },
+            {
+              "code": "3Wp.01",
+              "years": [
+                3
+              ],
+              "words": "Start to write by hand so that it's easy to read and flows",
+              "practice": "together"
+            },
+            {
+              "code": "3Wp.02",
+              "years": [
+                3
+              ],
+              "words": "Take information from a text and use it to fill in a table or diagram",
+              "practice": "together"
+            },
+            {
+              "code": "3Wp.03",
+              "years": [
+                3
+              ],
+              "words": "Try out ways to lay out and present texts, by hand, printed or on a screen, that suit their purpose and readers",
+              "practice": "together"
+            },
+            {
+              "code": "3Wp.04",
+              "years": [
+                3
+              ],
+              "words": "Judge your own and others' writing, and suggest how to improve its sense, accuracy and content",
+              "practice": "together"
+            },
+            {
+              "code": "3Wp.05",
+              "years": [
+                3
+              ],
+              "words": "Check writing for mistakes in grammar, spelling and punctuation, and correct them, also with tools on a screen",
+              "practice": "game"
+            },
+            {
+              "code": "4Wp.01",
+              "years": [
+                4
+              ],
+              "words": "Write by hand so that it's easy to read, flows and gets faster",
+              "practice": "together"
+            },
+            {
+              "code": "4Wp.02",
+              "years": [
+                4
+              ],
+              "words": "Jot down short notes from a text, and use that information in your own writing",
+              "practice": "together"
+            },
+            {
+              "code": "4Wp.03",
+              "years": [
+                4
+              ],
+              "words": "Try out ways to lay out and present texts, by hand, printed or on a screen, that suit their purpose and readers",
+              "practice": "together"
+            },
+            {
+              "code": "4Wp.04",
+              "years": [
+                4
+              ],
+              "words": "Judge your own and others' writing, and suggest how to improve its sense, accuracy and content",
+              "practice": "together"
+            },
+            {
+              "code": "4Wp.05",
+              "years": [
+                4
+              ],
+              "words": "Check writing for mistakes in grammar, spelling and punctuation, and correct them, also with tools on a screen",
+              "practice": "game"
+            },
+            {
+              "code": "5Wp.01",
+              "years": [
+                5
+              ],
+              "words": "Write by hand in a clear and smooth way for different purposes, also choosing the best pen or pencil for each",
+              "practice": "together"
+            },
+            {
+              "code": "5Wp.02",
+              "years": [
+                5
+              ],
+              "words": "Try different ways to make notes, such as bullet points or mind maps, and use them for your writing",
+              "practice": "together"
+            },
+            {
+              "code": "5Wp.03",
+              "years": [
+                5
+              ],
+              "words": "Start to choose a layout and a form (by hand, printed or on a screen) that suit a text's purpose and readers",
+              "practice": "together"
+            },
+            {
+              "code": "5Wp.04",
+              "years": [
+                5
+              ],
+              "words": "Judge your own and others' writing, and suggest how to improve its sense, accuracy, content and effect",
+              "practice": "together"
+            },
+            {
+              "code": "5Wp.05",
+              "years": [
+                5
+              ],
+              "words": "Check writing for mistakes in grammar, spelling and punctuation, and correct them, also with tools on a screen",
+              "practice": "game"
+            },
+            {
+              "code": "6Wp.01",
+              "years": [
+                6
+              ],
+              "words": "Develop your own handwriting that's easy to read, flows and is fast enough",
+              "practice": "together"
+            },
+            {
+              "code": "6Wp.02",
+              "years": [
+                6
+              ],
+              "words": "Start to decide when notes are useful and how to write them down",
+              "practice": "together"
+            },
+            {
+              "code": "6Wp.03",
+              "years": [
+                6
+              ],
+              "words": "Start to choose a layout and a form (by hand, printed or on a screen) that suit a text's purpose and readers",
+              "practice": "together"
+            },
+            {
+              "code": "6Wp.04",
+              "years": [
+                6
+              ],
+              "words": "Judge your own and others' writing, and suggest how to improve its sense, accuracy, content and effect",
+              "practice": "together"
+            },
+            {
+              "code": "6Wp.05",
+              "years": [
+                6
+              ],
+              "words": "Check writing for mistakes in grammar, spelling and punctuation, and correct them, also with tools on a screen",
+              "practice": "game"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Speaking and listening",
+      "topics": [
+        {
+          "name": "Speaking clearly",
+          "objectives": [
+            {
+              "code": "1SLm.01",
+              "years": [
+                1
+              ],
+              "words": "Speak so that people you know can hear and understand you",
+              "practice": "together"
+            },
+            {
+              "code": "1SLm.02",
+              "years": [
+                1
+              ],
+              "words": "Tell people what they need to know, when it's needed",
+              "practice": "together"
+            },
+            {
+              "code": "1SLm.03",
+              "years": [
+                1
+              ],
+              "words": "Describe things that happen and how people feel, with some words that fit",
+              "practice": "together"
+            },
+            {
+              "code": "1SLm.04",
+              "years": [
+                1
+              ],
+              "words": "Use your face, hands or body now and then to help say something",
+              "practice": "together"
+            },
+            {
+              "code": "1SLm.05",
+              "years": [
+                1
+              ],
+              "words": "Think about the listener a bit, such as by using your tone to hold interest and reacting to their face and gestures",
+              "practice": "together"
+            },
+            {
+              "code": "2SLm.01",
+              "years": [
+                2
+              ],
+              "words": "Talk to people you know in a clear and confident way",
+              "practice": "together"
+            },
+            {
+              "code": "2SLm.02",
+              "years": [
+                2
+              ],
+              "words": "Tell people what they need to know, with enough detail, when it's needed",
+              "practice": "together"
+            },
+            {
+              "code": "2SLm.03",
+              "years": [
+                2
+              ],
+              "words": "Describe things that happen and how people feel, with words that fit",
+              "practice": "together"
+            },
+            {
+              "code": "2SLm.04",
+              "years": [
+                2
+              ],
+              "words": "Use your face, hands or body now and then to help say something",
+              "practice": "together"
+            },
+            {
+              "code": "2SLm.05",
+              "years": [
+                2
+              ],
+              "words": "Think about the listener a bit, such as by using your tone to hold interest and reacting to their face and gestures",
+              "practice": "together"
+            },
+            {
+              "code": "3SLm.01",
+              "years": [
+                3
+              ],
+              "words": "Speak smoothly and with confidence in different familiar situations",
+              "practice": "together"
+            },
+            {
+              "code": "3SLm.02",
+              "years": [
+                3
+              ],
+              "words": "Choose the right information to give, with the right amount of detail, when it's needed",
+              "practice": "together"
+            },
+            {
+              "code": "3SLm.03",
+              "years": [
+                3
+              ],
+              "words": "Use words that suit the situation when you speak",
+              "practice": "together"
+            },
+            {
+              "code": "3SLm.04",
+              "years": [
+                3
+              ],
+              "words": "Use your face, hands and body for different purposes when you speak",
+              "practice": "together"
+            },
+            {
+              "code": "3SLm.05",
+              "years": [
+                3
+              ],
+              "words": "Think of who's listening, such as by changing your words and tone to keep their interest",
+              "practice": "together"
+            },
+            {
+              "code": "4SLm.01",
+              "years": [
+                4
+              ],
+              "words": "Speak correctly, and sometimes for longer, in different familiar situations",
+              "practice": "together"
+            },
+            {
+              "code": "4SLm.02",
+              "years": [
+                4
+              ],
+              "words": "Give information that matters in an order that helps the listener understand",
+              "practice": "together"
+            },
+            {
+              "code": "4SLm.03",
+              "years": [
+                4
+              ],
+              "words": "Choose exact words when you speak, so that your meaning is clear",
+              "practice": "together"
+            },
+            {
+              "code": "4SLm.04",
+              "years": [
+                4
+              ],
+              "words": "Use your face, hands and body for different purposes when you speak",
+              "practice": "together"
+            },
+            {
+              "code": "4SLm.05",
+              "years": [
+                4
+              ],
+              "words": "Think of who's listening, such as by changing your words and tone to keep their interest",
+              "practice": "together"
+            },
+            {
+              "code": "5SLm.01",
+              "years": [
+                5
+              ],
+              "words": "Say exactly what you mean, briefly or at length, whichever suits the situation",
+              "practice": "together"
+            },
+            {
+              "code": "5SLm.02",
+              "years": [
+                5
+              ],
+              "words": "Organise the information that matters so that it serves your purpose and helps the listener understand",
+              "practice": "together"
+            },
+            {
+              "code": "5SLm.03",
+              "years": [
+                5
+              ],
+              "words": "Put your ideas and opinions into words, and give some detail",
+              "practice": "together"
+            },
+            {
+              "code": "5SLm.04",
+              "years": [
+                5
+              ],
+              "words": "Change how you use your face, hands and body to suit different purposes and situations",
+              "practice": "together"
+            },
+            {
+              "code": "5SLm.05",
+              "years": [
+                5
+              ],
+              "words": "Think of different listeners, such as by speaking formally or casually to suit them",
+              "practice": "together"
+            },
+            {
+              "code": "6SLm.01",
+              "years": [
+                6
+              ],
+              "words": "Change your speed and tone to suit formal and informal situations",
+              "practice": "together"
+            },
+            {
+              "code": "6SLm.02",
+              "years": [
+                6
+              ],
+              "words": "Organise information so that the listener understands the main points and the smaller ones",
+              "practice": "together"
+            },
+            {
+              "code": "6SLm.03",
+              "years": [
+                6
+              ],
+              "words": "Put your ideas and opinions into words more and more clearly, and with more detail",
+              "practice": "together"
+            },
+            {
+              "code": "6SLm.04",
+              "years": [
+                6
+              ],
+              "words": "Change how you use your face, hands and body to suit different purposes and situations",
+              "practice": "together"
+            },
+            {
+              "code": "6SLm.05",
+              "years": [
+                6
+              ],
+              "words": "Think of different listeners, such as by speaking formally or casually to suit them",
+              "practice": "together"
+            }
+          ]
+        },
+        {
+          "name": "Listening and responding",
+          "objectives": [
+            {
+              "code": "1SLs.01",
+              "years": [
+                1
+              ],
+              "words": "Listen and respond in a fitting way, also by following simple instructions in order",
+              "practice": "together"
+            },
+            {
+              "code": "1SLs.02",
+              "years": [
+                1
+              ],
+              "words": "When you've heard or read something, ask a simple question about it",
+              "practice": "together"
+            },
+            {
+              "code": "2SLs.01",
+              "years": [
+                2
+              ],
+              "words": "Listen and respond in a fitting way, also by remembering the main points",
+              "practice": "together"
+            },
+            {
+              "code": "2SLs.02",
+              "years": [
+                2
+              ],
+              "words": "Ask questions that help you understand what you've heard or read",
+              "practice": "together"
+            },
+            {
+              "code": "3SLs.01",
+              "years": [
+                3
+              ],
+              "words": "Listen and respond in a fitting way, also by following instructions in order to do an activity",
+              "practice": "together"
+            },
+            {
+              "code": "3SLs.02",
+              "years": [
+                3
+              ],
+              "words": "Show that you got the main points of what you heard or read by asking questions about it",
+              "practice": "together"
+            },
+            {
+              "code": "4SLs.01",
+              "years": [
+                4
+              ],
+              "words": "Listen and answer in a fitting way, also with questions and answers that develop ideas",
+              "practice": "together"
+            },
+            {
+              "code": "5SLs.01",
+              "years": [
+                5
+              ],
+              "words": "Listen, think about what you heard, and answer with reasons",
+              "practice": "together"
+            },
+            {
+              "code": "6SLs.01",
+              "years": [
+                6
+              ],
+              "words": "Listen, think about what you heard, and answer with reasons that mention at least one exact point the speaker made",
+              "practice": "together"
+            }
+          ]
+        },
+        {
+          "name": "Talking in a group",
+          "objectives": [
+            {
+              "code": "1SLg.01",
+              "years": [
+                1
+              ],
+              "words": "Do things together as part of a group",
+              "practice": "together"
+            },
+            {
+              "code": "1SLg.02",
+              "years": [
+                1
+              ],
+              "words": "Show that you understand what others think",
+              "practice": "together"
+            },
+            {
+              "code": "1SLg.03",
+              "years": [
+                1
+              ],
+              "words": "Listen while others are talking in a discussion, and don't interrupt",
+              "practice": "together"
+            },
+            {
+              "code": "1SLg.04",
+              "years": [
+                1
+              ],
+              "words": "Take turns to talk, and share your own feelings and ideas",
+              "practice": "together"
+            },
+            {
+              "code": "2SLg.01",
+              "years": [
+                2
+              ],
+              "words": "Do things together as part of a group",
+              "practice": "together"
+            },
+            {
+              "code": "2SLg.02",
+              "years": [
+                2
+              ],
+              "words": "Show that you understand what others think",
+              "practice": "together"
+            },
+            {
+              "code": "2SLg.03",
+              "years": [
+                2
+              ],
+              "words": "Say things that fit the task when you respond in a discussion",
+              "practice": "together"
+            },
+            {
+              "code": "2SLg.04",
+              "years": [
+                2
+              ],
+              "words": "Take turns to talk, and add information that fits",
+              "practice": "together"
+            },
+            {
+              "code": "3SLg.01",
+              "years": [
+                3
+              ],
+              "words": "Start to take on a role you're given in a group",
+              "practice": "together"
+            },
+            {
+              "code": "3SLg.02",
+              "years": [
+                3
+              ],
+              "words": "Reply politely with your own view when someone sees something differently",
+              "practice": "together"
+            },
+            {
+              "code": "3SLg.03",
+              "years": [
+                3
+              ],
+              "words": "Take a discussion further with comments that fit",
+              "practice": "together"
+            },
+            {
+              "code": "3SLg.04",
+              "years": [
+                3
+              ],
+              "words": "Take your turn in a discussion, and show that you heard the others",
+              "practice": "together"
+            },
+            {
+              "code": "4SLg.01",
+              "years": [
+                4
+              ],
+              "words": "Start to take on a role you're given in a group",
+              "practice": "together"
+            },
+            {
+              "code": "4SLg.02",
+              "years": [
+                4
+              ],
+              "words": "Reply politely with your own view when someone sees something differently",
+              "practice": "together"
+            },
+            {
+              "code": "4SLg.03",
+              "years": [
+                4
+              ],
+              "words": "Take a discussion further with comments and questions that fit",
+              "practice": "together"
+            },
+            {
+              "code": "4SLg.04",
+              "years": [
+                4
+              ],
+              "words": "Take your turn in a discussion, and link it to what others said",
+              "practice": "together"
+            },
+            {
+              "code": "5SLg.01",
+              "years": [
+                5
+              ],
+              "words": "Take on different roles you're given in a group, and start to share roles out",
+              "practice": "together"
+            },
+            {
+              "code": "5SLg.02",
+              "years": [
+                5
+              ],
+              "words": "Show that you've thought about someone else's view",
+              "practice": "together"
+            },
+            {
+              "code": "5SLg.03",
+              "years": [
+                5
+              ],
+              "words": "Take a discussion further with questions and answers that sharpen the ideas",
+              "practice": "together"
+            },
+            {
+              "code": "5SLg.04",
+              "years": [
+                5
+              ],
+              "words": "Take your turn in a discussion, and add to the ideas of others",
+              "practice": "together"
+            },
+            {
+              "code": "6SLg.01",
+              "years": [
+                6
+              ],
+              "words": "Take on different roles you're given in a group, and start to share roles out",
+              "practice": "together"
+            },
+            {
+              "code": "6SLg.02",
+              "years": [
+                6
+              ],
+              "words": "Show that you've thought about someone else's view",
+              "practice": "together"
+            },
+            {
+              "code": "6SLg.03",
+              "years": [
+                6
+              ],
+              "words": "Take a discussion further by adding to your own ideas and those of others",
+              "practice": "together"
+            },
+            {
+              "code": "6SLg.04",
+              "years": [
+                6
+              ],
+              "words": "Invite others to have their turn in a discussion",
+              "practice": "together"
+            }
+          ]
+        },
+        {
+          "name": "Reading aloud, acting and presenting",
+          "objectives": [
+            {
+              "code": "1SLp.01",
+              "years": [
+                1
+              ],
+              "words": "Read sentences aloud again, fairly smoothly and with some feeling",
+              "practice": "together"
+            },
+            {
+              "code": "1SLp.02",
+              "years": [
+                1
+              ],
+              "words": "Say simple poems aloud in a way that shows their rhythm",
+              "practice": "together"
+            },
+            {
+              "code": "1SLp.03",
+              "years": [
+                1
+              ],
+              "words": "Stop for a moment at each full stop when reading aloud",
+              "practice": "together"
+            },
+            {
+              "code": "1SLp.04",
+              "years": [
+                1
+              ],
+              "words": "Play make-believe, acting out simple characters or situations",
+              "practice": "together"
+            },
+            {
+              "code": "1SLp.05",
+              "years": [
+                1
+              ],
+              "words": "Say something simple about yourself in a familiar situation",
+              "practice": "together"
+            },
+            {
+              "code": "2SLp.01",
+              "years": [
+                2
+              ],
+              "words": "Read stories and poems you know aloud, smoothly and with feeling",
+              "practice": "together"
+            },
+            {
+              "code": "2SLp.02",
+              "years": [
+                2
+              ],
+              "words": "Notice speech marks when reading aloud, and let people hear them",
+              "practice": "together"
+            },
+            {
+              "code": "2SLp.03",
+              "years": [
+                2
+              ],
+              "words": "Act out characters and situations (role-play), to try new experiences and get more ideas about them",
+              "practice": "together"
+            },
+            {
+              "code": "2SLp.04",
+              "years": [
+                2
+              ],
+              "words": "Give a short talk, in a setting you know, about an object or event that you picked",
+              "practice": "together"
+            },
+            {
+              "code": "3SLp.01",
+              "years": [
+                3
+              ],
+              "words": "Read aloud with feeling that suits what the words mean and how they sound",
+              "practice": "together"
+            },
+            {
+              "code": "3SLp.02",
+              "years": [
+                3
+              ],
+              "words": "Show the different voices in a text when you read aloud",
+              "practice": "together"
+            },
+            {
+              "code": "3SLp.03",
+              "years": [
+                3
+              ],
+              "words": "Read texts you know correctly, with the help of punctuation and grammar",
+              "practice": "together"
+            },
+            {
+              "code": "3SLp.04",
+              "years": [
+                3
+              ],
+              "words": "Create a character in a play with your voice, gestures and movement",
+              "practice": "together"
+            },
+            {
+              "code": "3SLp.05",
+              "years": [
+                3
+              ],
+              "words": "Plan and give a talk on your own, about something you know, in a familiar setting",
+              "practice": "together"
+            },
+            {
+              "code": "4SLp.01",
+              "years": [
+                4
+              ],
+              "words": "Read aloud with feeling, and change your speed and volume to suit the text",
+              "practice": "together"
+            },
+            {
+              "code": "4SLp.02",
+              "years": [
+                4
+              ],
+              "words": "Read aloud correctly and smoothly, and let people hear the punctuation",
+              "practice": "together"
+            },
+            {
+              "code": "4SLp.03",
+              "years": [
+                4
+              ],
+              "words": "Play a character in drama by changing how you speak, gesture and move",
+              "practice": "together"
+            },
+            {
+              "code": "4SLp.04",
+              "years": [
+                4
+              ],
+              "words": "Plan and give a talk as a group about something you know, also to a wider audience",
+              "practice": "together"
+            },
+            {
+              "code": "5SLp.01",
+              "years": [
+                5
+              ],
+              "words": "Read aloud correctly, more and more confidently and with more style",
+              "practice": "together"
+            },
+            {
+              "code": "5SLp.02",
+              "years": [
+                5
+              ],
+              "words": "Show ideas about characters in drama by choosing speech, gestures and movement on purpose",
+              "practice": "together"
+            },
+            {
+              "code": "5SLp.03",
+              "years": [
+                5
+              ],
+              "words": "Plan and give talks with confidence, alone and in a group, to different audiences, and adapt the talk to each",
+              "practice": "together"
+            },
+            {
+              "code": "5SLp.04",
+              "years": [
+                5
+              ],
+              "words": "Start to choose the best media for a talk, such as slides, video or a poster",
+              "practice": "together"
+            },
+            {
+              "code": "6SLp.01",
+              "years": [
+                6
+              ],
+              "words": "Read aloud correctly, more and more confidently and with more style",
+              "practice": "together"
+            },
+            {
+              "code": "6SLp.02",
+              "years": [
+                6
+              ],
+              "words": "Show what characters are like in different roles and situations in drama, by choosing how to speak, gesture and move",
+              "practice": "together"
+            },
+            {
+              "code": "6SLp.03",
+              "years": [
+                6
+              ],
+              "words": "Plan and give talks with confidence, alone and in a group, to different audiences, and adapt the talk to each",
+              "practice": "together"
+            },
+            {
+              "code": "6SLp.04",
+              "years": [
+                6
+              ],
+              "words": "Start to choose the best media for a talk, such as slides, video or a poster",
+              "practice": "together"
+            }
+          ]
+        },
+        {
+          "name": "Thinking about how people talk",
+          "objectives": [
+            {
+              "code": "1SLr.01",
+              "years": [
+                1
+              ],
+              "words": "Talk about what you did, including what you enjoyed",
+              "practice": "together"
+            },
+            {
+              "code": "1SLr.02",
+              "years": [
+                1
+              ],
+              "words": "Say what someone's face or body might show about how they feel",
+              "practice": "together"
+            },
+            {
+              "code": "2SLr.01",
+              "years": [
+                2
+              ],
+              "words": "Talk about what you did, including why you made certain choices",
+              "practice": "together"
+            },
+            {
+              "code": "2SLr.02",
+              "years": [
+                2
+              ],
+              "words": "Say what you think of someone else's presentation, including what you enjoyed and why",
+              "practice": "together"
+            },
+            {
+              "code": "2SLr.03",
+              "years": [
+                2
+              ],
+              "words": "Notice if someone's face and body say the same as their words",
+              "practice": "together"
+            },
+            {
+              "code": "3SLr.01",
+              "years": [
+                3
+              ],
+              "words": "Start to judge how you and others speak, including what was good and what could be better next time",
+              "practice": "together"
+            },
+            {
+              "code": "3SLr.02",
+              "years": [
+                3
+              ],
+              "words": "Start to talk about how people show meaning with words and without, in different situations",
+              "practice": "together"
+            },
+            {
+              "code": "4SLr.01",
+              "years": [
+                4
+              ],
+              "words": "Start to judge how you and others speak, including what was good and what could be better next time",
+              "practice": "together"
+            },
+            {
+              "code": "4SLr.02",
+              "years": [
+                4
+              ],
+              "words": "Talk about how people show meaning with words and without, in different situations",
+              "practice": "together"
+            },
+            {
+              "code": "5SLr.01",
+              "years": [
+                5
+              ],
+              "words": "Judge how you and others speak, including what was good and what could be better next time",
+              "practice": "together"
+            },
+            {
+              "code": "5SLr.02",
+              "years": [
+                5
+              ],
+              "words": "Say how and why people communicate differently in different situations",
+              "practice": "together"
+            },
+            {
+              "code": "6SLr.01",
+              "years": [
+                6
+              ],
+              "words": "Judge how you and others speak, including what was good and what could be better next time",
+              "practice": "together"
+            },
+            {
+              "code": "6SLr.02",
+              "years": [
+                6
+              ],
+              "words": "Start to explain why people communicate differently, including how formal or casual they are",
+              "practice": "together"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

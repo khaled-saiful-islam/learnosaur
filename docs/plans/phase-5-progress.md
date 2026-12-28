@@ -48,6 +48,7 @@ The owner said yes to all four suggestions on 2026-12-28 (D-28).
 - `state` is `practising` or `doing_well`. `right`, `asked` and `plays` are what the state was worked out from, so the page can say "14 of 18 right in the last 2 plays".
 - It has every year, because a child in Year 4 may still play a Year 3 game.
 - An older round without counts, from before Phase 4, is left out.
+- A play counts from when it began, and so does `last_played`. A tablet without internet can send its result days later, when the child has already played on.
 
 ## Who does what, and when
 
@@ -76,11 +77,11 @@ This phase needs nothing from the English games. So `backend` and `frontend` can
 
 **Produces:** the API above, and `state_of(plays: Sequence[Play]) -> State`, where `Play` is `(right: int, asked: int)`, newest first.
 
-- [ ] Tests first for `state_of`, which needs no database: `5/5, 3/5` is doing well; `4/5, 3/5` is practising; `10/10` alone is practising; `18/18, 15/18` is doing well; `2/2, 2/2` is practising, because that's under 10 answers; `2/8, 5/5, 5/5` is practising again.
-- [ ] Tests first: a finished round adds one row for each goal in it. Sending the result again adds nothing. An unfinished round adds nothing.
-- [ ] Tests first: after the game is deleted, the progress is the same (question 1). After the child is deleted, nothing is left (SAFE-3).
-- [ ] Tests first: another family's child is a 404, a child who's signed in gets a 403, and an unknown subject a 422.
-- [ ] Build it. Every play has at least one answer for its goal, so the 10 newest plays of a goal are always enough to read.
+- [x] Tests first for `state_of`, which needs no database: `5/5, 3/5` is doing well; `4/5, 3/5` is practising; `10/10` alone is practising; `18/18, 15/18` is doing well; `2/2, 2/2` is practising, because that's under 10 answers; `2/8, 5/5, 5/5` is practising again.
+- [x] Tests first: a finished round adds one row for each goal in it. Sending the result again adds nothing. An unfinished round adds nothing.
+- [x] Tests first: after the game is deleted, the progress is the same (question 1). After the child is deleted, nothing is left (SAFE-3).
+- [x] Tests first: another family's child is a 404, a child who's signed in gets a 403, and an unknown subject a 422.
+- [x] Build it. Every play has at least one answer for its goal, so the 10 newest plays of a goal are always enough to read.
 
 It was approved before Phase 4 was committed. So the table goes straight into Phase 4's migration (0007) instead of the column there, and nothing has to be moved.
 
@@ -90,24 +91,25 @@ It was approved before Phase 4 was committed. So the table goes straight into Ph
 
 The page **What Aina learns in Maths** stays. Its flowers and plants now show how it's going.
 
-- [ ] Pictures at 390 px and 1440 px to the owner first. The idea: a goal is a leaf until it's practised, a bud while practising, and in bloom when it's going well. In the big flower of a topic, a petal is pale, half painted, or full.
-- [ ] Tests first: each goal says its state in words, for a screen reader too. "Do this one together" has none.
-- [ ] Tests first: one sentence at the top says how it's going, such as "4 are going well, 9 are being practised, and 30 are still to come."
-- [ ] If the progress can't be loaded, the list still opens, and says that the marks are missing. It never shows "Not practised yet" when it doesn't know.
-- [ ] Tapping a goal opens **Make a game** with that goal picked (question 4).
+- [x] Pictures at 390 px and 1440 px to the owner first (approved on 2026-12-28). The idea: a goal is a leaf until it's practised, a bud while practising, and in bloom when it's going well. In the big flower of a topic, a petal is pale, half painted, or full.
+- [x] Tests first: each goal says its state in words, for a screen reader too. "Do this one together" has none.
+- [x] Tests first: one sentence at the top says how it's going, such as "Aina is doing well at 7 things, is practising 9, and hasn't practised 27 yet." The owner approved it on 2026-12-28.
+- [x] If the progress can't be loaded, the list still opens, and says that the marks are missing. It never shows "Not practised yet" when it doesn't know.
+- [x] A goal says what its state was worked out from: "Practising: 9 of 18 right in the last 2 plays", or "Practising: 3 of 3 right so far" while there are fewer than 10 answers.
+- [x] Tapping a goal opens **Make a game** with that goal picked (question 4). Back leads to the same goal. In another year's list nothing can be tapped, because a game is always for the child's own year.
 
 ### Task 3: The same marks when picking goals (`frontend`)
 
 **Files:** `frontend/src/features/making/`
 
-- [ ] Tests first, then build: the goals in **Make a game** have the same marks, for the child the game is for (MAKE-11). Choosing the other child changes them.
-- [ ] Without a child chosen there are no marks.
+- [x] Tests first, then build: the goals in **Make a game** have the same marks, for the child the game is for (MAKE-11). Choosing the other child changes them.
+- [x] Without a child chosen there are no marks.
 
 ### Task 4: Finish (lead, `qa`, `reviewer`)
 
 - [ ] QA runs the test steps of CURR-7, CURR-11 and MAKE-11, and plays as a family for a week, with the clock moved on.
-- [ ] The reviewer reads the phase once, on a fixed copy, while QA works.
-- [ ] `make demo` gives Aina and Danish some progress, so the page isn't empty.
+- [x] The reviewer reads the phase once, on a fixed copy, while QA works.
+- [x] `make demo` gives Aina and Danish some progress, so the page isn't empty.
 - [ ] `make check && make e2e`, then update [progress.md](../progress.md) and draft the steps for Phase 6.
 
 ## How you'll test this phase
@@ -122,3 +124,6 @@ The page **What Aina learns in Maths** stays. Its flowers and plants now show ho
 
 | Task | Rounds | Real problems found | Tokens used |
 |---|---|---|---|
+| Tasks 1 to 3, with the password rule and the newest answer checks: `reviewer` | 1 | None serious. Five smaller ones, such as a result that arrived days late and counted as the newest play. All fixed. | 334,000 |
+| Tasks 2 and 3: `qa` | 1 | None serious. Five small ones, such as "12 500" read aloud as two numbers, and stops of the Tab key behind the bottom bar. | 130,000 |
+| The work itself: `frontend` 238,000, with the small fixes from Phase 4 | | | |

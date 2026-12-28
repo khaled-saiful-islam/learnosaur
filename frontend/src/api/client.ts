@@ -34,12 +34,13 @@ type Options = {
   json?: unknown;
   /** Lets the caller drop the request before its reply comes. */
   stop?: AbortController;
+  /** How long the reply may take, if it needs more time than most */ patience?: number;
 };
 
 /** Call our server. The caller says what the reply looks like. */
 export async function api<T = void>(path: string, options: Options = {}): Promise<T> {
-  const { method = "GET", json, stop = new AbortController() } = options;
-  const { response, text } = await send(path, stop, {
+  const { method = "GET", json, stop = new AbortController(), patience } = options;
+  const { response, text } = await send(path, stop, patience, {
     method,
     ...(json !== undefined && {
       body: JSON.stringify(json),
@@ -57,10 +58,15 @@ export async function api<T = void>(path: string, options: Options = {}): Promis
 }
 
 /** The whole reply, because the connection can also break in the middle of one. */
-async function send(path: string, stop: AbortController, options: RequestInit) {
+async function send(
+  path: string,
+  stop: AbortController,
+  patience = GIVE_UP_AFTER_MS,
+  options: RequestInit,
+) {
   const giveUp = setTimeout(() => {
     stop.abort();
-  }, GIVE_UP_AFTER_MS);
+  }, patience);
   try {
     const response = await fetch(path, { ...options, signal: stop.signal });
     return { response, text: await response.text() };

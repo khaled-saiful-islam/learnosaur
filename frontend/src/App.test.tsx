@@ -19,9 +19,9 @@ test("someone new starts by creating an account", async () => {
 test("a guest can go between creating an account and signing in", async () => {
   fakeServer({ "GET /api/me": me("guest") });
   open("/");
-  await userEvent.click(await screen.findByRole("link", { name: "Sign in" }));
+  await userEvent.setup().click(await screen.findByRole("link", { name: "Sign in" }));
   expect(screen.getByRole("heading", { name: "Welcome back" })).toHaveFocus();
-  await userEvent.click(screen.getByRole("link", { name: "Create account" }));
+  await userEvent.setup().click(screen.getByRole("link", { name: "Create account" }));
   expect(screen.getByRole("button", { name: "Create account" })).toBeInTheDocument();
 });
 
@@ -53,7 +53,7 @@ test("signing out leads to the children's nests, not to a form", async () => {
     "GET /api/device/children": { body: [{ id: "a1", nickname: "Aina", avatar: "trike" }] },
   });
   open("/parent");
-  await userEvent.click(await screen.findByRole("button", { name: "Sign out" }));
+  await userEvent.setup().click(await screen.findByRole("button", { name: "Sign out" }));
   expect(await screen.findByRole("button", { name: "Aina" })).toBeInTheDocument();
   expect(window.location.pathname).toBe("/sign-in");
   expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
@@ -67,7 +67,7 @@ test("a forgotten device goes back to signing in", async () => {
     "DELETE /api/device": { status: 204 },
   });
   open("/parent");
-  await userEvent.click(await screen.findByRole("button", { name: "Forget this device" }));
+  await userEvent.setup().click(await screen.findByRole("button", { name: "Forget this device" }));
   expect(await screen.findByLabelText("Your password")).toBeInTheDocument();
   expect(sent.map(({ route }) => route)).toContain("DELETE /api/device");
 });
@@ -79,7 +79,7 @@ test("says so when signing out didn't work", async () => {
     "POST /api/auth/sign-out": { status: 500, body: { detail: "Something went wrong." } },
   });
   open("/parent");
-  await userEvent.click(await screen.findByRole("button", { name: "Sign out" }));
+  await userEvent.setup().click(await screen.findByRole("button", { name: "Sign out" }));
   expect(await screen.findByRole("alert")).toHaveTextContent("Something went wrong.");
   expect(screen.getByRole("button", { name: "Sign out" })).toBeEnabled();
 });
@@ -99,7 +99,7 @@ test("offers to try again when the server can't be reached", async () => {
     answer = resolve;
   });
   fakeServer({ "GET /api/me": () => slow.then(() => me("guest")) });
-  await userEvent.click(screen.getByRole("button", { name: "Try again" }));
+  await userEvent.setup().click(screen.getByRole("button", { name: "Try again" }));
   expect(screen.getByRole("status")).toHaveTextContent("Opening…");
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   answer();

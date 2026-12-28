@@ -1,7 +1,8 @@
-import { act, render, screen, waitFor, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { StrictMode, type ComponentProps } from "react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { pass } from "../../test/clock";
 import { fakePhone } from "../../test/phone";
 import { asked, nest, question, sortRight } from "../../test/play";
 import { SAMPLES } from "../../test/samples";
@@ -95,7 +96,7 @@ test("the result says how many tries each item took", async () => {
   const slow = asked(YEAR_3);
   await user.click(nest(slow.wrong));
   // Sooner, it would be the second half of a double tap.
-  await new Promise((resolve) => setTimeout(resolve, 510));
+  await pass(510);
   await user.click(nest(slow.wrong));
   await user.click(nest(slow.right));
   await sortRight(user, YEAR_3);
@@ -248,7 +249,7 @@ test("after leaving, nothing goes on", async () => {
   await sortRight(user, YEAR_3, ALL - 1);
   await user.click(nest(asked(YEAR_3).right));
   unmount();
-  await act(() => new Promise((resolve) => setTimeout(resolve, 50)));
+  await pass(50);
   // The result is safe: the last egg was home.
   expect(onFinish).toHaveBeenCalledTimes(1);
   expect(onLeave).not.toHaveBeenCalled();

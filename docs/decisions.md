@@ -201,7 +201,14 @@ The owner's words, when asked about confirming a parent's email: "email: dont ne
 | Reading aloud (Phase 2) | `ilmu-tts-v2.1`, with `voice_1`, a warm voice, slowed to 0.8 |
 
 **This replaces** the answer to question 1 of the Phase 2 plan, which was the device's own voice. That voice is now the spare, for when ILMU can't be reached.
-**It gets words only.** ILMU's voice knows many languages: a bare "14" came out in Malay, and so did "3 × 4". So the server turns every number and sign into English words first (`backend/app/voice/words.py`). We checked all 371 texts of the sample games by letting ILMU's speech-to-text model write down what it heard. It has a light Malaysian accent: "thirty" sounds like "terti". Phase 4 needs the same for fractions, clock times and units.
+**It gets words only.** ILMU's voice knows many languages: a bare "14" came out in Malay, and so did "3 × 4". So the server turns every number and sign into English words first (`backend/app/voice/words.py`). We checked all 371 texts of the sample games by letting ILMU's speech-to-text model write down what it heard. It has a light Malaysian accent: "thirty" sounds like "terti".
+**Games made by AI** have fractions, times, units and money too. We listened to 67 hard phrases (`python -m tests.voice.listen`) and changed what sounded wrong:
+
+- From sevenths on, the voice swallows the end, so 3/8 is "three over eight". Halves to sixths keep their names.
+- "One metre" became "one mitra", and "five pence" became "five pencils". So the voice gets "meter" and "five pennies". What's on the screen stays the same.
+- 2:30 is "two thirty", never "half past two", because that may be the answer the child has to find.
+
+**A sound goes** when its game or its account is deleted. If the database is too slow at that moment, it goes a few minutes later.
 **Reading aloud:** the server asks for each piece of text once and keeps the sound, so playing again costs nothing. It only reads words from a game the person may play. ILMU never gets a child's name (SAFE-4).
 
 ## D-24 Signing out keeps the children's nests
@@ -250,16 +257,27 @@ The owner's words, when asked about confirming a parent's email: "email: dont ne
 
 **The numbers**
 
-| | Good enough | 40 games, first checker | 10 hard ones, today's checker |
-|---|---|---|---|
-| Games made | 9 of 10 | 37 of 40 | 8 of 10 |
-| Half ready within | 40 s | 24 s | 19 s |
-| 9 of 10 ready within | 75 s | 35 s | 32 s |
-| Tokens for a game | | about 8,400 | about 12,100 |
+| | Good enough | 40 games, first checker | The same 40, final checker | 12 more, all Advanced |
+|---|---|---|---|---|
+| Games made | 9 of 10 | 37 of 40 | 35 of 40 | 11 of 12 |
+| Half ready within | 40 s | 24 s | 19 s | 25 s |
+| 9 of 10 ready within | 75 s | 35 s | 35 s | 43 s |
+| Tokens for a game | | about 8,400 | about 11,700 | about 13,800 |
 
-- **Read by the lead, an AI too:** about 40 games, every question. No right answer was wrong. One game couldn't be played ("15": counting up or down?), and a few reasons were false, such as a carried 1 that was forgotten. That's why the checker was changed.
-- **Not measured yet:** all 40 with today's checker. It may need more than the tokens we have left (about 2.65 of 3 million are used), so the owner has been asked. And no person has read the games yet: the owner does that in Task 8.
-- **Refused in both runs:** a kind of game that doesn't suit the goal, such as matching equal fractions in Year 3, where few pairs exist. The parent is told to pick another kind, and it doesn't count towards the ten.
+- **35 of 40 was just under the mark,** so the lead looked at each of the five. Four came through after these changes: a third round if there's still time, clearer examples, and a writer that hears when its whole answer couldn't be used. One still doesn't: "which numbers can be divided by 3, 6 or 9" as a sorting game, refused four times. The parent is asked to pick another kind of game.
+- **Read by the lead, an AI too:** all 61 games made with the final checker, every question. No answer that we call right was wrong. What the checks had let through, and code now catches:
+  - Two right answers: "78 days: 11 weeks 1 day", with "10 weeks 8 days" as a wrong choice.
+  - Nests that overlap: 30 in "Divisible by 10", next to "Divisible by 2".
+  - Questions that show their answer: "How many weeks and 2 days in 30 days?", or a slip that's the only line written in another way.
+- **One Advanced game left its year:** half of 50 in Year 1, which works up to 20. The writer and the checker now get the numbers of Years 1 to 3, and the game made again stayed below 20. The other 20 Advanced games were within their year.
+- **All 3,977 questions of every trial went through today's code once more,** which costs no tokens. It drops 79, and each of those deserves it.
+- **Then QA made games in the app with the real AI,** and found four kinds of fault that the lead had missed. All four are fixed:
+  - "4 + ?" with 6, under a title that didn't say 10. Now a gap needs its whole sum, and two plain numbers need a title that says what joins them.
+  - "Smallest first" for January, February and March. Now only "Start with January" is allowed, and code checks the order.
+  - Nests that were only the names of three goals, so "5:00" showed where it goes. Such a game is thrown out.
+  - "A shape with 4 equal sides" with "diamond" as a wrong choice. The checker now judges each choice by itself: on that question it was right 5 times out of 5, instead of 3.
+- **Not measured:** all 40 once more after these changes. Between 3.9 and 4.0 of the 4 million tokens are used. And no person has read the games yet: the owner does that in Task 8.
+- **Refused more than once:** a kind of game that doesn't suit the goal, such as matching equal fractions in Year 3, where few pairs exist. The parent is told to pick another kind, and it doesn't count towards the ten.
 
 ## D-28 Progress, more AI trials, and two limits
 
@@ -268,5 +286,9 @@ The owner's words, when asked about confirming a parent's email: "email: dont ne
 
 - **Phase 5 may start,** with the four suggestions in [its plan](plans/phase-5-progress.md): progress stays when a game is deleted, "Doing well" is 8 of every 10 right over at least 2 whole plays, the same game twice counts as 2 plays, and tapping a goal makes a game for it. It has one new database table: for each play and goal, how many were asked and how many were right.
 - **ILMU tokens for trials:** 1 million more, so 4 million in all. Ask before going over.
+- **`pytest-xdist` for the server tests,** so six workers share them. It's only for tests, never in the app.
 - **At most 30 tries in 24 hours** for each parent, next to the ten games. A try is every game they ask for, also one that's refused or fails, because each one costs tokens.
-- **Wrong passwords on a linked device pause only that device.** Until now ten of them stopped the parent signing in anywhere for 15 minutes, so a child with a tablet could lock their parent out. Guessing from a device that isn't linked still pauses that email everywhere. It may need a small database change.
+- **Wrong passwords on a linked device pause only that device.** Until now ten of them stopped the parent signing in anywhere for 15 minutes, so a child with a tablet could lock their parent out. Guessing from a device that isn't linked still pauses that email everywhere. Each linked device has ten tries in 15 minutes, and all other devices share ten for an email.
+  - **Accepted:** someone holding a linked tablet gets 20 tries in 15 minutes: its own ten, then the shared ten without its cookie. Without the cookie, nobody can tell it from the parent's new phone.
+  - **Accepted:** someone holding a linked device can check a guess at the parent's email, by seeing whether ten wrong passwords there also pause another device.
+  - **Stays so:** a stranger, or a child in a private window, can still pause the email everywhere, the linked devices too. The owner was asked about it and said to leave it.

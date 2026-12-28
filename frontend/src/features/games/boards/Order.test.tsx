@@ -2,6 +2,7 @@ import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { StrictMode } from "react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { pass } from "../../../test/clock";
 import { LONGEST } from "../../../test/longest";
 import { fakePhone } from "../../../test/phone";
 import { onItsBack, orderRight, plate, plates, question, rowThere } from "../../../test/play";
@@ -180,7 +181,7 @@ test("the row and its plates are read aloud, and hearing isn't a move", async ()
   const { item, wrong } = rowThere(YEAR_1);
   for (let time = 0; time < 2; time++) {
     phone.clear();
-    await new Promise((resolve) => setTimeout(resolve, 510));
+    await pass(510);
     await user.click(plate(wrong));
     await hears([PHRASES.notQuite, item.why]);
   }

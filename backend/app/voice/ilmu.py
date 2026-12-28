@@ -2,6 +2,7 @@
 
 import asyncio
 import logging
+from collections.abc import Iterable
 from datetime import datetime, timedelta
 from hashlib import sha256
 from pathlib import Path
@@ -10,6 +11,7 @@ from tempfile import NamedTemporaryFile
 import httpx
 
 from app import clock
+from app.errors import log_where
 from app.voice.words import sentence
 
 logger = logging.getLogger(__name__)
@@ -49,20 +51,66 @@ class Voice:
         self._being_made: dict[str, asyncio.Task[bytes]] = {}
         self._resting_until: datetime | None = None
 
+    async def kept(self, text: str) -> bytes | None:
+        """The sound, if it has been made before."""
+        return await asyncio.to_thread(_read, self._file(sentence(text)))
+
     async def read_aloud(self, text: str) -> bytes:
         """An MP3 of the text."""
-        words = sentence(text)
-        name = sha256(f"{MODEL}\n{VOICE}\n{SPEED}\n{words}".encode()).hexdigest()
-        file = self._folder / f"{name}.mp3"
-        if kept := await asyncio.to_thread(_read, file):
+        if kept := await self.kept(text):
             return kept
-        task = self._being_made.get(name)
+        words = sentence(text)
+        file = self._file(words)
+        task = self._being_made.get(file.name)
         if task is None:
             task = asyncio.create_task(self._make(words, file))
-            self._being_made[name] = task
-            task.add_done_callback(lambda _: self._being_made.pop(name, None))
+            self._being_made[file.name] = task
+            task.add_done_callback(lambda _: self._being_made.pop(file.name, None))
         # Someone who leaves doesn't stop it for others who want the same words.
         return await asyncio.shield(task)
+
+    async def forget(self, texts: Iterable[str], still_said: Iterable[str]) -> None:
+        """Delete these sounds. "14" and "fourteen" sound the same, so they share one."""
+        # In a thread, because a family that leaves can have thousands of texts.
+        await asyncio.to_thread(self._forget, frozenset(texts), frozenset(still_said))
+
+    async def forget_later(self, texts: Iterable[str]) -> None:
+        """Write down which of these have a sound. It's kept if the server starts again.
+
+        The note lies beside the sound, says the same words, and goes at the same time.
+        """
+        await asyncio.to_thread(self._write_down, frozenset(texts))
+
+    async def to_forget(self) -> frozenset[str]:
+        """What `forget_later` wrote down."""
+        return await asyncio.to_thread(self._written_down)
+
+    def _forget(self, texts: frozenset[str], still_said: frozenset[str]) -> None:
+        files = {it: self._file(sentence(it)) for it in texts | still_said}
+        stay = {files[it] for it in still_said}
+        for it, file in files.items():
+            # A sound that couldn't be deleted keeps its note, so it's tried again.
+            if file in stay or _delete(file):
+                _delete(self._note(it))
+
+    def _write_down(self, texts: frozenset[str]) -> None:
+        for it in texts:
+            if self._file(sentence(it)).exists():
+                _keep(self._note(it), it.encode())
+
+    def _written_down(self) -> frozenset[str]:
+        return frozenset(it.read_text("utf-8") for it in self._notes.glob("*.txt"))
+
+    @property
+    def _notes(self) -> Path:
+        return self._folder / "later"
+
+    def _note(self, text: str) -> Path:
+        return self._notes / f"{sha256(text.encode()).hexdigest()}.txt"
+
+    def _file(self, words: str) -> Path:
+        name = sha256(f"{MODEL}\n{VOICE}\n{SPEED}\n{words}".encode()).hexdigest()
+        return self._folder / f"{name}.mp3"
 
     async def _make(self, words: str, file: Path) -> bytes:
         async with self._gate:
@@ -110,6 +158,16 @@ def _read(file: Path) -> bytes | None:
         return file.read_bytes()
     except OSError:
         return None
+
+
+def _delete(file: Path) -> bool:
+    """Is it gone now?"""
+    try:
+        file.unlink(missing_ok=True)
+    except OSError as error:
+        log_where("Deleting a sound", error)
+        return False
+    return True
 
 
 def _keep(file: Path, sound: bytes) -> None:

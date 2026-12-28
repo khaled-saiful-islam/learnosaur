@@ -51,7 +51,11 @@ export const halves = (side: Half) => wordsIn(side);
 
 /** A pair whose two halves are both on the table, and a bottom that doesn't fit its top */
 export function pairThere({ pairs }: MatchContent) {
-  const pair = pairs.find(({ left }) => halves("Top halves").includes(left));
+  // The same text can be on another table too, with something else.
+  const pair = pairs.find(
+    ({ left, right }) =>
+      halves("Top halves").includes(left) && halves("Bottom halves").includes(right),
+  );
   const wrong = halves("Bottom halves").find((it) => it !== pair?.right);
   if (!pair || !wrong) {
     const there = [...halves("Top halves"), "and", ...halves("Bottom halves")].join(" | ");

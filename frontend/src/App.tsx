@@ -3,10 +3,13 @@ import { MeProvider, useMe, useRefreshMe, type Me } from "./api/me";
 import { SignIn } from "./features/accounts/SignIn";
 import { SignUp } from "./features/accounts/SignUp";
 import { AskAParent } from "./features/child-area/AskAParent";
+import { ChangePage } from "./features/changing/ChangePage";
+import { ChangesProvider } from "./features/changing/Changes";
 import { ChildsPlace } from "./features/child-area/ChildsPlace";
 import { WhosPlaying } from "./features/child-area/WhosPlaying";
 import { useWaitingResults } from "./features/games/useWaitingResults";
 import { OpenParentArea } from "./features/parent-area/OpenParentArea";
+import { MakePage } from "./features/making/MakePage";
 import { GamePage } from "./features/parent-area/GamePage";
 import { ParentHome } from "./features/parent-area/ParentHome";
 import { TryGame } from "./features/parent-area/TryGame";
@@ -36,7 +39,9 @@ const PAGES: Record<string, Record<Role, ReactNode>> = {
   "/parent": forParents(<ParentHome />),
   "/game": forParents(<GamePage />),
   "/game/play": forParents(<TryGame />),
+  "/game/change": forParents(<ChangePage />),
   "/syllabus": forParents(<SyllabusPage />),
+  "/make": forParents(<MakePage />),
   "/play": {
     guest: <AskAParent />,
     device: <WhosPlaying />,
@@ -93,7 +98,9 @@ export const App = () => (
         waiting={<Waiting />}
         failed={(problem, tryAgain) => <Failed problem={problem} tryAgain={tryAgain} />}
       >
-        <CurrentPage />
+        <ChangesProvider>
+          <CurrentPage />
+        </ChangesProvider>
       </MeProvider>
     </BusyProvider>
   </CatchCrash>

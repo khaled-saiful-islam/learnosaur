@@ -11,6 +11,12 @@ from fastapi.responses import JSONResponse
 logger = logging.getLogger(__name__)
 
 
+def log_where(what: str, error: BaseException) -> None:
+    """Log where it broke, but not the error's own text, which can contain personal data."""
+    where = "".join(traceback.format_tb(error.__traceback__))
+    logger.error("%s failed: %s\n%s", what, type(error).__name__, where)
+
+
 async def invalid_input(_: Request, error: Exception) -> JSONResponse:
     """Name the fields that are wrong. FastAPI's own reply would also repeat passwords and PINs."""
     if not isinstance(error, RequestValidationError):
@@ -26,13 +32,10 @@ async def invalid_input(_: Request, error: Exception) -> JSONResponse:
 async def our_fault(
     request: Request, call_next: Callable[[Request], Awaitable[Response]]
 ) -> Response:
-    """Log where it broke, but not the error's own text, which can contain personal data."""
     try:
         return await call_next(request)
     except Exception as error:
-        where = "".join(traceback.format_tb(error.__traceback__))
-        name = type(error).__name__
-        logger.error("%s %s failed: %s\n%s", request.method, request.url.path, name, where)
+        log_where(f"{request.method} {request.url.path}", error)
         return JSONResponse(
             {"detail": "Something went wrong on our side. Try again in a minute."},
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,

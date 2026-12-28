@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
 import { api } from "../../api/client";
 import { newId } from "../../api/newId";
 import { tellOtherTabs } from "../../api/otherTabs";
@@ -8,7 +8,8 @@ import { Button } from "../../ui/Button";
 import { Land } from "../../ui/Land";
 import { Logo } from "../../ui/Logo";
 import { Notice } from "../../ui/Notice";
-import { currentStep, goAcross, goTo } from "../../ui/route";
+import { currentStep, goAcross, goTo, onMove } from "../../ui/route";
+import { useChanges } from "../changing/Changes";
 import { AddChild, NestIsReady } from "../children/AddChild";
 import type { ChildAnswers } from "../children/ChildForm";
 import { ChildNest, Nickname } from "../children/ChildNest";
@@ -16,6 +17,7 @@ import { ChildPanel } from "../children/ChildPanel";
 import { useChildren, type FamilyChild } from "../children/useChildren";
 import { countGames, useGames, type ParentsGame } from "../games/games";
 import { Eggs } from "../games/EggLink";
+import { MakeEgg, MakeForThisChild } from "../making/MakeEgg";
 import { nestsWith } from "./nestsWith";
 import { ParentSky } from "./ParentSky";
 import { YourAccount } from "./YourAccount";
@@ -39,6 +41,7 @@ export function ParentHome() {
           reload={async () => {
             await Promise.all([reload(), games.reload({ quietly: true })]);
           }}
+          reloadGames={() => games.reload({ quietly: true })}
           games={games.data}
           noGames={
             games.problem && (
@@ -114,15 +117,17 @@ function findOpen(family: FamilyChild[], { at, chosen }: View) {
 type FamilyProps = {
   family: FamilyChild[];
   reload: () => Promise<void>;
+  reloadGames: () => Promise<void>;
   games: ParentsGame[] | null;
   /** What to show if they didn't come */ noGames: ReactNode;
 };
 
-function Family({ family, reload, games, noGames }: FamilyProps) {
+function Family({ family, reload, reloadGames, games, noGames }: FamilyProps) {
   const [view, setView] = useState(() => asTheyLeftIt(family));
   const first = family.length === 0;
   const { open, surprise } = findOpen(family, view);
   const kind = open ? "child" : "new";
+  const ids = family.map(({ id }) => id);
   const openAt = open?.id ?? view.at;
   const arriving = view.chosen !== null && view.at === openAt;
   const address = nestsWith(open?.id);
@@ -131,6 +136,10 @@ function Family({ family, reload, games, noGames }: FamilyProps) {
     goAcross(address);
   }, [address]);
   const draft = arriving && view.chosen === kind && view.draft;
+
+  const { news, deleted } = useDeleted();
+  // Until they open another nest, or change something here.
+  const isGone = deleted !== null && view.chosen === null;
 
   const gamesOf = ({ id }: FamilyChild) =>
     (games ?? []).filter(({ shared_with }) => shared_with.includes(id));
@@ -156,34 +165,48 @@ function Family({ family, reload, games, noGames }: FamilyProps) {
           </>
         }
       >
-        <div
-          className={`mx-auto mt-4 grid max-w-[1120px] items-start justify-items-center gap-x-2.5 gap-y-6 px-4 ${first ? "" : "nests md:gap-x-[12vw]"}`}
-        >
-          {family.map((child) => (
-            <ChildNest
-              key={child.id}
-              {...child}
-              {...(child === open && draft)}
-              eggs={gamesOf(child).map((game) => (
-                <GameEgg key={game.id} {...game} />
-              ))}
-              open={child === open}
-              onOpen={() => {
-                if (child !== open || !arriving) setView(nestOf(child));
-              }}
-            />
-          ))}
-          {family.length < MOST_CHILDREN && (
-            <ChildNest
-              {...NOBODY_YET}
-              {...(!open && draft)}
-              open={!open}
-              onOpen={() => {
-                if (open) setView(newNest());
-                else if (!arriving) setView({ ...view, chosen: "new" });
-              }}
-            />
-          )}
+        {/* The egg stands between the nests where there's room. In rem, so large text counts too. */}
+        <div className="@container">
+          <div
+            className={`mx-auto mt-4 grid max-w-[1120px] items-end justify-items-center gap-x-2.5 gap-y-3 px-4 ${first ? "" : "nests @[46rem]:grid-cols-[1fr_auto_1fr] @[46rem]:gap-x-5"}`}
+          >
+            {family[0] && (
+              <div className="col-span-full flex w-full justify-center @[46rem]:order-2 @[46rem]:col-span-1 @[46rem]:mb-[clamp(20px,5vw,72px)]">
+                <MakeEgg
+                  childId={(open ?? family[0]).id}
+                  family={ids}
+                  onReady={() => void reloadGames()}
+                />
+              </div>
+            )}
+            {family.map((child, i) => (
+              <ChildNest
+                key={child.id}
+                className={i === 0 ? "@[46rem]:order-1" : "@[46rem]:order-3"}
+                {...child}
+                {...(child === open && draft)}
+                eggs={gamesOf(child).map((game) => (
+                  <GameEgg key={game.id} {...game} />
+                ))}
+                open={child === open}
+                onOpen={() => {
+                  if (child !== open || !arriving) setView(nestOf(child));
+                }}
+              />
+            ))}
+            {family.length < MOST_CHILDREN && (
+              <ChildNest
+                className="@[46rem]:order-3"
+                {...NOBODY_YET}
+                {...(!open && draft)}
+                open={!open}
+                onOpen={() => {
+                  if (open) setView(newNest());
+                  else if (!arriving) setView({ ...view, chosen: "new" });
+                }}
+              />
+            )}
+          </div>
         </div>
       </ParentSky>
       {noGames}
@@ -203,14 +226,17 @@ function Family({ family, reload, games, noGames }: FamilyProps) {
       <Land className="pt-3 pb-[clamp(64px,8vw,110px)]">
         <p
           role="status"
-          className="cut w-fit bg-mint font-bold text-ink not-empty:mb-5 not-empty:px-5 not-empty:py-3"
+          ref={news}
+          tabIndex={-1}
+          className="cut w-fit scroll-mb-6 bg-mint font-bold text-ink outline-none wrap-anywhere not-empty:mb-5 not-empty:px-5 not-empty:py-3"
         >
-          {view.message ?? surprise}
+          {isGone ? `${deleted} is deleted.` : (view.message ?? surprise)}
         </p>
         {open ? (
           <ChildPanel
             key={open.id}
             child={open}
+            makeGame={<MakeForThisChild child={open} family={ids} />}
             count={games && countGames(gamesOf(open).length)}
             games={games && games.length > 0 && <InTheNest child={open} games={gamesOf(open)} />}
             arriving={arriving}
@@ -239,6 +265,27 @@ function Family({ family, reload, games, noGames }: FamilyProps) {
       </Land>
     </>
   );
+}
+
+/** A game was deleted on its own page, and then they came here. Say so once. */
+function useDeleted() {
+  const { deleted, forgetDeleted } = useChanges();
+  const news = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (deleted !== null) news.current?.focus();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when they arrive
+  }, []);
+  const moved = useEffectEvent(() => {
+    if (window.location.pathname !== nestsWith()) forgetDeleted();
+  });
+  useEffect(
+    () =>
+      onMove(() => {
+        moved();
+      }),
+    [],
+  );
+  return { news, deleted };
 }
 
 const InTheNest = ({ child, games }: { child: FamilyChild; games: ParentsGame[] }) => (

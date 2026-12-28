@@ -10,16 +10,19 @@ Phase 2, play and share, is built, checked and committed. 16 of its 18 features 
 
 Phase 3, the Maths syllabus, is built, checked and committed: 288 learning objectives, and the page **What Aina learns in Maths**. The owner approved its look.
 
-**Next:** several things at once.
+**Phases 4 and 5 are built and in this repo:** making games with AI ([plan](plans/phase-4-make-games-with-ai.md), D-26, D-27) and seeing what a child learns ([plan](plans/phase-5-progress.md), D-28). The English list is in too, 581 objectives, but English games wait until the owner has tested Maths.
 
-- **Phase 4** ([its plan](plans/phase-4-make-games-with-ai.md), D-26, D-27): everything is joined in the copy `learnosaur-join` (port 1261), also Task 6, changing a game, and the fixes for what QA found in its first round. The trial with the final checker is done. A second `reviewer` found three serious things, and they're fixed. **QA's second round** found four kinds of faulty question in 11 real games, and levels that were too much alike. All fixed in the joined copy, and 15 features now pass; the fixes still have to be tried in new games with the real AI. On 2026-12-28 at 15:46 all 420 browser tests passed there. **QA's third round** started at 15:50 in `learnosaur-qa-round3` (port 1331): the map and today's fixes. A `reviewer` read everything new since the second review: nothing serious, five smaller things, all fixed. All browser tests run again at 16:10. Then it goes into this repo, and the owner tests Maths.
-- **The English list** (Task 9 of Phase 4): 581 objectives, compared with Cambridge's document by a second `qa`, and joined. Only the list: English games wait until the owner has tested Maths.
-- **Phase 5** ([its plan](plans/phase-5-progress.md), D-28): approved on 2026-12-28. Task 1 is built and joined, with its table in Phase 4's migration. So is the demo family's progress (Task 4). The owner approved the look of the map (Task 2) on 2026-12-28 at 15:12. Tasks 2 and 3 are built and joined. `qa` tests them, and a `reviewer` reads them.
-- **Two limits** (D-28): both are built and joined. The second one, wrong passwords that pause only the linked device, has migration 0008.
+**Now the owner tests.** On 2026-12-28 at 16:54 they said: "I want to test first, after phase 5, stop all the dev and test." So nothing is built or tested until they say how it was. Their data was backed up first, in `~/.learnosaur-backups/`.
 
-All copies are in the session's scratchpad, which can disappear. The local branch `backup-phase-4` holds what's in `learnosaur-join`: Phase 4 so far, not checked by QA yet. It has its own history, so take its files and don't merge it. Delete it when Phase 4 is committed.
+**What wasn't finished when we stopped:**
 
-**More tokens:** on 2026-12-28 at 16:29 the owner allowed 1 million more ILMU tokens, 5 million in all. They're for two checks: the kinds of games that had faults (about 100,000), and all 40 trial games once more (about 500,000). **The owner said: not more than that.** So 5 million is a hard stop. We count from 4.0 million, keep a running total before every run, and leave about 200,000 for the games the owner makes when testing Maths.
+- **QA's fourth and last round** never started. Rounds one to three are done and their faults are fixed. Still to check: the last changes of 2026-12-28 (keyboard on the map and the goals page, late marks, "Make a game for" in the child's panel), a family's week with the clock moved on, and the features that are still open in `features.json`.
+- **One browser test failed in the last full run,** 431 passed: `match-and-order.spec.ts`, "nothing jumps: order-3". All cards moved by 1 pixel at 360 x 560. Alone it passed six times out of six, with the same position to a thousandth of a pixel. That run was busy with other work too. The cause isn't known yet.
+- **All 40 trial games once more:** 38 were made, half within 22 seconds and 9 of 10 within 46. The lead read all 739 questions and found no wrong answer. A few faults in style were fixed afterwards, and no new games were made since.
+
+**ILMU tokens:** 5 million in all, and the owner said: not more than that. About 4.72 million are used. About 200,000 are kept for the games the owner makes while testing, and about 85,000 are left for checks.
+
+**After the test:** fix what the owner finds, let QA do its fourth round, then English games (Task 10 of Phase 4). [Phase 6](plans/phase-6-three-more-subjects.md) waits for the owner's answers. The branch `backup-phase-4` and the copies in the session's scratchpad can go then.
 
 ## Waiting for the owner
 
@@ -71,3 +74,4 @@ All copies are in the session's scratchpad, which can disappear. The local branc
 | 2026-12-28 | Phase 3 finished. The reviewer found four serious things in Phase 4, such as code that could turn a right order into a wrong one. Speech-to-text showed that ILMU's voice swallows the end of "eighths", so fractions from sevenths on are said as "three over eight". |
 | 2026-12-28 | Owner approved Phase 5, two limits, 1 million more tokens and a try with the real AI. All 40 trial games made once more: 35 made, four of the other five after fixes, and no wrong answer in 61 games. The lead found questions with two right answers by reading them, and code now catches those. |
 | 2026-12-28 | Owner approved the look of the progress map and `pytest-xdist` (tests side by side), and said to leave the password pause as it is. All 2,092 server tests now take about a minute, in the joined copy. |
+| 2026-12-28 | All 40 trial games once more: 38 made, no wrong answer found in 739 questions. Phases 4 and 5 saved into this repo. The owner stopped all building and testing to try it first, so QA's fourth round is still to do. |

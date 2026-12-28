@@ -2,6 +2,7 @@ import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, test, vi } from "vitest";
 import { App } from "../../App";
+import { pass } from "../../test/clock";
 import { AINA, DANISH } from "../../test/family";
 import { lookAgain } from "../../test/lookAgain";
 import { fakeServer, LET_IN, me } from "../../test/server";
@@ -21,7 +22,7 @@ const YEAR_3 = madeUp(3);
 const topicsIn = ({ areas }: Syllabus) => areas.flatMap(({ topics }) => topics);
 const linesIn = (list: Syllabus) => topicsIn(list).flatMap(({ objectives }) => objectives);
 /** How many things on this line are painted in that colour */
-const painted = (line: HTMLElement, colour: "yolk" | "mark") =>
+const painted = (line: Element, colour: "yolk" | "mark") =>
   line.querySelectorAll(`[fill="var(--color-${colour})"]`).length;
 /** The code of the first line of a year. It's only there when that year's list is. */
 const firstOf = (year: number) => linesIn(madeUp(year))[0]?.code ?? "";
@@ -34,6 +35,8 @@ function open(address = `/syllabus#${AINA.id}/maths`, routes: Routes = {}) {
     "GET /api/me": me("parent"),
     "GET /api/children": { body: [AINA, DANISH] },
     ...Object.fromEntries([1, 2, 3, 4, 5, 6].map((each) => [listOf(each), { body: madeUp(each) }])),
+    // It isn't known yet how it's going. The tests in `progress/` are about that.
+    "GET /api/children/*": () => new Promise(() => undefined),
     ...routes,
   });
   render(<App />);
@@ -91,9 +94,10 @@ test("every line is there in the server's order, under its area and topic, with 
   for (const { name, objectives } of topicsIn(YEAR_3)) {
     const lines = within(screen.getByRole("region", { name })).getAllByRole("listitem");
     expect(lines.map(({ textContent }) => textContent)).toEqual(
-      objectives.map(
-        ({ words, code, practice }) =>
-          `${words} ${code}${practice === "together" ? "Do this one together" : ""}`,
+      objectives.map(({ words, code, practice }) =>
+        practice === "together"
+          ? `${words} ${code}Do this one together`
+          : `Make a game: ${words} ${code}`,
       ),
     );
   }
@@ -128,7 +132,8 @@ test("each line has the leaves of what it is: one green, or two yellow", async (
   for (const { code, practice } of linesIn(YEAR_3)) {
     const line = screen.getByText(code).closest("li");
     if (!line) throw new Error(`${code} isn't in a list`);
-    expect({ yellow: painted(line, "yolk"), green: painted(line, "mark") }, code).toEqual(
+    const stem = line.firstElementChild ?? line;
+    expect({ yellow: painted(stem, "yolk"), green: painted(stem, "mark") }, code).toEqual(
       practice === "together" ? { yellow: 2, green: 0 } : { yellow: 0, green: 1 },
     );
   }
@@ -161,9 +166,10 @@ test("the edition and the server's notice are at the end, word for word", async 
   expect(screen.getByText(`${YEAR_3.curriculum}, ${YEAR_3.edition}`)).toBeVisible();
 });
 
-test("a flower has one petal for each line of its topic", async () => {
-  open();
-  const flowers = within(await meadow()).getAllByRole("button");
+test("without progress, a flower has one petal for each line of its topic", async () => {
+  open(undefined, { "GET /api/children/*": { status: 500, body: {} } });
+  expect(await screen.findByText("Each petal is one thing to learn.")).toBeVisible();
+  const flowers = within(within(await meadow()).getByRole("list")).getAllByRole("button");
   expect(flowers.map(({ textContent }) => textContent)).toEqual(
     topicsIn(YEAR_3).map(({ name }) => name),
   );
@@ -267,10 +273,8 @@ test("a slow list never comes in under another year's name", async () => {
   expect(screen.queryByText(firstOf(3))).not.toBeInTheDocument();
   await user.click(await year("Year 2"));
   expect(await screen.findByText(firstOf(2))).toBeVisible();
-  await act(async () => {
-    release();
-    await new Promise((resolve) => setTimeout(resolve, 20));
-  });
+  release();
+  await pass(20);
   expect(screen.getByText(firstOf(2))).toBeVisible();
   expect(screen.queryByText(firstOf(5))).not.toBeInTheDocument();
 });
@@ -319,7 +323,7 @@ test("a list that's open stays when the internet goes", async () => {
   await waitFor(() => {
     expect(listsAsked()).toHaveLength(2);
   });
-  await act(() => new Promise((resolve) => setTimeout(resolve, 20)));
+  await pass(20);
   expect(screen.getByText(firstOf(3))).toBeVisible();
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
 });

@@ -2,7 +2,7 @@
 
 from uuid import UUID
 
-from fastapi import APIRouter
+from fastapi import APIRouter, status
 
 from app.access.deps import SignedInParent, sign_in_first
 from app.children.routes import not_found as child_not_found
@@ -10,6 +10,7 @@ from app.children.service import ChildNotFoundError, FamilyGoneError
 from app.db import Database
 from app.games import service
 from app.games.schemas import OpenGame, ParentsGame, ShareWith
+from app.voice.sounds import OurVoice, forget
 
 router = APIRouter(prefix="/api/games", tags=["games"])
 
@@ -36,3 +37,12 @@ async def share_game(
         raise child_not_found() from error
     except FamilyGoneError as error:
         raise sign_in_first() from error
+
+
+@router.delete("/{game_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_game(game_id: UUID, parent: SignedInParent, db: Database, voice: OurVoice) -> None:
+    try:
+        words = await service.delete_game(db, parent.parent_id, game_id)
+    except FamilyGoneError as error:
+        raise sign_in_first() from error
+    await forget(db, voice, words)

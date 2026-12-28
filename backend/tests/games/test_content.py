@@ -13,10 +13,13 @@ from app.games.content import (
     QuickContent,
     SortContent,
     SpotContent,
+    check_changed,
     check_content,
+    questions,
     read_content,
 )
 from app.games.samples import SAMPLES, Sample
+from tests.sums import is_true, value
 
 Raw = dict[str, Any]
 
@@ -97,6 +100,8 @@ def test_too_few_or_too_many_items(shape: Callable[..., Raw]) -> None:
         pytest.param(with_first(match(), right="2"), id="two right sides that are equal"),
         pytest.param(with_first(match(), right=" 2 "), id="equal apart from spaces"),
         pytest.param(with_first(match(), left="1 + 1"), id="two left sides that are equal"),
+        pytest.param(with_first(match(), table=2), id="a table with one pair"),
+        pytest.param(with_first(match(), table=0), id="a table before the first"),
         pytest.param(with_first(order(), cards=["1", "1", "2"]), id="equal cards"),
         pytest.param(with_first(order(), cards=["1", "2"]), id="two cards"),
         pytest.param(with_first(order(), cards=list("123456")), id="six cards"),
@@ -186,25 +191,6 @@ def test_a_stored_game_only_needs_the_right_shape() -> None:
 
 
 # ---- The samples. Every answer is worked out again here, not copied. ----
-
-
-def value(sum_: str) -> int:
-    """Work out something like 3 × 4 or 20 - 6 + 1, from left to right with × first."""
-    signs = {"×": "*", "\N{MINUS SIGN}": "-"}
-    plain = "".join(signs.get(letter, letter) for letter in sum_)
-    assert re.fullmatch(r"\d+( [-+*] \d+)*", plain), sum_
-    total = 0
-    for sign, product in re.findall(r"(^|[-+] )(\d+(?: \* \d+)*)", plain):
-        worth = 1
-        for factor in product.split(" * "):
-            worth *= int(factor)
-        total += -worth if sign == "- " else worth
-    return total
-
-
-def is_true(line: str) -> bool:
-    left, right = line.split(" = ")
-    return value(left) == value(right)
 
 
 def find(type_: str, year: int) -> Sample:
@@ -352,3 +338,40 @@ def test_counting_in_a_reason_goes_in_even_steps(sample: Sample) -> None:
             size = {"fives": 5, "tens": 10}[steps[1]]
             expected = [size * (n + 1) for n in range(int(steps[2]))]
             assert [int(it) for it in steps[3].split(", ")] == expected, why
+
+
+def test_what_is_equal_can_lie_on_two_tables() -> None:
+    raw = match(16)
+    pairs = [
+        pair | {"right": str(n % 8), "table": 1 + n // 8} for n, pair in enumerate(raw["pairs"])
+    ]
+    content = check_content(raw | {"pairs": pairs})
+    assert [it.table for it in questions(content)] == [1] * 8 + [2] * 8  # type: ignore[union-attr]
+    assert {it.table for it in questions(check_content(match()))} == {1}  # type: ignore[union-attr]
+
+
+@pytest.mark.parametrize(
+    ("raw", "sentence"),
+    [
+        (with_first(sort(), text="1"), "Two eggs are the same."),
+        (sort(groups=[GROUPS[0], {"id": "b", "label": "Even"}]), "Two nests are the same."),
+        (sort(count=1), "Each nest needs at least one egg."),
+        (with_first(match(), left="1 + 1"), "Two top halves are the same."),
+        (with_first(match(), right="2"), "Two bottom halves are the same."),
+        (with_first(order(), cards=["1", "1", "2"]), "Two plates are the same."),
+        (with_first(spot(), lines=["1 + 1 = 2"] * 2), "Two lines are the same."),
+        (
+            with_first(spot(), fix="1 + 1 = 2"),
+            "What it should say is already one of the lines.",
+        ),
+        (with_first(quick(), choices=["1", "1"]), "Two answers are the same."),
+        (
+            with_first(quick(), ask="1\u200b + 0"),
+            "There's a hidden character in this. Type it again.",
+        ),
+    ],
+)
+def test_a_parent_reads_the_words_of_the_page(raw: Raw, sentence: str) -> None:
+    """The page where they change a question shows our sentence, so it can't say "items"."""
+    with pytest.raises(ValidationError, match=re.escape(f"Value error, {sentence} [")):
+        check_changed(raw)

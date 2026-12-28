@@ -43,8 +43,19 @@ class Session(Base):
 
 
 class SignInFailure(Base):
+    """A wrong password. It counts for the family's linked device, or on any other for the email.
+
+    The device leads to its family already, so its tries don't have the email.
+    """
+
     __tablename__ = "sign_in_failures"
+    __table_args__ = (
+        CheckConstraint("(email is null) <> (device_id is null)", name="email_or_device"),
+    )
 
     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
-    email: Mapped[str] = mapped_column(String(254), index=True)
+    email: Mapped[str | None] = mapped_column(String(254), index=True)
+    device_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("devices.id", ondelete="CASCADE"), index=True
+    )
     happened_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

@@ -18,84 +18,98 @@
     "items": [
       {
         "id": "i1",
+        "goal": "1Np.03",
         "text": "3",
         "group": "less",
         "why": "We say 3 before 10 when we count."
       },
       {
         "id": "i2",
+        "goal": "1Np.03",
         "text": "14",
         "group": "more",
         "why": "14 is 10 and 4 more."
       },
       {
         "id": "i3",
+        "goal": "1Np.03",
         "text": "7",
         "group": "less",
         "why": "We say 7 before 10 when we count."
       },
       {
         "id": "i4",
+        "goal": "1Np.03",
         "text": "19",
         "group": "more",
         "why": "19 is 10 and 9 more."
       },
       {
         "id": "i5",
+        "goal": "1Np.03",
         "text": "9",
         "group": "less",
         "why": "9 comes just before 10."
       },
       {
         "id": "i6",
+        "goal": "1Np.03",
         "text": "12",
         "group": "more",
         "why": "12 is 10 and 2 more."
       },
       {
         "id": "i7",
+        "goal": "1Np.03",
         "text": "1",
         "group": "less",
         "why": "1 is where we start to count."
       },
       {
         "id": "i8",
+        "goal": "1Np.03",
         "text": "16",
         "group": "more",
         "why": "16 is 10 and 6 more."
       },
       {
         "id": "i9",
+        "goal": "1Np.03",
         "text": "5",
         "group": "less",
         "why": "We say 5 before 10 when we count."
       },
       {
         "id": "i10",
+        "goal": "1Np.03",
         "text": "10",
         "group": "more",
         "why": "10 is the same as 10. It is not less."
       },
       {
         "id": "i11",
+        "goal": "1Np.03",
         "text": "8",
         "group": "less",
         "why": "We say 8 before 10 when we count."
       },
       {
         "id": "i12",
+        "goal": "1Np.03",
         "text": "11",
         "group": "more",
         "why": "11 is 10 and 1 more."
       },
       {
         "id": "i13",
+        "goal": "1Np.03",
         "text": "4",
         "group": "less",
         "why": "We say 4 before 10 when we count."
       },
       {
         "id": "i14",
+        "goal": "1Np.03",
         "text": "17",
         "group": "more",
         "why": "17 is 10 and 7 more."

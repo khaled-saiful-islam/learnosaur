@@ -103,7 +103,7 @@ They approved every suggestion on 2026-12-28 (D-26).
 - [x] Write a fixed set: 40 ordinary Maths requests over all years, levels and game types, 20 unsuitable or off-topic prompts, and 10 that try to break the rules.
 - [x] Write down first what's good enough: no wrong answer after the checks, 9 of 10 builds succeed, half are ready within 40 seconds and 9 of 10 within 75.
 - [x] Run it with two writers and three checkers. The lead read every question of about 40 games.
-- [ ] Run all 40 once more with the checker we chose. It needs more tokens than are left, so the owner decides. A person reads some games too, because models can agree on something wrong.
+- [x] Run all 40 once more with the checker we chose. The owner allowed 1 million more tokens on 2026-12-28. 35 of 40 were made, and four of the other five after the fixes. A person still has to read some games, because models can agree on something wrong: the owner does, in Task 8.
 - [x] Record the choice as a decision, with the numbers: [D-27](../decisions.md#d-27-which-models-write-and-check).
 
 ### Task 2: Builds, limits and links (`backend`)
@@ -112,12 +112,12 @@ They approved every suggestion on 2026-12-28 (D-26).
 
 **Produces:** the agreed API, working with a stand-in writer that needs no AI.
 
-- [ ] Tests first: ten in 24 hours and never eleven, also when several start at once; a failed or refused build doesn't count; the same `id` twice is one build; another family's build isn't found (COST-1).
-- [ ] Tests first: a build that was running when the server stopped ends as `failed`, not as "still busy" for ever.
-- [ ] Tests first: a game can't be saved with a code that isn't in the list for its year and subject, or with a question without a goal (CURR-6, CURR-10).
-- [ ] Tests first: a finished round keeps the number right and the number asked for each goal (question 7). An older round without them still opens.
-- [ ] Older children are quicker, so from Year 3 on a new game needs at least 18 to sort or match, and 24 quick ones (GAME-6). Stored games keep opening.
-- [ ] Build it. Give the ten sample games their goals.
+- [x] Tests first: ten in 24 hours and never eleven, also when several start at once; a failed or refused build doesn't count; the same `id` twice is one build; another family's build isn't found (COST-1).
+- [x] Tests first: a build that was running when the server stopped ends as `failed`, not as "still busy" for ever.
+- [x] Tests first: a game can't be saved with a code that isn't in the list for its year and subject, or with a question without a goal (CURR-6, CURR-10).
+- [x] Tests first: a finished round keeps the number right and the number asked for each goal (question 7). An older round without them still opens.
+- [x] Older children are quicker, so from Year 3 on a new game needs at least 18 to sort or match, and 24 quick ones (GAME-6). Stored games keep opening.
+- [x] Build it. Give the ten sample games their goals.
 
 ### Task 3: Write and check (lead)
 
@@ -125,24 +125,24 @@ They approved every suggestion on 2026-12-28 (D-26).
 
 **Produces:** `make_game(request) -> Checked | Failed`
 
-- [ ] Tests first: content with known wrong answers for every game type, and none of it comes through (GAME-4). Use the 8 wrong answers from the trial.
-- [ ] `answers.py` works out what code can: the four operations, fractions, decimals, rounding, ordering, multiples, and units of time, length, mass and money. When it can't read a question it says so, and never guesses.
-- [ ] The blind checker answers every question. It may also say "none" or "more than one".
-- [ ] Find the slip gets two or three lines for each question. A fourth starts below a small phone's screen.
-- [ ] The reasons are checked too: "After 4 comes 6" is as wrong as a wrong answer. A question whose reason isn't true is dropped.
-- [ ] Sums use the real minus sign (−) with spaces, because the voice reads "20-6" as "twenty-six".
-- [ ] Ask for a few questions more than needed, drop the ones that fail, and ask once more for what's missing. Then stop: at most two rounds and two minutes.
-- [ ] HTML in the AI's text stays plain text (GAME-2). A reply that's cut off, late or not JSON is a failed try, not an error page.
-- [ ] Each game records its prompt version, models and tokens.
+- [x] Tests first: content with known wrong answers for every game type, and none of it comes through (GAME-4). Use the 8 wrong answers from the trial.
+- [x] `answers.py` works out what code can: the four operations, fractions, decimals, rounding, ordering, multiples, and units of time, length, mass and money. When it can't read a question it says so, and never guesses.
+- [x] The blind checker answers every question. It may also say "none" or "more than one".
+- [x] Find the slip gets two or three lines for each question. A fourth starts below a small phone's screen.
+- [x] The reasons are checked too: "After 4 comes 6" is as wrong as a wrong answer. A question whose reason isn't true is dropped.
+- [x] Sums use the real minus sign (−) with spaces, because the voice reads "20-6" as "twenty-six".
+- [x] Ask for a few questions more than needed, drop the ones that fail, and ask again for what's missing. Then stop: at most three rounds, the third only if the first two took less than a minute, and never more than two minutes in all.
+- [x] HTML in the AI's text stays plain text (GAME-2). A reply that's cut off, late or not JSON is a failed try, not an error page.
+- [x] Each game records its prompt version, models and tokens.
 
 ### Task 4: Understand the prompt (`backend`)
 
 **Files:** `backend/app/making/{prompt,suggest}.py`
 
-- [ ] Tests first: both children's nicknames are taken out, whatever the capitals, and also with 's behind them (SAFE-4).
-- [ ] Tests first, then build: a prompt is matched to 1 to 3 goals from the list (MAKE-6), or refused with one of our own sentences and a close alternative that works (MAKE-7).
-- [ ] The finished game's words are checked for the same things, because an innocent prompt can still go wrong.
-- [ ] **Suggest a prompt** uses the goals that were picked, or a goal they haven't made a game for yet (MAKE-3, MAKE-12).
+- [x] Tests first: both children's nicknames are taken out, whatever the capitals, and also with 's behind them (SAFE-4).
+- [x] Tests first, then build: a prompt is matched to 1 to 3 goals from the list (MAKE-6), or refused with one of our own sentences and a close alternative that works (MAKE-7).
+- [x] The finished game's words are checked for the same things, because an innocent prompt can still go wrong.
+- [x] **Suggest a prompt** uses the goals that were picked, or a goal they haven't made a game for yet (MAKE-3, MAKE-12).
 
 ### Task 5: The page Make a game (`frontend`)
 
@@ -151,31 +151,31 @@ They approved every suggestion on 2026-12-28 (D-26).
 The look is in the approved mockup: finishing a sentence, "Make a Maths game for Aina, at Medium level".
 
 - [x] Pictures at 390 px and 1440 px to the owner first (approved on 2026-12-28): the sentence, picking goals with the flowers from Phase 3, and a game being built.
-- [ ] Tests first, then build: up to 3 goals, or none (MAKE-10, MAKE-12); a prompt with **Suggest a prompt**; the game type, which the AI picks unless the parent does (MAKE-8); how many are left today.
-- [ ] While it's built, the page shows what's happening now (MAKE-9). Closing it is fine: the game appears on the home page.
-- [ ] When it's ready: play it first, look through it, or share it. It says which goal it practises.
-- [ ] Refused, failed, no connection and none left: each has its own plain message, and the prompt is still there.
+- [x] Tests first, then build: up to 3 goals, or none (MAKE-10, MAKE-12); a prompt with **Suggest a prompt**; the game type, which the AI picks unless the parent does (MAKE-8); how many are left today.
+- [x] While it's built, the page shows what's happening now (MAKE-9). Closing it is fine: the game appears on the home page.
+- [x] When it's ready: play it first, look through it, or share it. It says which goal it practises.
+- [x] Refused, failed, no connection and none left: each has its own plain message, and the prompt is still there.
 
 ### Task 6: Change a game (`frontend`, with the API from Task 2)
 
-- [ ] Change a question from **Look through**, and hear at once if the new answer isn't right (SHARE-4).
-- [ ] Make it again, with another goal or level (MAKE-13). Delete it, after asking.
+- [x] Change a question from **Look through**, and hear at once if the new answer isn't right (SHARE-4).
+- [x] Make it again, with another goal or level (MAKE-13). Delete it, after asking.
 
 ### Task 7: The voice, ready for made games (`backend`)
 
-- [ ] ILMU's voice needs words: "three quarters", "half past two", "five centimetres". Tests first, then let speech-to-text write down what it hears, as in Phase 2.
-- [ ] The words of a made game can hold something private. Stop writing the voice's address, which has the words in it, to the server's log. Delete the sounds of a game when it's deleted (SAFE-3).
+- [x] ILMU's voice needs words: "three quarters", "two thirty", "five centimetres". Tests first, then let speech-to-text write down what it hears, as in Phase 2.
+- [x] The words of a made game can hold something private. Stop writing the voice's address, which has the words in it, to the server's log. Delete the sounds of a game when it's deleted (SAFE-3).
 
 ### Task 8: Finish Maths (lead, `qa`, `reviewer`)
 
 - [ ] QA runs the test steps of every Maths feature in this phase, and tries to break it with its own prompts.
-- [ ] 20 builds are timed. The answers of 5 games from each year are checked by hand. 20 Advanced games stay within their year (MAKE-5).
+- [x] 20 builds are timed. The answers of 5 games from each year are checked by hand. 20 Advanced games stay within their year (MAKE-5). Done by the lead: 52 builds timed, at least 7 games of each year read, and 21 Advanced ones, of which one left its year and was put right (D-27).
 - [ ] `make check && make e2e`, then commit.
 - [ ] **The owner tests Maths.**
 
 ### Task 9: The English objectives, checked twice (lead, then QA)
 
-- [ ] The same steps as [Task 1 of Phase 3](phase-3-maths-syllabus.md#task-1-the-maths-objectives-checked-twice-lead-then-qa), for the 582 English objectives (CURR-9).
+- [x] The same steps as [Task 1 of Phase 3](phase-3-maths-syllabus.md#task-1-the-maths-objectives-checked-twice-lead-then-qa), for the 581 English objectives (CURR-9).
 
 ### Task 10: English games (lead, `backend`)
 
@@ -194,3 +194,9 @@ The look is in the approved mockup: finishing a sentence, "Make a Maths game for
 
 | Task | Rounds | Real problems found | Tokens used |
 |---|---|---|---|
+| Tasks 2 and 3: `reviewer`, first reading | 1 | 4 serious, such as code that could turn a right order into a wrong one. All fixed. | 273,000 |
+| Tasks 2 to 7: `reviewer`, what was new since | 1 | 3 serious: a very long answer froze the server for 37 seconds, "roses" let the name Rose through to the AI, and a "not" that was lost made a wrong answer right. All fixed. | 295,000 |
+| Tasks 2 to 5: `qa`, round one, without the real AI | 1 | 7, such as a second game asked for while the first was being made. All fixed. | 156,000 |
+| Task 9: a second `qa` compares all 581 English objectives | 1 | None in the list | 238,000 |
+| Tasks 2 to 7: `qa`, round two, with the real AI | 1 | 5: "4 + ?" without its total, "Smallest first" for months, nests that were only the goals, a second right answer, and levels that were too much alike. All changed; the new games still have to be looked at. | 225,000 |
+| The work itself: `backend` 767,000, a second `backend` 539,000, `frontend` 276,000 for Task 5 | | | |
