@@ -237,6 +237,7 @@ The lead adds a line after a task when something went wrong or took too long. Ev
 | "78 days: 11 weeks 1 day, not 10 weeks 8 days" passed the code, the checker and the lead's first reading. Both are 78 days. | When you read a game, look at the wrong answers too: could one of them be right? |
 | A rounding game failed three times in a row, because the AI made ten nests and never heard that four is the most. | Whatever we throw away, tell the AI why, also when it's the whole answer. |
 | "Which is not 10?" was marked right for 7 + 3: a rule that didn't understand the "not" went on without it. | Code that reads words has to understand all of them, or say that it can't tell. Test each rule with a "not" in front. |
+| The owner was asked about one rare password case three times, and had enough of it. | Decide small, rare cases yourself, write them down in `decisions.md`, and mention them once. |
 | Trying a change on the AI costs tokens and minutes. | First put all questions of earlier trials through the new code. It's free, takes seconds, and shows good questions that would be lost. |
 
 ## 10. Why the repo is set up this way
