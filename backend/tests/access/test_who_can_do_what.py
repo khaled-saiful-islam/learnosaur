@@ -55,7 +55,12 @@ TABLE: list[tuple[str, str, Any, tuple[int, int, int, int, int]]] = [
     ("GET", "/api/child/home", None, (401, 403, 200, 403, 403)),
     ("GET", "/api/games", None, (401, 403, 403, 200, 200)),
     ("GET", f"/api/games/{GAME}", None, (401, 403, 403, 200, 404)),
-    ("PUT", f"/api/games/{GAME}/shares", {"child_ids": [KID]}, (401, 403, 403, 200, 404)),
+    (
+        "PUT",
+        f"/api/games/{GAME}/shares",
+        {"child_ids": [KID], "instead_of": [KID]},
+        (401, 403, 403, 200, 404),
+    ),
     ("POST", f"/api/child/games/{GAME}/rounds", {"id": ROUND}, (401, 403, 201, 403, 403)),
     ("PUT", f"/api/child/rounds/{ROUND}", {"tries": TRIES}, (401, 403, 200, 403, 403)),
     # No voice here: 503 means they may hear it.

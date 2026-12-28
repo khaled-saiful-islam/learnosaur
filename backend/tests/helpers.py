@@ -97,8 +97,14 @@ async def new_game(family: Family, title: str = "Rounding nests") -> str:
 
 
 async def share(client: AsyncClient, game_id: str, *kids: Kid) -> Response:
-    """Share a game with these children and nobody else."""
-    body = {"child_ids": [kid.id for kid in kids]}
+    """Share a game with these children and nobody else, after looking who has it now."""
+    game = (await client.get(f"/api/games/{game_id}")).json()
+    return await share_after(client, game_id, game.get("shared_with", []), *kids)
+
+
+async def share_after(client: AsyncClient, game_id: str, seen: list[str], *kids: Kid) -> Response:
+    """The same, from a screen that was opened when these children had it."""
+    body = {"child_ids": [kid.id for kid in kids], "instead_of": seen}
     return await client.put(f"/api/games/{game_id}/shares", json=body)
 
 

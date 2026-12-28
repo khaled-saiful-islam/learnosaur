@@ -4,6 +4,8 @@ import { C, Dot, range } from "./paint";
 const X = 905;
 const TOP = 300;
 const CONE = "M694 640L859 300C885 290 925 290 951 300L1116 640Z";
+/** The middle of its mouth, on the same paper */
+export const CRATER = { x: X, y: TOP };
 const LAVA = [2, 2.9, 2.2, 3.2, 2];
 
 const Zigzag = ({ y, c }: { y: number; c: string }) => (

@@ -1,0 +1,16 @@
+/**
+ * Everything we say aloud ourselves. The rest comes from the game. The server speaks only what's in
+ * the game or in its own copy of this list, `backend/app/voice/phrases.json`. Change both together.
+ */
+export const PHRASES = {
+  notQuite: "Not quite. Have another look.",
+  wantToStop: "Do you want to stop?",
+  oneStar: "One star!",
+  twoStars: "Two stars!",
+  threeStars: "Three stars!",
+
+  whichNest: "Which nest does it go in?",
+  everyEggIsHome: "Every egg is home!",
+} as const;
+
+export type Phrase = (typeof PHRASES)[keyof typeof PHRASES];

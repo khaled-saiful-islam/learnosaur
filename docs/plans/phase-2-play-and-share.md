@@ -110,7 +110,7 @@ Asked for by the owner on 2026-12-28 (D-22).
 
 **Interfaces**
 - Produces: tables `games(id, parent_id, title, subject, year, level, content, created_at)`, `shares(game_id, child_id, shared_at)` and `rounds(id, game_id, child_id, started_at, finished_at, first_time_right, items, stars)`
-- Produces, for a parent: `GET /api/games` → `[{id, title, type, subject, year, level, shared_with}]`; `GET /api/games/{id}` → the same with `content`; `PUT /api/games/{id}/shares {child_ids}`, where an empty list unshares it
+- Produces, for a parent: `GET /api/games` → `[{id, title, type, subject, year, level, shared_with}]`; `GET /api/games/{id}` → the same with `content`; `PUT /api/games/{id}/shares {child_ids, instead_of}`, where an empty list unshares it
 - Produces, for a child: `GET /api/child/home` → `games: [{id, title, type, subject, is_new, best_stars}]`, new ones first; `POST /api/child/games/{id}/rounds {id}` → `content`; `PUT /api/child/rounds/{id} {tries: {item_id: number}}` → `{stars, best_stars}`
 - Produces: `stars_for(first_time_right: int, items: int) -> int`
 
@@ -141,7 +141,7 @@ async def test_a_game_cannot_be_shared_with_another_familys_child(parent_client,
 |---|---|---|
 | Parent | `GET /api/games` | `[{id, title, type, subject, year, level, shared_with: [child_id]}]`, newest first |
 | Parent | `GET /api/games/{id}` | the same, with `content` |
-| Parent | `PUT /api/games/{id}/shares {child_ids}` | the game, without `content`. An empty list unshares it |
+| Parent | `PUT /api/games/{id}/shares {child_ids, instead_of}` | the game, without `content`. An empty list unshares it. `instead_of` is who had it on this parent's screen. If someone else has changed that since, it's 409 and nothing changes: the screen looks again, and warns about different years if it now has to |
 | Child | `GET /api/child/home` | `{nickname, avatar, games: [{id, title, type, subject, level, is_new, best_stars}]}`, new ones first. `is_new` means never finished; `best_stars` is then null |
 | Child | `POST /api/child/games/{id}/rounds {id}` | 201 `{id, title, type, subject, level, listen, content}`, where `id` is the game's. The screen chooses the round's ID, so asking again is safe. `listen` is true if the child or the game is in Year 1 or 2 |
 | Child | `PUT /api/child/rounds/{id} {tries}` | `{stars, best_stars}`. `tries` has every item's ID and how many tries it took, 1 being right first time. Sending it again changes nothing |
@@ -164,7 +164,7 @@ async def test_a_game_cannot_be_shared_with_another_familys_child(parent_client,
 
 **Interfaces**
 - Consumes: `content.ts` from Task 1. Until Task 2 is merged, the tests use the samples.
-- Produces: `<Game id content listen onFinish(tries) onLeave>`, where `id` is the game's, and `Board = (props: { content; order; onTry(itemId, isRight): void }) => JSX.Element`, which each game type fills in
+- Produces: `<Game id content listen onFinish(tries) onLeave>`, where `id` is the game's, and `Board`, which each game type fills in. It gets `content, order, onTry(itemId, isRight, until?), phase, listen, voice, calm, egg`, and draws with `<Question>`, `<Stage>` and `<Hear>`. `Board.ts` says how
 - Produces: `useVoice() -> { canSpeak, say(text), stop() }`. It plays the server's voice (Task 2b), and the device's own if that fails. Our own spoken phrases are listed once, in `features/games/phrases.ts`; the server's copy is `backend/app/voice/phrases.json`, and a test keeps them the same.
 - Produces: a page to try every sample at `/try/`, on the development server only. It never ships.
 
@@ -192,18 +192,18 @@ async def test_a_game_cannot_be_shared_with_another_familys_child(parent_client,
 
 **Files:** `frontend/src/features/parent-area/`, `frontend/src/features/games/Share.tsx`, tests beside each file
 
-- [ ] **Step 1:** Write failing Vitest tests: a parent can look through a game's questions and answers without playing; a parent can play any game to the end, and it says their play isn't counted; sharing offers each child and both; children in different years bring a warning that names the game's year, and the parent can still go ahead; unsharing asks first.
-- [ ] **Step 2:** Build the list of games on the parent's home, the page to look through one, the play page and sharing.
-- [ ] **Step 3:** From the Phase 1 review: when a parent hands over the device or signs out, their other open tabs close straight away, instead of when the server next answers. Use the browser's `BroadcastChannel`. Write a browser test with two tabs first.
-- [ ] **Step 4:** Run `make check && make e2e`. Expected: pass. Commit `feat: add playing first and sharing (SHARE-1 to SHARE-5)`.
+- [x] **Step 1:** Write failing Vitest tests: a parent can look through a game's questions and answers without playing; a parent can play any game to the end, and it says their play isn't counted; sharing offers each child and both; children in different years bring a warning that names the game's year, and the parent can still go ahead; unsharing asks first.
+- [x] **Step 2:** Build the list of games on the parent's home, the page to look through one, the play page and sharing.
+- [x] **Step 3:** From the Phase 1 review: when a parent hands over the device or signs out, their other open tabs close straight away, instead of when the server next answers. Use the browser's `BroadcastChannel`. Write a browser test with two tabs first.
+- [x] **Step 4:** Run `make check && make e2e`. Expected: pass. Commit `feat: add playing first and sharing (SHARE-1 to SHARE-5)`.
 
 ### Task 7: The child's games (CHILD-2 to CHILD-4)
 
 **Files:** `frontend/src/features/child-area/`, tests beside each file
 
-- [ ] **Step 1:** Write failing Vitest tests: new games come first as unhatched eggs; each game shows its subject and best stars; playing again is one tap from the finish; a game unshared meanwhile disappears after the round with a kind message.
-- [ ] **Step 2:** Build the dashboard to match the approved mockup.
-- [ ] **Step 3:** Run `make check && make e2e`. Expected: pass. Commit `feat: add the child's games (CHILD-2 to CHILD-4)`.
+- [x] **Step 1:** Write failing Vitest tests: new games come first as unhatched eggs; each game shows its subject and best stars; playing again is one tap from the finish; a game unshared meanwhile disappears after the round with a kind message.
+- [x] **Step 2:** Build the dashboard to match the approved mockup.
+- [x] **Step 3:** Run `make check && make e2e`. Expected: pass. Commit `feat: add the child's games (CHILD-2 to CHILD-4)`.
 
 ### Task 8: Everything together
 
@@ -230,3 +230,4 @@ async def test_a_game_cannot_be_shared_with_another_familys_child(parent_client,
 |---|---|---|---|
 | 0 | 1 | None. One small thing fixed: on a slow line it said "Tap your nest" before there was one. | 172,000 |
 | 1, 2 and 2b | 1 | None that break a requirement. Fixed: later sentences reached the voice without a capital. Two notes for Phase 4 are in [progress.md](../progress.md). | 194,000 for QA, 240,000 for the backend engineer |
+| 6 and 7 | 2 | 7, all fixed: two parents sharing at once could undo each other; a deleted child stayed on the parent's home; a message below the screen on a phone; with large text, eggs ran into each other; and three smaller ones. The lead found an eighth: on a slow phone, a double tap could press what came next. | 560,000 |

@@ -26,7 +26,8 @@ export function ignoreSecondTaps(page: Document) {
   function onClick(event: MouseEvent) {
     const control = controlOf(event);
     const { clientX: x, clientY: y } = event;
-    const at = performance.now();
+    // When the finger came down. On a slow phone the page may only get to it much later.
+    const at = event.timeStamp;
     // 0 means a key or a screen reader pressed it, not a finger.
     if (!control || event.detail === 0) return;
     const again =

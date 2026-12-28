@@ -25,6 +25,8 @@ export default defineConfig({
   server: {
     // Or every open page reloads when the tests write their report.
     watch: { ignored: ["**/coverage/**"] },
+    // The page at /try/ plays the server's own sample games. Nothing else outside this folder.
+    fs: { allow: [".", "../backend/app/games/samples"] },
     // The browser only ever talks to one address, so cookies stay first-party.
     // The server must see that address too, because it refuses changes sent from any other site.
     proxy: {

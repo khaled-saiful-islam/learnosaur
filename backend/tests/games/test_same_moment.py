@@ -25,6 +25,7 @@ from tests.helpers import (
     my_games,
     play,
     share,
+    share_after,
     start,
     tries_for,
 )
@@ -35,19 +36,22 @@ async def shares_of(db: AsyncSession, game: str) -> set[str]:
     return {str(child_id) for child_id in found}
 
 
-async def test_two_devices_share_the_same_game(
+async def test_two_parents_share_the_same_game(
     parent_client: AsyncClient, kid: Kid, brother: Kid, game: str, db: AsyncSession
 ) -> None:
-    """The last one wins. Everyone is told what they chose themselves."""
-    choices = [[kid], [brother], [], [kid, brother]] * 4
-    replies = await asyncio.gather(*(share(parent_client, game, *kids) for kids in choices))
+    """Both start from an empty nest. One is first, and the others are told to look again."""
+    choices = [[kid], [brother], [kid, brother]] * 5
+    replies = await asyncio.gather(
+        *(share_after(parent_client, game, [], *kids) for kids in choices)
+    )
+    left = await shares_of(db, game)
     for kids, reply in zip(choices, replies, strict=True):
-        assert reply.status_code == 200
-        assert reply.json()["shared_with"] == [it.id for it in kids]
-    assert await shares_of(db, game) in [{it.id for it in kids} for kids in choices]
+        # Asking for what's already so is fine: that may be the same tap, sent again.
+        assert reply.status_code == (200 if {it.id for it in kids} == left else 409)
+    assert left
 
 
-async def test_the_second_device_replaces_all_of_what_the_first_chose(
+async def test_the_second_parent_waits_and_then_looks_again(
     parent_client: AsyncClient,
     parent: Family,
     kid: Kid,
@@ -59,9 +63,9 @@ async def test_the_second_device_replaces_all_of_what_the_first_chose(
     await db.execute(select(Parent.id).where(Parent.id == parent.id).with_for_update())
     db.add(Share(game_id=UUID(game), child_id=UUID(kid.id)))
     await db.flush()
-    reply = await finish_first(db, share(parent_client, game, brother))
-    assert reply.json()["shared_with"] == [brother.id]
-    assert await shares_of(db, game) == {brother.id}
+    reply = await finish_first(db, share_after(parent_client, game, [], brother))
+    assert reply.status_code == 409
+    assert await shares_of(db, game) == {kid.id}
 
 
 async def test_sharing_with_a_child_who_is_being_deleted(
@@ -99,7 +103,7 @@ async def test_sharing_when_the_account_is_deleted_just_after_we_saw_who_asks(
     await db.execute(delete(Parent).where(Parent.id == parent.id))
     async with SessionFactory() as second:
         with pytest.raises(FamilyGoneError):
-            await finish_first(db, share_game(second, parent.id, UUID(game), {UUID(kid.id)}))
+            await finish_first(db, share_game(second, parent.id, UUID(game), {UUID(kid.id)}, set()))
 
 
 async def test_a_parent_whose_family_is_gone_is_asked_to_sign_in(
@@ -212,6 +216,6 @@ async def test_a_busy_family_deletes_its_account(
         *(play(kids_client, game) for _ in range(6)),
     )
     codes = {reply.status_code for reply in replies}
-    assert codes <= {200, 204, 401, 403, 404}, codes
+    assert codes <= {200, 204, 401, 403, 404, 409}, codes
     for table in (Parent, Child, Share, Round):
         assert await db.scalar(select(func.count()).select_from(table)) == 0

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { api } from "../../api/client";
 import { useRefreshMe } from "../../api/me";
+import { tellOtherTabs } from "../../api/otherTabs";
 import { useForm } from "../../api/useForm";
 import { useSave } from "../../api/useSave";
 import { Button } from "../../ui/Button";
@@ -25,6 +26,7 @@ export function YourAccount() {
   const signOut = () =>
     save(async () => {
       await api("/api/auth/sign-out", { method: "POST" });
+      tellOtherTabs();
       await refresh();
     });
   return (
@@ -53,6 +55,7 @@ function DeleteAccount({ onCancel }: { onCancel: () => void }) {
     secret: "password",
     send: async (json) => {
       await api("/api/account", { method: "DELETE", json });
+      tellOtherTabs();
       await refresh();
     },
   });

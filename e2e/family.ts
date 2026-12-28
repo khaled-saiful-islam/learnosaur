@@ -18,13 +18,22 @@ export type Child = { nickname: string; avatar: string; year: number; pin: strin
 export const AINA: Child = { nickname: "Aina", avatar: "trike", year: 3, pin: "1234" };
 export const DANISH: Child = { ...AINA, nickname: "Danish", avatar: "rex", year: 5 };
 
+/** Add children through the API. Says each one's ID, in the same order. */
+export async function addChildren(page: Page, children: Child[]) {
+  const ids: string[] = [];
+  for (const child of children) {
+    const data = { ...child, curriculum: "cambridge-primary" };
+    const reply = await page.request.post("/api/children", { data });
+    expect(reply.status()).toBe(201);
+    ids.push(((await reply.json()) as { id: string }).id);
+  }
+  return ids;
+}
+
 /** Create a family, add its children through the API, and open the children's area. */
 export async function openChildrensArea(page: Page, children = [AINA, DANISH]) {
   const parent = await newParent(page);
-  for (const child of children) {
-    const data = { ...child, curriculum: "cambridge-primary" };
-    expect((await page.request.post("/api/children", { data })).status()).toBe(201);
-  }
+  await addChildren(page, children);
   await page.reload();
   await page.getByRole("button", { name: "Children's area" }).click();
   await expect(page.getByRole("heading", { name: "Who's playing?" })).toBeVisible();

@@ -4,7 +4,7 @@ RUN := $(COMPOSE) run --rm --build --quiet-pull
 # Its installed packages live in an unnamed volume: about 170 MB that Docker would never delete.
 DROP_WEB := $(COMPOSE) rm --stop --force --volumes web
 
-.PHONY: help up down logs demo test test-api test-web lint format docs e2e check
+.PHONY: help up down logs demo test test-api test-web lint format docs e2e e2e-now check
 
 help: ## Show these commands
 	@grep -hE '^[a-z0-9-]+:.*##' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  make %-10s %s\n", $$1, $$2}'
@@ -48,6 +48,9 @@ docs: ## Check the docs
 	python3 scripts/check_docs.py
 
 e2e: .env ## Run the full journeys in a real browser
+	@python3 scripts/wait_turn.py $(MAKE) e2e-now
+
+e2e-now: .env
 	$(COMPOSE) --profile e2e run --rm --build e2e; status=$$?; $(COMPOSE) --profile e2e rm --stop --force --volumes api-e2e web-e2e; exit $$status
 
 check: docs lint test ## Everything that must pass before a commit

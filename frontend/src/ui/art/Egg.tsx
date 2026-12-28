@@ -3,9 +3,10 @@ import { C, Dot, Eye, Leaf, range, Ring, Rosette } from "./paint";
 
 export const EGG_SHAPE =
   "M50 4C74 4 94 40 94 72C94 100 75 118 50 118C25 118 6 100 6 72C6 40 26 4 50 4Z";
-const CRACK = "M0 66L14 58L25 70L38 57L50 71L62 58L75 70L87 57L100 66V130H0Z";
+export const CRACK = "M0 66L14 58L25 70L38 57L50 71L62 58L75 70L87 57L100 66V130H0Z";
 
-const across = (step: number) => range(Math.ceil(104 / step)).map((i) => i * step + step / 2 - 2);
+export const across = (step: number) =>
+  range(Math.ceil(104 / step)).map((i) => i * step + step / 2 - 2);
 
 /** A cream shell with thin outlines: not painted yet. */
 const Unpainted = () => (
@@ -23,7 +24,7 @@ const Unpainted = () => (
   </>
 );
 
-const Hatchling = () => (
+export const Hatchling = () => (
   <g transform="translate(2 4)">
     <path
       d="M34 90C30 66 32 50 40 42C36 22 52 12 66 18C84 20 92 32 88 42C84 50 72 52 66 52C66 66 68 78 66 90Z"

@@ -10,6 +10,8 @@ import type { FamilyChild } from "./useChildren";
 
 type ChildPanelProps = {
   child: FamilyChild;
+  /** What's in this nest, or null if we don't know. */ games: ReactNode;
+  /** How many, in words */ count: string | null;
   /** The parent has just opened this nest, rather than found it open. */
   arriving: boolean;
   /** The parent starts or leaves a change, so the last message is old news. */
@@ -22,7 +24,7 @@ type ChildPanelProps = {
 
 /** What the parent can see and change about one child. */
 export function ChildPanel(props: ChildPanelProps) {
-  const { child, arriving, onTurn, onPreview, onSaved, onDeleted } = props;
+  const { child, games, count, arriving, onTurn, onPreview, onSaved, onDeleted } = props;
   const [doing, setDoing] = useState<"details" | "pin" | "delete" | null>(null);
   const [returning, setReturning] = useState(false);
   const { id, nickname, year } = child;
@@ -90,7 +92,9 @@ export function ChildPanel(props: ChildPanelProps) {
   return (
     <div key="look">
       <LandHeading arriving={arriving || returning}>{name}</LandHeading>
-      <p className="mt-2">Year {year}, Cambridge Primary. No games yet.</p>
+      <p className="mt-2">
+        Year {year}, Cambridge Primary.{count && ` ${count}.`}
+      </p>
       <div className="mt-5 flex flex-wrap items-center gap-3">
         {(
           [
@@ -110,6 +114,7 @@ export function ChildPanel(props: ChildPanelProps) {
           </Button>
         ))}
       </div>
+      {games}
     </div>
   );
 }

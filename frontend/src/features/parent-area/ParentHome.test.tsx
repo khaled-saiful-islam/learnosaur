@@ -411,7 +411,8 @@ test("losing the internet for a moment doesn't lose what was typed", async () =>
   vi.stubGlobal("fetch", tries);
   lookAgain();
   await waitFor(() => {
-    expect(tries).toHaveBeenCalledTimes(2);
+    // Who this is, the children and the games
+    expect(tries).toHaveBeenCalledTimes(3);
   });
   expect(screen.getByLabelText("Nickname")).toHaveValue("Zara");
 });

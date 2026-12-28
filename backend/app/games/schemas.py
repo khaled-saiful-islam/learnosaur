@@ -47,6 +47,8 @@ class ShareWith(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     child_ids: list[UUID]
+    # Who had it when this person chose. If that has changed, they have to look again.
+    instead_of: list[UUID]
 
 
 class NewRound(BaseModel):

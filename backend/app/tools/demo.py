@@ -46,7 +46,9 @@ async def add_samples(db: AsyncSession, parent_id: UUID, children: Mapping[str, 
     games = {it.title: await add_game(db, parent_id, it) for it in SAMPLES}
     await db.commit()
     for title, names in SHARED.items():
-        await share_game(db, parent_id, games[title].id, {children[name] for name in names})
+        await share_game(
+            db, parent_id, games[title].id, {children[name] for name in names}, instead_of=set()
+        )
 
 
 async def main() -> None:

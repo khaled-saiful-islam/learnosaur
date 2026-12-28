@@ -26,6 +26,14 @@ class GameNotFoundError(HTTPException):
         super().__init__(status.HTTP_404_NOT_FOUND, "We can't find that game.")
 
 
+class SharingChangedError(HTTPException):
+    """The other parent, or another device, was first. This person hasn't seen that yet."""
+
+    def __init__(self) -> None:
+        detail = "Someone changed this a moment ago. Look again, then choose."
+        super().__init__(status.HTTP_409_CONFLICT, detail)
+
+
 # The database picks the type out by itself, so a list doesn't load every game's content.
 GAME_TYPE = Game.content["type"].astext.label("type")
 
@@ -77,19 +85,22 @@ async def open_game(db: AsyncSession, parent: Actor, game_id: UUID) -> OpenGame:
 
 
 async def share_game(
-    db: AsyncSession, parent_id: UUID, game_id: UUID, child_ids: Set[UUID]
+    db: AsyncSession, parent_id: UUID, game_id: UUID, child_ids: Set[UUID], instead_of: Set[UUID]
 ) -> ParentsGame:
     """Share a game with exactly these children. An empty set unshares it.
 
-    A parent on another device waits here, so the last one wins and their choices never mix.
+    A parent on another device waits here. Then theirs only counts if they've seen the first one's.
     """
     await lock_family(db, parent_id)
-    await find_game(db, parent_id, game_id)
+    has_it = set((await find_game(db, parent_id, game_id)).shared_with)
     # Lock the children too, so none can be deleted before we've finished.
     ours = select(Child.id).where(Child.parent_id == parent_id)
     family = (await db.scalars(ours.with_for_update(read=True, key_share=True))).all()
     if not child_ids <= set(family):
         raise ChildNotFoundError
+    # Asking for what's already so is fine: the reply to the first time may have been lost.
+    if has_it not in (instead_of, child_ids):
+        raise SharingChangedError
     await db.execute(
         delete(Share).where(Share.game_id == game_id, Share.child_id.not_in(child_ids))
     )

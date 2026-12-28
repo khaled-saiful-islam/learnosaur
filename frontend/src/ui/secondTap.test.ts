@@ -1,4 +1,4 @@
-import { fireEvent } from "@testing-library/react";
+import { createEvent, fireEvent } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { ignoreSecondTaps } from "./secondTap";
 
@@ -31,8 +31,12 @@ function add(name: string, left = 80, tag: "button" | "input" = "button") {
 function place(control: Element, left: number) {
   control.getBoundingClientRect = () => new DOMRect(left, 80, 60, 60);
 }
-const tap = (control: Element, x = 100) =>
-  fireEvent.click(control, { clientX: x, clientY: 100, detail: 1 });
+/** `at` is when the finger came down. A slow page may only get to it later. */
+function tap(control: Element, x = 100, at = performance.now()) {
+  const event = createEvent.click(control, { clientX: x, clientY: 100, detail: 1 });
+  Object.defineProperty(event, "timeStamp", { value: at });
+  fireEvent(control, event);
+}
 
 test("the second tap of a double tap doesn't press what has just appeared there", () => {
   tap(add("Delete"));
@@ -53,6 +57,14 @@ test("nor a button that was somewhere else until the page moved", () => {
   place(account, 80);
   tap(account);
   expect(pressed.mock.calls).toEqual([["Cancel"]]);
+});
+
+test("nor when the page is so slow that it only gets to the second tap much later", () => {
+  const start = performance.now();
+  tap(add("Delete"), 100, start);
+  vi.advanceTimersByTime(900);
+  tap(add("Delete Aina"), 100, start + 150);
+  expect(pressed.mock.calls).toEqual([["Delete"]]);
 });
 
 test("a tap a moment later does press it", () => {

@@ -1,20 +1,22 @@
 import { useState, type ReactNode } from "react";
 import { api } from "../../api/client";
 import { newId } from "../../api/newId";
+import { tellOtherTabs } from "../../api/otherTabs";
 import { useSave } from "../../api/useSave";
-import { Fronds } from "../../ui/art/Frond";
-import { Scenery } from "../../ui/art/Scenery";
+import { GameEgg } from "../../ui/art/GameEgg";
 import { Button } from "../../ui/Button";
 import { Land } from "../../ui/Land";
 import { Logo } from "../../ui/Logo";
 import { Notice } from "../../ui/Notice";
-import { PageHeading } from "../../ui/Page";
 import { goTo } from "../../ui/route";
 import { AddChild, NestIsReady } from "../children/AddChild";
 import type { ChildAnswers } from "../children/ChildForm";
-import { ChildNest } from "../children/ChildNest";
+import { ChildNest, Nickname } from "../children/ChildNest";
 import { ChildPanel } from "../children/ChildPanel";
 import { useChildren, type FamilyChild } from "../children/useChildren";
+import { countGames, useGames, type ParentsGame } from "../games/games";
+import { Eggs } from "../games/EggLink";
+import { ParentSky } from "./ParentSky";
 import { YourAccount } from "./YourAccount";
 
 const MOST_CHILDREN = 2;
@@ -23,11 +25,29 @@ const NOBODY_YET = { nickname: "", avatar: null, year: null };
 /** The parent's first screen: a nest for each child, and below them whatever is open. */
 export function ParentHome() {
   const { data: children, problem, tryAgain, reload } = useChildren();
+  const games = useGames();
+  // Wait for both, or the games would push everything below them down when they come.
+  const isReady = children && (games.data ?? games.problem);
   return (
     <main className="flex min-h-dvh flex-col">
-      {children && <Family key="family" family={children} reload={reload} />}
-      {!children && (
-        <Sky title="Your nests" action={null}>
+      {isReady && (
+        <Family
+          key="family"
+          family={children}
+          // Deleting a child also takes the games out of their nest.
+          reload={async () => {
+            await Promise.all([reload(), games.reload({ quietly: true })]);
+          }}
+          games={games.data}
+          noGames={
+            games.problem && (
+              <NoGames problem={games.problem.message} tryAgain={() => void games.reload()} />
+            )
+          }
+        />
+      )}
+      {!isReady && (
+        <ParentSky title="Your nests" tab="Home" header={<Logo />}>
           {problem ? (
             <div className="grid justify-items-center gap-5 pt-6 pb-24">
               <Notice>{problem.message}</Notice>
@@ -40,32 +60,15 @@ export function ParentHome() {
               Opening…
             </p>
           )}
-        </Sky>
+        </ParentSky>
       )}
       <Land ground="soil" className="flex-1 pt-3 pb-14">
         {/* Not while the nests are on their way: they'd push these buttons from under a finger. */}
-        {(children ?? problem) && <YourAccount />}
+        {(isReady ?? problem) && <YourAccount />}
       </Land>
     </main>
   );
 }
-
-type SkyProps = { title: string; action: ReactNode; children: ReactNode };
-
-const Sky = ({ title, action, children }: SkyProps) => (
-  <div className="relative isolate overflow-clip pb-[clamp(40px,7vw,90px)]">
-    <Scenery sun="middle" />
-    <header className="gutter mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 py-3.5">
-      <Logo />
-      {action}
-    </header>
-    <div className="gutter pt-2 text-center">
-      <PageHeading tab="Home">{title}</PageHeading>
-    </div>
-    {children}
-    <Fronds />
-  </div>
-);
 
 type View = {
   /** The nest that's open. A new child's nest already has the ID that child will get. */
@@ -102,9 +105,14 @@ function findOpen(family: FamilyChild[], { at, chosen }: View) {
   return { open: family[0], surprise: FULL };
 }
 
-type FamilyProps = { family: FamilyChild[]; reload: () => Promise<void> };
+type FamilyProps = {
+  family: FamilyChild[];
+  reload: () => Promise<void>;
+  games: ParentsGame[] | null;
+  /** What to show if they didn't come */ noGames: ReactNode;
+};
 
-function Family({ family, reload }: FamilyProps) {
+function Family({ family, reload, games, noGames }: FamilyProps) {
   const [view, setView] = useState<View>(() => ({ ...newNest(), chosen: null }));
   const first = family.length === 0;
   const { open, surprise } = findOpen(family, view);
@@ -112,6 +120,10 @@ function Family({ family, reload }: FamilyProps) {
   const openAt = open?.id ?? view.at;
   const arriving = view.chosen !== null && view.at === openAt;
   const draft = arriving && view.chosen === kind && view.draft;
+
+  const gamesOf = ({ id }: FamilyChild) =>
+    (games ?? []).filter(({ shared_with }) => shared_with.includes(id));
+  const waiting = (games ?? []).filter(({ shared_with }) => shared_with.length === 0);
 
   const preview = (answers: ChildAnswers) => {
     setView({ at: openAt, chosen: kind, draft: answers, message: null });
@@ -123,9 +135,15 @@ function Family({ family, reload }: FamilyProps) {
 
   return (
     <>
-      <Sky
+      <ParentSky
         title={first ? "Who's going to play?" : "What will they play next?"}
-        action={!first && <ChildrensArea />}
+        tab="Home"
+        header={
+          <>
+            <Logo />
+            {!first && <ChildrensArea />}
+          </>
+        }
       >
         <div
           className={`mx-auto mt-4 grid max-w-[1120px] items-start justify-items-center gap-x-2.5 px-4 ${first ? "" : "grid-cols-2 md:gap-x-[12vw]"}`}
@@ -135,6 +153,9 @@ function Family({ family, reload }: FamilyProps) {
               key={child.id}
               {...child}
               {...(child === open && draft)}
+              eggs={gamesOf(child).map((game) => (
+                <GameEgg key={game.id} {...game} />
+              ))}
               open={child === open}
               onOpen={() => {
                 if (child !== open || !arriving) setView(nestOf(child));
@@ -153,7 +174,21 @@ function Family({ family, reload }: FamilyProps) {
             />
           )}
         </div>
-      </Sky>
+      </ParentSky>
+      {noGames}
+      {waiting.length > 0 && (
+        <Land ground="hill" className="pt-3 pb-[clamp(64px,8vw,110px)]">
+          <section aria-labelledby="waiting">
+            <h2 id="waiting" className="text-[clamp(1.625rem,3vw,2.25rem)]">
+              Waiting for a nest
+            </h2>
+            <p className="mt-2">
+              Only you can see these. Tap an egg to play it, look inside, or put it in a nest.
+            </p>
+            <Eggs games={waiting} />
+          </section>
+        </Land>
+      )}
       <Land className="pt-3 pb-[clamp(64px,8vw,110px)]">
         <p
           role="status"
@@ -165,6 +200,8 @@ function Family({ family, reload }: FamilyProps) {
           <ChildPanel
             key={open.id}
             child={open}
+            count={games && countGames(gamesOf(open).length)}
+            games={games && games.length > 0 && <InTheNest child={open} games={gamesOf(open)} />}
             arriving={arriving}
             onTurn={() => {
               setView(nestOf(open));
@@ -193,12 +230,36 @@ function Family({ family, reload }: FamilyProps) {
   );
 }
 
+const InTheNest = ({ child, games }: { child: FamilyChild; games: ParentsGame[] }) => (
+  <section aria-labelledby="in-the-nest" className="mt-9">
+    <h3 id="in-the-nest" className="font-display text-2xl leading-tight">
+      In <Nickname>{child.nickname}</Nickname>'s nest
+    </h3>
+    {games.length > 0 ? (
+      <Eggs games={games} />
+    ) : (
+      <p className="mt-2">No games in this nest yet. Tap an egg that's waiting to put it in.</p>
+    )}
+  </section>
+);
+
+/** The children can still be looked after. */
+const NoGames = ({ problem, tryAgain }: { problem: string; tryAgain: () => void }) => (
+  <Land ground="hill" className="pt-3 pb-[clamp(64px,8vw,110px)]">
+    <section aria-label="Your games" className="grid justify-items-start gap-4">
+      <Notice>{problem}</Notice>
+      <Button onClick={tryAgain}>Try again</Button>
+    </section>
+  </Land>
+);
+
 /** Hand the device to the children. The parent area then needs the password again (ACC-10). */
 function ChildrensArea() {
   const { problem, save } = useSave();
   const handOver = () =>
     save(async () => {
       await api("/api/handover", { method: "POST" });
+      tellOtherTabs();
       goTo("/play");
     });
   return (

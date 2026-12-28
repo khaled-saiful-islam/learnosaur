@@ -187,7 +187,12 @@ test("nothing is asked again between the right password and the parent area", as
   await user.type(await password(), "dino-eggs-42");
   await user.click(screen.getByRole("button", { name: "Open" }));
   expect(await screen.findByRole("button", { name: "Sign out" })).toBeInTheDocument();
-  expect(sent.map(({ route }) => route)).toEqual(["GET /api/me", UNLOCK, "GET /api/children"]);
+  expect(sent.map(({ route }) => route)).toEqual([
+    "GET /api/me",
+    UNLOCK,
+    "GET /api/children",
+    "GET /api/games",
+  ]);
 });
 
 test("one message at a time", async () => {

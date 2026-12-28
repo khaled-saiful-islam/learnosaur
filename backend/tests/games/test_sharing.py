@@ -21,6 +21,7 @@ from tests.helpers import (
     play,
     sample,
     share,
+    share_after,
     start,
 )
 
@@ -139,15 +140,53 @@ async def test_adding_the_brother_does_not_share_with_his_sister_again(
     assert await db.scalar(hers) == before
 
 
+CHANGED = {"detail": "Someone changed this a moment ago. Look again, then choose."}
+
+
+async def test_a_screen_that_missed_a_change_must_look_again(
+    parent_client: AsyncClient, kid: Kid, brother: Kid, shared_game: str
+) -> None:
+    """The other parent's choice is never undone by someone who hasn't seen it."""
+    for seen, kids in (
+        ([], [brother]),
+        ([], [kid, brother]),
+        ([brother.id], []),
+        ([kid.id, brother.id], [brother]),
+    ):
+        reply = await share_after(parent_client, shared_game, seen, *kids)
+        assert (reply.status_code, reply.json()) == (409, CHANGED)
+        assert await shared_with(parent_client, shared_game) == [kid.id]
+
+
+async def test_what_is_already_so_can_be_asked_again(
+    parent_client: AsyncClient, kid: Kid, brother: Kid, game: str
+) -> None:
+    """The first reply may be lost on its way, and then the same tap is sent again."""
+    for _ in range(2):
+        reply = await share_after(parent_client, game, [], kid, brother)
+        assert (reply.status_code, reply.json()["shared_with"]) == (200, [kid.id, brother.id])
+
+
+async def test_the_order_of_who_had_it_does_not_matter(
+    parent_client: AsyncClient, kid: Kid, brother: Kid, game: str
+) -> None:
+    await share(parent_client, game, kid, brother)
+    reply = await share_after(parent_client, game, [brother.id, kid.id])
+    assert (reply.status_code, reply.json()["shared_with"]) == (200, [])
+
+
 @pytest.mark.parametrize(
     "body",
     [
         {},
-        {"child_ids": None},
-        {"child_ids": "all"},
-        {"child_ids": ["Aina"]},
-        {"child_ids": [None]},
-        {"child_ids": [], "year": 3},
+        {"child_ids": []},
+        {"instead_of": []},
+        *(
+            {"child_ids": [], "instead_of": [], field: wrong}
+            for field in ("child_ids", "instead_of")
+            for wrong in (None, "all", ["Aina"], [None])
+        ),
+        {"child_ids": [], "instead_of": [], "year": 3},
         [],
     ],
 )

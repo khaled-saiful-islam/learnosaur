@@ -29,7 +29,9 @@ async def share_game(
     game_id: UUID, sharing: ShareWith, parent: SignedInParent, db: Database
 ) -> ParentsGame:
     try:
-        return await service.share_game(db, parent.parent_id, game_id, set(sharing.child_ids))
+        return await service.share_game(
+            db, parent.parent_id, game_id, set(sharing.child_ids), set(sharing.instead_of)
+        )
     except ChildNotFoundError as error:
         raise child_not_found() from error
     except FamilyGoneError as error:

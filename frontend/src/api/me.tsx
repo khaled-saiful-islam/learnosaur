@@ -1,5 +1,6 @@
-import { createContext, use, type ReactNode } from "react";
+import { createContext, use, useEffect, type ReactNode } from "react";
 import type { AvatarName } from "../ui/art/Avatar";
+import { onChangedHands } from "./otherTabs";
 import { useLoad } from "./useLoad";
 
 export type Child = { id: string; nickname: string; avatar: AvatarName };
@@ -20,6 +21,8 @@ type MeProviderProps = {
 /** Ask the server who this is before showing anything, so nobody sees a page that isn't theirs. */
 export function MeProvider({ children, waiting, failed }: MeProviderProps) {
   const { data: me, problem, reload, tryAgain, replace } = useLoad<Me>("/api/me");
+  // Close first and ask then: the internet may be slow, or gone.
+  useEffect(() => onChangedHands(tryAgain), [tryAgain]);
   if (problem) return failed(problem.message, tryAgain);
   if (!me) return waiting;
   return <MeContext value={{ me, refresh: reload, show: replace }}>{children}</MeContext>;

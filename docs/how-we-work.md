@@ -181,6 +181,9 @@ The lead adds a line after a task when something went wrong or took too long. Ev
 | Tests counted to exactly 12, so longer samples broke 11 of them. | A test works a number out from the data. It writes one down only when the number is the rule. |
 | A stricter rule for new games made the stored ones stop opening. All 620 tests passed, because each test starts with an empty database. The running app showed it. | A rule for something new goes where it's made, not where it's read. After changing what's stored, open something that was stored before. |
 | QA was asked to look at the change with `git diff`, but a new copy has one starting commit, so there was nothing to see. | Name the new and changed files in the brief. |
+| Sharing looked first who had the game and then saved the new list, so two parents pressing at once lost one of them, and both screens said it worked. We'd learned this in Phase 1, for a child's details. | A save that replaces something says what it replaces, and the server refuses if that has changed. Ask this of every new "save" when the API is agreed. |
+| The double-tap guard looked at when the page handled a tap, not when the finger came down. On a slow phone **Delete** twice could press **Delete Aina**. QA had only seen a test fail on a busy computer. | Slow the computer down on purpose when testing what depends on time. Use the event's own time, not the clock. |
+| Two copies ran all their browser tests at the same time. Docker ran out of memory, pages crashed, and 12 good tests failed. | `make e2e` now waits until any other copy has finished (`scripts/wait_turn.py`). "Target crashed" means memory, not a bug. |
 | With four sets of tests at once, the server tests took 3½ minutes instead of 1¼, and a test with a 5-second limit failed. | At most three sets at a time, agents included. Give a test that builds the app 30 seconds. |
 
 ## 10. Why the repo is set up this way

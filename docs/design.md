@@ -37,6 +37,14 @@ One page for both, in two parts (D-22).
 - On a new device there's one empty nest, no names, and words that say a parent signs in first.
 - The form never moves when the nests arrive.
 
+## Games on the screen
+
+A game is always the same egg, wherever it's shown: its colour and pattern are the subject, and more paint is a harder level.
+
+- **The parent's home:** the eggs lie in the children's nests, up to four in each. Games nobody has yet are under **Waiting for a nest**. Tapping an egg opens the game's own page.
+- **A game's page:** the egg stands between the nests. **Play it**, or put it in one nest or both, and it drops in. Every question with its answer is below. Questions and messages appear on the ground, so the sky never moves.
+- **The child's home:** the eggs stand on hills, new ones first and biggest. An egg is whole when new, cracked when played, and hatched with three stars. Tap one, and the child's own dinosaur hops onto it.
+
 ## No internet
 
 The long-neck stands in front of the sun, on the same hills as the parent's home. There's one page for everyone, because without the internet we can't tell who is holding the device. So the words suit both: "We can't find the internet. Check the Wi-Fi, or ask a grown-up to help. Your page will come back by itself."

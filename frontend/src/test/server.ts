@@ -13,12 +13,15 @@ export type Sent = { route: string; body: unknown };
 
 /**
  * Stand in for the server. Give each route its answers in order; the last one repeats.
- * A route that isn't listed fails the test, so nothing is called by accident.
+ * A route that isn't listed fails the test, so nothing is called by accident. Only the parent's
+ * games have an answer already, because every test that ends on the parent's home asks for them.
  */
 export function fakeServer(routes: Record<string, Answer | Answer[]>): Sent[] {
   const sent: Sent[] = [];
   const queues = new Map(
-    Object.entries(routes).map(([route, answers]) => [route, [answers].flat()] as const),
+    Object.entries<Answer | Answer[]>({ "GET /api/games": { body: [] }, ...routes }).map(
+      ([route, answers]) => [route, [answers].flat()] as const,
+    ),
   );
   vi.stubGlobal("fetch", async (path: string, options: RequestInit = {}) => {
     const route = `${options.method ?? "GET"} ${path}`;

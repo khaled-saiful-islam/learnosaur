@@ -16,10 +16,21 @@ export async function expectNothingCutOff(page: Page) {
   const before = page.viewportSize();
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: 900 });
+    await page.evaluate(drawnAgain);
     expect(await page.evaluate(findProblems), `at ${String(width)} px`).toEqual([]);
   }
   if (before) await page.setViewportSize(before);
 }
+
+/** Some drawings are measured first, and stand in their new place one moment later. */
+const drawnAgain = () =>
+  new Promise<void>((resolve) =>
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        resolve();
+      }),
+    ),
+  );
 
 function findProblems(): string[] {
   const root = document.documentElement;

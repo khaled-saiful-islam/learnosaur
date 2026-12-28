@@ -10,7 +10,7 @@ The owner asked for the whole phase to be finished before the next report. Our A
 
 **Next:** Phase 2, in the order of [its plan](plans/phase-2-play-and-share.md).
 
-**Being built now, not committed yet:** Tasks 6 and 7 are in this folder, on top of a borrowed state of the game frame. Agents work in copies in the session's scratchpad: `learnosaur-fe-task3` (the frame and Sort) and `learnosaur-fe-task5` (Spot and Quick). Task 4 (Match and Order) hasn't started.
+**Being built now:** Tasks 6 and 7 are committed, with the frame and the sorting game (Task 3) they need. Task 3 isn't finished: QA found 8 problems in it, and the lead is fixing them. Task 5 (Spot and Quick) is in this folder and works, but QA hasn't seen it. Task 4 (Match and Put in order) is being built in a copy in the session's scratchpad, `learnosaur-fe-task4`.
 
 ## Waiting for the owner
 

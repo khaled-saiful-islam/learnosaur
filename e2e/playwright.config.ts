@@ -13,6 +13,8 @@ export default defineConfig({
   testMatch: "*.spec.ts",
   fullyParallel: true,
   forbidOnly: true,
+  // Several sets of tests may share one computer, so give a slow page the time to come.
+  expect: { timeout: 10_000 },
   reporter: "list",
   use: {
     baseURL: "http://localhost:5173",

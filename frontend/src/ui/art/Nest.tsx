@@ -29,10 +29,11 @@ const Weave = ({ y, c, shift = 0 }: WeaveProps) =>
 type NestProps = {
   children: ReactNode;
   /** For a dinosaur. An egg needs less room. */ wide?: boolean;
+  /** Up to four, in front of whoever sits there */ eggs?: ReactNode;
 };
 
 /** A woven nest. Whatever is inside sits between its back and its front. */
-export function Nest({ children, wide = false }: NestProps) {
+export function Nest({ children, wide = false, eggs }: NestProps) {
   const id = useId();
   return (
     <span className="relative block w-full">
@@ -42,6 +43,13 @@ export function Nest({ children, wide = false }: NestProps) {
       <span className={`relative mx-auto block pb-[18%] ${wide ? "w-[78%]" : "w-[46%]"}`}>
         {children}
       </span>
+      {eggs && (
+        <span className="absolute inset-x-0 bottom-0 aspect-[240/92]">
+          <span className="absolute inset-x-[14%] bottom-[42%] flex items-end justify-center *:-mx-[1.5%] *:w-[27%] odd:*:-rotate-6 even:*:-translate-y-1 even:*:rotate-6">
+            {eggs}
+          </span>
+        </span>
+      )}
       <svg
         viewBox="0 0 240 92"
         aria-hidden="true"

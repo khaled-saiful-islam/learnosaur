@@ -3,10 +3,13 @@ import { MeProvider, useMe, useRefreshMe, type Me } from "./api/me";
 import { SignIn } from "./features/accounts/SignIn";
 import { SignUp } from "./features/accounts/SignUp";
 import { AskAParent } from "./features/child-area/AskAParent";
-import { Dashboard } from "./features/child-area/Dashboard";
+import { ChildsPlace } from "./features/child-area/ChildsPlace";
 import { WhosPlaying } from "./features/child-area/WhosPlaying";
+import { useWaitingResults } from "./features/games/useWaitingResults";
 import { OpenParentArea } from "./features/parent-area/OpenParentArea";
+import { GamePage } from "./features/parent-area/GamePage";
 import { ParentHome } from "./features/parent-area/ParentHome";
+import { TryGame } from "./features/parent-area/TryGame";
 import { BusyProvider } from "./ui/Busy";
 import { CatchCrash } from "./ui/CatchCrash";
 import { Failed, Waiting } from "./ui/Moments";
@@ -29,16 +32,19 @@ const START: Record<Role, string> = {
 const PAGES: Record<string, Record<Role, ReactNode>> = {
   "/sign-up": forGuests(<SignUp />),
   "/sign-in": forGuests(<SignIn />),
-  "/parent": {
-    guest: <Redirect to="/sign-in" />,
-    device: <OpenParentArea />,
-    child: <OpenParentArea />,
-    parent: <ParentHome />,
-  },
+  "/parent": forParents(<ParentHome />),
+  "/game": forParents(<GamePage />),
+  "/game/play": forParents(<TryGame />),
   "/play": {
     guest: <AskAParent />,
     device: <WhosPlaying />,
-    child: <Dashboard />,
+    child: <ChildsPlace />,
+    parent: <CheckAgain />,
+  },
+  "/play/game": {
+    guest: <Redirect to="/play" />,
+    device: <Redirect to="/play" />,
+    child: <ChildsPlace />,
     parent: <CheckAgain />,
   },
 };
@@ -46,6 +52,12 @@ const PAGES: Record<string, Record<Role, ReactNode>> = {
 /** Anyone but a parent who is already signed in. Another parent may use the same device. */
 function forGuests(page: ReactNode): Record<Role, ReactNode> {
   return { guest: page, device: page, child: page, parent: <Redirect to={START.parent} /> };
+}
+
+/** Anyone else on the family's device needs the parent's password first. */
+function forParents(page: ReactNode): Record<Role, ReactNode> {
+  const ask = <OpenParentArea />;
+  return { guest: <Redirect to="/sign-in" />, device: ask, child: ask, parent: page };
 }
 
 /** The parent may have just handed the device over, so ask who this is before going anywhere. */
@@ -61,7 +73,9 @@ function CheckAgain() {
 }
 
 function CurrentPage() {
-  const { role, child } = useMe();
+  const me = useMe();
+  const { role, child } = me;
+  useWaitingResults(me);
   const page = PAGES[usePath()]?.[role];
   if (!page) return <Redirect to={START[role]} />;
   // A fresh page for each person, so nothing that one of them typed is left for the next. On a new

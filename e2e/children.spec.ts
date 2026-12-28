@@ -83,6 +83,8 @@ for (const [width, height] of [
 ] as const)
   test(`a double tap does the same as one tap, at ${width} wide`, async ({ page }, { project }) => {
     test.skip(project.name === "phone" ? width > 1000 : width < 1000, "The other project does it.");
+    // It opens the page 24 times.
+    test.slow();
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.setViewportSize({ width, height });
     await newParent(page);
