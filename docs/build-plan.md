@@ -52,7 +52,7 @@ Eight small phases. Each one ends with something you can open and test, and the 
 - **You get:** the syllabus map for each child: not practised yet, practising, or doing well. The same marks appear when picking objectives.
 - **You test:** play as a child, then check the parent's view matches what happened.
 - **Covers:** CURR-7, CURR-11, MAKE-11.
-- **Detailed steps:** [plans/phase-5-progress.md](plans/phase-5-progress.md), waiting for the owner's approval
+- **Detailed steps:** [plans/phase-5-progress.md](plans/phase-5-progress.md)
 
 ## Phase 6: Science, Computing and Humanities
 

@@ -31,6 +31,7 @@ What was decided, by whom and why. Add new entries at the bottom. If a decision 
 | D-25 | 2026-12-28 | Maths first, then AI makes Maths games, then English | Decided by owner |
 | D-26 | 2026-12-28 | How making games works: limits, what we keep, and what we may use | Decided by owner |
 | D-27 | 2026-12-28 | Which AI models write and check games | Decided by lead, after a trial |
+| D-28 | 2026-12-28 | Progress, more AI trials, and two limits | Decided by owner |
 
 ## D-1 Name
 
@@ -259,3 +260,13 @@ The owner's words, when asked about confirming a parent's email: "email: dont ne
 - **Read by the lead, an AI too:** about 40 games, every question. No right answer was wrong. One game couldn't be played ("15": counting up or down?), and a few reasons were false, such as a carried 1 that was forgotten. That's why the checker was changed.
 - **Not measured yet:** all 40 with today's checker. It may need more than the tokens we have left (about 2.65 of 3 million are used), so the owner has been asked. And no person has read the games yet: the owner does that in Task 8.
 - **Refused in both runs:** a kind of game that doesn't suit the goal, such as matching equal fractions in Year 3, where few pairs exist. The parent is told to pick another kind, and it doesn't count towards the ten.
+
+## D-28 Progress, more AI trials, and two limits
+
+**Asked:** four questions, on 2026-12-28. The owner said yes to all four.
+**Decided:**
+
+- **Phase 5 may start,** with the four suggestions in [its plan](plans/phase-5-progress.md): progress stays when a game is deleted, "Doing well" is 8 of every 10 right over at least 2 whole plays, the same game twice counts as 2 plays, and tapping a goal makes a game for it. It has one new database table: for each play and goal, how many were asked and how many were right.
+- **ILMU tokens for trials:** 1 million more, so 4 million in all. Ask before going over.
+- **At most 30 tries in 24 hours** for each parent, next to the ten games. A try is every game they ask for, also one that's refused or fails, because each one costs tokens.
+- **Wrong passwords on a linked device pause only that device.** Until now ten of them stopped the parent signing in anywhere for 15 minutes, so a child with a tablet could lock their parent out. Guessing from a device that isn't linked still pauses that email everywhere. It may need a small database change.

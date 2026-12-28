@@ -14,16 +14,14 @@ Phase 3, the Maths syllabus, is built, checked and committed: 288 learning objec
 
 - **Phase 4** ([its plan](plans/phase-4-make-games-with-ai.md), D-26, D-27): the server, the AI, the page **Make a game** and the voice are joined in the copy `learnosaur-join` (port 1261). The reviewer read Tasks 2 and 3: the AI part is fixed, and `backend` fixes the server part in `learnosaur-be-making` (port 1201). `frontend` builds Task 6, changing a game, in `learnosaur-fe-change` (port 1271). Then `qa` checks everything together.
 - **The English list** (Task 9 of Phase 4): a second `backend` writes it in `learnosaur-be-english` (port 1281). Only the list: English games wait until the owner has tested Maths.
-- **Phase 5** ([its plan](plans/phase-5-progress.md)): written, waiting for the owner. The engineers can start it while English is being prepared.
+- **Phase 5** ([its plan](plans/phase-5-progress.md), D-28): approved on 2026-12-28. Its table goes into Phase 4's migration. The engineers start it when their part of Phase 4 is done.
+- **Two limits** (D-28): 30 tries in 24 hours, and wrong passwords that pause only the linked device. The lead builds the first one in `learnosaur-join`.
 
 All copies are in the session's scratchpad, which can disappear. The local branch `backup-phase-4` holds what's in `learnosaur-join`: Phase 4 so far, not checked by QA yet. It has its own history, so take its files and don't merge it. Delete it when Phase 4 is committed.
 
 ## Waiting for the owner
 
-- **Refused and failed games:** they cost tokens too, and nothing limits them. Suggested: at most 30 tries in 24 hours, next to the ten games.
-- **Phase 5:** may it start, with its four suggestions?
-- **More tokens for trials:** about 2.8 of the 3 million are used. Asked on 2026-12-28 for 1 million more. Until then, only small trials.
-- **Wrong passwords on a child's tablet:** asked on 2026-12-28. The owner answered how children should log in (D-22), but not this, so ask again in simpler words. Ten of them now stop the parent signing in anywhere for 15 minutes, so a child can lock their parent out. Suggested: on a linked device, only that device pauses. It changes an approved rule and perhaps the database, so ask first. The code is `check_family_password` in `backend/app/access/service.py`, and `test_child_entry.py` expects the shared limit.
+- **For Phase 6, no hurry:** the Humanities list (0065) and the newest Science one (0097) aren't public. Does the owner know a Cambridge school or teacher who can download them?
 - They've been told that a saved password doesn't count (D-20) and may want it changed.
 
 ## Good to know

@@ -2,7 +2,7 @@
 
 > **For agentic workers:** the lead runs this plan with the team ([how-we-work.md](../how-we-work.md#8-running-the-team)). Tick each `- [ ]` step when it's finished and checked. `qa` checks every task before its commit.
 
-**Approved:** no
+**Approved:** yes, 2026-12-28
 
 **Goal:** a parent sees at a glance what their child has practised, what's left and how it's going, and makes the next game from there.
 
@@ -13,6 +13,8 @@
 **Spec:** CURR-7, CURR-8, CURR-11 and MAKE-11 in [requirements.md](../requirements.md), and their test steps in [features.json](../features.json)
 
 ## Questions for the owner
+
+The owner said yes to all four suggestions on 2026-12-28 (D-28).
 
 | # | Question | Suggestion |
 |---|---|---|
@@ -78,9 +80,9 @@ This phase needs nothing from the English games. So `backend` and `frontend` can
 - [ ] Tests first: a finished round adds one row for each goal in it. Sending the result again adds nothing. An unfinished round adds nothing.
 - [ ] Tests first: after the game is deleted, the progress is the same (question 1). After the child is deleted, nothing is left (SAFE-3).
 - [ ] Tests first: another family's child is a 404, a child who's signed in gets a 403, and an unknown subject a 422.
-- [ ] Build it. The migration moves the counts we have into the table, and going back puts them into the column again. Every play has at least one answer for its goal, so the 10 newest plays of a goal are always enough to read.
+- [ ] Build it. Every play has at least one answer for its goal, so the 10 newest plays of a goal are always enough to read.
 
-If this is approved before Phase 4 is committed, the table goes straight into Phase 4's migration, and nothing has to be moved.
+It was approved before Phase 4 was committed. So the table goes straight into Phase 4's migration (0007) instead of the column there, and nothing has to be moved.
 
 ### Task 2: The map (`frontend`)
 
