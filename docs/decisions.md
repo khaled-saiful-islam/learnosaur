@@ -276,7 +276,7 @@ The owner's words, when asked about confirming a parent's email: "email: dont ne
   - "Smallest first" for January, February and March. Now only "Start with January" is allowed, and code checks the order.
   - Nests that were only the names of three goals, so "5:00" showed where it goes. Such a game is thrown out.
   - "A shape with 4 equal sides" with "diamond" as a wrong choice. The checker now judges each choice by itself: on that question it was right 5 times out of 5, instead of 3.
-- **Not measured:** all 40 once more after these changes. Between 3.9 and 4.0 of the 4 million tokens are used. And no person has read the games yet: the owner does that in Task 8.
+- **All 40 once more after these changes:** 38 made, half within 22 seconds, 9 of 10 within 46, the slowest after 102. About 12,550 tokens for a game, and 31 of them needed only one round. The lead read all 739 questions and found no wrong answer. The two that weren't made: "find the slip" for adding without carrying in Year 2, and matching equal fractions in Year 3. A few faults in style were put right afterwards, such as sums outside the times tables. No person has read the games yet.
 - **Refused more than once:** a kind of game that doesn't suit the goal, such as matching equal fractions in Year 3, where few pairs exist. The parent is told to pick another kind, and it doesn't count towards the ten.
 
 ## D-28 Progress, more AI trials, and two limits

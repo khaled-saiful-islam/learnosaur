@@ -2,7 +2,7 @@
 
 Learnosaur lets parents make practice games with AI for their own children.
 
-**Stage: Phase 4 (make games with AI) is approved and has started. Phases 2 (play and share) and 3 (the Maths syllabus) are built.** Requirements 1.3, the tech stack (React, FastAPI, Postgres), the build plan and the look are approved. Don't start a phase until its plan in `docs/plans/` says `**Approved:** yes`.
+**Stage: Phases 0 to 5 are built. The last checks of 4 and 5, English games and Phase 6 (more subjects) are going on.** Requirements 1.3, the tech stack (React, FastAPI, Postgres), the build plan and the look are approved. Don't start a phase until its plan in `docs/plans/` says `**Approved:** yes`.
 
 ## Your role: the lead
 

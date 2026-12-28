@@ -12,21 +12,29 @@ Phase 3, the Maths syllabus, is built, checked and committed: 288 learning objec
 
 **Phases 4 and 5 are built and in this repo:** making games with AI ([plan](plans/phase-4-make-games-with-ai.md), D-26, D-27) and seeing what a child learns ([plan](plans/phase-5-progress.md), D-28). The English list is in too, 581 objectives, but English games wait until the owner has tested Maths.
 
-**Now the owner tests.** On 2026-12-28 at 16:54 they said: "I want to test first, after phase 5, stop all the dev and test." So nothing is built or tested until they say how it was. Their data was backed up first, in `~/.learnosaur-backups/`.
+**The owner restarted the work** on 2026-12-28 at 18:14: "go ahead, finish until phase 6 and let me know. you can proceed your remaining tasks as well". So English games no longer wait for the owner's own test, and Phase 6 is approved with its suggestions. Their data was backed up first, in `~/.learnosaur-backups/`.
 
-**What wasn't finished when we stopped:**
+**Going on now, side by side:**
 
-- **QA's fourth and last round** never started. Rounds one to three are done and their faults are fixed. Still to check: the last changes of 2026-12-28 (keyboard on the map and the goals page, late marks, "Make a game for" in the child's panel), a family's week with the clock moved on, and the features that are still open in `features.json`.
-- **One browser test failed in the last full run,** 431 passed: `match-and-order.spec.ts`, "nothing jumps: order-3". All cards moved by 1 pixel at 360 x 560. Alone it passed six times out of six, with the same position to a thousandth of a pixel. That run was busy with other work too. The cause isn't known yet.
-- **All 40 trial games once more:** 38 were made, half within 22 seconds and 9 of 10 within 46. The lead read all 739 questions and found no wrong answer. A few faults in style were fixed afterwards, and no new games were made since.
+| Who | What | Copy |
+|---|---|---|
+| `qa` | Round four: the last changes, a family's week, the open features | `learnosaur-qa-round4`, port 1371 |
+| A second `qa` | Judges the questions of the 40 trial games (MAKE-5, GAME-4). No tokens, no Docker | none |
+| `backend` | Two models answer without seeing ours, for the subjects that code can't check (Phase 4, Task 10) | `learnosaur-be-subjects`, port 1381 |
+| `frontend` | Why all cards moved by 1 pixel in one browser test, and all pages with English in them | `learnosaur-fe-pixel`, port 1391 |
+| Lead | Requests and prompts for English, then the Phase 6 lists | |
 
-**ILMU tokens:** 5 million in all, and the owner said: not more than that. About 4.72 million are used. About 200,000 are kept for the games the owner makes while testing, and about 85,000 are left for checks.
+The copies are in the session's scratchpad.
 
-**After the test:** fix what the owner finds, let QA do its fourth round, then English games (Task 10 of Phase 4). [Phase 6](plans/phase-6-three-more-subjects.md) waits for the owner's answers. The branch `backup-phase-4` and the copies in the session's scratchpad can go then.
+- **The browser test that failed once** in the last full run (431 passed): `match-and-order.spec.ts`, "nothing jumps: order-3". All cards moved by 1 pixel at 360 x 560. Alone it passed six times out of six. That run was busy with other work too.
+
+**ILMU tokens:** 5 million in all is a hard stop: "not more than that". About 4.72 million are used. About 200,000 are kept for the games the owner makes while testing, and about 85,000 are left for checks. The trials for English and Phase 6 need more, so the owner is asked first.
+
+**At the end:** the branch `backup-phase-4`, the copies in the scratchpad and the test account `games@demo.test` (48 AI games, for the owner to look at) can go when the owner doesn't need them.
 
 ## Waiting for the owner
 
-- **Phase 6** ([its plan](plans/phase-6-three-more-subjects.md)) has five questions, each with a suggestion. No hurry: it starts after the owner has tested Maths.
+- **More ILMU tokens** for the trials of English, Computing and Science, and **a yes to downloading the Science document** (question 5 in the [Phase 6 plan](plans/phase-6-three-more-subjects.md)).
 - **For Phase 6 too:** the Humanities list (0065) and the newest Science one (0097) aren't public. Does the owner know a Cambridge school or teacher who can download them?
 
 ## Good to know
@@ -75,3 +83,4 @@ Phase 3, the Maths syllabus, is built, checked and committed: 288 learning objec
 | 2026-12-28 | Owner approved Phase 5, two limits, 1 million more tokens and a try with the real AI. All 40 trial games made once more: 35 made, four of the other five after fixes, and no wrong answer in 61 games. The lead found questions with two right answers by reading them, and code now catches those. |
 | 2026-12-28 | Owner approved the look of the progress map and `pytest-xdist` (tests side by side), and said to leave the password pause as it is. All 2,092 server tests now take about a minute, in the joined copy. |
 | 2026-12-28 | All 40 trial games once more: 38 made, no wrong answer found in 739 questions. Phases 4 and 5 saved into this repo. The owner stopped all building and testing to try it first, so QA's fourth round is still to do. |
+| 2026-12-28 | Owner restarted the work: finish everything up to and including Phase 6. QA's round four, the check for English games and the search for the 1-pixel fault started together. |

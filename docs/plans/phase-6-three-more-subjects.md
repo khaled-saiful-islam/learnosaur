@@ -2,7 +2,9 @@
 
 > **For agentic workers:** the lead runs this plan with the team ([how-we-work.md](../how-we-work.md#8-running-the-team)). Tick each `- [ ]` step when it's finished and checked. `qa` checks every task before its commit.
 
-**Approved:** no
+**Approved:** yes, 2026-12-28
+
+The owner said: "go ahead, finish until phase 6". We take that as yes to the suggestions below. The downloads in question 5 are asked for separately.
 
 **Goal:** a parent can make a game in all five subjects, for any year from 1 to 6.
 
