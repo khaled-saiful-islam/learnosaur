@@ -22,12 +22,12 @@ from app.games.content import (
     SortItem,
     check_content,
 )
-from app.games.samples import Level
 from app.making.check import Checked, check
 from app.making.checkers import CHECKERS, checkers_for, code_knows
 from app.making.drafts import WITH_CAPITALS, Draft, read_draft, traces, without_doubles
 from app.making.ilmu import Ask, NoAnswerError
-from app.making.kinds import KINDS
+from app.making.kinds import KINDS, kinds_for
+from app.making.levels import level_of, too_easy
 from app.making.pairs import named
 from app.making.parts import Failed, GameType, Goal, Made, Refused, Used, Wish
 from app.making.prompts import about_child, prompts_for
@@ -70,25 +70,6 @@ _WRITER_SECONDS, _CHECKER_SECONDS = 45.0, 35.0
 # all good answers come within 17 seconds.
 _EACH_OF_TWO_SECONDS = 20.0
 _WRITER_TOKENS, _CHECKER_TOKENS = 9_000, 8_000
-_LEVELS: dict[Level, str] = {
-    "easy": "Easy: for a child who finds this hard. Only the friendliest numbers of the goal, such "
-    "as 10%, 50% and 25% for percentages, or 2, 5 and 10 for times tables. Always one step, and "
-    "nothing they'd need paper for.",
-    "medium": "Medium: what most children of this year can do. All the usual numbers of the goal, "
-    "one step at a time.",
-    "advanced": "Advanced: the harder side of this year. At least two of every three questions "
-    "take two steps, such as the new price after 15% off, or work backwards, such as ? × 7 = 56. "
-    "Never the next year's work, and never outside the goal.",
-}
-_LEVELS_ELSEWHERE: dict[Level, str] = {
-    "easy": "Easy: for a child who finds this hard. Only the words and examples of the goal that "
-    "every child of this year knows. Always one step, and wrong answers that are clearly wrong.",
-    "medium": "Medium: what most children of this year can do. The usual words and examples of the "
-    "goal, one step at a time.",
-    "advanced": "Advanced: the harder side of this year. At least two of every three questions "
-    "need a second thought, such as less common examples, or wrong answers that are nearly right. "
-    "Never the next year's work, and never outside the goal.",
-}
 _OUR_TITLES = {
     "sort": "Eggs to nests",
     "match": "Two that belong",
@@ -203,7 +184,9 @@ class GameMaker:
             patience=patience_for(work.wish.subject),
             pay=work.pay,
         )
-        new, again = work.new_in(draft)
+        easy = () if work.may_be_alike else too_easy(draft, work.wish, work.have)
+        out = [it for _, it in easy]
+        new, again = work.new_in(draft.only(it for it in draft.questions if it not in out))
         try:
             checked = await check(new, work.about, by, self._rng)
         except NoAnswerError as error:
@@ -214,9 +197,10 @@ class GameMaker:
             checked = work.without_a_bad_idea(checked)
             work.never_again(checked.uncertain)
         work.keep(checked.draft, is_title_fine=checked.is_title_fine)
-        dropped = [(_gist(it), why) for why, it in checked.dropped]
-        work.mistakes = _one_of_each_first([*dropped, *again, *draft.unread])
-        self._watch("dropped", checked.dropped)
+        dropped = (*easy, *checked.dropped)
+        gists = [(_gist(it), why) for why, it in dropped]
+        work.mistakes = _one_of_each_first([*gists, *again, *draft.unread])
+        self._watch("dropped", dropped)
 
     def _no_answer(self, work: "_Work", who: str, error: NoAnswerError) -> None:
         work.is_poor = False
@@ -261,9 +245,8 @@ class _Work:
 
     def brief(self, kinds: list[GameType]) -> dict[str, Any]:
         """What the writer gets. The year is the only thing in it about the child (SAFE-4)."""
-        levels = _LEVELS if code_knows(self.wish.subject) else _LEVELS_ELSEWHERE
         brief = self.about | {
-            "level": levels[self.wish.level],
+            "level": level_of(self.wish),
             "parent_wrote": self.wish.prompt,
         }
         if self.mistakes:
@@ -295,8 +278,10 @@ class _Work:
     @property
     def kinds(self) -> list[GameType]:
         """What the writer can choose from. There's always one: each subject has at least two."""
-        kinds = [self.type] if self.type else KINDS[self.wish.subject]
-        return [it for it in kinds if self.type or it != self._not_this_one]
+        if self.type:
+            return [self.type]
+        kinds = kinds_for(self.wish.subject, self.wish.level, self.wish.prompt)
+        return [it for it in kinds if it != self._not_this_one]
 
     def start_again_if_hopeless(self) -> None:
         """If more than half is missing, the idea itself was wrong, such as nests that overlap.
@@ -349,13 +334,23 @@ class _Work:
         in_all = MOST_QUESTIONS - have + _SPARE
         return min(max(in_all, sum(self._at_least.values())), _MOST_ASKED)
 
+    @property
+    def may_be_alike(self) -> bool:
+        """Of a small thing there's little to say. So for Easy we ask for others once, no more."""
+        return self.wish.level == "easy" and self._rounds > 0
+
+    @property
+    def have(self) -> tuple[Question, ...]:
+        """What's in the game so far"""
+        return self._kept.questions if self._kept else ()
+
     def pay(self, tokens: int) -> None:
         self.used = replace(self.used, tokens=self.used.tokens + tokens)
 
     def new_in(self, draft: Draft) -> tuple[Draft, list[tuple[str, str]]]:
         """What isn't there yet, because the rest has been checked already. And what comes back, for
         the writer."""
-        have = self._kept.questions if self._kept else ()
+        have = self.have
         if self._kept and draft.groups != self._kept.groups:
             return draft.only(()), []
         capitals = draft.capitals_count

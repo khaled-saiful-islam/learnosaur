@@ -186,21 +186,41 @@ test("from one tab to the other only the words change, in every frame", async ({
   }
 });
 
-test("a tab with more on it lets the picture glide, and it never jumps", async ({ page }) => {
-  await page.goto("/sign-up");
-  await expect(heading(page, "Create your account")).toBeVisible();
-  await expect(page.getByRole("link", { name: "Parents", exact: true })).toBeVisible();
-  const places = await placesWhile(page, ["paper", "egg", "tabs"], async () => {
-    await page.getByRole("link", { name: "Children", exact: true }).press("Enter");
-    await expect(heading(page, "Ask your parent to sign in")).toBeVisible();
-  });
+const theyGlide = (places: Record<string, number[]>) => {
   for (const [part, seen] of Object.entries(places)) {
     const [first = 0, last = 0] = [seen.at(0), seen.at(-1)];
     const way = Math.abs(last - first);
     if (way < 1) continue; // On a phone only the end of the paper is somewhere else.
-    // The largest step between two frames. A jump is the whole way at once.
+    // The largest step between two frames. A jump is the whole way at once. On a scrolled phone the
+    // tabs only move at the end, at the speed that the paper has by then.
     const steps = seen.slice(1).map((it, i) => Math.abs(it - (seen[i] ?? it)));
-    expect.soft(Math.max(...steps), `${part}, on a way of ${String(way)}`).toBeLessThan(way / 2);
+    expect
+      .soft(Math.max(...steps), `${part}, on a way of ${String(way)}`)
+      .toBeLessThan(Math.max(way / 2, 20));
   }
   expect(places.paper?.length).toBeGreaterThan(8);
+};
+
+test("a tab with more on it lets the picture glide, and it never jumps", async ({ page }) => {
+  await page.goto("/sign-up");
+  await expect(heading(page, "Create your account")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Parents", exact: true })).toBeVisible();
+  const toChildren = async () => {
+    await page.getByRole("link", { name: "Children", exact: true }).press("Enter");
+    await expect(heading(page, "Ask your parent to sign in")).toBeVisible();
+  };
+  theyGlide(await placesWhile(page, ["paper", "egg", "tabs"], toChildren));
+  await page.goBack();
+  await expect(heading(page, "Create your account")).toBeVisible();
+  // In a low window they may have scrolled down a little, with the tabs still in sight.
+  await page.setViewportSize({ width: page.viewportSize()?.width ?? 1440, height: 640 });
+  await page.evaluate(() => {
+    window.scrollTo(0, 70);
+  });
+  theyGlide(await placesWhile(page, ["paper", "egg", "tabs"], toChildren));
+  const goBack = async () => {
+    await page.goBack();
+    await expect(heading(page, "Create your account")).toBeVisible();
+  };
+  theyGlide(await placesWhile(page, ["paper", "egg", "tabs"], goBack));
 });

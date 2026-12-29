@@ -1,0 +1,117 @@
+{
+  "title": "Which animal group?",
+  "subject": "science",
+  "year": 3,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Mammals"
+      },
+      {
+        "id": "g2",
+        "label": "Birds"
+      },
+      {
+        "id": "g3",
+        "label": "Fish"
+      },
+      {
+        "id": "g4",
+        "label": "Insects"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "It has fur and feeds its young with milk.",
+        "goal": "3Bs.02",
+        "text": "a lion",
+        "group": "g1"
+      },
+      {
+        "id": "q2",
+        "why": "It has feathers, a beak and wings.",
+        "goal": "3Bs.02",
+        "text": "a robin",
+        "group": "g2"
+      },
+      {
+        "id": "q3",
+        "why": "It has gills to breathe in water, and fins.",
+        "goal": "3Bs.02",
+        "text": "a salmon",
+        "group": "g3"
+      },
+      {
+        "id": "q4",
+        "why": "It has six legs and a body in three parts.",
+        "goal": "3Bs.02",
+        "text": "a bee",
+        "group": "g4"
+      },
+      {
+        "id": "q5",
+        "why": "It can fly, but it has fur and feeds its young with milk.",
+        "goal": "3Bs.02",
+        "text": "a bat",
+        "group": "g1"
+      },
+      {
+        "id": "q6",
+        "why": "It can't fly, but it has feathers and a beak.",
+        "goal": "3Bs.02",
+        "text": "a penguin",
+        "group": "g2"
+      },
+      {
+        "id": "q7",
+        "why": "It has gills to breathe in water, and fins.",
+        "goal": "3Bs.02",
+        "text": "a shark",
+        "group": "g3"
+      },
+      {
+        "id": "q8",
+        "why": "It has six legs and a body in three parts.",
+        "goal": "3Bs.02",
+        "text": "a ladybird",
+        "group": "g4"
+      },
+      {
+        "id": "q9",
+        "why": "It breathes air and feeds its young with milk.",
+        "goal": "3Bs.02",
+        "text": "a dolphin",
+        "group": "g1"
+      },
+      {
+        "id": "q10",
+        "why": "It has feathers, a beak and wings.",
+        "goal": "3Bs.02",
+        "text": "an eagle",
+        "group": "g2"
+      },
+      {
+        "id": "q11",
+        "why": "It looks odd, but it has gills and fins.",
+        "goal": "3Bs.02",
+        "text": "a seahorse",
+        "group": "g3"
+      },
+      {
+        "id": "q12",
+        "why": "It has six legs and a body in three parts.",
+        "goal": "3Bs.02",
+        "text": "a butterfly",
+        "group": "g4"
+      }
+    ]
+  }
+}

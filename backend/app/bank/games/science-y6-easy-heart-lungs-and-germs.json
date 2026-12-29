@@ -1,0 +1,159 @@
+{
+  "title": "Heart, lungs and germs",
+  "subject": "science",
+  "year": 6,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "What is the heart's job?",
+        "choices": [
+          "to pump blood",
+          "to break up food",
+          "to clean the air"
+        ],
+        "why": "It's a strong muscle that squeezes about once a second.",
+        "answer": 0,
+        "goal": "6Bs.01"
+      },
+      {
+        "id": "q2",
+        "ask": "Which tubes take blood away from the heart?",
+        "choices": [
+          "arteries",
+          "capillaries",
+          "veins"
+        ],
+        "why": "A for arteries, A for away.",
+        "answer": 0,
+        "goal": "6Bs.01"
+      },
+      {
+        "id": "q3",
+        "ask": "Which tubes bring blood back to the heart?",
+        "choices": [
+          "capillaries",
+          "arteries",
+          "veins"
+        ],
+        "why": "Arteries take it away. The other big ones bring it back.",
+        "answer": 2,
+        "goal": "6Bs.01"
+      },
+      {
+        "id": "q4",
+        "ask": "Which blood vessels are the thinnest?",
+        "choices": [
+          "veins",
+          "capillaries",
+          "arteries"
+        ],
+        "why": "They're thinner than a hair and join arteries to veins.",
+        "answer": 1,
+        "goal": "6Bs.01"
+      },
+      {
+        "id": "q5",
+        "ask": "What does blood take to your muscles?",
+        "choices": [
+          "air bubbles",
+          "stomach acid",
+          "oxygen and nutrients"
+        ],
+        "why": "Muscles need both to get their energy.",
+        "answer": 2,
+        "goal": "6Bs.01"
+      },
+      {
+        "id": "q6",
+        "ask": "What carries waste away from your cells?",
+        "choices": [
+          "blood",
+          "bones",
+          "hair"
+        ],
+        "why": "It flows past every cell, so it brings things and takes things away.",
+        "answer": 0,
+        "goal": "6Bs.01"
+      },
+      {
+        "id": "q7",
+        "ask": "What goes into your blood in your lungs?",
+        "choices": [
+          "sugar",
+          "salt",
+          "oxygen"
+        ],
+        "why": "It comes from the air that you breathe in.",
+        "answer": 2,
+        "goal": "6Bs.02"
+      },
+      {
+        "id": "q8",
+        "ask": "What leaves your blood in your lungs?",
+        "choices": [
+          "iron",
+          "carbon dioxide",
+          "oxygen"
+        ],
+        "why": "It's a waste gas, and you breathe it out.",
+        "answer": 1,
+        "goal": "6Bs.02"
+      },
+      {
+        "id": "q9",
+        "ask": "Which animal breathes with lungs, as we do?",
+        "choices": [
+          "a salmon",
+          "a dog",
+          "a bee"
+        ],
+        "why": "Fish have gills, and insects have tiny holes in their sides.",
+        "answer": 1,
+        "goal": "6Bs.02"
+      },
+      {
+        "id": "q10",
+        "ask": "How does skin protect you from germs?",
+        "choices": [
+          "It keeps them out",
+          "It warms them",
+          "It feeds them"
+        ],
+        "why": "It's a barrier. Germs get in more easily through a cut.",
+        "answer": 0,
+        "goal": "6Bp.04"
+      },
+      {
+        "id": "q11",
+        "ask": "What does the sticky mucus in your nose do?",
+        "choices": [
+          "It makes blood",
+          "It traps germs",
+          "It cleans your teeth"
+        ],
+        "why": "Germs in the air stick to it before they reach your lungs.",
+        "answer": 1,
+        "goal": "6Bp.04"
+      },
+      {
+        "id": "q12",
+        "ask": "What does stomach acid do to germs in food?",
+        "choices": [
+          "It wakes them up",
+          "It feeds them",
+          "It kills many"
+        ],
+        "why": "Most germs can't live in strong acid.",
+        "answer": 2,
+        "goal": "6Bp.04"
+      }
+    ]
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "title": "Can electricity get through?",
+  "subject": "science",
+  "year": 4,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Yes, a conductor"
+      },
+      {
+        "id": "g2",
+        "label": "No, an insulator"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "Copper is a metal, and metals let electricity through. Never put anything in a socket.",
+        "goal": "4Pe.04",
+        "text": "copper wire",
+        "group": "g1"
+      },
+      {
+        "id": "q2",
+        "why": "Plastic isn't a metal. That's why it covers wires.",
+        "goal": "4Pe.04",
+        "text": "a plastic ruler",
+        "group": "g2"
+      },
+      {
+        "id": "q3",
+        "why": "Steel is a metal, and metals let electricity through.",
+        "goal": "4Pe.04",
+        "text": "a steel pan",
+        "group": "g1"
+      },
+      {
+        "id": "q4",
+        "why": "Rubber isn't a metal. It stops electricity.",
+        "goal": "4Pe.04",
+        "text": "a rubber duck",
+        "group": "g2"
+      },
+      {
+        "id": "q5",
+        "why": "It's graphite. It isn't a metal, but it lets electricity through. Never put anything in a socket.",
+        "goal": "4Pe.04",
+        "text": "the grey core of a pencil",
+        "group": "g1"
+      },
+      {
+        "id": "q6",
+        "why": "Dry wood isn't a metal. It stops electricity.",
+        "goal": "4Pe.04",
+        "text": "a dry wooden spoon",
+        "group": "g2"
+      },
+      {
+        "id": "q7",
+        "why": "It's a very thin metal, and metals let electricity through. Never put anything in a socket.",
+        "goal": "4Pe.04",
+        "text": "aluminium foil",
+        "group": "g1"
+      },
+      {
+        "id": "q8",
+        "why": "Glass is hard and shiny, but it isn't a metal.",
+        "goal": "4Pe.04",
+        "text": "a glass marble",
+        "group": "g2"
+      },
+      {
+        "id": "q9",
+        "why": "Brass is made of two metals, so electricity gets through.",
+        "goal": "4Pe.04",
+        "text": "a brass bell",
+        "group": "g1"
+      },
+      {
+        "id": "q10",
+        "why": "China is baked clay, not a metal. It stops electricity.",
+        "goal": "4Pe.04",
+        "text": "a china mug",
+        "group": "g2"
+      },
+      {
+        "id": "q11",
+        "why": "Gold is a metal, and metals let electricity through. Never put anything in a socket.",
+        "goal": "4Pe.04",
+        "text": "a gold ring",
+        "group": "g1"
+      },
+      {
+        "id": "q12",
+        "why": "Dry wool isn't a metal. It stops electricity.",
+        "goal": "4Pe.04",
+        "text": "a dry woolly sock",
+        "group": "g2"
+      }
+    ]
+  }
+}

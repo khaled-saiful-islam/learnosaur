@@ -15,7 +15,7 @@ from app.making import limits
 from app.making.ideas import book
 from app.making.ideas.sparks import Sparks
 from app.making.ideas.written import write_idea
-from app.making.kinds import KINDS
+from app.making.kinds import kinds_for
 from app.making.parts import Goal, IdeaWish, Thinker, Used
 from app.making.schemas import AskForPrompt, SuggestedPrompt
 from app.making.service import as_goals, offered_goals
@@ -36,7 +36,7 @@ async def suggest_prompt(
         subject=asked.subject,
         level=asked.level,
         goals=goals,
-        kinds=KINDS[asked.subject],
+        kinds=kinds_for(asked.subject, asked.level),
         spark=_sparks.next_for(parent_id, nicknames),
     )
     idea = await _from_ai(db, parent_id, wish, nicknames, think)

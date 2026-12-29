@@ -10,30 +10,29 @@ Phase 2, play and share, is built, checked and committed. 16 of its 18 features 
 
 Phase 3, the Maths syllabus, is built, checked and committed: 288 learning objectives, and the page **What Aina learns in Maths**. The owner approved its look.
 
-Phases 4 and 5 are built, checked and in this repo: making games with AI ([plan](plans/phase-4-make-games-with-ai.md), D-26, D-27) for **Maths and English**, and seeing what a child learns ([plan](plans/phase-5-progress.md), D-28).
+Phases 4 and 5 are built, checked and in this repo: making games with AI ([plan](plans/phase-4-make-games-with-ai.md), D-26, D-27) for **Maths, English and Science**, and seeing what a child learns ([plan](plans/phase-5-progress.md), D-28).
 
 **The order, from the owner on 2026-12-29:** [feedback 1](plans/feedback-1-easier-and-fuller.md), then the [Games bank](plans/games-bank.md), then the rest of Phase 6, then tell the owner and **stop**. Phase 7 waits for their word.
 
 1. **Feedback 1** is finished and in this repo. The owner has to look at it.
-2. **The Games bank** is finished and in this repo: 106 games for Maths and English, all from our trials or written by hand. Science and Computing join when they're switched on.
-3. **Phase 6** ([plan](plans/phase-6-three-more-subjects.md)): the lists for Science (311) and Computing (215) are in, and **both are still switched off**. Of 20 Science wishes 18 became a game, and of 19 for Computing 14 did. The checks found every wrong question we planted (D-30). Humanities waits for its list.
+2. **The Games bank** is finished and in this repo: 126 games for Maths, English and Science, all from our trials or written by hand.
+3. **Phase 6** ([plan](plans/phase-6-three-more-subjects.md)): **Science is on,** with a note for parents that AI made the game (D-30). Computing is built but off, and Humanities was never started: the owner dropped both.
 
-**What Phase 6 still needs.** The owner said yes to 500,000 more tokens on 2026-12-29: **Science first, Computing after it** with what's left:
+**So everything the owner asked for is done, and development stops here until they say what's next.**
 
-- a third game for Years 1 and 6 of Science, and for Years 2, 3, 4 and 6 of Computing
-- known wrong questions, five times each, for both subjects
-- `qa` makes games in both subjects in the app (CURR-1, 2, 4, 5 and 8). If they're good, switch the subjects on ([how](curriculum.md#loading-it-and-going-back))
+**Not proven yet,** because it needs real AI (look at the token limit below first):
+
 - samples for Maths and English, each fixed since `qa` found a fault: MAKE-4 (levels that clearly get harder, also in Year 1), MAKE-5 (nothing from a later year), MAKE-7 (30 ordinary wishes, none refused) and GAME-4 (no question with two right answers, in English)
 
-**ILMU tokens:** 9 million in all is the limit (D-29). About 8.25 million were used by 2026-12-29 at 21:30. Of the rest, 200,000 are for the owner's own games. The trial is `python -m app.making.trial` in the `api` container. It prints what each game cost: add it up here.
+**ILMU tokens:** about 10.27 million in all is the limit (D-29), and 200,000 of it is for the owner's own games. The trial is `python -m app.making.trial` in the `api` container. It prints what each game cost: add it up here.
 
 **Can go when the owner doesn't need it:** the test account `games@demo.test` (48 AI games to look at), and the local branches `backup-phase-4` and `joined-phase-6`.
 
 ## Waiting for the owner
 
-- **Test it:** make a Maths and an English game for each child, and play them. No person has read our AI games yet, only AIs. One is waiting in the demo family's home: Dino's Spelling Slip.
+- **Test it:** make a Maths, an English and a Science game for each child, and play them. No person has read our AI games yet, only AIs. One is waiting in the demo family's home: Dino's Spelling Slip.
 - **Phase 7,** ready to launch: its plan is written, with six questions ([plan](plans/phase-7-ready-to-launch.md)). It isn't approved, so don't start it.
-- **Humanities (0065) and the newest Science list (0097)** aren't public. Does the owner know a Cambridge school or teacher who can download them?
+- **The newest Science list (0097)** isn't public. Does the owner know a Cambridge school or teacher who can download it?
 
 ## Good to know
 
@@ -91,3 +90,4 @@ Phases 4 and 5 are built, checked and in this repo: making games with AI ([plan]
 | 2026-12-29 | Owner tried the app and sent eleven points: the way in was confusing and showed children's names after signing out, games are too long, pages have gaps, and more ([the plan](plans/feedback-1-easier-and-fuller.md)). They also asked for a Games bank, after the feedback ([its plan](plans/games-bank.md)). The lead built the new way in (D-31), the golden egg, an egg for each subject and the movement between pages, while four engineers build the rest. The trials for Science and Computing wait, because games get fewer questions. |
 | 2026-12-29 | The first part of the owner's feedback is in: one door for parents and children, no child's name before a PIN or a password, nothing left after signing out (D-31), pages that move, a golden egg that glows when pointed at, and an egg for each subject. The rest of [the plan](plans/feedback-1-easier-and-fuller.md) is built in a copy and with `qa`. |
 | 2026-12-29 | The rest of the owner's feedback and the Games bank are in this repo. New since the morning: 12 questions in a game, any question can be deleted, ideas that AI writes anew each time, "What they learn" with one topic open and what to practise next, shelves with pages, eggs that can be dragged into a nest, and a valley for each child. QA read or solved every ready-made game and tested each part in the owner's Chrome. |
+| 2026-12-30 | Science is on (D-30). `qa` said not yet twice, because about 7 in 100 questions still have a small fault, and more trials wouldn't change that. The owner chose to switch it on, with a note above **Play it** that AI made the game. The bank shows 20 Science games too. Computing and Humanities are dropped. |

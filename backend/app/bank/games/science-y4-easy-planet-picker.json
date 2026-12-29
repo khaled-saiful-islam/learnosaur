@@ -1,0 +1,159 @@
+{
+  "title": "Planet picker",
+  "subject": "science",
+  "year": 4,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "Which planet do we live on?",
+        "choices": [
+          "Venus",
+          "Earth",
+          "Mars"
+        ],
+        "why": "Our home is the third planet from the Sun.",
+        "answer": 1,
+        "goal": "4ESs.02"
+      },
+      {
+        "id": "q2",
+        "ask": "Which planet is closest to the Sun?",
+        "choices": [
+          "Mercury",
+          "Venus",
+          "Earth"
+        ],
+        "why": "Its year is only 88 days, because its way round the Sun is the shortest.",
+        "answer": 0,
+        "goal": "4ESs.02"
+      },
+      {
+        "id": "q3",
+        "ask": "Which planet is the biggest?",
+        "choices": [
+          "Jupiter",
+          "Saturn",
+          "Neptune"
+        ],
+        "why": "More than 1,000 Earths would fit inside it.",
+        "answer": 0,
+        "goal": "4ESs.02"
+      },
+      {
+        "id": "q4",
+        "ask": "Which one is called the Red Planet?",
+        "choices": [
+          "Mars",
+          "Uranus",
+          "Venus"
+        ],
+        "why": "Its ground is full of rust, and rust is red.",
+        "answer": 0,
+        "goal": "4ESs.02"
+      },
+      {
+        "id": "q5",
+        "ask": "Which planet is furthest from the Sun?",
+        "choices": [
+          "Saturn",
+          "Neptune",
+          "Uranus"
+        ],
+        "why": "The last four are Jupiter, Saturn, Uranus and Neptune.",
+        "answer": 1,
+        "goal": "4ESs.02"
+      },
+      {
+        "id": "q6",
+        "ask": "Which planet has bright, wide rings?",
+        "choices": [
+          "Mercury",
+          "Saturn",
+          "Mars"
+        ],
+        "why": "The rings are made of pieces of ice and rock.",
+        "answer": 1,
+        "goal": "4ESs.02"
+      },
+      {
+        "id": "q7",
+        "ask": "Which planet is between Mercury and Earth?",
+        "choices": [
+          "Saturn",
+          "Mars",
+          "Venus"
+        ],
+        "why": "Venus is the second planet from the Sun, and we live on the third.",
+        "answer": 2,
+        "goal": "4ESs.02"
+      },
+      {
+        "id": "q8",
+        "ask": "Going away from the Sun, what is after Earth?",
+        "choices": [
+          "Mars",
+          "Venus",
+          "Jupiter"
+        ],
+        "why": "Mars is the fourth planet from the Sun, and we live on the third.",
+        "answer": 0,
+        "goal": "4ESs.02"
+      },
+      {
+        "id": "q9",
+        "ask": "Which one is not a planet?",
+        "choices": [
+          "Mercury",
+          "Uranus",
+          "the Moon"
+        ],
+        "why": "The Moon goes round the Earth. We call that a moon.",
+        "answer": 2,
+        "goal": "4ESs.02"
+      },
+      {
+        "id": "q10",
+        "ask": "What is in the middle of the Solar System?",
+        "choices": [
+          "the Earth",
+          "the Sun",
+          "the Moon"
+        ],
+        "why": "It's by far the biggest and heaviest thing there.",
+        "answer": 1,
+        "goal": "4ESs.03"
+      },
+      {
+        "id": "q11",
+        "ask": "What do the planets go round?",
+        "choices": [
+          "the Earth",
+          "the Moon",
+          "the Sun"
+        ],
+        "why": "It's so heavy that it holds all of them near it.",
+        "answer": 2,
+        "goal": "4ESs.03"
+      },
+      {
+        "id": "q12",
+        "ask": "What is the Sun?",
+        "choices": [
+          "a planet",
+          "a moon",
+          "a star"
+        ],
+        "why": "It makes its own light. Planets and moons don't.",
+        "answer": 2,
+        "goal": "4ESs.03"
+      }
+    ]
+  }
+}

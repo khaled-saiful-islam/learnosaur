@@ -1,0 +1,159 @@
+{
+  "title": "What comes out?",
+  "subject": "computing",
+  "year": 2,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "Start with 2. Add 3. Add 1. What comes out?",
+        "choices": [
+          "5",
+          "6",
+          "7"
+        ],
+        "why": "2 and 3 make 5, and 1 more makes 6.",
+        "answer": 1,
+        "goal": "2CT.05"
+      },
+      {
+        "id": "q2",
+        "ask": "Start with 10. Take away 4. Add 2. What comes out?",
+        "choices": [
+          "8",
+          "4",
+          "6"
+        ],
+        "why": "10 take away 4 is 6, and 6 and 2 make 8.",
+        "answer": 0,
+        "goal": "2CT.05"
+      },
+      {
+        "id": "q3",
+        "ask": "Write A. Write B. Write A. What do you get?",
+        "choices": [
+          "BAB",
+          "AAB",
+          "ABA"
+        ],
+        "why": "The letters stand in the order you wrote them.",
+        "answer": 2,
+        "goal": "2CT.05"
+      },
+      {
+        "id": "q4",
+        "ask": "Take the word CAT. Change the C to an H. What do you get?",
+        "choices": [
+          "CHAT",
+          "CAH",
+          "HAT"
+        ],
+        "why": "Only the first letter changes.",
+        "answer": 2,
+        "goal": "2CT.05"
+      },
+      {
+        "id": "q5",
+        "ask": "Take the word TOP. Write it backwards. What do you get?",
+        "choices": [
+          "POT",
+          "OPT",
+          "PTO"
+        ],
+        "why": "Start with the last letter: P, then O, then T.",
+        "answer": 0,
+        "goal": "2CT.05"
+      },
+      {
+        "id": "q6",
+        "ask": "Colour 3 squares red. Colour 2 more squares blue. How many have a colour?",
+        "choices": [
+          "5",
+          "3",
+          "2"
+        ],
+        "why": "3 red ones and 2 blue ones.",
+        "answer": 0,
+        "goal": "2CT.05"
+      },
+      {
+        "id": "q7",
+        "ask": "Red brick down. Blue one on it. Green one on that. Which is in the middle?",
+        "choices": [
+          "blue",
+          "green",
+          "red"
+        ],
+        "why": "Red is at the bottom and green is on top.",
+        "answer": 0,
+        "goal": "2CT.05"
+      },
+      {
+        "id": "q8",
+        "ask": "Start with 5. Double it. Take away 1. What comes out?",
+        "choices": [
+          "10",
+          "11",
+          "9"
+        ],
+        "why": "Double 5 is 10, and 10 take away 1 is 9.",
+        "answer": 2,
+        "goal": "2CT.05"
+      },
+      {
+        "id": "q9",
+        "ask": "Start with 1. Now add 1, three times. What comes out?",
+        "choices": [
+          "5",
+          "4",
+          "3"
+        ],
+        "why": "You count on: 2, 3, 4.",
+        "answer": 1,
+        "goal": "2CT.05"
+      },
+      {
+        "id": "q10",
+        "ask": "Take 2 apples and 1 pear. Eat 1 apple. What is left?",
+        "choices": [
+          "2 apples",
+          "1 apple and 1 pear",
+          "2 apples and 1 pear"
+        ],
+        "why": "Only one apple is gone.",
+        "answer": 1,
+        "goal": "2CT.05"
+      },
+      {
+        "id": "q11",
+        "ask": "Clap. Clap. Stamp. Do it all twice. How many claps?",
+        "choices": [
+          "6",
+          "4",
+          "2"
+        ],
+        "why": "2 claps each time, two times.",
+        "answer": 1,
+        "goal": "2CT.05"
+      },
+      {
+        "id": "q12",
+        "ask": "Go 4 steps forward. Turn round. Go 4 steps forward. Where are you?",
+        "choices": [
+          "4 steps away",
+          "8 steps away",
+          "at the start"
+        ],
+        "why": "After you turn round, forward takes you back.",
+        "answer": 2,
+        "goal": "2CT.05"
+      }
+    ]
+  }
+}

@@ -14,7 +14,7 @@ The child puts each egg into the nest where it belongs. There are 2, 3 or 4 nest
 - Everything belongs in exactly one nest. Never write something that fits two nests, or none.
 - Every nest gets about the same number of eggs.
 - [maths] For rounding, halfway goes up: 25 rounds to 30.
-- [science, computing, humanities] The names are short and say what a thing is, such as "Can be undone" and "Can't be undone", never "Not a change that can be undone". Leave out whatever a clever child could put in the other nest: broken chalk can be glued, and torn paper too.
+- [science, computing, humanities] The names are short and say what a thing is, such as "Can be undone" and "Can't be undone", never "Not a change that can be undone". Leave out whatever a clever child could put in the other nest: broken chalk can be glued, and torn paper too. If a goal has more kinds than there can be nests, such as the 5 senses, make another kind of game: nobody would practise the ones without a nest.
 - [english] For kinds of words, such as "Noun" and "Verb", `text` is always a short sentence with one word in single quotes: "The 'rocket' lands." The child sorts that word. Never the word alone, because "rocket" and "orbit" can be verbs too.
 - [english] For spellings, such as "ai" and "ay", `text` is a word with a gap: "r__n". Only one of the nests makes a real word.
 - [english] For two words that people mix up, such as "fewer" and "less", those are the nests, and `text` is what comes after: "chairs", "noise".

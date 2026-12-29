@@ -148,7 +148,7 @@ function Bank({ asked, family, child, subjects }: BankProps) {
         {child && !(shown?.games.length === 0) && (
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <p className="font-display text-2xl leading-tight">Can't find the right one?</p>
-            <MakeOne child={child} />
+            <MakeOne {...{ search, child, family }} />
           </div>
         )}
       </Land>

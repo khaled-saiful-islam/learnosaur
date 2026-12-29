@@ -1,0 +1,159 @@
+{
+  "title": "My five senses",
+  "subject": "science",
+  "year": 1,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "What do you hear with?",
+        "choices": [
+          "nose",
+          "ears",
+          "eyes"
+        ],
+        "why": "Sounds go into your ears.",
+        "answer": 1,
+        "goal": "1Bs.02"
+      },
+      {
+        "id": "q2",
+        "ask": "What do you see with?",
+        "choices": [
+          "ears",
+          "tongue",
+          "eyes"
+        ],
+        "why": "Light goes into your eyes.",
+        "answer": 2,
+        "goal": "1Bs.02"
+      },
+      {
+        "id": "q3",
+        "ask": "What do you smell with?",
+        "choices": [
+          "nose",
+          "ears",
+          "hands"
+        ],
+        "why": "Smells go into your nose with the air.",
+        "answer": 0,
+        "goal": "1Bs.02"
+      },
+      {
+        "id": "q4",
+        "ask": "What do you taste with?",
+        "choices": [
+          "eyes",
+          "ears",
+          "tongue"
+        ],
+        "why": "Food lies on it while you chew.",
+        "answer": 2,
+        "goal": "1Bs.02"
+      },
+      {
+        "id": "q5",
+        "ask": "What do you touch with?",
+        "choices": [
+          "skin",
+          "eyes",
+          "nose"
+        ],
+        "why": "Your skin feels soft, rough, warm and cold.",
+        "answer": 0,
+        "goal": "1Bs.02"
+      },
+      {
+        "id": "q6",
+        "ask": "A bell rings. Which sense?",
+        "choices": [
+          "smell",
+          "taste",
+          "hearing"
+        ],
+        "why": "A bell makes a sound.",
+        "answer": 2,
+        "goal": "1Bs.02"
+      },
+      {
+        "id": "q7",
+        "ask": "Your banana is sweet. Which sense?",
+        "choices": [
+          "taste",
+          "hearing",
+          "sight"
+        ],
+        "why": "Sweet is a taste, just like sour and salty.",
+        "answer": 0,
+        "goal": "1Bs.02"
+      },
+      {
+        "id": "q8",
+        "ask": "The bus is red. Which sense?",
+        "choices": [
+          "smell",
+          "sight",
+          "hearing"
+        ],
+        "why": "Red is a colour. You can't hear or smell a colour.",
+        "answer": 1,
+        "goal": "1Bs.02"
+      },
+      {
+        "id": "q9",
+        "ask": "A blanket is soft. Which sense?",
+        "choices": [
+          "taste",
+          "hearing",
+          "touch"
+        ],
+        "why": "Soft is how it feels.",
+        "answer": 2,
+        "goal": "1Bs.02"
+      },
+      {
+        "id": "q10",
+        "ask": "You sniff a rose. Which sense?",
+        "choices": [
+          "hearing",
+          "smell",
+          "taste"
+        ],
+        "why": "Its scent comes to you through the air.",
+        "answer": 1,
+        "goal": "1Bs.02"
+      },
+      {
+        "id": "q11",
+        "ask": "A bird sings. Which sense?",
+        "choices": [
+          "taste",
+          "hearing",
+          "touch"
+        ],
+        "why": "A song is a sound.",
+        "answer": 1,
+        "goal": "1Bs.02"
+      },
+      {
+        "id": "q12",
+        "ask": "You look at a rainbow. Which sense?",
+        "choices": [
+          "sight",
+          "smell",
+          "touch"
+        ],
+        "why": "A rainbow has colours, but you can't smell or touch it.",
+        "answer": 0,
+        "goal": "1Bs.02"
+      }
+    ]
+  }
+}

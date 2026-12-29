@@ -16,6 +16,9 @@ const onlyWithTabs = (way: Way): Way => {
   return way === "right" ? "in" : "out";
 };
 
+/** From one tab to the other, where all that's on both stays in its place */
+export const staysPut = (way: Way | null) => way !== null && isAside(onlyWithTabs(way));
+
 /** The old words fade. All the rest is on both tabs, so it just stays (`index.css`). */
 function letFade() {
   for (const part of ["words", "job"])
@@ -29,8 +32,10 @@ const howTall = () => ROOMS.map((part) => onTheDoor(part)?.getBoundingClientRect
 /**
  * A tab with more on it needs a taller paper, and with it everything stands somewhere else. So the
  * paper grows or shrinks to its new size, and all the rest glides along. It would jump otherwise.
+ * `y` is how far down they were. A shorter page can't be scrolled as far, so the browser has moved
+ * it already. From the old place it does that bit by bit, while the paper shrinks.
  */
-function glideFrom(before: number[]) {
+function glideFrom(before: number[], y: number) {
   howTall().forEach((now, i) => {
     const old = before[i] ?? now;
     const room = onTheDoor(ROOMS[i] ?? "");
@@ -40,6 +45,7 @@ function glideFrom(before: number[]) {
       easing: "cubic-bezier(0.4, 0, 0.2, 1)",
     });
   });
+  if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
 }
 
 /** Long enough for our server to send what a page needs, so people don't see it empty first. */
@@ -97,8 +103,8 @@ export function move(way: Way | null, change: () => void, egg?: string) {
   const page = document.documentElement;
   page.dataset.way = onlyWithTabs(way);
   delete page.dataset.there;
-  const tall = howTall();
-  if (isAside(onlyWithTabs(way))) letFade();
+  const [tall, y] = [howTall(), window.scrollY];
+  if (staysPut(way)) letFade();
   const putDown = carry(egg);
   let putDownAgain: () => void = () => undefined;
   const moving = document.startViewTransition(async () => {
@@ -108,7 +114,7 @@ export function move(way: Way | null, change: () => void, egg?: string) {
       await pageIsThere();
       page.dataset.way = onlyWithTabs(way);
       page.dataset.there = "";
-      if (isAside(onlyWithTabs(way))) glideFrom(tall);
+      if (staysPut(way)) glideFrom(tall, y);
       putDownAgain = carry(egg);
     } finally {
       isChanging = false;

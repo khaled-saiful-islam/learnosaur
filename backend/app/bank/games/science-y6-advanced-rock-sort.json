@@ -1,0 +1,113 @@
+{
+  "title": "Rock sort",
+  "subject": "science",
+  "year": 6,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Igneous"
+      },
+      {
+        "id": "g2",
+        "label": "Sedimentary"
+      },
+      {
+        "id": "g3",
+        "label": "Metamorphic"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "Melted rock cooled slowly, deep under the ground.",
+        "goal": "6ESp.01",
+        "text": "granite",
+        "group": "g1"
+      },
+      {
+        "id": "q2",
+        "why": "Grains of sand were pressed and stuck together.",
+        "goal": "6ESp.01",
+        "text": "sandstone",
+        "group": "g2"
+      },
+      {
+        "id": "q3",
+        "why": "Heat and pressure changed limestone into it.",
+        "goal": "6ESp.01",
+        "text": "marble",
+        "group": "g3"
+      },
+      {
+        "id": "q4",
+        "why": "Lava cooled quickly at the surface.",
+        "goal": "6ESp.01",
+        "text": "basalt",
+        "group": "g1"
+      },
+      {
+        "id": "q5",
+        "why": "Tiny shells sank to the sea bed and were pressed together.",
+        "goal": "6ESp.01",
+        "text": "chalk",
+        "group": "g2"
+      },
+      {
+        "id": "q6",
+        "why": "Heat and pressure changed mudstone into it.",
+        "goal": "6ESp.01",
+        "text": "slate",
+        "group": "g3"
+      },
+      {
+        "id": "q7",
+        "why": "Lava cooled so fast that it looks like black glass.",
+        "goal": "6ESp.01",
+        "text": "obsidian",
+        "group": "g1"
+      },
+      {
+        "id": "q8",
+        "why": "Layers of mud were pressed until they were hard.",
+        "goal": "6ESp.01",
+        "text": "mudstone",
+        "group": "g2"
+      },
+      {
+        "id": "q9",
+        "why": "Heat and pressure changed sandstone into it.",
+        "goal": "6ESp.01",
+        "text": "quartzite",
+        "group": "g3"
+      },
+      {
+        "id": "q10",
+        "why": "Magma or lava gets hard when it cools.",
+        "goal": "6ESp.01",
+        "text": "melted rock that cooled down",
+        "group": "g1"
+      },
+      {
+        "id": "q11",
+        "why": "Mud or sand covered the animals, layer by layer.",
+        "goal": "6ESp.01",
+        "text": "a rock with fossils in flat layers",
+        "group": "g2"
+      },
+      {
+        "id": "q12",
+        "why": "It was baked and squeezed deep down, but it stayed solid.",
+        "goal": "6ESp.01",
+        "text": "rock changed by heat, without melting",
+        "group": "g3"
+      }
+    ]
+  }
+}

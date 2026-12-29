@@ -23,6 +23,7 @@ from app.games.content import (
 from app.games.models import Game, GameGoal, Round, Share
 from app.games.samples import NewGame, Sample
 from app.games.schemas import GoalOut, OpenGame, ParentsGame
+from app.making.checkers import is_about_facts
 from app.making.models import Build
 from app.syllabus.models import Objective
 from app.syllabus.service import goals_for_games
@@ -135,6 +136,7 @@ async def open_game(db: AsyncSession, parent: Actor, game_id: UUID) -> OpenGame:
         listen=is_for_listening(game.year),
         content=content,
         prompt=prompt or None,
+        read_first=prompt is not None and is_about_facts(game.subject),
         goals=[GoalOut.model_validate(it) for it in goals],
     )
 

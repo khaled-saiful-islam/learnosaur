@@ -1,0 +1,159 @@
+{
+  "title": "What is it like?",
+  "subject": "science",
+  "year": 1,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "Which one is hard and see-through?",
+        "choices": [
+          "a glass jar",
+          "a wool scarf",
+          "a stone"
+        ],
+        "why": "Glass keeps its shape, and light comes through it.",
+        "answer": 0,
+        "goal": "1Cp.01"
+      },
+      {
+        "id": "q2",
+        "ask": "Which one is soft and bendy?",
+        "choices": [
+          "a metal spoon",
+          "a wool scarf",
+          "a window"
+        ],
+        "why": "You can fold it, and it goes flat under your finger.",
+        "answer": 1,
+        "goal": "1Cp.01"
+      },
+      {
+        "id": "q3",
+        "ask": "Which one is hard and rough?",
+        "choices": [
+          "a sock",
+          "a mirror",
+          "a brick"
+        ],
+        "why": "A brick keeps its shape, and you feel its tiny bumps.",
+        "answer": 2,
+        "goal": "1Cp.01"
+      },
+      {
+        "id": "q4",
+        "ask": "Which one is hard and smooth?",
+        "choices": [
+          "tree bark",
+          "a mirror",
+          "a wool hat"
+        ],
+        "why": "A mirror keeps its shape, and your finger slides over it.",
+        "answer": 1,
+        "goal": "1Cp.01"
+      },
+      {
+        "id": "q5",
+        "ask": "Which one is hard and shiny?",
+        "choices": [
+          "a brick",
+          "a new coin",
+          "a wool hat"
+        ],
+        "why": "A coin keeps its shape, and light bounces off it.",
+        "answer": 1,
+        "goal": "1Cp.01"
+      },
+      {
+        "id": "q6",
+        "ask": "Which one stretches and springs back?",
+        "choices": [
+          "a rubber band",
+          "a brick",
+          "a paper bag"
+        ],
+        "why": "Pull it and let go: it's short again. Paper tears.",
+        "answer": 0,
+        "goal": "1Cp.02"
+      },
+      {
+        "id": "q7",
+        "ask": "Which one is not see-through?",
+        "choices": [
+          "clear water",
+          "a glass window",
+          "a wooden door"
+        ],
+        "why": "You can't see what's behind a wooden door.",
+        "answer": 2,
+        "goal": "1Cp.02"
+      },
+      {
+        "id": "q8",
+        "ask": "What is a key's material?",
+        "choices": [
+          "the door",
+          "metal",
+          "the key"
+        ],
+        "why": "The key and the door are things. Metal is what the key is made of.",
+        "answer": 1,
+        "goal": "1Cm.02"
+      },
+      {
+        "id": "q9",
+        "ask": "Which word is a material?",
+        "choices": [
+          "wood",
+          "chair",
+          "door"
+        ],
+        "why": "A chair is a thing. Wood is what it can be made of.",
+        "answer": 0,
+        "goal": "1Cm.02"
+      },
+      {
+        "id": "q10",
+        "ask": "Which word is a thing, not a material?",
+        "choices": [
+          "metal",
+          "plastic",
+          "spoon"
+        ],
+        "why": "A spoon is a thing. It can be made of plastic, for example.",
+        "answer": 2,
+        "goal": "1Cm.02"
+      },
+      {
+        "id": "q11",
+        "ask": "How do you make a paper strip into a ring?",
+        "choices": [
+          "bend it",
+          "pull it",
+          "press it flat"
+        ],
+        "why": "When you bend it, its two ends come together.",
+        "answer": 0,
+        "goal": "1Cc.01"
+      },
+      {
+        "id": "q12",
+        "ask": "You squash soft clay. What changes?",
+        "choices": [
+          "its colour",
+          "its smell",
+          "its shape"
+        ],
+        "why": "Squashing makes it flat. It's still the same clay.",
+        "answer": 2,
+        "goal": "1Cc.01"
+      }
+    ]
+  }
+}

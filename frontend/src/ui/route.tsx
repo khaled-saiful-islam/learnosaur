@@ -1,5 +1,5 @@
 import { useEffect, useSyncExternalStore, type ComponentProps, type MouseEvent } from "react";
-import { move, type Side, type Way } from "./move";
+import { move, staysPut, type Side, type Way } from "./move";
 
 const watchers = new Set<() => void>();
 const tellAll = () => {
@@ -101,9 +101,11 @@ function wayFrom(old: Place, next: Place): Way | null {
 /** Back and Forward, on the browser's own buttons or with a finger */
 const onBrowserMove = () => {
   const { y } = kept();
-  moved(wayFrom(last, here()), () => {
+  const way = wayFrom(last, here());
+  moved(way, () => {
     tellAll();
-    returnTo(y);
+    // Between two tabs the picture stands still, so it doesn't go back to where they had it once.
+    if (!staysPut(way)) returnTo(y);
   });
 };
 

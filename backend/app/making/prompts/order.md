@@ -14,4 +14,6 @@ The child puts 3 to 5 cards in order.
 - [english] For the alphabet, `ask` is "Put these words in ABC order", and the cards are single words. Use words that need as many letters as the goal says.
 - [english] For a sentence, `ask` is "Make a sentence". The first card starts with a capital letter, the last one ends with its full stop or question mark, and no other card has a capital or a full stop. Only one order makes sense: "The dog", "ran after", "the ball."
 - [english, science, computing, humanities] For events or steps, `ask` is "Put the steps in order", and each step needs the one before it: you can't eat the cake before you bake it. "He read a book" and "He ate lunch" could be in any order.
+- [science] What goes round and round, such as a life cycle or the water cycle, has no first step of its own. So `ask` says where to start: "Put the steps in order. Start with the egg". And never a piece of a cycle that another question has already.
+- [science, computing, humanities] Nobody anywhere does it in another order. Shoes can go on inside or outside the door, so "Go out" and "Put on your shoes" are never in one question.
 - Each card is at most 20 characters.

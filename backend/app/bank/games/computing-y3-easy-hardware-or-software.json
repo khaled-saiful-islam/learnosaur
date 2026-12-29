@@ -1,0 +1,109 @@
+{
+  "title": "Hardware or software?",
+  "subject": "computing",
+  "year": 3,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Hardware"
+      },
+      {
+        "id": "g2",
+        "label": "Software"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "You can touch it and press its keys.",
+        "goal": "3CS.02",
+        "text": "a keyboard",
+        "group": "g1"
+      },
+      {
+        "id": "q2",
+        "why": "It changes your pictures, but you can't hold it.",
+        "goal": "3CS.02",
+        "text": "a photo editor",
+        "group": "g2"
+      },
+      {
+        "id": "q3",
+        "why": "You can hold it in your hand.",
+        "goal": "3CS.02",
+        "text": "a computer mouse",
+        "group": "g1"
+      },
+      {
+        "id": "q4",
+        "why": "It's a program that shows web pages.",
+        "goal": "3CS.02",
+        "text": "a web browser",
+        "group": "g2"
+      },
+      {
+        "id": "q5",
+        "why": "You can touch its glass.",
+        "goal": "3CS.02",
+        "text": "a screen",
+        "group": "g1"
+      },
+      {
+        "id": "q6",
+        "why": "It's a program that knows the rules of chess.",
+        "goal": "3CS.02",
+        "text": "a chess app",
+        "group": "g2"
+      },
+      {
+        "id": "q7",
+        "why": "You can lift it and put paper in.",
+        "goal": "3CS.02",
+        "text": "a printer",
+        "group": "g1"
+      },
+      {
+        "id": "q8",
+        "why": "You write stories with it, but you can't touch it.",
+        "goal": "3CS.02",
+        "text": "a word processor",
+        "group": "g2"
+      },
+      {
+        "id": "q9",
+        "why": "You can hold it and plug it in.",
+        "goal": "3CS.02",
+        "text": "a charging cable",
+        "group": "g1"
+      },
+      {
+        "id": "q10",
+        "why": "It's a program that shows you the forecast.",
+        "goal": "3CS.02",
+        "text": "a weather app",
+        "group": "g2"
+      },
+      {
+        "id": "q11",
+        "why": "You can put it in your pocket.",
+        "goal": "3CS.02",
+        "text": "a memory stick",
+        "group": "g1"
+      },
+      {
+        "id": "q12",
+        "why": "It keeps data in rows and columns on the screen.",
+        "goal": "3CS.02",
+        "text": "a spreadsheet",
+        "group": "g2"
+      }
+    ]
+  }
+}

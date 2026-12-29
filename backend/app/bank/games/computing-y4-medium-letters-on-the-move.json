@@ -1,0 +1,159 @@
+{
+  "title": "Letters on the move",
+  "subject": "computing",
+  "year": 4,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "Each letter moves 1 on, so A becomes B. What does CAT become?",
+        "choices": [
+          "DBU",
+          "DBT",
+          "BZS"
+        ],
+        "why": "C goes to D, A to B and T to U.",
+        "answer": 0,
+        "goal": "4DC.06"
+      },
+      {
+        "id": "q2",
+        "ask": "Each letter moves 1 on, so A becomes B. What does DOG become?",
+        "choices": [
+          "EPH",
+          "CNF",
+          "EPG"
+        ],
+        "why": "D goes to E, O to P and G to H.",
+        "answer": 0,
+        "goal": "4DC.06"
+      },
+      {
+        "id": "q3",
+        "ask": "Each letter moves 2 on, so A becomes C. What does BAD become?",
+        "choices": [
+          "DCE",
+          "CBE",
+          "DCF"
+        ],
+        "why": "B goes to D, A to C and D to F.",
+        "answer": 2,
+        "goal": "4DC.06"
+      },
+      {
+        "id": "q4",
+        "ask": "Each letter moves 2 on, so A becomes C. What does HE become?",
+        "choices": [
+          "JF",
+          "JG",
+          "IF"
+        ],
+        "why": "After H come I and J. After E come F and G.",
+        "answer": 1,
+        "goal": "4DC.06"
+      },
+      {
+        "id": "q5",
+        "ask": "IFO was made by moving each letter 1 on. What was the word?",
+        "choices": [
+          "HEN",
+          "HEM",
+          "JGP"
+        ],
+        "why": "Go 1 back: I to H, F to E and O to N.",
+        "answer": 0,
+        "goal": "4DC.06"
+      },
+      {
+        "id": "q6",
+        "ask": "CFF was made by moving each letter 1 on. What was the word?",
+        "choices": [
+          "DGG",
+          "BED",
+          "BEE"
+        ],
+        "why": "Go 1 back: C to B, and F to E two times.",
+        "answer": 2,
+        "goal": "4DC.06"
+      },
+      {
+        "id": "q7",
+        "ask": "HKUJ was made by moving each letter 2 on. What was the word?",
+        "choices": [
+          "FIST",
+          "FISH",
+          "JMWL"
+        ],
+        "why": "Go 2 back: H to F, K to I, U to S and J to H.",
+        "answer": 1,
+        "goal": "4DC.06"
+      },
+      {
+        "id": "q8",
+        "ask": "Each letter moves 1 on. After Z, start again at A. What does ZOO become?",
+        "choices": [
+          "YNN",
+          "APP",
+          "ZPP"
+        ],
+        "why": "Z goes round to A, and O goes to P.",
+        "answer": 1,
+        "goal": "4DC.06"
+      },
+      {
+        "id": "q9",
+        "ask": "CAB became FDE. How far did each letter move?",
+        "choices": [
+          "4 on",
+          "2 on",
+          "3 on"
+        ],
+        "why": "From C, count D, E, F.",
+        "answer": 2,
+        "goal": "4DC.06"
+      },
+      {
+        "id": "q10",
+        "ask": "PIN became OHM. What happened to each letter?",
+        "choices": [
+          "it moved 1 on",
+          "it moved 1 back",
+          "it moved 2 back"
+        ],
+        "why": "O comes just before P, and M just before N.",
+        "answer": 1,
+        "goal": "4DC.06"
+      },
+      {
+        "id": "q11",
+        "ask": "A message was made by moving each letter 3 on. How do you read it?",
+        "choices": [
+          "move each letter 3 back",
+          "move each letter 3 on",
+          "read it backwards"
+        ],
+        "why": "Go the other way, and just as far.",
+        "answer": 0,
+        "goal": "4DC.06"
+      },
+      {
+        "id": "q12",
+        "ask": "You moved every letter on. What must a friend know to read the message at once?",
+        "choices": [
+          "when you wrote it",
+          "how long the words are",
+          "how far they moved"
+        ],
+        "why": "The letters could have moved 1 on, 2 on or more.",
+        "answer": 2,
+        "goal": "4DC.06"
+      }
+    ]
+  }
+}

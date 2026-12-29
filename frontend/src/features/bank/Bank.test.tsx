@@ -277,8 +277,35 @@ test("nothing found: they can make a game about it", async () => {
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/English.*Aina.*Easy/);
 });
 
-test("without a word to look for, they can make any game", async () => {
-  const { user } = openBank({ games: [], address: "/bank#level=easy", routes: MAKING });
+test("without a word to look for, the subject and level they chose come along", async () => {
+  const { user } = openBank({
+    games: [],
+    address: "/bank#subject=english&level=easy",
+    routes: MAKING,
+  });
+  expect(await screen.findByText(/^Try another subject, level or year/)).toBeVisible();
+  await user.click(await button("Make a game for Aina"));
+  expect(window.location.pathname + window.location.hash).toBe("/make#a1");
+  expect(await screen.findByRole("textbox")).toHaveValue("");
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/English.*Aina.*Easy/);
+});
+
+test("below the shelves too, what they chose comes along", async () => {
+  // They had started another game before.
+  sessionStorage.clear();
+  const { user } = openBank({
+    games: many(3),
+    address: "/bank#subject=english&level=easy",
+    routes: MAKING,
+  });
+  expect(await title()).toBeVisible();
+  await user.click(await button("Make a game for Aina"));
+  expect(window.location.pathname + window.location.hash).toBe("/make#a1");
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/English.*Aina.*Easy/);
+});
+
+test("an empty year: they can make any game", async () => {
+  const { user } = openBank({ games: [], routes: MAKING });
   await user.click(await link("Make a game for Aina"));
   expect(window.location.pathname + window.location.hash).toBe("/make#a1");
 });

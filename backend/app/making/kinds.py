@@ -4,6 +4,10 @@ It's only about new games. One that's there already can still be played, shared 
 trial can ask for any kind (`trial.py`).
 """
 
+import re
+
+from app.games.samples import Level
+from app.making.checkers import is_about_facts
 from app.making.parts import GameType
 from app.values import Subject
 
@@ -17,3 +21,23 @@ KINDS: dict[Subject, tuple[GameType, ...]] = {
     "computing": ("sort", "match", "order", "quick"),
     "humanities": ("sort", "match", "order", "quick"),
 }
+
+# Which nest something goes into has only two or three reasons, and a pair of facts is mostly a word
+# and what it means. A child who knows those knows the whole game.
+_ONLY_EASY: dict[GameType, re.Pattern[str]] = {
+    "sort": re.compile(r"\b(?:sort|sorting|nests?|groups?)\b", re.IGNORECASE),
+    "match": re.compile(r"\b(?:match|matching|pairs?)\b", re.IGNORECASE),
+}
+
+
+def kinds_for(subject: Subject, level: Level, prompt: str = "") -> tuple[GameType, ...]:
+    """What we pick from if the parent hasn't chosen a kind of game (MAKE-4).
+
+    Whoever asks for one in their own words still gets it.
+    """
+    every = KINDS[subject]
+    if level == "easy" or not is_about_facts(subject):
+        return every
+    left_out = {it for it, asks in _ONLY_EASY.items() if not asks.search(prompt)}
+    others = tuple(it for it in every if it not in left_out)
+    return others if len(others) > 1 else every

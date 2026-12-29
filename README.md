@@ -2,7 +2,7 @@
 
 A web app and installable PWA where parents make practice games with AI and share them with their children. Version 1 follows the Cambridge Primary curriculum, Years 1–6.
 
-**Status:** parents can make Maths and English games with AI, share them, and see what each child learns (Phases 0 to 5). Science and Computing are built but switched off until their trials are finished (Phase 6). See [docs/progress.md](docs/progress.md) for the latest.
+**Status:** parents can make Maths, English and Science games with AI, share them, and see what each child learns (Phases 0 to 6). Computing is built but switched off, because it isn't needed now. See [docs/progress.md](docs/progress.md) for the latest.
 
 ## How it will work
 

@@ -179,6 +179,29 @@ test("a tab that needs more room lets the page glide there, and never jump", asy
   Reflect.deleteProperty(Element.prototype, "animate");
 });
 
+test("a page that was scrolled glides from where it was, and Back leaves it where it is", async () => {
+  // The next tab is shorter, so the browser itself scrolls up as soon as it's there.
+  const isAt = { "/": 70, "/play": 4 } as Record<string, number>;
+  const y = vi.spyOn(window, "scrollY", "get");
+  y.mockImplementation(() => isAt[document.querySelector("h1")?.textContent ?? ""] ?? 0);
+  const scrollTo = vi.fn();
+  vi.stubGlobal("scrollTo", scrollTo);
+  render(<Tabs />);
+  await typist().click(screen.getByRole("link", { name: "Children" }));
+  expect(await at("/play")).toBeVisible();
+  await settle();
+  expect(scrollTo.mock.calls).toEqual([[0, 70]]);
+  scrollTo.mockClear();
+  isAt["/"] = 4;
+  act(() => {
+    goBack("/");
+  });
+  expect(await at("/")).toBeVisible();
+  await settle();
+  expect(scrollTo).not.toHaveBeenCalled();
+  y.mockRestore();
+});
+
 test("someone who came from outside also goes out", async () => {
   window.history.replaceState(null, "", "/game#g1");
   open();

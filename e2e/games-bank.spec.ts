@@ -198,7 +198,7 @@ test("every game of every year is on its shelf once, with one way to go on", asy
     const name = `Year ${String(number)} games`;
     await expect(page.getByRole("heading", { name })).toBeVisible();
     await expect(found(page)).toHaveText(`${String(all.length)} games`);
-    const next = page.getByRole("button", { name: "Next" });
+    const next = page.getByRole("button", { name: "Next", exact: true });
     const now = async () => (await eggs(page, name).locator("b").allTextContents()).join("|");
     const seen = [await now()];
     while ((await next.count()) > 0 && (await next.getAttribute("aria-disabled")) !== "true") {
@@ -220,7 +220,7 @@ test("what they chose is still there after a game, after a reload, and in a link
   await expect(page.getByRole("heading", { name: "Year 5 games" })).toBeVisible();
   await press(page, "Maths");
   await expect(found(page)).toHaveText(/^\d+ games?$/);
-  const next = page.getByRole("button", { name: "Next" });
+  const next = page.getByRole("button", { name: "Next", exact: true });
   await expect(next).toBeVisible();
   const now = async () =>
     (await eggs(page, "Year 5 games").locator("b").allTextContents()).join("|");

@@ -1,0 +1,159 @@
+{
+  "title": "Tell the robot",
+  "subject": "computing",
+  "year": 1,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "The robot goes 3 steps forward, then 1 step back. How far is it from the start?",
+        "choices": [
+          "2 steps",
+          "3 steps",
+          "4 steps"
+        ],
+        "why": "3 forward and 1 back leaves 2.",
+        "answer": 0,
+        "goal": "1P.03"
+      },
+      {
+        "id": "q2",
+        "ask": "The robot goes 2 steps forward, then 2 steps back. Where is it?",
+        "choices": [
+          "4 steps ahead",
+          "2 steps ahead",
+          "at the start"
+        ],
+        "why": "It goes back just as far as it went forward.",
+        "answer": 2,
+        "goal": "1P.03"
+      },
+      {
+        "id": "q3",
+        "ask": "The robot looks at the door. It makes one whole turn. What does it look at?",
+        "choices": [
+          "the wall behind it",
+          "the door",
+          "the window beside it"
+        ],
+        "why": "A whole turn ends where it began.",
+        "answer": 1,
+        "goal": "1P.03"
+      },
+      {
+        "id": "q4",
+        "ask": "The program says: clap, jump, clap. The robot does it twice. How many claps?",
+        "choices": [
+          "3",
+          "4",
+          "2"
+        ],
+        "why": "Each time has 2 claps, and 2 and 2 make 4.",
+        "answer": 1,
+        "goal": "1P.03"
+      },
+      {
+        "id": "q5",
+        "ask": "The steps say: socks on, shoes on. We swap them. What happens?",
+        "choices": [
+          "the shoes come off",
+          "the socks go over the shoes",
+          "the shoes go over the socks"
+        ],
+        "why": "Whatever goes on last is on the outside.",
+        "answer": 1,
+        "goal": "1CT.07"
+      },
+      {
+        "id": "q6",
+        "ask": "Pour the milk. Get a glass. Drink the milk. What is the mistake?",
+        "choices": [
+          "you drink too early",
+          "there is too much milk",
+          "the glass comes too late"
+        ],
+        "why": "The milk has nowhere to go without a glass.",
+        "answer": 2,
+        "goal": "1CT.02"
+      },
+      {
+        "id": "q7",
+        "ask": "The robot should turn left, but it turns right. How do you fix it?",
+        "choices": [
+          "start it again",
+          "add one more right",
+          "change right to left"
+        ],
+        "why": "It does what the program says, every time, until you change it.",
+        "answer": 2,
+        "goal": "1P.07"
+      },
+      {
+        "id": "q8",
+        "ask": "Say hello. Wait. Say bye. We take out the middle step. What does the robot do?",
+        "choices": [
+          "says hello, then waits",
+          "says hello, then bye",
+          "says only bye"
+        ],
+        "why": "Hello and bye are left, in the same order.",
+        "answer": 1,
+        "goal": "1CT.07"
+      },
+      {
+        "id": "q9",
+        "ask": "Squares: blue, red, green, yellow. From blue, the robot moves on 2. Where is it?",
+        "choices": [
+          "green",
+          "red",
+          "yellow"
+        ],
+        "why": "One move takes it to red, and one more to green.",
+        "answer": 0,
+        "goal": "1P.03"
+      },
+      {
+        "id": "q10",
+        "ask": "The robot stands on 2. It moves 1 number at a time. How many moves to 5?",
+        "choices": [
+          "3",
+          "5",
+          "2"
+        ],
+        "why": "It goes to 3, to 4 and to 5.",
+        "answer": 0,
+        "goal": "1P.03"
+      },
+      {
+        "id": "q11",
+        "ask": "We want 3 beeps. The program says: beep, beep. What is missing?",
+        "choices": [
+          "nothing",
+          "two more beeps",
+          "one more beep"
+        ],
+        "why": "2 beeps are there, and 2 and 1 make 3.",
+        "answer": 2,
+        "goal": "1P.06"
+      },
+      {
+        "id": "q12",
+        "ask": "Beep, beep, jump. We want the jump first. What do we do?",
+        "choices": [
+          "move jump to the start",
+          "add one more jump",
+          "take jump out"
+        ],
+        "why": "A program runs from its first step to its last.",
+        "answer": 0,
+        "goal": "1CT.07"
+      }
+    ]
+  }
+}

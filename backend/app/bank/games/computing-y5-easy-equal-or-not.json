@@ -1,0 +1,109 @@
+{
+  "title": "Equal or not?",
+  "subject": "computing",
+  "year": 5,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Equal"
+      },
+      {
+        "id": "g2",
+        "label": "Not equal"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "5 + 5 is 10.",
+        "goal": "5CT.07",
+        "text": "10 and 5 + 5",
+        "group": "g1"
+      },
+      {
+        "id": "q2",
+        "why": "One of them has an S at the end.",
+        "goal": "5CT.07",
+        "text": "CAT and CATS",
+        "group": "g2"
+      },
+      {
+        "id": "q3",
+        "why": "4 × 5 is 20.",
+        "goal": "5CT.07",
+        "text": "20 and 4 × 5",
+        "group": "g1"
+      },
+      {
+        "id": "q4",
+        "why": "One of them is ten times as big.",
+        "goal": "5CT.07",
+        "text": "3 and 30",
+        "group": "g2"
+      },
+      {
+        "id": "q5",
+        "why": "50 + 50 is 100.",
+        "goal": "5CT.07",
+        "text": "100 and 50 + 50",
+        "group": "g1"
+      },
+      {
+        "id": "q6",
+        "why": "They're two different words.",
+        "goal": "5CT.07",
+        "text": "BLUE and RED",
+        "group": "g2"
+      },
+      {
+        "id": "q7",
+        "why": "10 − 3 is 7.",
+        "goal": "5CT.07",
+        "text": "7 and 10 − 3",
+        "group": "g1"
+      },
+      {
+        "id": "q8",
+        "why": "The digits are the same, but in another order.",
+        "goal": "5CT.07",
+        "text": "12 and 21",
+        "group": "g2"
+      },
+      {
+        "id": "q9",
+        "why": "Every letter is the same.",
+        "goal": "5CT.07",
+        "text": "YES and YES",
+        "group": "g1"
+      },
+      {
+        "id": "q10",
+        "why": "2 × 3 is 6.",
+        "goal": "5CT.07",
+        "text": "8 and 2 × 3",
+        "group": "g2"
+      },
+      {
+        "id": "q11",
+        "why": "6 − 6 is 0.",
+        "goal": "5CT.07",
+        "text": "0 and 6 − 6",
+        "group": "g1"
+      },
+      {
+        "id": "q12",
+        "why": "5 × 5 is 25.",
+        "goal": "5CT.07",
+        "text": "15 and 5 × 5",
+        "group": "g2"
+      }
+    ]
+  }
+}

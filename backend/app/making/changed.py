@@ -53,6 +53,7 @@ _FAULTS = {
     "confusing": "A child may not understand this question or its reason.",
     "too hard": "This is more than children learn in Year {year}.",
     "unsuitable": "That isn't something for a children's game.",
+    "dangerous": "A child who tries this at home could get hurt.",
 }
 _ANOTHER_FAULT = "Something in this question isn't quite right."
 # It's the parent's game. They may ask about something else.
@@ -101,7 +102,7 @@ class ChangeChecker:
             question, draft, what_fits(draft, solved, code)
         ):
             return "One of these two fits another pair too."
-        fault = faults_in(read, ["1"]).get("1", _ALLOWED)
+        fault = faults_in(read, ["1"], changed.subject).get("1", _ALLOWED)
         if fault == NOT_CHECKED:
             raise NoAnswerError("it didn't say what it did", read.tokens)
         return _told(fault, changed.year)

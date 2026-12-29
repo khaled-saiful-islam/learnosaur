@@ -84,7 +84,7 @@ The owner tested the app and gave ten points: "your job is to handle each of the
 ### Task 8: All together, at the end
 
 - [x] `make check` and `make e2e` pass
-- [ ] The lead looks at every page in the owner's Chrome, and shows the owner
+- [x] The lead looks at every page in the owner's Chrome, and shows the owner (2026-12-29)
 
 ## Found on the way, not part of this round
 

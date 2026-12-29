@@ -1,0 +1,159 @@
+{
+  "title": "If, then, else",
+  "subject": "computing",
+  "year": 5,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "IF it rains THEN take a coat ELSE take a hat. It's dry. What do you take?",
+        "choices": [
+          "a hat",
+          "a coat",
+          "a coat and a hat"
+        ],
+        "why": "It isn't raining, so you do what comes after ELSE.",
+        "answer": 0,
+        "goal": "5CT.03"
+      },
+      {
+        "id": "q2",
+        "ask": "You have 10 points. IF points > 10 THEN show a star ELSE a moon. What's shown?",
+        "choices": [
+          "a star",
+          "a star and a moon",
+          "a moon"
+        ],
+        "why": "10 isn't more than 10.",
+        "answer": 2,
+        "goal": "5CT.03"
+      },
+      {
+        "id": "q3",
+        "ask": "The number is 7. IF it's even THEN halve it ELSE add 1. What comes out?",
+        "choices": [
+          "6",
+          "8",
+          "14"
+        ],
+        "why": "7 is odd, so 1 is added.",
+        "answer": 1,
+        "goal": "5CT.03"
+      },
+      {
+        "id": "q4",
+        "ask": "The number is 12. IF it's even THEN halve it ELSE add 1. What comes out?",
+        "choices": [
+          "24",
+          "13",
+          "6"
+        ],
+        "why": "12 is even, and half of 12 is 6.",
+        "answer": 2,
+        "goal": "5CT.03"
+      },
+      {
+        "id": "q5",
+        "ask": "The door isn't locked. IF locked THEN use the key ELSE push. What do you do?",
+        "choices": [
+          "use the key",
+          "push",
+          "use the key, then push"
+        ],
+        "why": "A door that isn't locked needs no key.",
+        "answer": 1,
+        "goal": "5CT.01"
+      },
+      {
+        "id": "q6",
+        "ask": "IF age < 9 THEN pay 3 ELSE pay 5. How much do ages 8 and 9 pay together?",
+        "choices": [
+          "6",
+          "8",
+          "10"
+        ],
+        "why": "One pays 3. The other isn't under 9 and pays 5.",
+        "answer": 1,
+        "goal": "5CT.03"
+      },
+      {
+        "id": "q7",
+        "ask": "Which word starts the part for when the answer is no?",
+        "choices": [
+          "ELSE",
+          "THEN",
+          "IF"
+        ],
+        "why": "It means: or else do this.",
+        "answer": 0,
+        "goal": "5CT.06"
+      },
+      {
+        "id": "q8",
+        "ask": "IF the light is green ... walk. Which word is missing?",
+        "choices": [
+          "THEN",
+          "ELSE",
+          "IF"
+        ],
+        "why": "It stands between the question and what you do when the answer is yes.",
+        "answer": 0,
+        "goal": "5CT.06"
+      },
+      {
+        "id": "q9",
+        "ask": "Score is 4. IF score = 5 THEN say Well done ELSE Try again. What does it say?",
+        "choices": [
+          "nothing",
+          "Try again",
+          "Well done"
+        ],
+        "why": "4 and 5 aren't the same.",
+        "answer": 1,
+        "goal": "5CT.07"
+      },
+      {
+        "id": "q10",
+        "ask": "IF your word = FROG THEN open ELSE stay shut. You type FORG. What happens?",
+        "choices": [
+          "it opens",
+          "it opens and shuts",
+          "it stays shut"
+        ],
+        "why": "The letters are the same, but not their order.",
+        "answer": 2,
+        "goal": "5CT.07"
+      },
+      {
+        "id": "q11",
+        "ask": "IF it's under 18 degrees THEN heating on ELSE heating off. When is it off?",
+        "choices": [
+          "at 20 degrees",
+          "at 10 degrees",
+          "at 15 degrees"
+        ],
+        "why": "It has to be 18 degrees or warmer.",
+        "answer": 0,
+        "goal": "5CT.03"
+      },
+      {
+        "id": "q12",
+        "ask": "A bag weighs 3 kg. IF it's over 5 kg THEN fetch a trolley. What do you do?",
+        "choices": [
+          "fetch a trolley",
+          "make it heavier",
+          "nothing"
+        ],
+        "why": "The answer is no, and there's no ELSE.",
+        "answer": 2,
+        "goal": "5CT.01"
+      }
+    ]
+  }
+}

@@ -73,6 +73,8 @@ class FakeIlmu:
 
     asked: list[tuple[str, str, dict[str, Any]]]
     silent: tuple[str, ...]
+    asleep: tuple[str, ...]
+    """Those that don't even answer a tiny question"""
 
     def __init__(self, *_: object) -> None: ...
 
@@ -80,6 +82,10 @@ class FakeIlmu:
         self, model: str, system: str, user: str, *, most_tokens: int, patience: float
     ) -> Answer:
         sent = json.loads(user)
+        if "question" in sent:
+            if model in self.asleep:
+                raise NoAnswerError("TimeoutError", 3)
+            return Answer({"sum": 4}, 50)
         self.asked.append((model, system, sent))
         if model in self.silent:
             raise NoAnswerError("late", 3)
@@ -90,7 +96,9 @@ class FakeIlmu:
         if "Nobody tells you" in system:
             return Answer(self.solved(model, sent), 10)
         if "questions" in sent:
-            return Answer({"steps": dict.fromkeys(sent["questions"], "Read."), "faults": {}}, 10)
+            return Answer(
+                {"steps": dict.fromkeys(sent["questions"], "Read."), "hurts": {}, "faults": {}}, 10
+            )
         return Answer({"verdict": "fine", "goals": [*sent["goals"]][:1]}, 10)
 
     @staticmethod
@@ -142,13 +150,15 @@ def folder(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     monkeypatch.setattr(trial, "Ilmu", FakeIlmu)
     monkeypatch.setattr(FakeIlmu, "asked", [], raising=False)
     monkeypatch.setattr(FakeIlmu, "silent", (), raising=False)
+    monkeypatch.setattr(FakeIlmu, "asleep", (), raising=False)
     return tmp_path
 
 
 async def run(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], *words: str
 ) -> list[dict[str, Any]]:
-    monkeypatch.setattr(sys, "argv", ["trial", *words])
+    is_told = words[0] == "ideas" or "--only" in words
+    monkeypatch.setattr(sys, "argv", ["trial", *words, *([] if is_told else ["--all"])])
     await trial.main()
     return [json.loads(it) for it in capsys.readouterr().out.splitlines()]
 
@@ -275,6 +285,36 @@ async def test_ideas_can_come_from_another_writer(
     assert {model for model, _, _ in FakeIlmu.asked} == {"another"}
 
 
+@pytest.mark.usefixtures("folder")
+@pytest.mark.parametrize(
+    ("words", "asleep"),
+    [
+        (["make"], WRITER),
+        (["make", "--subject", "english"], SECOND),
+        (["check"], FIRST),
+        (["ideas", "--count", "1"], WRITER),
+    ],
+)
+async def test_nothing_starts_while_one_of_them_is_asleep(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    words: list[str],
+    asleep: str,
+) -> None:
+    monkeypatch.setattr(FakeIlmu, "asleep", (asleep,))
+    with pytest.raises(trial.TrialError, match=f"{asleep} gave no answer to a tiny question"):
+        await run(monkeypatch, capsys, *words)
+    assert FakeIlmu.asked == []
+
+
+@pytest.mark.usefixtures("folder")
+async def test_one_that_is_not_needed_may_sleep(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(FakeIlmu, "asleep", (WRITER,))
+    assert await run(monkeypatch, capsys, "check")
+
+
 def test_what_was_dropped_though_it_was_right_has_each_reason() -> None:
     one = {"found": {"i1": "a"}, "too much": {"i3": "too hard"}, "tokens": 5, "seconds": 1.5}
     other = {"found": {}, "too much": {"i3": "untrue"}, "tokens": 5, "seconds": 2.5}
@@ -356,4 +396,63 @@ def test_our_own_lists_can_be_tried(subject: Subject) -> None:
     assert all(known[year].goals for year in range(1, 7))
     # Only after the last year there's nothing.
     found = [[bool(goals) for goals in known[year].later] for year in range(1, 7)]
-    assert found == [[True, True]] * 4 + [[True, False], [False, False]]
+    assert found == [[True] * (6 - year) + [False] * (year - 1) for year in range(1, 7)]
+
+
+@pytest.mark.usefixtures("folder")
+@pytest.mark.parametrize("what", ["read", "make", "check"])
+async def test_it_does_not_take_every_wish_unless_it_is_told_to(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], what: str
+) -> None:
+    """One game was meant, and the list with that one wasn't saved: 24 were made, for 542,583."""
+    monkeypatch.setattr(sys, "argv", ["trial", what])
+    with pytest.raises(SystemExit):
+        await trial.main()
+    assert "--all" in capsys.readouterr().err
+    assert not FakeIlmu.asked
+
+
+@pytest.mark.usefixtures("folder")
+@pytest.mark.parametrize("what", ["make", "check"])
+async def test_nothing_more_is_asked_once_the_tokens_are_used(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], what: str
+) -> None:
+    more = ["--times", "3"] if what == "check" else []
+    words = [what, "--at-once", "1", "--at-most", "1", *more]
+    with pytest.raises(trial.TrialError, match="more than 1 tokens"):
+        await run(monkeypatch, capsys, *words)
+    said = [json.loads(it) for it in capsys.readouterr().out.splitlines()]
+    assert not said
+    assert len(FakeIlmu.asked) <= 3 * len(CHECKERS)  # What was on its way already
+
+
+@pytest.mark.usefixtures("folder")
+async def test_how_much_it_may_use_has_a_limit_of_its_own(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(sys, "argv", ["trial", "make", "--all", "--at-most", "0"])
+    with pytest.raises(SystemExit):
+        await trial.main()
+    assert "--at-most" in capsys.readouterr().err
+
+
+@pytest.mark.usefixtures("folder")
+async def test_only_is_for_checks_too_and_it_says_first_what_it_will_do(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """It was left out without a word, so one check would have been all of them."""
+    monkeypatch.setattr(sys, "argv", ["trial", "check", "--only", "Words", "--at-most", "5000"])
+    await trial.main()
+    said = capsys.readouterr()
+    assert [json.loads(it)["wish"] for it in said.out.splitlines()] == ["Words"]
+    assert "check 1: Words. At most 5,000 tokens." in said.err
+
+
+@pytest.mark.usefixtures("folder")
+@pytest.mark.parametrize("words", [["make", "--only", "a1,z9"], ["check", "--only", "z9"]])
+async def test_a_name_that_is_not_there_is_said_and_costs_nothing(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], words: list[str]
+) -> None:
+    with pytest.raises(trial.TrialError, match="z9"):
+        await run(monkeypatch, capsys, *words)
+    assert not FakeIlmu.asked

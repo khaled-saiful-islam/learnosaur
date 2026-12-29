@@ -19,6 +19,8 @@ import { Top } from "./Top";
 import { useSubjects } from "./useSubjects";
 import { Years } from "./Years";
 
+const longer = (one: string, other: string) => (other.length > one.length ? other : one);
+
 /** What a child learns in one subject this year, for their parent to read (CURR-2). */
 export function SyllabusPage() {
   const { childId, subject, year, code, isNext } = readAddress(useStep());
@@ -62,13 +64,14 @@ function OneSubject({ child, subject, year, at }: OneSubjectProps) {
     .flatMap(({ objectives }) => objectives);
   const name = <Nickname>{child.nickname}</Nickname>;
   return (
-    <main className="flex min-h-dvh flex-col">
+    <main data-long className="flex min-h-dvh flex-col">
       <Top
         title={
           <>
             What {year === child.year ? name : `Year ${String(year)}`} learns in {SUBJECTS[subject]}
           </>
         }
+        longest={`What ${longer(child.nickname, "Year 6")} learns in ${(subjects ?? [subject]).map((it) => SUBJECTS[it]).reduce(longer)}`}
         tab={`${SUBJECTS[subject]}, Year ${String(year)}`}
         back={<BackToNests to={child.id} />}
         avatar={child.avatar}

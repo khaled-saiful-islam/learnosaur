@@ -1,0 +1,159 @@
+{
+  "title": "Take it apart",
+  "subject": "science",
+  "year": 3,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "Rice and flour are mixed. What helps?",
+        "choices": [
+          "a sieve",
+          "a mirror",
+          "a magnet"
+        ],
+        "why": "Flour falls through the small holes. The rice stays.",
+        "answer": 0,
+        "goal": "3Cp.03"
+      },
+      {
+        "id": "q2",
+        "ask": "Iron nails lie in sand. What pulls them out?",
+        "choices": [
+          "a magnet",
+          "a mirror",
+          "a sponge"
+        ],
+        "why": "Iron is pulled by a magnet. Sand isn't.",
+        "answer": 0,
+        "goal": "3Cp.03"
+      },
+      {
+        "id": "q3",
+        "ask": "Stones and sand. What stays in the sieve?",
+        "choices": [
+          "the sand",
+          "nothing",
+          "the stones"
+        ],
+        "why": "The stones are too big for the holes.",
+        "answer": 2,
+        "goal": "3Cp.03"
+      },
+      {
+        "id": "q4",
+        "ask": "Dry pasta and raisins are mixed. How do you get the raisins?",
+        "choices": [
+          "pick them out",
+          "use a magnet",
+          "use filter paper"
+        ],
+        "why": "They look different, and they're big enough for your fingers.",
+        "answer": 0,
+        "goal": "3Cp.03"
+      },
+      {
+        "id": "q5",
+        "ask": "Sand is mixed with water. What helps?",
+        "choices": [
+          "a mirror",
+          "filter paper",
+          "a magnet"
+        ],
+        "why": "Its holes are so small that only the water gets through.",
+        "answer": 1,
+        "goal": "3Cp.04"
+      },
+      {
+        "id": "q6",
+        "ask": "Sand lies under water. How do you get the water?",
+        "choices": [
+          "pour it off slowly",
+          "stir it fast",
+          "add more sand"
+        ],
+        "why": "Pour slowly, and the heavy sand stays at the bottom.",
+        "answer": 0,
+        "goal": "3Cp.04"
+      },
+      {
+        "id": "q7",
+        "ask": "Which two can a magnet take apart?",
+        "choices": [
+          "beads and rice",
+          "steel clips and rice",
+          "salt and rice"
+        ],
+        "why": "Only the clips go to the magnet, because they are made of steel.",
+        "answer": 1,
+        "goal": "3Cp.03"
+      },
+      {
+        "id": "q8",
+        "ask": "The sea tastes salty. Where is the salt?",
+        "choices": [
+          "only in the fish",
+          "only on the beach",
+          "in the water"
+        ],
+        "why": "You can't see it. Its bits are much too small.",
+        "answer": 2,
+        "goal": "3Cc.01"
+      },
+      {
+        "id": "q9",
+        "ask": "Salt goes into water and you can't see it. Why?",
+        "choices": [
+          "It burnt",
+          "It dissolved",
+          "It froze"
+        ],
+        "why": "The salt broke into bits too small to see.",
+        "answer": 1,
+        "goal": "3Cc.01"
+      },
+      {
+        "id": "q10",
+        "ask": "Which one dissolves in water?",
+        "choices": [
+          "a pebble",
+          "sand",
+          "sugar"
+        ],
+        "why": "Stir it in and you can't see it any more. Sand sinks.",
+        "answer": 2,
+        "goal": "3Cc.01"
+      },
+      {
+        "id": "q11",
+        "ask": "Which one is a mixture?",
+        "choices": [
+          "a gold bar",
+          "fruit salad",
+          "an ice cube"
+        ],
+        "why": "It has several fruits in it, and you can pick them apart.",
+        "answer": 1,
+        "goal": "3Cm.02"
+      },
+      {
+        "id": "q12",
+        "ask": "You mix red and blue beads. What changes?",
+        "choices": [
+          "their size",
+          "their colour",
+          "where they lie"
+        ],
+        "why": "Each bead stays as it was. Only its place is new.",
+        "answer": 2,
+        "goal": "3Cp.02"
+      }
+    ]
+  }
+}

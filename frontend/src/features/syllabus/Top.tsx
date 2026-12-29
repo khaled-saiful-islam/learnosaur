@@ -10,6 +10,8 @@ import { NoMarks } from "../progress/NoMarks";
 
 type TopProps = {
   title: ReactNode;
+  /** The longest that the title gets on this page. It keeps that height, or a long name would push
+      the years down when somebody comes back from another one. */ longest?: string;
   /** What the browser tab says */ tab: string;
   back: ReactNode;
   /** Whose page it is */ avatar: AvatarName;
@@ -23,25 +25,35 @@ type TopProps = {
  * on the first screen too. Where there are other years to look at, the line below the title keeps its
  * height while we wait and from year to year. Otherwise the topics would move under a finger.
  */
-export function Top({ title, tab, back, avatar, progress, tools, children }: TopProps) {
+export function Top({ title, longest, tab, back, avatar, progress, tools, children }: TopProps) {
   // The button that asks for the marks again goes when it worked.
   const line = useGoOnFrom<HTMLDivElement>(Boolean(progress?.wasAsked && !progress.isMissing));
   return (
     <div className="relative isolate overflow-clip pb-[clamp(26px,2.5vw,60px)]">
       <FarHill />
       <div className="gutter relative mx-auto max-w-(--page)">
-        <header className="flex flex-wrap items-center justify-between gap-3 pt-3 pb-1.5">
+        {/* On a computer the title stands between the two, so the topics are on the first screen.
+            On a phone with large text even the button and the logo need a row each. */}
+        <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5 pt-3 lg:flex-nowrap lg:gap-x-6">
           {back}
-          <Logo />
-        </header>
-        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 pt-1">
-          <div className="min-w-0 wrap-anywhere">
+          <span className="lg:order-last">
+            <Logo />
+          </span>
+          <div className="w-full min-w-0 wrap-anywhere lg:w-auto lg:flex-1">
             <PageHeading tab={tab} size="strip">
-              {title}
+              {/* Drawn by the style sheet, so nobody hears it or finds it. */}
+              <span
+                data-longest={longest}
+                className="grid *:[grid-area:1/1] after:invisible after:[grid-area:1/1] after:content-[attr(data-longest)]"
+              >
+                <span>{title}</span>
+              </span>
             </PageHeading>
           </div>
-          {tools}
-        </div>
+        </header>
+        {/* Not beside the title: from year to year that changes its width, and once there was no room
+            for both, so the years jumped away under the finger that had pressed one. */}
+        {tools && <div className="mt-2.5">{tools}</div>}
         <div
           ref={line}
           data-sky

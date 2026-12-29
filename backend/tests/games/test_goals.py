@@ -5,7 +5,7 @@ from uuid import UUID, uuid4
 
 import pytest
 from httpx import AsyncClient
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.games.content import check_content, questions, read_content
@@ -13,6 +13,7 @@ from app.games.models import Game
 from app.games.pick import asked_in
 from app.games.samples import SAMPLES, NewGame
 from app.games.service import GoalError, add_game, add_sample
+from app.making.models import Build
 from app.progress.models import GoalPlay
 from app.syllabus.load import DATA, load, read_folder
 from tests.games.test_content import quick
@@ -160,3 +161,36 @@ async def test_a_game_from_before_has_no_goals_and_still_opens(
     assert (opened["prompt"], opened["goals"]) == (None, [])
     assert "goal" not in every_key(opened["content"])
     assert UUID(opened["id"])
+
+
+@pytest.mark.parametrize(
+    ("subject", "by_ai", "first"),
+    [("science", True, True), ("science", False, False), ("maths", True, False)],
+)
+async def test_a_parent_reads_first_what_only_ai_has_checked(
+    parent_client: AsyncClient,
+    parent: Family,
+    db: AsyncSession,
+    subject: str,
+    by_ai: bool,
+    first: bool,
+) -> None:
+    """Now and then a reason about facts isn't true, and no code can tell (D-30)."""
+    game = await new_game(parent, "Meadow sprint")
+    await db.execute(update(Game).where(Game.id == UUID(game)).values(subject=subject))
+    if by_ai:
+        db.add(
+            Build(
+                **{"id": uuid4(), "parent_id": parent.id, "game_id": UUID(game)},
+                **{
+                    "subject": subject,
+                    "year": 3,
+                    "level": "easy",
+                    "goals": [],
+                    "prompt": "",
+                    "step": "ready",
+                },
+            )
+        )
+    await db.commit()
+    assert (await parent_client.get(f"/api/games/{game}")).json()["read_first"] is first

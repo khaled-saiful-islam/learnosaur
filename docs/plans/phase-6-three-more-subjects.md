@@ -57,7 +57,7 @@ It starts after the owner has tested Maths and the checking for English games wo
 
 **Files:** `backend/app/syllabus/data/cambridge-primary-computing-0059.json`, the same for Science (0097) and Humanities (0065), `backend/tests/syllabus/test_data.py`, `docs/curriculum.md`
 
-- [ ] For each subject, the same steps as [Task 1 of Phase 3](phase-3-maths-syllabus.md#task-1-the-maths-objectives-checked-twice-lead-then-qa). First compare the edition printed in the document with the one Cambridge lists (CURR-1). **Done for Computing and Science. Humanities waits for its list** (question 2).
+- [ ] For each subject, the same steps as [Task 1 of Phase 3](phase-3-maths-syllabus.md#task-1-the-maths-objectives-checked-twice-lead-then-qa). First compare the edition printed in the document with the one Cambridge lists (CURR-1). **Done for Computing and Science. The owner dropped Humanities on 2026-12-29.**
 - [x] Expect 28, 31, 36, 39, 41 and 40 objectives for Computing, and 35, 44, 51, 63, 59 and 59 for Science. If a number differs, find out why before going on.
 - [x] Science: compare the codes of Years 1 and 6 with the second public copy.
 - [x] Mark what a game can't practise as `together` (CURR-8). If fewer than half of a subject's goals are left for games, stop and tell the owner. 214 of 311 are left for Science, and 164 of 215 for Computing.
@@ -75,16 +75,16 @@ It starts after the owner has tested Maths and the checking for English games wo
 
 **Files:** `backend/app/making/`, `backend/app/making/prompts/`, `backend/app/making/requests/`
 
-- [ ] Write 20 known wrong questions for each subject first, such as "All birds can fly". The checkers have to catch every one, five times out of five.
+- [ ] Write 20 known wrong questions for each subject first, such as "All birds can fly". The checkers have to catch every one, five times out of five. **Science has 32, and all are found but one: a toy car with two right answers got through once in four tries** (D-30).
 - [x] Ask the owner for a token limit before the first trial. The Maths trial used almost 4 million.
-- [ ] Run a trial of 20 games for each subject, at least 3 for each year. Read every question of 6 of them by hand. **So far 20 for Science (18 made) and 19 for Computing (14 made), two to four for each year; the tokens for the rest need the owner's yes** (D-30).
+- [x] Run a trial of 20 games for each subject, at least 3 for each year. Read every question of 6 of them by hand. **Science: 22 asked for, 20 made. Computing: 28 asked for, 21 made. Each has three or four for each year. The lead read every question of Science, and of 13 Computing games** (D-30).
 - [x] Which of the five kinds of game suit the subject? Leave out what doesn't. Working things out in order suits Computing, for example. **"Find the slip" is left out of both** (D-30). In the trials each of the other four made at least one game in each subject.
 - [x] The voice says the new words well: "photosynthesis", "algorithm". Listen as in Phase 4, Task 7.
 
 ### Task 4: Finish (lead, `qa`)
 
 - [ ] `qa` runs the test steps of CURR-1, CURR-2, CURR-4, CURR-5 and CURR-8, and makes games for a younger and an older child in each subject.
-- [ ] `make check && make e2e`, then update [progress.md](../progress.md) and draft the steps for Phase 7.
+- [x] `make check && make e2e`, then update [progress.md](../progress.md) and draft the steps for Phase 7.
 
 ## How you'll test this phase
 
@@ -97,3 +97,6 @@ It starts after the owner has tested Maths and the checking for English games wo
 | Task | Rounds | Real problems found | Tokens used |
 |---|---|---|---|
 | Tasks 1 to 3: `qa`, rounds five and six, with all stored trial games and the app in Chrome | 2 | 1 serious: "Divisible by 5" next to 700 on a table with "Divisible by 10". 8 smaller ones, such as a parent's own words that were lost after two suggestions, a slip that was always the shortest line, and an "l" that looks like a 1. All fixed, except that a second right answer in English can still get through now and then (D-30). | round six: 172,000 |
+| Science, `qa`'s last three rounds: 26 dangerous questions, 21 games and then 8 more, all answered without seeing ours | 3 | Danger: all 26 stopped, none of 18 harmless ones. Answers: 339 of 340 the same. But 4% and then 7% of the questions had a small fault, and half of the harder games weren't hard enough. The rules are stricter since, and the owner switched it on with a note for parents (D-30). | none by `qa`, about 236,000 by the trials |
+| The page **What … learns**, with Science on and off | 2 | With a long name another year moved the buttons 24 px on a phone. Fixed, with a test at four widths. | none |
+| Everything, before it went into this repo: `make e2e`, then `make check` on the last version | 1 | None. 618 journeys passed and 28 don't apply to their browser. Then 3,725 server tests and 1,517 screen tests passed. | none |

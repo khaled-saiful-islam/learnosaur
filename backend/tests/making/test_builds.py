@@ -76,6 +76,7 @@ async def test_a_parent_gets_a_game(
         "shared_with": [],
         "listen": True,
         "prompt": "Dinosaur bones",
+        "read_first": False,  # Maths: code works out the answers.
         # In the order of the list, whatever order they were picked in.
         "goals": [
             {"code": STOMP, "words": STOMPS["words"]},

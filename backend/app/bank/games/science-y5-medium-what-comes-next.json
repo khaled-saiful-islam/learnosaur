@@ -1,0 +1,156 @@
+{
+  "title": "What comes next?",
+  "subject": "science",
+  "year": 5,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "order",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "Where does food go? Start at the top.",
+        "cards": [
+          "mouth",
+          "food pipe",
+          "stomach",
+          "small intestine"
+        ],
+        "why": "You chew, you swallow, and then the stomach and intestine do the rest.",
+        "goal": "5Bs.04"
+      },
+      {
+        "id": "q2",
+        "ask": "Where does food go? Start in the stomach.",
+        "cards": [
+          "stomach",
+          "small intestine",
+          "large intestine",
+          "anus"
+        ],
+        "why": "The small intestine takes the goodness, the large one takes water, and waste goes out.",
+        "goal": "5Bs.04"
+      },
+      {
+        "id": "q3",
+        "ask": "What happens to a bite of apple?",
+        "cards": [
+          "chewing",
+          "swallowing",
+          "mixing with acid",
+          "taking out goodness"
+        ],
+        "why": "Teeth first, then the food pipe, the stomach and the small intestine.",
+        "goal": "5Bs.04"
+      },
+      {
+        "id": "q4",
+        "ask": "How does a plant grow? Start with the seed.",
+        "cards": [
+          "a seed",
+          "a seedling",
+          "a grown plant",
+          "a plant in flower"
+        ],
+        "why": "A plant needs to grow leaves before it has the energy to flower.",
+        "goal": "5Bp.02"
+      },
+      {
+        "id": "q5",
+        "ask": "A seed starts to grow. What happens?",
+        "cards": [
+          "it soaks up water",
+          "a root comes out",
+          "a shoot comes up",
+          "green leaves open"
+        ],
+        "why": "A seed drinks first. The root holds it, and then the shoot goes up to the light.",
+        "goal": "5Bp.04"
+      },
+      {
+        "id": "q6",
+        "ask": "Start with the flower that opens.",
+        "cards": [
+          "a flower opens",
+          "a bee brings pollen",
+          "seeds form",
+          "seeds are spread"
+        ],
+        "why": "Without pollen there are no seeds, and only ripe seeds travel.",
+        "goal": "5Bp.03"
+      },
+      {
+        "id": "q7",
+        "ask": "How does an apple grow? Start with the blossom.",
+        "cards": [
+          "blossom opens",
+          "a small apple grows",
+          "the apple is ripe",
+          "its seeds are planted"
+        ],
+        "why": "The apple grows from the flower, and the seeds are ready when it's ripe.",
+        "goal": "5Bp.03"
+      },
+      {
+        "id": "q8",
+        "ask": "Start with the dandelion in flower.",
+        "cards": [
+          "a dandelion flowers",
+          "its seeds form",
+          "wind carries them",
+          "a new plant grows"
+        ],
+        "why": "First the seeds have to form. Then the wind takes them to a new place.",
+        "goal": "5Bp.03"
+      },
+      {
+        "id": "q9",
+        "ask": "Where does rain come from? Start with the Sun.",
+        "cards": [
+          "the Sun warms a lake",
+          "water turns to gas",
+          "a cloud forms",
+          "rain falls"
+        ],
+        "why": "Warm water evaporates. High up it cools and becomes drops, and they fall.",
+        "goal": "5ESc.01"
+      },
+      {
+        "id": "q10",
+        "ask": "Where does rain go? Start on the hill.",
+        "cards": [
+          "rain falls on a hill",
+          "it runs into a river",
+          "it flows to the sea"
+        ],
+        "why": "Water runs downhill, and the sea is the lowest place.",
+        "goal": "5ESc.01"
+      },
+      {
+        "id": "q11",
+        "ask": "Why does a mirror get misty? Start with the bath.",
+        "cards": [
+          "a hot bath steams",
+          "gas meets the mirror",
+          "tiny drops appear"
+        ],
+        "why": "The water vapour cools on the cold mirror and turns back into water.",
+        "goal": "5Cc.01"
+      },
+      {
+        "id": "q12",
+        "ask": "Ice is heated. Put the steps in order.",
+        "cards": [
+          "ice",
+          "water",
+          "water vapour"
+        ],
+        "why": "Heat ice and it melts. Heat it more and it turns into a gas.",
+        "goal": "5Cc.01"
+      }
+    ]
+  }
+}

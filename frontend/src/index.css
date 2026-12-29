@@ -22,6 +22,7 @@
   --color-verm: #c9634a;
   --color-mint: #b9dcc9;
   --color-lilac: #c9c1e3;
+  --color-lagoon: #7fb9c4;
   --color-pink: #efc3b3;
   --color-plum: #45364f;
   --color-wine: #7b4d59;
@@ -69,6 +70,13 @@
     font-size: calc(100% * var(--big));
     color-scheme: light;
     scroll-padding-block: 12px calc(12px + var(--bar, 0px));
+  }
+  /*
+   * A page that's always long, but short while the next list comes. Where scrollbars are always
+   * shown, the bar went and came back, and everything moved sideways under the finger.
+   */
+  html:has([data-long]) {
+    overflow-y: scroll;
   }
   body {
     @apply bg-sky font-read text-ink;

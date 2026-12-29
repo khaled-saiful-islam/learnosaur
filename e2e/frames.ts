@@ -22,6 +22,15 @@ export async function framesOf(page: Page, act: () => Promise<void>) {
 
 /** Where some parts of the front door are in each frame: the end of each, measured from the top. */
 export async function placesWhile(page: Page, parts: string[], act: () => Promise<void>) {
+  // The page may still be gliding from the time before.
+  await page.waitForFunction(
+    (all) =>
+      all.every((part) => {
+        const box = document.querySelector(`[data-door="${part}"]`);
+        return !box?.getAnimations().some((it) => it.playState === "running");
+      }),
+    ["sky", "paper"],
+  );
   const seen = page.evaluate(
     (all) =>
       new Promise<Record<string, number[]>>((resolve) => {

@@ -16,6 +16,7 @@ export const C = {
   yolk: "var(--color-yolk)",
   shell: "var(--color-shell)",
   lilac: "var(--color-lilac)",
+  lagoon: "var(--color-lagoon)",
   hill: "var(--color-hill)",
   far: "var(--color-far)",
   sun: "var(--color-sun)",

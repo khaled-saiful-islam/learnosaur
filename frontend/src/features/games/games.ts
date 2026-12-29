@@ -20,6 +20,7 @@ export type OpenGame = ParentsGame & {
   content: GameContent;
   goals?: Goal[];
   /** What its parent asked for. Our own games have none. */ prompt?: string | null;
+  /** AI made it, and a reason in it can be wrong now and then (D-30). */ read_first?: boolean;
 };
 
 /** The server picks them. A game from before D-32 can have up to 24. */

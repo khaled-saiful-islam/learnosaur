@@ -1,0 +1,159 @@
+{
+  "title": "Round and round goes water",
+  "subject": "science",
+  "year": 5,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "A liquid turns into a gas. What is that called?",
+        "choices": [
+          "precipitation",
+          "condensation",
+          "evaporation"
+        ],
+        "why": "Think of vapour: the water goes into the air.",
+        "answer": 2,
+        "goal": "5ESc.01"
+      },
+      {
+        "id": "q2",
+        "ask": "Water vapour turns into drops. What is that called?",
+        "choices": [
+          "evaporation",
+          "condensation",
+          "precipitation"
+        ],
+        "why": "The gas cools and becomes a liquid again.",
+        "answer": 1,
+        "goal": "5ESc.01"
+      },
+      {
+        "id": "q3",
+        "ask": "Which word means rain, snow and hail?",
+        "choices": [
+          "evaporation",
+          "condensation",
+          "precipitation"
+        ],
+        "why": "It's the word for all water that falls from clouds.",
+        "answer": 2,
+        "goal": "5ESc.01"
+      },
+      {
+        "id": "q4",
+        "ask": "A puddle on a road dries. Where is its water now?",
+        "choices": [
+          "inside the Sun",
+          "in the air",
+          "gone for ever"
+        ],
+        "why": "It has evaporated. You can't see the gas, but it's there.",
+        "answer": 1,
+        "goal": "5ESc.01"
+      },
+      {
+        "id": "q5",
+        "ask": "What are clouds made of?",
+        "choices": [
+          "water drops or ice",
+          "only water vapour",
+          "smoke and dust"
+        ],
+        "why": "You can't see water vapour. You see tiny drops or bits of ice.",
+        "answer": 0,
+        "goal": "5ESc.01"
+      },
+      {
+        "id": "q6",
+        "ask": "A cold bottle gets wet outside. Why?",
+        "choices": [
+          "The bottle leaks",
+          "Vapour condenses on it",
+          "The cold melts it"
+        ],
+        "why": "Water vapour in the air cools on the bottle and turns into drops.",
+        "answer": 1,
+        "goal": "5ESc.01"
+      },
+      {
+        "id": "q7",
+        "ask": "Which of these is condensation?",
+        "choices": [
+          "a mirror gets misty",
+          "snow melts",
+          "a puddle dries"
+        ],
+        "why": "A gas turns into a liquid on the cold glass.",
+        "answer": 0,
+        "goal": "5ESc.01"
+      },
+      {
+        "id": "q8",
+        "ask": "Which of these is evaporation?",
+        "choices": [
+          "fog forms",
+          "ice melts",
+          "wet hair dries"
+        ],
+        "why": "The water in your hair turns into a gas and goes into the air.",
+        "answer": 2,
+        "goal": "5ESc.01"
+      },
+      {
+        "id": "q9",
+        "ask": "Water vapour rises and gets cold. What forms?",
+        "choices": [
+          "a cloud",
+          "a rainbow",
+          "a river"
+        ],
+        "why": "It condenses into tiny drops, and many of them make a cloud.",
+        "answer": 0,
+        "goal": "5ESc.01"
+      },
+      {
+        "id": "q10",
+        "ask": "How can melted snow get from a hill to the sea?",
+        "choices": [
+          "in streams and rivers",
+          "it can't",
+          "only as fog"
+        ],
+        "why": "Water runs downhill, from small streams into rivers.",
+        "answer": 0,
+        "goal": "5ESc.01"
+      },
+      {
+        "id": "q11",
+        "ask": "Where does the water cycle get its energy?",
+        "choices": [
+          "from the rain",
+          "from the Moon",
+          "from the Sun"
+        ],
+        "why": "Without that warmth, hardly any water would turn into a gas.",
+        "answer": 2,
+        "goal": "5ESc.01"
+      },
+      {
+        "id": "q12",
+        "ask": "Rivers run into the sea all day. Why isn't it fuller?",
+        "choices": [
+          "It has no bottom",
+          "Water evaporates from it",
+          "Fish drink it"
+        ],
+        "why": "As much water leaves as comes in, and it falls again as rain.",
+        "answer": 1,
+        "goal": "5ESc.01"
+      }
+    ]
+  }
+}

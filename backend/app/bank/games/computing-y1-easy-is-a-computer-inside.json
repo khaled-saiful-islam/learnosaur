@@ -1,0 +1,109 @@
+{
+  "title": "Is a computer inside?",
+  "subject": "computing",
+  "year": 1,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Computer inside"
+      },
+      {
+        "id": "g2",
+        "label": "No computer"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "A small computer runs its apps.",
+        "goal": "1CS.05",
+        "text": "a mobile phone",
+        "group": "g1"
+      },
+      {
+        "id": "q2",
+        "why": "It's only wood. You just sit on it.",
+        "goal": "1CS.05",
+        "text": "a wooden chair",
+        "group": "g2"
+      },
+      {
+        "id": "q3",
+        "why": "A computer tells it where to turn.",
+        "goal": "1CS.05",
+        "text": "a robot vacuum cleaner",
+        "group": "g1"
+      },
+      {
+        "id": "q4",
+        "why": "It only moves when your hand moves it.",
+        "goal": "1CS.05",
+        "text": "a spoon",
+        "group": "g2"
+      },
+      {
+        "id": "q5",
+        "why": "It's a flat computer that you tap.",
+        "goal": "1CS.05",
+        "text": "a tablet",
+        "group": "g1"
+      },
+      {
+        "id": "q6",
+        "why": "You turn its pages yourself.",
+        "goal": "1CS.05",
+        "text": "a paper book",
+        "group": "g2"
+      },
+      {
+        "id": "q7",
+        "why": "A computer runs the games.",
+        "goal": "1CS.05",
+        "text": "a games console",
+        "group": "g1"
+      },
+      {
+        "id": "q8",
+        "why": "Your hand does all the work.",
+        "goal": "1CS.05",
+        "text": "a pencil",
+        "group": "g2"
+      },
+      {
+        "id": "q9",
+        "why": "It's a computer that you can fold.",
+        "goal": "1CS.05",
+        "text": "a laptop",
+        "group": "g1"
+      },
+      {
+        "id": "q10",
+        "why": "It's only cloth.",
+        "goal": "1CS.05",
+        "text": "a sock",
+        "group": "g2"
+      },
+      {
+        "id": "q11",
+        "why": "A tiny computer counts your steps.",
+        "goal": "1CS.05",
+        "text": "a smart watch",
+        "group": "g1"
+      },
+      {
+        "id": "q12",
+        "why": "It's only rubber and air.",
+        "goal": "1CS.05",
+        "text": "a rubber ball",
+        "group": "g2"
+      }
+    ]
+  }
+}

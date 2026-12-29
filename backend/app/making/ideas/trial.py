@@ -11,7 +11,7 @@ from app.making.ideas.sparks import Sparks
 from app.making.ideas.think import IdeaThinker
 from app.making.ideas.written import write_idea
 from app.making.ilmu import Ask
-from app.making.kinds import KINDS
+from app.making.kinds import kinds_for
 from app.making.parts import Goal, IdeaWish
 from app.values import Subject
 
@@ -30,7 +30,9 @@ def a_wish(subject: Subject, goals_of: Mapping[int, tuple[Goal, ...]], number: i
     level = _LEVELS[(number % len(years) + number // len(years)) % len(_LEVELS)]
     how_many = min(_rng.choice(_HOW_MANY_GOALS), len(goals_of[year]))
     goals = tuple(_rng.sample(goals_of[year], how_many))
-    return IdeaWish(year, subject, level, goals, KINDS[subject], _sparks.next_for(_NOBODY, ()))
+    return IdeaWish(
+        year, subject, level, goals, kinds_for(subject, level), _sparks.next_for(_NOBODY, ())
+    )
 
 
 async def one_idea(wish: IdeaWish, ask: Ask, writer: str) -> dict[str, Any]:

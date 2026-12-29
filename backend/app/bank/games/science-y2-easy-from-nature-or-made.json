@@ -1,0 +1,109 @@
+{
+  "title": "From nature or made?",
+  "subject": "science",
+  "year": 2,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "From nature"
+      },
+      {
+        "id": "g2",
+        "label": "Made by people"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "It comes from trees.",
+        "goal": "2Cm.01",
+        "text": "wood",
+        "group": "g1"
+      },
+      {
+        "id": "q2",
+        "why": "People make it, mostly from oil.",
+        "goal": "2Cm.01",
+        "text": "plastic",
+        "group": "g2"
+      },
+      {
+        "id": "q3",
+        "why": "You find it on beaches and in deserts.",
+        "goal": "2Cm.01",
+        "text": "sand",
+        "group": "g1"
+      },
+      {
+        "id": "q4",
+        "why": "People make it, mostly from wood.",
+        "goal": "2Cm.01",
+        "text": "paper",
+        "group": "g2"
+      },
+      {
+        "id": "q5",
+        "why": "You find it in the ground.",
+        "goal": "2Cm.01",
+        "text": "stone",
+        "group": "g1"
+      },
+      {
+        "id": "q6",
+        "why": "People bake clay to make it.",
+        "goal": "2Cm.01",
+        "text": "brick",
+        "group": "g2"
+      },
+      {
+        "id": "q7",
+        "why": "It grows on sheep.",
+        "goal": "2Cm.01",
+        "text": "wool",
+        "group": "g1"
+      },
+      {
+        "id": "q8",
+        "why": "People melt sand to make it.",
+        "goal": "2Cm.01",
+        "text": "window glass",
+        "group": "g2"
+      },
+      {
+        "id": "q9",
+        "why": "You dig it out of the ground.",
+        "goal": "2Cm.01",
+        "text": "clay",
+        "group": "g1"
+      },
+      {
+        "id": "q10",
+        "why": "People make this strong material from oil.",
+        "goal": "2Cm.01",
+        "text": "nylon",
+        "group": "g2"
+      },
+      {
+        "id": "q11",
+        "why": "It falls as rain and runs in rivers.",
+        "goal": "2Cm.01",
+        "text": "water",
+        "group": "g1"
+      },
+      {
+        "id": "q12",
+        "why": "People mix it from sand, stones, cement and water.",
+        "goal": "2Cm.01",
+        "text": "concrete",
+        "group": "g2"
+      }
+    ]
+  }
+}

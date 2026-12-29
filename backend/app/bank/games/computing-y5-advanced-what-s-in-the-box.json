@@ -1,0 +1,159 @@
+{
+  "title": "What's in the box?",
+  "subject": "computing",
+  "year": 5,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "Set score to 3. Add 4 to score. Take 2 away from score. What is score?",
+        "choices": [
+          "9",
+          "7",
+          "5"
+        ],
+        "why": "It goes from 3 to 7, and then to 5.",
+        "answer": 2,
+        "goal": "5CT.08"
+      },
+      {
+        "id": "q2",
+        "ask": "Set lives to 3. Take 1 away from lives. Set lives to 3. What is lives now?",
+        "choices": [
+          "3",
+          "2",
+          "5"
+        ],
+        "why": "Set puts a new value in, whatever was there before.",
+        "answer": 0,
+        "goal": "5CT.04"
+      },
+      {
+        "id": "q3",
+        "ask": "Set lives to 5. Add 1 to lives. Set lives to 2. Add 1 to lives. What is lives?",
+        "choices": [
+          "2",
+          "3",
+          "7"
+        ],
+        "why": "Set puts 2 in, whatever was there, and 1 more makes 3.",
+        "answer": 1,
+        "goal": "5CT.04"
+      },
+      {
+        "id": "q4",
+        "ask": "Set x to 4. Add 3 to x. Take 2 away from x. Set x to x + x. What is x?",
+        "choices": [
+          "10",
+          "14",
+          "5"
+        ],
+        "why": "It goes 7, 5, and then 5 + 5.",
+        "answer": 0,
+        "goal": "5CT.08"
+      },
+      {
+        "id": "q5",
+        "ask": "Set score to 0. Repeat 3 times: add 10. Then take 5 away, once. What is score?",
+        "choices": [
+          "5",
+          "15",
+          "25"
+        ],
+        "why": "The loop makes 30, and 5 is taken away once.",
+        "answer": 2,
+        "goal": "5CT.08"
+      },
+      {
+        "id": "q6",
+        "ask": "Set coins to 8. Do this twice: IF coins > 5 THEN take 5 away. What is coins?",
+        "choices": [
+          "0",
+          "3",
+          "8"
+        ],
+        "why": "8 becomes 3, and 3 isn't more than 5.",
+        "answer": 1,
+        "goal": "5CT.04"
+      },
+      {
+        "id": "q7",
+        "ask": "Score is 8. Repeat until score = 10: add 1. How many times is 1 added?",
+        "choices": [
+          "2 times",
+          "10 times",
+          "3 times"
+        ],
+        "why": "8 becomes 9, and 9 becomes 10. Then it stops.",
+        "answer": 0,
+        "goal": "5CT.07"
+      },
+      {
+        "id": "q8",
+        "ask": "A variable keeps how many seconds are left. Which name tells you that best?",
+        "choices": [
+          "secondsLeft",
+          "number",
+          "s"
+        ],
+        "why": "A clear name says what's inside.",
+        "answer": 0,
+        "goal": "5P.01"
+      },
+      {
+        "id": "q9",
+        "ask": "Set score to 6. IF score = 6 THEN add 4 ELSE take 1 away. What is score?",
+        "choices": [
+          "6",
+          "10",
+          "5"
+        ],
+        "why": "6 equals 6, so 4 is added.",
+        "answer": 1,
+        "goal": "5CT.07"
+      },
+      {
+        "id": "q10",
+        "ask": "Set x to 5. Set x to x + x. Add 1 to x. What is x?",
+        "choices": [
+          "6",
+          "11",
+          "56"
+        ],
+        "why": "5 + 5 is 10, and 1 more is 11.",
+        "answer": 1,
+        "goal": "5CT.08"
+      },
+      {
+        "id": "q11",
+        "ask": "Set time to 10. Repeat until time = 0: take 2 away. How many rounds is that?",
+        "choices": [
+          "8 rounds",
+          "10 rounds",
+          "5 rounds"
+        ],
+        "why": "It goes 8, 6, 4, 2, 0.",
+        "answer": 2,
+        "goal": "5CT.07"
+      },
+      {
+        "id": "q12",
+        "ask": "Set lives to 3. Take 1 away. Now you win 2 more. Which step comes next?",
+        "choices": [
+          "Set lives to 2",
+          "Take 2 away from lives",
+          "Add 2 to lives"
+        ],
+        "why": "Set would forget the lives you still have.",
+        "answer": 2,
+        "goal": "5CT.04"
+      }
+    ]
+  }
+}

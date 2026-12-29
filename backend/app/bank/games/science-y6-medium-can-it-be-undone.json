@@ -1,0 +1,109 @@
+{
+  "title": "Can it be undone?",
+  "subject": "science",
+  "year": 6,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Can be undone"
+      },
+      {
+        "id": "g2",
+        "label": "Can't be undone"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "Warm the ice, and it melts into water again.",
+        "goal": "6Cc.01",
+        "text": "water freezing",
+        "group": "g1"
+      },
+      {
+        "id": "q2",
+        "why": "It becomes ash and gases. They never turn back into wood.",
+        "goal": "6Cc.01",
+        "text": "wood burning",
+        "group": "g2"
+      },
+      {
+        "id": "q3",
+        "why": "Let the water evaporate, and the salt is left.",
+        "goal": "6Cc.01",
+        "text": "salt dissolving in water",
+        "group": "g1"
+      },
+      {
+        "id": "q4",
+        "why": "Heat changes the egg white for good. It won't turn clear again.",
+        "goal": "6Cc.01",
+        "text": "an egg frying",
+        "group": "g2"
+      },
+      {
+        "id": "q5",
+        "why": "Let it cool, and it sets again.",
+        "goal": "6Cc.01",
+        "text": "chocolate melting",
+        "group": "g1"
+      },
+      {
+        "id": "q6",
+        "why": "Iron, oxygen and water make a new substance: rust.",
+        "goal": "6Cc.01",
+        "text": "an iron gate rusting",
+        "group": "g2"
+      },
+      {
+        "id": "q7",
+        "why": "When water gets hot enough, it turns into steam again.",
+        "goal": "6Cc.01",
+        "text": "steam turning into water",
+        "group": "g1"
+      },
+      {
+        "id": "q8",
+        "why": "New substances form in the oven. You can't get the egg back out.",
+        "goal": "6Cc.01",
+        "text": "a cake baking",
+        "group": "g2"
+      },
+      {
+        "id": "q9",
+        "why": "Pour it through filter paper, and the sand stays behind.",
+        "goal": "6Cc.01",
+        "text": "sand mixed into water",
+        "group": "g1"
+      },
+      {
+        "id": "q10",
+        "why": "Bacteria turn the sugar in it into acid, and that stays.",
+        "goal": "6Cc.01",
+        "text": "milk going sour",
+        "group": "g2"
+      },
+      {
+        "id": "q11",
+        "why": "Let go, and it springs back.",
+        "goal": "6Cc.01",
+        "text": "a rubber band being stretched",
+        "group": "g1"
+      },
+      {
+        "id": "q12",
+        "why": "New substances form, and one of them is a gas. They don't turn back.",
+        "goal": "6Cc.01",
+        "text": "vinegar fizzing with baking soda",
+        "group": "g2"
+      }
+    ]
+  }
+}

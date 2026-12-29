@@ -1,0 +1,159 @@
+{
+  "title": "Say it exactly",
+  "subject": "computing",
+  "year": 2,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "Which step can a robot follow exactly?",
+        "choices": [
+          "Go a bit forward",
+          "Go 4 steps forward",
+          "Go over there"
+        ],
+        "why": "It says which way and how far.",
+        "answer": 1,
+        "goal": "2CT.03"
+      },
+      {
+        "id": "q2",
+        "ask": "Which step says exactly how long?",
+        "choices": [
+          "Wait for some time",
+          "Wait a little while",
+          "Wait 10 seconds"
+        ],
+        "why": "10 seconds is the same on every clock.",
+        "answer": 2,
+        "goal": "2CT.03"
+      },
+      {
+        "id": "q3",
+        "ask": "Which step says exactly how much?",
+        "choices": [
+          "Fill it to the red line",
+          "Pour in enough",
+          "Pour in some water"
+        ],
+        "why": "Everyone stops at the same line.",
+        "answer": 0,
+        "goal": "2CT.03"
+      },
+      {
+        "id": "q4",
+        "ask": "The step says: draw a big circle. All the circles come out different. Why?",
+        "choices": [
+          "they used pencils",
+          "big isn't exact",
+          "circles are round"
+        ],
+        "why": "One child's big is another child's small.",
+        "answer": 1,
+        "goal": "2CT.03"
+      },
+      {
+        "id": "q5",
+        "ask": "The door is 5 steps away. The robot has to stop there. Which is right?",
+        "choices": [
+          "Stop, then go 5 steps",
+          "Go 6 steps, then stop",
+          "Go 5 steps, then stop"
+        ],
+        "why": "It has to walk first, and just as far as the door.",
+        "answer": 2,
+        "goal": "2CT.03"
+      },
+      {
+        "id": "q6",
+        "ask": "Draw a square. Draw a triangle. We want a house. What do the steps not say?",
+        "choices": [
+          "what to draw first",
+          "where the triangle goes",
+          "how many squares to draw"
+        ],
+        "why": "A roof has to be on top, and nobody said so.",
+        "answer": 1,
+        "goal": "2CT.03"
+      },
+      {
+        "id": "q7",
+        "ask": "Put the red brick down. Put the blue brick on it. What do you see?",
+        "choices": [
+          "red on top of blue",
+          "blue on top of red",
+          "blue beside red"
+        ],
+        "why": "The brick that comes last is on top.",
+        "answer": 1,
+        "goal": "2CT.01"
+      },
+      {
+        "id": "q8",
+        "ask": "Open the door. Open the door. Walk in. What is wrong?",
+        "choices": [
+          "one step is missing",
+          "the last step is first",
+          "one step is there twice"
+        ],
+        "why": "An open door doesn't need opening again.",
+        "answer": 2,
+        "goal": "2CT.02"
+      },
+      {
+        "id": "q9",
+        "ask": "Shut the box. Put the toy in. What is wrong?",
+        "choices": [
+          "the box shuts too early",
+          "the toy is too small",
+          "one step is there twice"
+        ],
+        "why": "Nothing goes into a shut box.",
+        "answer": 0,
+        "goal": "2CT.02"
+      },
+      {
+        "id": "q10",
+        "ask": "You tell the robot: turn. It doesn't know enough. What should it ask?",
+        "choices": [
+          "What's my name?",
+          "Is it Monday?",
+          "Left or right?"
+        ],
+        "why": "There are two ways to turn.",
+        "answer": 2,
+        "goal": "2CT.03"
+      },
+      {
+        "id": "q11",
+        "ask": "A sandwich: take 2 slices of bread. Put cheese on one. What comes next?",
+        "choices": [
+          "Put the other slice on top",
+          "Take the cheese off again",
+          "Get 2 more slices"
+        ],
+        "why": "The second slice closes the sandwich.",
+        "answer": 0,
+        "goal": "2CT.04"
+      },
+      {
+        "id": "q12",
+        "ask": "The robot should clap 3 times and then stop. Which is right?",
+        "choices": [
+          "clap, clap, clap, stop",
+          "clap, clap, stop",
+          "clap, stop, clap, clap"
+        ],
+        "why": "Count the claps before the stop.",
+        "answer": 0,
+        "goal": "2CT.04"
+      }
+    ]
+  }
+}

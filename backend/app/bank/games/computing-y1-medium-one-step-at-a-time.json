@@ -1,0 +1,149 @@
+{
+  "title": "One step at a time",
+  "subject": "computing",
+  "year": 1,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "order",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "Brush your teeth.",
+        "cards": [
+          "Put toothpaste on the brush",
+          "Brush your teeth",
+          "Spit the toothpaste out"
+        ],
+        "why": "You can't spit the toothpaste out before it's in your mouth.",
+        "goal": "1CT.06"
+      },
+      {
+        "id": "q2",
+        "ask": "Put your shoes on.",
+        "cards": [
+          "Put on your socks",
+          "Put on your shoes",
+          "Tie the laces"
+        ],
+        "why": "Socks go inside the shoes, and laces come last.",
+        "goal": "1CT.06"
+      },
+      {
+        "id": "q3",
+        "ask": "Wash your hands.",
+        "cards": [
+          "Wet your hands",
+          "Rub in the soap",
+          "Rinse the soap off",
+          "Dry your hands"
+        ],
+        "why": "The soap has to be off before you dry them.",
+        "goal": "1CT.06"
+      },
+      {
+        "id": "q4",
+        "ask": "Drink some water.",
+        "cards": [
+          "Take an empty cup",
+          "Fill it with water",
+          "Drink the water"
+        ],
+        "why": "There has to be water in the cup before you can drink.",
+        "goal": "1CT.06"
+      },
+      {
+        "id": "q5",
+        "ask": "Post a letter.",
+        "cards": [
+          "Write the letter",
+          "Put it in an envelope",
+          "Drop it in the post box"
+        ],
+        "why": "Once it's in the post box, you can't reach it.",
+        "goal": "1CT.06"
+      },
+      {
+        "id": "q6",
+        "ask": "Plant a seed.",
+        "cards": [
+          "Dig a small hole",
+          "Drop the seed in",
+          "Cover it with soil"
+        ],
+        "why": "The seed needs the hole, and the soil goes on top.",
+        "goal": "1CT.06"
+      },
+      {
+        "id": "q7",
+        "ask": "Read a book.",
+        "cards": [
+          "Open the book",
+          "Read the story",
+          "Close the book"
+        ],
+        "why": "You can't read a closed book.",
+        "goal": "1CT.06"
+      },
+      {
+        "id": "q8",
+        "ask": "Go down the slide.",
+        "cards": [
+          "Climb the ladder",
+          "Sit down at the top",
+          "Slide down"
+        ],
+        "why": "You have to be at the top before you can slide.",
+        "goal": "1CT.06"
+      },
+      {
+        "id": "q9",
+        "ask": "Eat a banana.",
+        "cards": [
+          "Pick up the banana",
+          "Peel it",
+          "Eat it"
+        ],
+        "why": "The peel has to come off first.",
+        "goal": "1CT.06"
+      },
+      {
+        "id": "q10",
+        "ask": "Build a tower.",
+        "cards": [
+          "Put the big block down",
+          "Put the middle block on it",
+          "Put the small block on top"
+        ],
+        "why": "A tower grows from the ground up.",
+        "goal": "1CT.06"
+      },
+      {
+        "id": "q11",
+        "ask": "Take a photo.",
+        "cards": [
+          "Open the camera",
+          "Get the cat in the picture",
+          "Tap the button",
+          "Look at the photo"
+        ],
+        "why": "The photo is only there after you tap.",
+        "goal": "1CT.06"
+      },
+      {
+        "id": "q12",
+        "ask": "Send a drawing to Grandma.",
+        "cards": [
+          "Make a drawing",
+          "Take a photo of it",
+          "Send the photo"
+        ],
+        "why": "There has to be a photo before you can send it.",
+        "goal": "1CT.06"
+      }
+    ]
+  }
+}

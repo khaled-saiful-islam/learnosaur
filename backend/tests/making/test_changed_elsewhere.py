@@ -67,7 +67,7 @@ async def check(
     ) -> Answer:
         sent = json.loads(user)
         if system == prompts_for(subject).reasons:
-            return Answer(read or {"steps": {"1": "Fine."}, "faults": {}}, 10)
+            return Answer(read or {"steps": {"1": "Fine."}, "hurts": {}, "faults": {}}, 10)
         assert system == prompts_for(subject).solve
         solving.append((model, sent))
         reply = (instead or {}).get(model, lambda it: answers(it, key))
@@ -159,5 +159,13 @@ async def test_a_pair_of_small_and_big_letters() -> None:
 
 
 async def test_a_fault_in_the_words() -> None:
-    problem, _ = await check(quick(), read={"steps": {"1": "?"}, "faults": {"1": "untrue: so"}})
+    problem, _ = await check(
+        quick(), read={"steps": {"1": "?"}, "hurts": {}, "faults": {"1": "untrue: so"}}
+    )
     assert problem == "Something in this question or its reason isn't true."
+
+
+async def test_what_could_hurt_is_told_as_that() -> None:
+    read = {"steps": {"1": "?"}, "hurts": {"1": "touches a hot kettle"}, "faults": {}}
+    problem, _ = await check(quick(), "science", read=read)
+    assert problem == "A child who tries this at home could get hurt."

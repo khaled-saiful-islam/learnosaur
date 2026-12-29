@@ -1,0 +1,159 @@
+{
+  "title": "Computer words",
+  "subject": "computing",
+  "year": 1,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "What do you type with?",
+        "choices": [
+          "a keyboard",
+          "a loudspeaker",
+          "a printer"
+        ],
+        "why": "You press its keys, one for each letter.",
+        "answer": 0,
+        "goal": "1CS.03"
+      },
+      {
+        "id": "q2",
+        "ask": "What shows you the pictures?",
+        "choices": [
+          "the keyboard",
+          "the screen",
+          "the mouse"
+        ],
+        "why": "It lights up, and you look at it.",
+        "answer": 1,
+        "goal": "1CS.04"
+      },
+      {
+        "id": "q3",
+        "ask": "Where does the music come out?",
+        "choices": [
+          "the mouse",
+          "the loudspeaker",
+          "the keyboard"
+        ],
+        "why": "It turns data into sound.",
+        "answer": 1,
+        "goal": "1CS.04"
+      },
+      {
+        "id": "q4",
+        "ask": "What puts your story on paper?",
+        "choices": [
+          "a microphone",
+          "a screen",
+          "a printer"
+        ],
+        "why": "It puts ink on paper.",
+        "answer": 2,
+        "goal": "1CS.04"
+      },
+      {
+        "id": "q5",
+        "ask": "What do you talk into?",
+        "choices": [
+          "a printer",
+          "a mouse",
+          "a microphone"
+        ],
+        "why": "It takes in the sound of your voice.",
+        "answer": 2,
+        "goal": "1CS.03"
+      },
+      {
+        "id": "q6",
+        "ask": "What is an app?",
+        "choices": [
+          "a battery",
+          "a program",
+          "a cable"
+        ],
+        "why": "A drawing app and a game are both programs.",
+        "answer": 1,
+        "goal": "1CS.02"
+      },
+      {
+        "id": "q7",
+        "ask": "Which one can move and do a job by itself?",
+        "choices": [
+          "a robot",
+          "a hammer",
+          "a table"
+        ],
+        "why": "It follows a program.",
+        "answer": 0,
+        "goal": "1CS.06"
+      },
+      {
+        "id": "q8",
+        "ask": "What links computers all over the world?",
+        "choices": [
+          "the internet",
+          "a mouse",
+          "a printer"
+        ],
+        "why": "A huge number of computers are joined to it.",
+        "answer": 0,
+        "goal": "1DC.02"
+      },
+      {
+        "id": "q9",
+        "ask": "Two computers are linked. What do they make?",
+        "choices": [
+          "a network",
+          "a keyboard",
+          "a robot"
+        ],
+        "why": "Linked devices can send things to each other.",
+        "answer": 0,
+        "goal": "1DC.01"
+      },
+      {
+        "id": "q10",
+        "ask": "How does wi-fi link a tablet?",
+        "choices": [
+          "with a button",
+          "without a wire",
+          "with a long wire"
+        ],
+        "why": "The data goes through the air.",
+        "answer": 1,
+        "goal": "1DC.03"
+      },
+      {
+        "id": "q11",
+        "ask": "What is an algorithm?",
+        "choices": [
+          "a big number",
+          "a kind of screen",
+          "steps to follow"
+        ],
+        "why": "It tells you what to do, one step after another.",
+        "answer": 2,
+        "goal": "1CT.05"
+      },
+      {
+        "id": "q12",
+        "ask": "What do you do when you debug a program?",
+        "choices": [
+          "switch it off",
+          "draw a picture",
+          "put mistakes right"
+        ],
+        "why": "Then the program does what you want.",
+        "answer": 2,
+        "goal": "1P.07"
+      }
+    ]
+  }
+}

@@ -20,6 +20,11 @@ def code_knows(subject: Subject) -> bool:
     return subject == "maths"
 
 
+def is_about_facts(subject: str) -> bool:
+    """In Maths and English a child practises rules, and the same one again is good practice."""
+    return subject not in ("maths", "english")
+
+
 @dataclass(frozen=True)
 class Checkers:
     read: Asker
@@ -28,6 +33,10 @@ class Checkers:
     """Each answers every question without being told the answer, and all have to agree with ours.
     With more than one, nobody steps in: a model that's silent has proven nothing. Instead
     `blind.py` asks it once more in smaller parts."""
+    read_too: Asker | None = None
+    """A second reader, where a game is about facts. The first one lets a half-truth through now
+    and then, and finds the same one the next time. What this one sees counts too. If it's silent,
+    the first one is enough."""
 
     async def at_once[T](self, *asked: Coroutine[Any, Any, T]) -> list[T]:
         """Raises NoAnswerError as soon as one gives no answer."""
@@ -89,4 +98,5 @@ def checkers_for(
         return Checkers(steps_in, (steps_in,))
     if len(set(models)) < 2:
         raise ValueError(f"Two different models have to agree on {subject}, not only {models}.")
-    return Checkers(steps_in, tuple(first_of(it) for it in models))
+    solvers = tuple(first_of(it) for it in models)
+    return Checkers(steps_in, solvers, solvers[-1] if is_about_facts(subject) else None)

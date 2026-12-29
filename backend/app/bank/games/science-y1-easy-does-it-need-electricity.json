@@ -1,0 +1,109 @@
+{
+  "title": "Does it need electricity?",
+  "subject": "science",
+  "year": 1,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Needs electricity"
+      },
+      {
+        "id": "g2",
+        "label": "Works without it"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "Without electricity it has no picture.",
+        "goal": "1Pe.01",
+        "text": "a television",
+        "group": "g1"
+      },
+      {
+        "id": "q2",
+        "why": "You only need your eyes and some light.",
+        "goal": "1Pe.01",
+        "text": "a book",
+        "group": "g2"
+      },
+      {
+        "id": "q3",
+        "why": "It needs electricity to keep food cold.",
+        "goal": "1Pe.01",
+        "text": "a fridge",
+        "group": "g1"
+      },
+      {
+        "id": "q4",
+        "why": "Your hand moves it.",
+        "goal": "1Pe.01",
+        "text": "a pencil",
+        "group": "g2"
+      },
+      {
+        "id": "q5",
+        "why": "It only shines with electricity.",
+        "goal": "1Pe.01",
+        "text": "a light bulb",
+        "group": "g1"
+      },
+      {
+        "id": "q6",
+        "why": "Your hand moves it.",
+        "goal": "1Pe.01",
+        "text": "a wooden spoon",
+        "group": "g2"
+      },
+      {
+        "id": "q7",
+        "why": "Electricity makes it hot inside.",
+        "goal": "1Pe.01",
+        "text": "a toaster",
+        "group": "g1"
+      },
+      {
+        "id": "q8",
+        "why": "You throw it or kick it.",
+        "goal": "1Pe.01",
+        "text": "a ball",
+        "group": "g2"
+      },
+      {
+        "id": "q9",
+        "why": "Without electricity its screen stays dark.",
+        "goal": "1Pe.01",
+        "text": "a computer",
+        "group": "g1"
+      },
+      {
+        "id": "q10",
+        "why": "It just holds your drink.",
+        "goal": "1Pe.01",
+        "text": "a cup",
+        "group": "g2"
+      },
+      {
+        "id": "q11",
+        "why": "Electricity turns the clothes round.",
+        "goal": "1Pe.01",
+        "text": "a washing machine",
+        "group": "g1"
+      },
+      {
+        "id": "q12",
+        "why": "You just put it on.",
+        "goal": "1Pe.01",
+        "text": "a sock",
+        "group": "g2"
+      }
+    ]
+  }
+}

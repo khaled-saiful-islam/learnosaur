@@ -1,6 +1,6 @@
 # Cambridge Primary: what we know so far
 
-**Status (2026-12-29):** all objectives for Maths (288), English (581), Science (311) and Computing (215) are recorded and checked. Humanities is still missing, because nobody can open its document without a school login.
+**Status (2026-12-30):** all objectives for Maths (288), English (581), Science (311) and Computing (215) are recorded and checked. Maths, English and Science are switched on. Computing is off, because the owner doesn't need it now. Humanities has no list, and the owner dropped it (D-30).
 
 ## Confirmed on Cambridge's website
 

@@ -1,0 +1,105 @@
+{
+  "title": "From bits to terabytes",
+  "subject": "computing",
+  "year": 6,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "match",
+    "pairs": [
+      {
+        "id": "q1",
+        "why": "It's half of a byte.",
+        "goal": "6CS.04",
+        "left": "4 bits",
+        "right": "1 nibble"
+      },
+      {
+        "id": "q2",
+        "why": "It can stand for one letter, for example.",
+        "goal": "6CS.04",
+        "left": "8 bits",
+        "right": "1 byte"
+      },
+      {
+        "id": "q3",
+        "why": "Kilo means a thousand, as in kilometre. Some computers count 1,024.",
+        "goal": "6CS.04",
+        "left": "1,000 bytes",
+        "right": "1 kilobyte"
+      },
+      {
+        "id": "q4",
+        "why": "Mega means a million, so it's a million bytes.",
+        "goal": "6CS.04",
+        "left": "1,000 kilobytes",
+        "right": "1 megabyte"
+      },
+      {
+        "id": "q5",
+        "why": "Giga means a thousand million.",
+        "goal": "6CS.04",
+        "left": "1,000 megabytes",
+        "right": "1 gigabyte"
+      },
+      {
+        "id": "q6",
+        "why": "Tera means a million million.",
+        "goal": "6CS.04",
+        "left": "1,000 gigabytes",
+        "right": "1 terabyte"
+      },
+      {
+        "id": "q7",
+        "why": "Each byte has 8 bits, and 3 × 8 is 24.",
+        "goal": "6CS.04",
+        "left": "3 bytes",
+        "right": "24 bits",
+        "table": 2
+      },
+      {
+        "id": "q8",
+        "why": "Each nibble has 4 bits.",
+        "goal": "6CS.04",
+        "left": "2 nibbles",
+        "right": "8 bits",
+        "table": 2
+      },
+      {
+        "id": "q9",
+        "why": "Each thousand bytes makes one.",
+        "goal": "6CS.04",
+        "left": "2,000 bytes",
+        "right": "2 kilobytes",
+        "table": 2
+      },
+      {
+        "id": "q10",
+        "why": "A thousand of them make 1, so 5,000 make 5.",
+        "goal": "6CS.04",
+        "left": "5,000 kilobytes",
+        "right": "5 megabytes",
+        "table": 2
+      },
+      {
+        "id": "q11",
+        "why": "Divide by 1,000 to get the next bigger unit.",
+        "goal": "6CS.04",
+        "left": "3,000 megabytes",
+        "right": "3 gigabytes",
+        "table": 2
+      },
+      {
+        "id": "q12",
+        "why": "The next bigger unit after giga is tera.",
+        "goal": "6CS.04",
+        "left": "4,000 gigabytes",
+        "right": "4 terabytes",
+        "table": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "title": "Inside your body",
+  "subject": "science",
+  "year": 3,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "Which part pumps your blood?",
+        "choices": [
+          "heart",
+          "brain",
+          "stomach"
+        ],
+        "why": "It pushes the blood to every part of your body.",
+        "answer": 0,
+        "goal": "3Bs.03"
+      },
+      {
+        "id": "q2",
+        "ask": "Which part do you think with?",
+        "choices": [
+          "intestine",
+          "brain",
+          "heart"
+        ],
+        "why": "It also tells the rest of your body what to do.",
+        "answer": 1,
+        "goal": "3Bs.03"
+      },
+      {
+        "id": "q3",
+        "ask": "Which parts fill with air?",
+        "choices": [
+          "intestines",
+          "heart and brain",
+          "lungs"
+        ],
+        "why": "Breathe in: your chest gets bigger, because they fill up.",
+        "answer": 2,
+        "goal": "3Bs.03"
+      },
+      {
+        "id": "q4",
+        "ask": "Where does food go when you swallow?",
+        "choices": [
+          "lungs",
+          "stomach",
+          "heart"
+        ],
+        "why": "First it slides down a tube, and then it lands there.",
+        "answer": 1,
+        "goal": "3Bs.03"
+      },
+      {
+        "id": "q5",
+        "ask": "Which part is a long, folded tube?",
+        "choices": [
+          "brain",
+          "intestine",
+          "heart"
+        ],
+        "why": "It's several metres long, so it has to be folded.",
+        "answer": 1,
+        "goal": "3Bs.03"
+      },
+      {
+        "id": "q6",
+        "ask": "Which part is inside your head?",
+        "choices": [
+          "brain",
+          "stomach",
+          "heart"
+        ],
+        "why": "The hard bones of your head keep it safe.",
+        "answer": 0,
+        "goal": "3Bs.03"
+      },
+      {
+        "id": "q7",
+        "ask": "Where is your heart?",
+        "choices": [
+          "in your chest",
+          "in your head",
+          "in your tummy"
+        ],
+        "why": "Put your hand there after a run. You can feel it beat.",
+        "answer": 0,
+        "goal": "3Bs.03"
+      },
+      {
+        "id": "q8",
+        "ask": "Which part takes the goodness out of food?",
+        "choices": [
+          "brain",
+          "lungs",
+          "intestine"
+        ],
+        "why": "Food moves through it slowly, and the goodness goes into your blood.",
+        "answer": 2,
+        "goal": "3Bs.03"
+      },
+      {
+        "id": "q9",
+        "ask": "Which part helps you remember your name?",
+        "choices": [
+          "stomach",
+          "lungs",
+          "brain"
+        ],
+        "why": "You remember with the same part that you think with.",
+        "answer": 2,
+        "goal": "3Bs.03"
+      },
+      {
+        "id": "q10",
+        "ask": "Which parts help you blow a whistle?",
+        "choices": [
+          "stomach",
+          "lungs",
+          "intestines"
+        ],
+        "why": "The air that you blow comes out of them.",
+        "answer": 1,
+        "goal": "3Bs.03"
+      },
+      {
+        "id": "q11",
+        "ask": "Which part do you have two of?",
+        "choices": [
+          "lung",
+          "brain",
+          "stomach"
+        ],
+        "why": "One is on the left of your chest, and one is on the right.",
+        "answer": 0,
+        "goal": "3Bs.03"
+      },
+      {
+        "id": "q12",
+        "ask": "Which part mixes food with juices?",
+        "choices": [
+          "lungs",
+          "heart",
+          "stomach"
+        ],
+        "why": "It squeezes the food and breaks it into tiny bits.",
+        "answer": 2,
+        "goal": "3Bs.03"
+      }
+    ]
+  }
+}

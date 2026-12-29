@@ -29,7 +29,7 @@ The owner, the same day: "you created so many games already, use those in there.
 
 1. **From our trials:** they answered 40 different wishes for Maths and 29 for English, and most Maths wishes several times (counted on 2026-12-29). Maths has at least one game for every year and level already. English has none that's easy for Years 5 and 6. Those that pass today's checks go in, with 12 questions each. This costs no tokens.
 2. **New ones for the gaps:** at least two games for each year, subject and level. That's 72 for Maths and English. What it costs is counted first, and the owner is asked if it goes over the limit (D-29).
-3. **Science and Computing** join when they're switched on.
+3. **Science** joined on 2026-12-30, when it was switched on (D-30): 20 games by the lead, at least one for each year and level, 240 questions. `qa` solved them all without our answers, and all were the same. It still found so much to better that 72 of them changed, mostly because a reason gave away the answer of another question, or because Advanced was too easy. **Computing** has 20 games too, but the subject is off.
 
 ## Tasks
 
@@ -58,4 +58,4 @@ How it was built ([design.md](../design.md#the-games-bank) has the look):
 
 - [x] Fill the gaps: 18 games written by hand, so no new tokens. Checked and read like the others
 - [x] `qa` solves them without seeing our answers: every question that code can't prove, not only a third
-- [ ] `make check`, `make e2e`, and the lead shows the owner
+- [x] `make check`, `make e2e`, and the lead shows the owner (2026-12-29)

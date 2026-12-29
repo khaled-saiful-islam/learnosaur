@@ -1,0 +1,159 @@
+{
+  "title": "Work it out like a computer",
+  "subject": "computing",
+  "year": 6,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "Set A to 6. Set B to A * 2. Set C to B / 4. What is C?",
+        "choices": [
+          "3",
+          "12",
+          "8"
+        ],
+        "why": "B is 12, and 12 / 4 is 3.",
+        "answer": 0,
+        "goal": "6CT.08"
+      },
+      {
+        "id": "q2",
+        "ask": "20 points, 3 lives. A hit halves points and takes 1 life. What's left after 2?",
+        "choices": [
+          "5 points, 1 life",
+          "0 points, 1 life",
+          "10 points, 2 lives"
+        ],
+        "why": "20 goes to 10 and then to 5, and 3 lives go to 1.",
+        "answer": 0,
+        "goal": "6CT.07"
+      },
+      {
+        "id": "q3",
+        "ask": "Set x to 2. Repeat 3 times: set x to x * 3. What is x?",
+        "choices": [
+          "24",
+          "18",
+          "54"
+        ],
+        "why": "It goes 6, 18, 54.",
+        "answer": 2,
+        "goal": "6CT.08"
+      },
+      {
+        "id": "q4",
+        "ask": "Set price to 5 and number to 4. Set total to price * number + 2. What is total?",
+        "choices": [
+          "11",
+          "30",
+          "22"
+        ],
+        "why": "Multiply first: 20, and then add 2.",
+        "answer": 2,
+        "goal": "6CT.07"
+      },
+      {
+        "id": "q5",
+        "ask": "Set A to 3 and B to 8. Set C to A. Set A to B. Set B to C. What are A and B now?",
+        "choices": [
+          "both are 8",
+          "A is 8 and B is 3",
+          "A is 3 and B is 8"
+        ],
+        "why": "C kept the 3 safe while A was changed.",
+        "answer": 1,
+        "goal": "6CT.07"
+      },
+      {
+        "id": "q6",
+        "ask": "Set A to 3 and B to 8. Set A to B. Set B to A. What are A and B now?",
+        "choices": [
+          "A is 8 and B is 3",
+          "both are 3",
+          "both are 8"
+        ],
+        "why": "The 3 is lost as soon as A takes B's value.",
+        "answer": 2,
+        "goal": "6CT.07"
+      },
+      {
+        "id": "q7",
+        "ask": "Level 2, score 50. IF score > 50 THEN set level to level + 1. What is level?",
+        "choices": [
+          "3",
+          "2",
+          "51"
+        ],
+        "why": "50 isn't more than 50, so nothing changes.",
+        "answer": 1,
+        "goal": "6CT.07"
+      },
+      {
+        "id": "q8",
+        "ask": "Sweets are shared: sweets / children. Which number of children makes this fail?",
+        "choices": [
+          "0",
+          "1",
+          "1,000"
+        ],
+        "why": "You can't divide a number by 0.",
+        "answer": 0,
+        "goal": "6CT.08"
+      },
+      {
+        "id": "q9",
+        "ask": "Set A to 7 and B to 3. Set C to A - B. Set C to C * 2. What is C?",
+        "choices": [
+          "1",
+          "8",
+          "14"
+        ],
+        "why": "A - B is 4, and 4 * 2 is 8.",
+        "answer": 1,
+        "goal": "6CT.08"
+      },
+      {
+        "id": "q10",
+        "ask": "Which line gives the number halfway between A and B?",
+        "choices": [
+          "Set M to (A + B)/2",
+          "Set M to (A + B)*2",
+          "Set M to A + B/2"
+        ],
+        "why": "Without the brackets, only B is halved.",
+        "answer": 0,
+        "goal": "6CT.08"
+      },
+      {
+        "id": "q11",
+        "ask": "Set n to 17. Repeat until n is less than 5: take 5 away. What is n?",
+        "choices": [
+          "5",
+          "2",
+          "7"
+        ],
+        "why": "It goes 12, 7, 2, and then it stops.",
+        "answer": 1,
+        "goal": "6CT.08"
+      },
+      {
+        "id": "q12",
+        "ask": "Set total to 0. Add 2, 4 and 6 to total. Set total to total / 3. What is total?",
+        "choices": [
+          "12",
+          "6",
+          "4"
+        ],
+        "why": "The three numbers make 12, and 12 / 3 is 4.",
+        "answer": 2,
+        "goal": "6CT.08"
+      }
+    ]
+  }
+}

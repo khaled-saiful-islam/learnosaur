@@ -16,6 +16,7 @@ from app.errors import log_where
 from app.games.samples import NewGame
 from app.games.service import add_game
 from app.making import limits
+from app.making.checkers import is_about_facts
 from app.making.kinds import KINDS
 from app.making.models import Build
 from app.making.not_yet import not_yet
@@ -116,10 +117,11 @@ async def _make(job: Job, parts: Parts, used: list[Used]) -> Made | Refused | Fa
         return understood
     # What a parent picked, they get. The reader finds the goals only if they picked none.
     goals = job.wish.goals or _from_the_list(understood.goals, job.offered)
+    facts = is_about_facts(job.wish.subject)
     wish = replace(
         job.wish,
         goals=goals,
-        not_yet=not_yet(goals, job.offered, job.later),
+        not_yet=not_yet(goals, job.offered, job.later, with_capitals=facts),
         found_by_us=not job.wish.goals,
     )
     await _move(job.build_id, "writing")

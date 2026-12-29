@@ -1,0 +1,159 @@
+{
+  "title": "Round the loop",
+  "subject": "computing",
+  "year": 4,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "Start with 1. Repeat 3 times: add 2. What comes out?",
+        "choices": [
+          "6",
+          "7",
+          "5"
+        ],
+        "why": "It goes 3, 5, 7.",
+        "answer": 1,
+        "goal": "4CT.05"
+      },
+      {
+        "id": "q2",
+        "ask": "Repeat 4 times: clap, clap, jump. How many claps are there?",
+        "choices": [
+          "4",
+          "12",
+          "8"
+        ],
+        "why": "2 claps each time, and 4 times 2 is 8.",
+        "answer": 2,
+        "goal": "4CT.05"
+      },
+      {
+        "id": "q3",
+        "ask": "Start with 1. Repeat 4 times: double it. What comes out?",
+        "choices": [
+          "8",
+          "32",
+          "16"
+        ],
+        "why": "It goes 2, 4, 8, 16.",
+        "answer": 2,
+        "goal": "4CT.05"
+      },
+      {
+        "id": "q4",
+        "ask": "Start with 20. Repeat 3 times: take away 5. Then add 1, once. What comes out?",
+        "choices": [
+          "6",
+          "5",
+          "8"
+        ],
+        "why": "The loop leaves 5, and 1 is added only once.",
+        "answer": 0,
+        "goal": "4CT.05"
+      },
+      {
+        "id": "q5",
+        "ask": "Repeat 4 times: 2 steps forward, quarter turn right. Where does the robot end?",
+        "choices": [
+          "where it started",
+          "2 steps to the right",
+          "8 steps ahead"
+        ],
+        "why": "It walks along four sides of a square.",
+        "answer": 0,
+        "goal": "4CT.05"
+      },
+      {
+        "id": "q6",
+        "ask": "Repeat 3 times: write A, write B. Then write A, once. How many As are there?",
+        "choices": [
+          "7",
+          "4",
+          "3"
+        ],
+        "why": "One in each round, and one more at the end.",
+        "answer": 1,
+        "goal": "4CT.05"
+      },
+      {
+        "id": "q7",
+        "ask": "Repeat forever: lamp on, wait, lamp off, wait. What does the lamp do?",
+        "choices": [
+          "blinks once, then stops",
+          "stays on until you stop it",
+          "blinks until you stop it"
+        ],
+        "why": "The steps start again each time they end.",
+        "answer": 2,
+        "goal": "4CT.01"
+      },
+      {
+        "id": "q8",
+        "ask": "Beep, beep, beep, beep, beep. Which loop does the same?",
+        "choices": [
+          "repeat 4 times: beep",
+          "repeat 5 times: beep",
+          "repeat forever: beep"
+        ],
+        "why": "Count the beeps in the list.",
+        "answer": 1,
+        "goal": "4CT.03"
+      },
+      {
+        "id": "q9",
+        "ask": "Repeat 2 times: hop, hop, turn. Which list does the same?",
+        "choices": [
+          "hop, hop, turn, hop, hop, turn",
+          "hop, hop, hop, hop, turn, turn",
+          "hop, hop, turn, turn"
+        ],
+        "why": "The whole group comes again, in the same order.",
+        "answer": 0,
+        "goal": "4CT.03"
+      },
+      {
+        "id": "q10",
+        "ask": "A loop draws 2 stars each time. We want 6 stars. How many times must it repeat?",
+        "choices": [
+          "3 times",
+          "2 times",
+          "6 times"
+        ],
+        "why": "2, 4, 6: that's three rounds.",
+        "answer": 0,
+        "goal": "4CT.02"
+      },
+      {
+        "id": "q11",
+        "ask": "Start with 0. Repeat 4 times: add 2. We want 10 to come out. What do we change?",
+        "choices": [
+          "add 1 each time",
+          "start with 1",
+          "repeat it 5 times"
+        ],
+        "why": "It gives 8 now, so one more round makes 10.",
+        "answer": 2,
+        "goal": "4CT.02"
+      },
+      {
+        "id": "q12",
+        "ask": "A jug holds 10 cups and has 7. A loop adds 1 cup each time. When is it full?",
+        "choices": [
+          "after 7 times",
+          "after 3 times",
+          "after 10 times"
+        ],
+        "why": "It adds the 8th, 9th and 10th, and then it's full.",
+        "answer": 1,
+        "goal": "4CT.05"
+      }
+    ]
+  }
+}

@@ -179,7 +179,7 @@ export const SHELLS: Record<Subject, Paint> = {
     Picture: Letters,
   },
   science: {
-    base: C.mint,
+    base: C.lagoon,
     a: C.ink,
     b: C.verm,
     Band: Buds,

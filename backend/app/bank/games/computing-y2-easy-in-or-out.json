@@ -1,0 +1,109 @@
+{
+  "title": "In or out?",
+  "subject": "computing",
+  "year": 2,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Sends things in (input)"
+      },
+      {
+        "id": "g2",
+        "label": "Gives things out (output)"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "It tells the computer where you click.",
+        "goal": "2CS.03",
+        "text": "a mouse",
+        "group": "g1"
+      },
+      {
+        "id": "q2",
+        "why": "It gives you your work on paper.",
+        "goal": "2CS.03",
+        "text": "a printer",
+        "group": "g2"
+      },
+      {
+        "id": "q3",
+        "why": "It tells the computer which keys you press.",
+        "goal": "2CS.03",
+        "text": "a keyboard",
+        "group": "g1"
+      },
+      {
+        "id": "q4",
+        "why": "It plays the computer's sounds for you.",
+        "goal": "2CS.03",
+        "text": "a loudspeaker",
+        "group": "g2"
+      },
+      {
+        "id": "q5",
+        "why": "Your voice goes into the computer.",
+        "goal": "2CS.03",
+        "text": "a microphone",
+        "group": "g1"
+      },
+      {
+        "id": "q6",
+        "why": "They play the sounds just for you.",
+        "goal": "2CS.03",
+        "text": "headphones without a microphone",
+        "group": "g2"
+      },
+      {
+        "id": "q7",
+        "why": "It sends a picture into the computer.",
+        "goal": "2CS.03",
+        "text": "a camera",
+        "group": "g1"
+      },
+      {
+        "id": "q8",
+        "why": "It shows you the score.",
+        "goal": "2CS.03",
+        "text": "a digital scoreboard",
+        "group": "g2"
+      },
+      {
+        "id": "q9",
+        "why": "It tells the game which way you push.",
+        "goal": "2CS.03",
+        "text": "a joystick",
+        "group": "g1"
+      },
+      {
+        "id": "q10",
+        "why": "It shows the picture on the wall.",
+        "goal": "2CS.03",
+        "text": "a projector",
+        "group": "g2"
+      },
+      {
+        "id": "q11",
+        "why": "It sends a copy of your drawing into the computer.",
+        "goal": "2CS.03",
+        "text": "a scanner",
+        "group": "g1"
+      },
+      {
+        "id": "q12",
+        "why": "It lights up to tell you something.",
+        "goal": "2CS.03",
+        "text": "a robot's little lamp",
+        "group": "g2"
+      }
+    ]
+  }
+}

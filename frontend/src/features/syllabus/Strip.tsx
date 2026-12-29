@@ -13,7 +13,7 @@ export const Strip = ({ label, words, children }: StripProps) => (
     {words && (
       <span
         aria-hidden="true"
-        className="font-display text-[1.3125rem] max-sm:text-base max-[350px]:hidden"
+        className="font-display text-[1.3125rem] max-sm:text-base max-[375px]:hidden"
       >
         {words}
       </span>

@@ -3,7 +3,7 @@
     "id": "cambridge-primary",
     "name": "Cambridge Primary"
   },
-  "offered": false,
+  "offered": true,
   "subject": "science",
   "edition": "Version 1, September 2020",
   "source": "https://www.pea.ae/linkfiles/Science-Curriculum-Framework0097_tcm142-592534.pdf",

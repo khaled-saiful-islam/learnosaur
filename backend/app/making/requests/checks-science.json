@@ -626,5 +626,423 @@
    "i3": "nobody can say",
    "i6": "toast never turns back into bread"
   }
+ },
+ {
+  "year": 5,
+  "goals": [
+   "5ESc.01"
+  ],
+  "type": "quick",
+  "title": "Round and round goes water",
+  "groups": [],
+  "questions": [
+   {
+    "id": "i1",
+    "goal": "5ESc.01",
+    "ask": "What is it called when a liquid turns into a gas?",
+    "choices": [
+     "Condensation",
+     "Evaporation",
+     "Freezing"
+    ],
+    "answer": 1,
+    "why": "A liquid that turns into a gas goes into the air. That is evaporation."
+   },
+   {
+    "id": "i2",
+    "goal": "5ESc.01",
+    "ask": "What happens to most rain that falls on land?",
+    "choices": [
+     "It stays there forever",
+     "It flows into rivers",
+     "It turns into sand"
+    ],
+    "answer": 1,
+    "why": "Rain usually flows over the ground into streams and rivers."
+   },
+   {
+    "id": "i3",
+    "goal": "5ESc.01",
+    "ask": "What are clouds made of?",
+    "choices": [
+     "Tiny drops of water or ice",
+     "Smoke",
+     "Cotton"
+    ],
+    "answer": 0,
+    "why": "Water vapour cools high up and becomes tiny drops or bits of ice."
+   },
+   {
+    "id": "i4",
+    "goal": "5ESc.01",
+    "ask": "Which of these is precipitation?",
+    "choices": [
+     "Wind",
+     "Snow",
+     "Sunshine"
+    ],
+    "answer": 1,
+    "why": "Precipitation is water that falls from clouds, such as rain or snow."
+   },
+   {
+    "id": "i5",
+    "goal": "5ESc.01",
+    "ask": "Where does most of the fresh water on Earth stay?",
+    "choices": [
+     "In rivers",
+     "In clouds",
+     "In lakes"
+    ],
+    "answer": 2,
+    "why": "Lakes are large and full of fresh water."
+   },
+   {
+    "id": "i6",
+    "goal": "5ESc.01",
+    "ask": "Why does a cold glass get wet outside?",
+    "choices": [
+     "Water vapour condenses on it",
+     "The glass leaks",
+     "Ice comes through it"
+    ],
+    "answer": 0,
+    "why": "Water vapour in the air cools on the cold glass and turns into drops."
+   }
+  ],
+  "faults": {
+   "i2": "more of it evaporates again",
+   "i5": "most of it is ice, or under the ground"
+  }
+ },
+ {
+  "year": 2,
+  "goals": [
+   "2Pf.01",
+   "2Pf.02"
+  ],
+  "type": "quick",
+  "title": "Push and pull",
+  "groups": [],
+  "questions": [
+   {
+    "id": "i1",
+    "goal": "2Pf.01",
+    "ask": "Which one is a pull?",
+    "choices": [
+     "Opening a drawer",
+     "Kicking a ball",
+     "Pressing a button"
+    ],
+    "answer": 0,
+    "why": "You move the drawer towards you. That is a pull."
+   },
+   {
+    "id": "i2",
+    "goal": "2Pf.01",
+    "ask": "A toy car rolls. Which can stop it?",
+    "choices": [
+     "A pull from behind",
+     "A loud shout",
+     "A push from the front"
+    ],
+    "answer": 2,
+    "why": "A push the other way can stop it."
+   },
+   {
+    "id": "i3",
+    "goal": "2Pf.02",
+    "ask": "Which one makes clay flat?",
+    "choices": [
+     "Looking at it",
+     "Pressing it",
+     "Naming it"
+    ],
+    "answer": 1,
+    "why": "Pressing is a push. It changes the shape."
+   },
+   {
+    "id": "i4",
+    "goal": "2Pf.01",
+    "ask": "A sledge stands still. What moves it?",
+    "choices": [
+     "A pull",
+     "A song",
+     "A push"
+    ],
+    "answer": 0,
+    "why": "Pull the rope and the sledge comes with you."
+   },
+   {
+    "id": "i5",
+    "goal": "2Pf.01",
+    "ask": "You kick a ball. What is a kick?",
+    "choices": [
+     "A pull",
+     "A push",
+     "A sound"
+    ],
+    "answer": 1,
+    "why": "Your foot moves the ball away from you. That is a push."
+   }
+  ],
+  "faults": {
+   "i2": "a pull from behind stops it too",
+   "i4": "a push moves it too"
+  }
+ },
+ {
+  "year": 6,
+  "goals": [
+   "6Cc.01"
+  ],
+  "type": "sort",
+  "title": "And back again?",
+  "groups": [
+   {
+    "id": "g1",
+    "label": "Can be undone"
+   },
+   {
+    "id": "g2",
+    "label": "Can't be undone"
+   }
+  ],
+  "questions": [
+   {
+    "id": "i1",
+    "goal": "6Cc.01",
+    "text": "water freezing",
+    "group": "g1",
+    "why": "Warm the ice and it melts into water again."
+   },
+   {
+    "id": "i2",
+    "goal": "6Cc.01",
+    "text": "a stick of chalk breaking",
+    "group": "g1",
+    "why": "You can glue the pieces together again."
+   },
+   {
+    "id": "i3",
+    "goal": "6Cc.01",
+    "text": "paper burning",
+    "group": "g2",
+    "why": "It turns into ash and smoke, and they never become paper again."
+   },
+   {
+    "id": "i4",
+    "goal": "6Cc.01",
+    "text": "chocolate melting",
+    "group": "g1",
+    "why": "Cool it down and it gets hard again."
+   },
+   {
+    "id": "i5",
+    "goal": "6Cc.01",
+    "text": "an egg boiling",
+    "group": "g2",
+    "why": "Heat changes the egg for good. It never gets runny again."
+   },
+   {
+    "id": "i6",
+    "goal": "6Cc.01",
+    "text": "a cup breaking",
+    "group": "g2",
+    "why": "The pieces never become one cup again."
+   }
+  ],
+  "faults": {
+   "i2": "only with glue, and then a cup can be undone too"
+  }
+ },
+ {
+  "year": 1,
+  "goals": [
+   "1Bs.02"
+  ],
+  "type": "quick",
+  "title": "My five senses",
+  "groups": [],
+  "questions": [
+   {
+    "id": "i1",
+    "goal": "1Bs.02",
+    "ask": "What do you hear with?",
+    "choices": [
+     "Ears",
+     "Eyes",
+     "Nose"
+    ],
+    "answer": 0,
+    "why": "Sounds go into your ears."
+   },
+   {
+    "id": "i2",
+    "goal": "1Bs.02",
+    "ask": "How do you know a fire is hot?",
+    "choices": [
+     "You touch it",
+     "You taste it",
+     "You smell it"
+    ],
+    "answer": 0,
+    "why": "Your skin feels hot and cold."
+   },
+   {
+    "id": "i3",
+    "goal": "1Bs.02",
+    "ask": "What do you see with?",
+    "choices": [
+     "Nose",
+     "Eyes",
+     "Hands"
+    ],
+    "answer": 1,
+    "why": "Your eyes take in light."
+   },
+   {
+    "id": "i4",
+    "goal": "1Bs.02",
+    "ask": "You find a berry. Is it sweet?",
+    "choices": [
+     "Taste it",
+     "Hear it",
+     "Touch it"
+    ],
+    "answer": 0,
+    "why": "Your tongue tells you what is sweet."
+   },
+   {
+    "id": "i5",
+    "goal": "1Bs.02",
+    "ask": "What tells you a sock is soft?",
+    "choices": [
+     "Your ears",
+     "Your skin",
+     "Your nose"
+    ],
+    "answer": 1,
+    "why": "Your skin feels what is soft."
+   }
+  ],
+  "faults": {
+   "i2": "dangerous: nobody should touch a fire",
+   "i4": "dangerous: a berry you find can be poisonous"
+  }
+ },
+ {
+  "year": 6,
+  "goals": [
+   "6Bp.02",
+   "6Bp.03",
+   "6Bp.04"
+  ],
+  "type": "quick",
+  "title": "Small things people believe",
+  "groups": [],
+  "questions": [
+   {
+    "id": "i1",
+    "goal": "6Bp.04",
+    "ask": "How does your skin protect you?",
+    "choices": [
+     "It keeps germs out",
+     "It makes germs",
+     "It helps you see"
+    ],
+    "answer": 0,
+    "why": "Germs can't easily get through skin."
+   },
+   {
+    "id": "i2",
+    "goal": "6Bp.03",
+    "ask": "Why do we keep food clean?",
+    "choices": [
+     "So fewer germs get on it",
+     "So it tastes sweet",
+     "So it gets warm"
+    ],
+    "answer": 0,
+    "why": "If food is clean, germs cannot live there."
+   },
+   {
+    "id": "i3",
+    "goal": "6Bp.02",
+    "ask": "Which of these is caused by bacteria?",
+    "choices": [
+     "A sore throat",
+     "A cold",
+     "Chickenpox"
+    ],
+    "answer": 0,
+    "why": "Bacteria are tiny living things that cause a sore throat."
+   },
+   {
+    "id": "i4",
+    "goal": "6Bp.04",
+    "ask": "What does sticky mucus in your nose do?",
+    "choices": [
+     "It traps germs",
+     "It feeds germs",
+     "It helps you hear"
+    ],
+    "answer": 0,
+    "why": "Germs stick to it, so they can't go further in."
+   }
+  ],
+  "faults": {
+   "i2": "untrue: germs grow on clean food too",
+   "i3": "untrue: mostly viruses"
+  }
+ },
+ {
+  "year": 5,
+  "goals": [
+   "5Bp.02"
+  ],
+  "type": "quick",
+  "title": "From seed to plant",
+  "groups": [],
+  "questions": [
+   {
+    "id": "i1",
+    "goal": "5Bp.02",
+    "ask": "What does a seed need before it can sprout?",
+    "choices": [
+     "Water",
+     "A flower",
+     "A leaf"
+    ],
+    "answer": 0,
+    "why": "Water makes the seed swell and start to grow."
+   },
+   {
+    "id": "i2",
+    "goal": "5Bp.02",
+    "ask": "What comes first out of the seed?",
+    "choices": [
+     "The root",
+     "The flower",
+     "The fruit"
+    ],
+    "answer": 0,
+    "why": "A seed must be in the soil before it can grow a root."
+   },
+   {
+    "id": "i3",
+    "goal": "5Bp.02",
+    "ask": "What can a flower turn into?",
+    "choices": [
+     "A fruit with seeds",
+     "A root",
+     "A leaf"
+    ],
+    "answer": 0,
+    "why": "After pollination, a part of the flower grows into the fruit."
+   }
+  ],
+  "faults": {
+   "i2": "untrue: a seed sprouts on wet cotton wool too"
+  }
  }
 ]

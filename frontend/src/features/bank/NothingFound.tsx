@@ -16,8 +16,8 @@ type NothingFoundProps = {
 
 /** An empty nest, and what to do now: look at everything, or make the game that isn't there. */
 export function NothingFound({ search, child, family, onShowAll }: NothingFoundProps) {
-  const { year, subject, level, words } = search;
-  const hasChosen = Boolean(subject ?? level) || words !== "";
+  const { year, words } = search;
+  const hasChosen = hasChosenIn(search);
   return (
     <section
       aria-labelledby="nothing"
@@ -34,31 +34,49 @@ export function NothingFound({ search, child, family, onShowAll }: NothingFoundP
             ? `Nothing like that for Year ${String(year)}`
             : `No Year ${String(year)} games yet`}
         </h2>
-        {hasChosen && <p>Try another word or another year, or look at all of them.</p>}
+        {hasChosen && (
+          <p>
+            Try another {words ? "word" : "subject, level"} or{words && " another"} year, or look at
+            all of them.
+          </p>
+        )}
         <div className="flex flex-wrap gap-3">
           {hasChosen && <Button onClick={onShowAll}>Show every Year {year} game</Button>}
-          {child && words && (
-            <Button
-              className="wrap-anywhere"
-              onClick={() => {
-                startAbout({ words, subject, level }, child, family);
-                goTo(makeFor(child.id));
-              }}
-            >
-              Make a game about “{words}”
-            </Button>
-          )}
-          {child && !words && <MakeOne child={child} />}
+          {child && <MakeOne {...{ search, child, family }} />}
         </div>
       </div>
     </section>
   );
 }
 
-export const MakeOne = ({ child }: { child: FamilyChild }) => (
-  <Link to={makeFor(child.id)} className={`${LOOKS.light} inline-flex items-center`}>
+type MakeOneProps = { search: Search; child: FamilyChild; family: FamilyChild[] };
+
+/** With what they've chosen here. If that's nothing, the page is as they left it. */
+export function MakeOne({ search, child, family }: MakeOneProps) {
+  const { words } = search;
+  const forThem = (
     <span>
       Make a game for <Nickname>{child.nickname}</Nickname>
     </span>
-  </Link>
-);
+  );
+  if (!hasChosenIn(search))
+    return (
+      <Link to={makeFor(child.id)} className={`${LOOKS.light} inline-flex items-center`}>
+        {forThem}
+      </Link>
+    );
+  return (
+    <Button
+      className="wrap-anywhere"
+      onClick={() => {
+        startAbout(search, child, family);
+        goTo(makeFor(child.id));
+      }}
+    >
+      {words ? `Make a game about “${words}”` : forThem}
+    </Button>
+  );
+}
+
+const hasChosenIn = ({ subject, level, words }: Search) =>
+  Boolean(subject ?? level) || words !== "";

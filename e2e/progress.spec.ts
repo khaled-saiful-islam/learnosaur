@@ -396,6 +396,26 @@ test("nothing moves under a finger when the marks come late, or from year to yea
   expect(await third.boundingBox()).toEqual(before[0]);
 });
 
+test("with a long name the title keeps its height, so another year or subject moves nothing", async ({
+  page,
+}) => {
+  await newParent(page);
+  const [max = ""] = await addChildren(page, [{ ...AINA, nickname: "Maximilian James" }]);
+  for (const width of [360, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(`/syllabus#${max}/maths`);
+    const third = page.getByRole("link", { name: "Year 3" });
+    await expect(third).toBeVisible();
+    const before = await third.boundingBox();
+    await page.getByRole("link", { name: "Year 4" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("What Year 4 learns in Maths");
+    expect(await third.boundingBox(), `another year at ${String(width)}`).toEqual(before);
+    await page.getByRole("link", { name: "English" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/English$/);
+    expect(await third.boundingBox(), `another subject at ${String(width)}`).toEqual(before);
+  }
+});
+
 test("the line someone is reading stays where it is when the marks come late", async ({ page }) => {
   test.setTimeout(120_000);
   await newParent(page);

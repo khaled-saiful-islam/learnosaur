@@ -44,7 +44,9 @@ async def checked(
 
     async def reads(_: str, sent: Sent) -> Answer:
         faults = read(sent["questions"]) if read else {}
-        return Answer({"steps": dict.fromkeys(sent["questions"], "Read."), "faults": faults}, 1)
+        return Answer(
+            {"steps": dict.fromkeys(sent["questions"], "Read."), "hurts": {}, "faults": faults}, 1
+        )
 
     by = Checkers(reads, (solver(first), solver(lambda _, it: it)))
     return await check(draft, {}, by, Random(5))  # noqa: S311
@@ -88,7 +90,7 @@ async def test_a_parent_cannot_save_a_wrong_fix() -> None:
         sent = json.loads(user)
         if "Nobody tells you" in system:
             return Answer(sees_it(sent, dict.fromkeys(sent["questions"])), 1)
-        return Answer({"steps": {"1": "Read."}, "faults": {}}, 1)
+        return Answer({"steps": {"1": "Read."}, "hurts": {}, "faults": {}}, 1)
 
     question = SLIPS.questions[0]
     assert isinstance(question, SpotItem)

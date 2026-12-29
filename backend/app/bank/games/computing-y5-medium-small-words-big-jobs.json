@@ -1,0 +1,105 @@
+{
+  "title": "Small words, big jobs",
+  "subject": "computing",
+  "year": 5,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "match",
+    "pairs": [
+      {
+        "id": "q1",
+        "why": "Your home's box joins your devices to the internet.",
+        "goal": "5DC.01",
+        "left": "a router",
+        "right": "joins one network to another"
+      },
+      {
+        "id": "q2",
+        "why": "Each cable goes from one device to this box.",
+        "goal": "5DC.01",
+        "left": "a switch",
+        "right": "joins devices with cables"
+      },
+      {
+        "id": "q3",
+        "why": "The data goes through the air.",
+        "goal": "5DC.01",
+        "left": "a wi-fi access point",
+        "right": "joins devices without cables"
+      },
+      {
+        "id": "q4",
+        "why": "Your browser asks it for a page.",
+        "goal": "5DC.03",
+        "left": "a web server",
+        "right": "sends out web pages"
+      },
+      {
+        "id": "q5",
+        "why": "Data uses it to find its way there.",
+        "goal": "5DC.02",
+        "left": "an IP address",
+        "right": "the number of one device on a network"
+      },
+      {
+        "id": "q6",
+        "why": "A photo is cut up into many of them on its way.",
+        "goal": "5DC.05",
+        "left": "a packet",
+        "right": "a small piece of data"
+      },
+      {
+        "id": "q7",
+        "why": "It's the smallest piece of data.",
+        "goal": "5CS.04",
+        "left": "a bit",
+        "right": "a single 0 or 1",
+        "table": 2
+      },
+      {
+        "id": "q8",
+        "why": "It can stand for one letter, for example.",
+        "goal": "5CS.04",
+        "left": "a byte",
+        "right": "eight digits, each 0 or 1",
+        "table": 2
+      },
+      {
+        "id": "q9",
+        "why": "It keeps them without any electricity.",
+        "goal": "5CS.02",
+        "left": "a memory stick",
+        "right": "keeps files in your pocket",
+        "table": 2
+      },
+      {
+        "id": "q10",
+        "why": "It can guess your next word, for example.",
+        "goal": "5CS.06",
+        "left": "AI",
+        "right": "a program that imitates thinking",
+        "table": 2
+      },
+      {
+        "id": "q11",
+        "why": "It takes data in from the world around it.",
+        "goal": "5CS.01",
+        "left": "a sensor",
+        "right": "measures heat or light",
+        "table": 2
+      },
+      {
+        "id": "q12",
+        "why": "It turns a signal into a push, a pull or a turn.",
+        "goal": "5CS.01",
+        "left": "an actuator",
+        "right": "makes a machine move",
+        "table": 2
+      }
+    ]
+  }
+}

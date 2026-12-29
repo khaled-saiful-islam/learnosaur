@@ -104,6 +104,7 @@ async def test_opening_a_game_shows_what_is_inside(
     assert read_content(opened.pop("content")) == sample(title).content
     assert opened.pop("listen") is listen
     assert opened.pop("prompt") is None  # We wrote it ourselves.
+    assert opened.pop("read_first") is False
     assert [it["code"] for it in opened.pop("goals")] == goals
     assert [opened] == (await parent_client.get("/api/games")).json()
 

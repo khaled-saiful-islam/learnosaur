@@ -1,0 +1,109 @@
+{
+  "title": "Living or not?",
+  "subject": "science",
+  "year": 1,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Living"
+      },
+      {
+        "id": "g2",
+        "label": "Never alive"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "It eats, grows and has babies.",
+        "goal": "1Bp.01",
+        "text": "a cow",
+        "group": "g1"
+      },
+      {
+        "id": "q2",
+        "why": "It never ate and it never grew.",
+        "goal": "1Bp.01",
+        "text": "a stone",
+        "group": "g2"
+      },
+      {
+        "id": "q3",
+        "why": "It takes in water and grows.",
+        "goal": "1Bp.01",
+        "text": "a tree",
+        "group": "g1"
+      },
+      {
+        "id": "q4",
+        "why": "It moves, but it never ate or grew.",
+        "goal": "1Bp.01",
+        "text": "a tractor",
+        "group": "g2"
+      },
+      {
+        "id": "q5",
+        "why": "It eats, grows and lays eggs.",
+        "goal": "1Bp.01",
+        "text": "a hen",
+        "group": "g1"
+      },
+      {
+        "id": "q6",
+        "why": "It never ate and it never grew.",
+        "goal": "1Bp.01",
+        "text": "a metal spoon",
+        "group": "g2"
+      },
+      {
+        "id": "q7",
+        "why": "It takes in water and grows.",
+        "goal": "1Bp.01",
+        "text": "a flower",
+        "group": "g1"
+      },
+      {
+        "id": "q8",
+        "why": "It never ate and it never grew.",
+        "goal": "1Bp.01",
+        "text": "a glass jar",
+        "group": "g2"
+      },
+      {
+        "id": "q9",
+        "why": "It eats, grows and has babies.",
+        "goal": "1Bp.01",
+        "text": "a worm",
+        "group": "g1"
+      },
+      {
+        "id": "q10",
+        "why": "It never ate and it never grew.",
+        "goal": "1Bp.01",
+        "text": "a brick",
+        "group": "g2"
+      },
+      {
+        "id": "q11",
+        "why": "People eat, grow and have babies.",
+        "goal": "1Bp.01",
+        "text": "a person",
+        "group": "g1"
+      },
+      {
+        "id": "q12",
+        "why": "You see yourself in it, but it never ate or grew.",
+        "goal": "1Bp.01",
+        "text": "a mirror",
+        "group": "g2"
+      }
+    ]
+  }
+}

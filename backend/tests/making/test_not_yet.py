@@ -7,7 +7,7 @@ import pytest
 from httpx import AsyncClient
 
 from app.db import SessionFactory
-from app.making.not_yet import MOST, not_yet
+from app.making.not_yet import MOST, not_yet, too_late
 from app.making.parts import Failed, Goal, Made, Refused, Understood, Wish
 from app.syllabus.load import DATA, read_folder
 from app.syllabus.service import learnt_a_year_later
@@ -131,3 +131,27 @@ async def test_the_app_tells_the_maker(
     assert [it.code for it in wish.goals] == ["1A.1"]
     assert wish.not_yet == (NEXT["words"], TOGETHER["words"], LATER["words"])
     assert wish.found_by_us is not bool(picked)
+
+
+ORDER = Goal("2C.1", "Say what comes out of some steps", "Steps")
+IF = Goal("5C.1", "Make a choice with IF, THEN and ELSE", "Choices")
+
+
+def test_a_word_in_capitals_is_heard_of_however_late_it_comes() -> None:
+    """A real one: a Year 2 game had "IF 7 is bigger than 5 THEN say yes". That's for Year 5."""
+    near = [Goal(f"3C.{n}", f"Steps number {n} in a row", "Steps") for n in range(20)]
+    again = Goal("6C.1", "Use IF once more", "Choices")
+    found = not_yet([ORDER], [ORDER], [near, [], [IF], [again]], with_capitals=True)
+    assert len(found) == MOST + 1
+    assert found[-1] == IF.words
+    # In Year 5 it's nothing new.
+    assert not_yet([ORDER], [ORDER, IF], [[again]], with_capitals=True) == ()
+    # Maths and English have such words too, but there they say nothing about how hard it is.
+    assert len(not_yet([ORDER], [ORDER], [near, [], [IF], [again]])) == MOST
+
+
+def test_a_question_with_such_a_word_is_too_hard() -> None:
+    later = {"goals": [{"words": ORDER.words}], "not_yet": [IF.words]}
+    assert too_late(["IF 7 is bigger than 5 THEN say yes. What comes out?"], later) == "IF"
+    assert too_late(["What if 7 is bigger, then?"], later) is None
+    assert too_late(["IF it rains, stop"], {"goals": [{"words": IF.words}]}) is None

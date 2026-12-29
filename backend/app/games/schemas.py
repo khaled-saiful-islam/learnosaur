@@ -35,12 +35,14 @@ class GoalOut(BaseModel):
 class OpenGame(ParentsGame):
     """`listen` is for trying it the way a child of that year plays it.
 
-    The prompt is only there if AI made the game from one.
+    The prompt is only there if AI made the game from one. `read_first`: AI made it, and only AI
+    could check its reasons, so its parent reads that one can be wrong now and then (D-30).
     """
 
     listen: bool
     content: GameContent
     prompt: str | None
+    read_first: bool
     goals: list[GoalOut]
 
 

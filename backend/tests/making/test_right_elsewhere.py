@@ -26,7 +26,9 @@ async def checked(draft: Draft) -> Checked:
         return Answer(answers(sent, key), 1)
 
     async def read(_: str, sent: dict[str, Any]) -> Answer:
-        return Answer({"steps": dict.fromkeys(sent["questions"], "Fine."), "faults": {}}, 1)
+        return Answer(
+            {"steps": dict.fromkeys(sent["questions"], "Fine."), "hurts": {}, "faults": {}}, 1
+        )
 
     return await check(draft, {"year": 6, "goals": []}, Checkers(read, (solve, solve)), Random(5))  # noqa: S311
 

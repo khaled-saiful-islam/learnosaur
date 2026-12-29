@@ -172,7 +172,8 @@ Large areas are soft and low-glare. Bright colour is only for small things, such
 | `shell` | `#fbf6ea` | Text on dark areas, and paper surfaces |
 | `yolk` | `#efc06a` | The main button, whatever is selected, and stars |
 | `verm` | `#c9634a` | Ornament and large headings |
-| `mint`, `lilac`, `pink` | `#b9dcc9`, `#c9c1e3`, `#efc3b3` | Science, Computing and Humanities eggs, and ornament |
+| `lagoon`, `lilac`, `pink` | `#7fb9c4`, `#c9c1e3`, `#efc3b3` | Science, Computing and Humanities eggs. `lilac` and `pink` are ornament too |
+| `mint` | `#b9dcc9` | Ornament. Never something that stands on the hills: it has almost their colour, and a Science egg vanished there |
 | `plum`, `wine`, `rose` | `#45364f`, `#7b4d59`, `#d99a8b` | The long-neck, nests and fine lines |
 | `sun`, `ray` | `#f6dda0`, `#f3e3b4` | The sun |
 | `ink-deep`, `verm-deep`, `plum-deep` | `#152d29`, `#96432f`, `#2e2336` | A dinosaur's far legs. `verm-deep` is also the button that deletes something |
@@ -207,7 +208,7 @@ Cut paper and folk art, like a printed picture book. `design/mockup/art.js` has 
 |---|---|---|
 | Maths | `yolk` | Four tiles: plus, minus, times and divide. Around it: circles, triangles and squares |
 | English | `verm` | An open book with A and a. Around it: joined-up writing |
-| Science | `mint` | A flask that bubbles. Around it: buds |
+| Science | `lagoon` | A flask that bubbles. Around it: buds |
 | Computing | `lilac` | A robot. Around it: pixels |
 | Humanities | `pink` | A globe on its stand. Around it: waves |
 

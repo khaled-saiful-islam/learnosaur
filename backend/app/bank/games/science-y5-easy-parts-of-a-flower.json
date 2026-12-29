@@ -1,0 +1,107 @@
+{
+  "title": "Parts of a flower",
+  "subject": "science",
+  "year": 5,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "match",
+    "pairs": [
+      {
+        "id": "q1",
+        "why": "Many have bright colours or a sweet smell.",
+        "goal": "5Bs.03",
+        "left": "petals",
+        "right": "bring insects to the flower"
+      },
+      {
+        "id": "q2",
+        "why": "They sit on thin stalks, and yellow dust comes off them.",
+        "goal": "5Bs.03",
+        "left": "anthers",
+        "right": "make pollen"
+      },
+      {
+        "id": "q3",
+        "why": "It's sticky, so pollen stays on it.",
+        "goal": "5Bs.03",
+        "left": "stigma",
+        "right": "catches pollen"
+      },
+      {
+        "id": "q4",
+        "why": "It's at the bottom of the flower, well protected.",
+        "goal": "5Bs.03",
+        "left": "ovary",
+        "right": "where seeds form"
+      },
+      {
+        "id": "q5",
+        "why": "They're like flags that insects see from far away.",
+        "goal": "5Bs.03",
+        "left": "wide, thin and often colourful",
+        "right": "petals",
+        "table": 2
+      },
+      {
+        "id": "q6",
+        "why": "The dust is pollen, and this is where it's made.",
+        "goal": "5Bs.03",
+        "left": "full of yellow dust",
+        "right": "anthers",
+        "table": 2
+      },
+      {
+        "id": "q7",
+        "why": "Pollen from a visiting bee sticks to it.",
+        "goal": "5Bs.03",
+        "left": "the sticky tip in the middle",
+        "right": "stigma",
+        "table": 2
+      },
+      {
+        "id": "q8",
+        "why": "The young seeds are inside it.",
+        "goal": "5Bs.03",
+        "left": "the round part at the bottom",
+        "right": "ovary",
+        "table": 2
+      },
+      {
+        "id": "q9",
+        "why": "They show insects the way to the flower.",
+        "goal": "5Bs.03",
+        "left": "they open like a colourful skirt",
+        "right": "petals",
+        "table": 3
+      },
+      {
+        "id": "q10",
+        "why": "They make the pollen, and it rubs off on the bee.",
+        "goal": "5Bs.03",
+        "left": "a bee picks up pollen here",
+        "right": "anthers",
+        "table": 3
+      },
+      {
+        "id": "q11",
+        "why": "It's sticky, so the pollen comes off the bee.",
+        "goal": "5Bs.03",
+        "left": "a bee leaves pollen here",
+        "right": "stigma",
+        "table": 3
+      },
+      {
+        "id": "q12",
+        "why": "The seeds grow in it, and it swells up round them.",
+        "goal": "5Bs.03",
+        "left": "it becomes the fruit later",
+        "right": "ovary",
+        "table": 3
+      }
+    ]
+  }
+}

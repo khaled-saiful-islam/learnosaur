@@ -20,8 +20,10 @@ from app.games.content import (
     QuickItem,
     SortItem,
     SpotItem,
+    texts_of,
 )
 from app.making.blind import in_parts, puzzle, solve, to_solve, what_fits
+from app.making.brands import has_a_brand
 from app.making.by_code import (
     FalseReason,
     by_code,
@@ -29,16 +31,19 @@ from app.making.by_code import (
     false_reason,
     in_the_right_order,
 )
-from app.making.checkers import Checkers, code_knows
+from app.making.checkers import Checkers, code_knows, is_about_facts
 from app.making.drafts import Draft
 from app.making.given_away import WHY, given_away, nests_are_goals, says_its_answer
 from app.making.heard import instead_of_the_answer
 from app.making.ilmu import Answer, NoAnswerError
+from app.making.not_yet import too_late
 from app.making.pairs import Unclear, unclear
 from app.making.parts import GameType
 from app.making.prompts import prompts_for
+from app.making.safe_to_try import is_dangerous
 from app.making.tables import lay
 from app.making.too_large import goes_above
+from app.values import Subject
 
 NOT_CHECKED = "it wasn't checked"
 _NUMBER = re.compile(r"\d+")
@@ -68,10 +73,18 @@ _GUESSING = (
     "too many questions with only two answers: a child who guesses gets half of them right. Ask "
     "for the answer itself, with two wrong ones"
 )
+_A_BRAND = (
+    "it has the name of something that one company makes. Say what it is: modelling clay, a phone"
+)
 _SAYS_IT = (
     "the question says the right answer, so nobody has to work anything out. Ask for something it "
     "doesn't say"
 )
+_HURTS = (
+    "a child who tries this at home could get hurt, such as by looking at the Sun or touching a "
+    "fire. Take something that's safe, or write what they should never do"
+)
+_TOO_LATE = "too hard: children only learn {word} in a later year. Ask without it"
 _TOO_LARGE = "it has a number above {most}, and children in Year {year} only work up to {most}"
 _ONLY_GOALS = (
     "each nest is one of the goals, so nobody practises them. Take one of the goals, or names that "
@@ -125,6 +138,7 @@ async def check(draft: Draft, about: dict[str, Any], by: Checkers, rng: Random) 
         return Checked(draft.only(()), dropped=tuple((WHY[draft.type], it) for it in shown))
     dropped = [(why, it) for it in draft.questions if (why := _at_first_sight(it, draft))]
     dropped += _too_large(draft, about)
+    dropped += _too_early(draft, about)
     dropped += [(_GUESSING, it) for it in _too_many_guesses(draft)]
     first = [it for _, it in dropped]
     code = by_code(draft.only(it for it in draft.questions if it not in first))
@@ -172,8 +186,23 @@ async def _read(draft: Draft, about: dict[str, Any], by: Checkers) -> dict[str, 
     """What's wrong with the words, by the number of the question"""
     prompt = prompts_for(draft.subject).reasons
     parts = [dict(it) for it in in_parts(with_reasons(draft).items())]
-    reads = await by.at_once(*(by.read(prompt, about | {"questions": it}) for it in parts))
-    faults = [faults_in(read, part) for part, read in zip(parts, reads, strict=True)]
+
+    async def first(part: dict[str, Any]) -> dict[str, str]:
+        read = await by.read(prompt, about | {"questions": part})
+        return faults_in(read, part, draft.subject)
+
+    async def second(part: dict[str, Any]) -> dict[str, str]:
+        if not by.read_too:
+            return {}
+        try:
+            found = faults_in(
+                await by.read_too(prompt, about | {"questions": part}), part, draft.subject
+            )
+        except NoAnswerError:
+            return {}
+        return {it: fault for it, fault in found.items() if fault != NOT_CHECKED}
+
+    faults = await by.at_once(*(first(it) for it in parts), *(second(it) for it in parts))
     return dict(ChainMap(*faults))
 
 
@@ -188,11 +217,21 @@ def _at_first_sight(question: Question, draft: Draft) -> str | None:
             return "the text has the name of its nest in it, so it gives the answer away"
     if isinstance(question, QuickItem) and says_its_answer(question, draft.subject):
         return _SAYS_IT
+    if has_a_brand(_all_words(question, draft)):
+        return _A_BRAND
+    if draft.subject == "science" and is_dangerous(_all_words(question, draft)):
+        return _HURTS
     if isinstance(question, OrderItem) and _SAME_BOTTOM.search(question.why):
         bottoms = {below for card in question.cards for below in _BOTTOM.findall(card)}
         if len(bottoms) > 1:
             return "the bottom numbers aren't the same: write first what each fraction is worth"
     return None
+
+
+def _all_words(question: Question, draft: Draft) -> list[str]:
+    """What it says, where it belongs, and why"""
+    nest = [it.label for it in draft.groups if getattr(question, "group", None) == it.id]
+    return [*texts_of(question), *nest, question.why]
 
 
 def _too_large(draft: Draft, about: dict[str, Any]) -> list[tuple[str, Question]]:
@@ -205,6 +244,14 @@ def _too_large(draft: Draft, about: dict[str, Any]) -> list[tuple[str, Question]
         for it in draft.questions
         if (most := goes_above(it, year, goals))
     ]
+
+
+def _too_early(draft: Draft, about: dict[str, Any]) -> list[tuple[str, Question]]:
+    """In English, words in capitals are what it's about, such as a sign in a story."""
+    if not is_about_facts(draft.subject):
+        return []
+    words = {it.id: too_late(texts_of(it), about) for it in draft.questions}
+    return [(_TOO_LATE.format(word=words[it.id]), it) for it in draft.questions if words[it.id]]
 
 
 def _says(name: str, text: str, draft: Draft) -> bool:
@@ -255,20 +302,28 @@ def with_reasons(draft: Draft, whole: Draft | None = None) -> dict[str, Any]:
     return shown
 
 
-def faults_in(read: Answer, sent: Collection[str]) -> dict[str, str]:
+def faults_in(read: Answer, sent: Collection[str], subject: Subject) -> dict[str, str]:
     """What's wrong, by the number of the question or "title".
 
     Silence proves nothing. So a question it skipped has a fault too, and if we can't tell which
     question a fault is about, it's no answer at all.
     """
     steps, said = read.said.get("steps"), read.said.get("faults")
-    if not isinstance(steps, dict) or not isinstance(said, dict):
+    # In Science it also says if a child who tries it at home could get hurt (`safe_to_try.py`).
+    hurts = read.said.get("hurts") if subject == "science" else {}
+    if not isinstance(steps, dict) or not isinstance(said, dict) or not isinstance(hurts, dict):
         raise NoAnswerError("it didn't say what it did, or if there are faults", read.tokens)
     done = {number for place in steps for number in _NUMBER.findall(place)}
     faults = {number: NOT_CHECKED for number in sent if number not in done}
-    for place, fault in said.items():
+    hurt = {it: f"dangerous: {how}" for it, how in hurts.items() if _is_yes(how)}
+    for place, fault in (*said.items(), *hurt.items()):
         places = ["title"] if place.strip().casefold() == "title" else _NUMBER.findall(place)
         if not places or not {*places} <= {*sent, "title"}:
             raise NoAnswerError("it found a fault, but not in a question we sent", read.tokens)
         faults |= dict.fromkeys(places, str(fault))
     return faults
+
+
+def _is_yes(how: object) -> bool:
+    """ "2": "no" isn't what we asked for, but it's clear."""
+    return str(how).strip(" .").casefold() not in {"", "no", "none", "nothing", "safe", "false"}

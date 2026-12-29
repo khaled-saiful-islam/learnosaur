@@ -9,8 +9,10 @@ from typing import Any, Literal
 import pytest
 
 from app.games.content import MatchContent, OrderItem, questions
+from app.games.samples import Level
+from app.making import levels
 from app.making import make as making
-from app.making.checkers import checkers_for
+from app.making.checkers import checkers_for, is_about_facts
 from app.making.ilmu import Answer, NoAnswerError
 from app.making.make import CHECKERS, WRITER, GameMaker
 from app.making.parts import Failed, GameType, Goal, Made, Refused, Wish
@@ -29,7 +31,7 @@ QUESTIONS: list[dict[str, Any]] = [
         "ask": f"What is more than one {it}?",
         "right": f"{it}s",
         "wrong": [f"{it}'s", f"{it}z"],
-        "why": "Add an s.",
+        "why": f"Add an s, as in {it}land.",
         "goal": PLURALS.code,
     }
     for it in NOUNS
@@ -58,6 +60,8 @@ class TwoModels:
         self.stopped: list[str] = []
         """Those we don't wait for any more"""
         self.silent_reader: str | None = None
+        self.finds: dict[str, str] = {}
+        """What a model finds wrong with the reason of the first question it reads"""
         self.solving: list[tuple[str, Sent]] = []
         self.reading: list[str] = []
         self.systems: set[str] = set()
@@ -75,7 +79,10 @@ class TwoModels:
             self.reading.append(model)
             if model == self.silent_reader:
                 raise NoAnswerError("late", 10)
-            return Answer({"steps": dict.fromkeys(sent["questions"], "Read."), "faults": {}}, 10)
+            said = {"steps": dict.fromkeys(sent["questions"], "Read."), "hurts": {}, "faults": {}}
+            if model in self.finds:
+                said["faults"] = {next(iter(sent["questions"])): self.finds[model]}
+            return Answer(said, 10)
         self.solving.append((model, sent))
         if model in self.waits:
             try:
@@ -119,7 +126,11 @@ def without_a_list(asked: str) -> Change:
 
 
 async def make(
-    ai: TwoModels, type_: GameType = "quick", subject: Subject = "english", seen: Any = None
+    ai: TwoModels,
+    type_: GameType = "quick",
+    subject: Subject = "english",
+    seen: Any = None,
+    level: Level = "medium",
 ) -> Made | Refused | Failed:
     async def now(_: Literal["writing", "checking"]) -> None: ...
 
@@ -128,7 +139,7 @@ async def make(
             seen.append((what, it))
 
     maker = GameMaker(ai, rng=Random(5), watch=watch)  # noqa: S311
-    return await maker(Wish(3, subject, "medium", type_, (PLURALS,), "Animals"), now)
+    return await maker(Wish(3, subject, level, type_, (PLURALS,), "Animals"), now)
 
 
 def dropped(seen: list[tuple[str, Any]]) -> list[tuple[str, Any]]:
@@ -143,10 +154,11 @@ async def test_both_answer_every_question(subject: Subject) -> None:
     for model in CHECKERS:
         asked = [asked_in(sent, it) for sent in ai.sent_to(model) for it in sent["questions"]]
         assert sorted(asked) == sorted(KEY)
-    # The words are read by one of them.
-    assert ai.reading == [FIRST, FIRST]
+    # The words are read by one of them. About facts, both do.
+    readers = [FIRST, SECOND] if is_about_facts(subject) else [FIRST]
+    assert sorted(ai.reading) == sorted(readers * READ_IN)
     assert result.used.models == (WRITER, *CHECKERS)
-    assert result.used.tokens == 1_000 + PARTS * 100 + PARTS * 1 + READ_IN * 10
+    assert result.used.tokens == 1_000 + PARTS * 100 + PARTS * 1 + len(readers) * READ_IN * 10
 
 
 async def test_each_subject_has_its_own_words_for_the_ai() -> None:
@@ -160,11 +172,25 @@ async def test_each_subject_has_its_own_words_for_the_ai() -> None:
     assert "number" not in ai.briefs[0]["level"]
 
 
+@pytest.mark.parametrize("texts", [levels._LEVELS_ELSEWHERE, levels._LEVELS_OF_FACTS])
 @pytest.mark.parametrize("level", ["easy", "medium", "advanced"])
-def test_no_level_talks_of_numbers_outside_maths(level: str) -> None:
-    text = making._LEVELS_ELSEWHERE[level]  # type: ignore[index]
+def test_no_level_talks_of_numbers_outside_maths(texts: dict[str, str], level: str) -> None:
+    text = texts[level]
     assert text.startswith(level.capitalize())
     assert not any(it in text for it in ("number", "%", "×", "times tables", "paper"))
+
+
+@pytest.mark.parametrize("subject", ["science", "computing", "humanities"])
+@pytest.mark.parametrize("level", ["easy", "medium", "advanced"])
+async def test_a_level_means_more_than_rarer_examples_where_a_game_is_about_facts(
+    subject: Subject, level: Level
+) -> None:
+    ai = TwoModels()
+    await make(ai, subject=subject, level=level)
+    assert ai.briefs[0]["level"] == levels._LEVELS_OF_FACTS[level]
+    ai = TwoModels()
+    await make(ai, level=level)
+    assert ai.briefs[-1]["level"] == levels._LEVELS_ELSEWHERE[level]  # English
 
 
 async def test_they_are_asked_at_the_same_time() -> None:
@@ -331,6 +357,26 @@ async def test_for_the_words_the_other_one_steps_in() -> None:
     assert sorted(ai.reading) == sorted([*CHECKERS] * 2)
 
 
+@pytest.mark.parametrize("model", CHECKERS)
+async def test_about_facts_one_who_sees_a_half_truth_is_enough(model: str) -> None:
+    """ "The anthers make dust" got past the first one, and the second one saw it."""
+    ai = TwoModels()
+    seen: list[tuple[str, Any]] = []
+    ai.finds[model] = "untrue: they make pollen"
+    await make(ai, subject="science", seen=seen)
+    assert [why for why, _ in dropped(seen)][:READ_IN] == ["untrue: they make pollen"] * READ_IN
+
+
+async def test_the_second_reader_may_be_silent_but_not_both() -> None:
+    ai = TwoModels()
+    ai.silent_reader = SECOND
+    assert isinstance(await make(ai, subject="science"), Made)
+    ai = TwoModels()
+    ai.silent_reader = FIRST
+    assert isinstance(await make(ai, subject="science"), Made)
+    assert ai.reading.count(SECOND) >= READ_IN
+
+
 async def test_an_error_nobody_expected_stays_what_it_is() -> None:
     ai = TwoModels()
 
@@ -374,7 +420,8 @@ OPPOSITES = {
 
 def matching(title: str, pairs: Sequence[tuple[str, str]]) -> dict[str, Any]:
     each = [
-        {"left": a, "right": b, "why": "They go together.", "goal": PLURALS.code} for a, b in pairs
+        {"left": a, "right": b, "why": f"As in {''.join(a.split())}land.", "goal": PLURALS.code}
+        for a, b in pairs
     ]
     return {"type": "match", "title": title, "questions": each}
 

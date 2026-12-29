@@ -1,0 +1,159 @@
+{
+  "title": "Change one step",
+  "subject": "computing",
+  "year": 3,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "Start with 4. Add 2. Add 2. Now change the last step to: add 5. What comes out?",
+        "choices": [
+          "8",
+          "9",
+          "11"
+        ],
+        "why": "4 and 2 make 6, and 6 and 5 make 11.",
+        "answer": 2,
+        "goal": "3CT.05"
+      },
+      {
+        "id": "q2",
+        "ask": "Start with 10. Take away 3. Add 1. Now leave out: take away 3. What comes out?",
+        "choices": [
+          "7",
+          "8",
+          "11"
+        ],
+        "why": "Only 10 and 1 are left to add.",
+        "answer": 2,
+        "goal": "3CT.05"
+      },
+      {
+        "id": "q3",
+        "ask": "Start with 6. Double it. Add 1. Now swap the last two steps. What comes out?",
+        "choices": [
+          "13",
+          "12",
+          "14"
+        ],
+        "why": "6 and 1 make 7, and double 7 is 14.",
+        "answer": 2,
+        "goal": "3CT.05"
+      },
+      {
+        "id": "q4",
+        "ask": "Write S, T, O, P. Now move the first step to the end. What do you get?",
+        "choices": [
+          "TOPS",
+          "POTS",
+          "STOP"
+        ],
+        "why": "T, O and P move up, and S comes last.",
+        "answer": 0,
+        "goal": "3CT.05"
+      },
+      {
+        "id": "q5",
+        "ask": "Go 5 steps forward, then 2 back. Now make both forward. How far do you get?",
+        "choices": [
+          "5 steps",
+          "7 steps",
+          "3 steps"
+        ],
+        "why": "Both steps go the same way now, so you add them.",
+        "answer": 1,
+        "goal": "3CT.05"
+      },
+      {
+        "id": "q6",
+        "ask": "Put on your coat. Put on your backpack. Now swap the steps. What happens?",
+        "choices": [
+          "the coat covers the backpack",
+          "the backpack covers the coat",
+          "the backpack is empty"
+        ],
+        "why": "What you put on last is on the outside.",
+        "answer": 0,
+        "goal": "3CT.05"
+      },
+      {
+        "id": "q7",
+        "ask": "Light on. Wait 5 seconds. Light off. Now change 5 to 10. What happens?",
+        "choices": [
+          "the light comes on later",
+          "the light gets brighter",
+          "the light stays on longer"
+        ],
+        "why": "The waiting is between on and off.",
+        "answer": 2,
+        "goal": "3CT.05"
+      },
+      {
+        "id": "q8",
+        "ask": "Put out 2 plates. Put out 2 cups. Now 3 people are coming. What do you change?",
+        "choices": [
+          "only the plates to 3",
+          "both numbers to 3",
+          "only the cups to 3"
+        ],
+        "why": "Each person needs a plate and a cup.",
+        "answer": 1,
+        "goal": "3CT.05"
+      },
+      {
+        "id": "q9",
+        "ask": "Clap, stamp, clap, stamp. Which says the same in a shorter way?",
+        "choices": [
+          "Clap and stamp, twice",
+          "Stamp and clap, twice",
+          "Clap twice, then stamp"
+        ],
+        "why": "Clap comes first, and the pair comes two times.",
+        "answer": 0,
+        "goal": "3CT.02"
+      },
+      {
+        "id": "q10",
+        "ask": "Forward, forward, forward, turn. Which says the same in a shorter way?",
+        "choices": [
+          "4 forward, then turn",
+          "3 forward, then turn",
+          "turn, then 3 forward"
+        ],
+        "why": "There are three of them, and the turn comes last.",
+        "answer": 1,
+        "goal": "3CT.02"
+      },
+      {
+        "id": "q11",
+        "ask": "Pack a bag: open it, put a book in, wave, shut it. Which step isn't needed?",
+        "choices": [
+          "wave",
+          "shut it",
+          "open it"
+        ],
+        "why": "Without it, the bag is packed just the same.",
+        "answer": 0,
+        "goal": "3CT.02"
+      },
+      {
+        "id": "q12",
+        "ask": "Start with 3. Add 3. Add 3. Which is shorter and gives the same?",
+        "choices": [
+          "Start with 6. Add 6.",
+          "Start with 3. Add 6.",
+          "Start with 3. Add 3."
+        ],
+        "why": "Adding 3 two times is adding 6.",
+        "answer": 1,
+        "goal": "3CT.02"
+      }
+    ]
+  }
+}

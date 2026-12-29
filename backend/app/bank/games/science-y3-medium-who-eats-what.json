@@ -1,0 +1,148 @@
+{
+  "title": "Who eats what?",
+  "subject": "science",
+  "year": 3,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "order",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "Food chain: start with the plant.",
+        "cards": [
+          "grass",
+          "rabbit",
+          "fox"
+        ],
+        "why": "The rabbit eats the grass, and the fox eats the rabbit.",
+        "goal": "3Be.01"
+      },
+      {
+        "id": "q2",
+        "ask": "Food chain: start with the plant.",
+        "cards": [
+          "lettuce",
+          "snail",
+          "thrush"
+        ],
+        "why": "The snail eats the lettuce. A thrush is a bird that eats snails.",
+        "goal": "3Be.01"
+      },
+      {
+        "id": "q3",
+        "ask": "Food chain: start with the plant.",
+        "cards": [
+          "oak leaf",
+          "caterpillar",
+          "blue tit"
+        ],
+        "why": "The caterpillar eats the leaf. A blue tit is a bird that eats caterpillars.",
+        "goal": "3Be.01"
+      },
+      {
+        "id": "q4",
+        "ask": "Food chain: start with the plant.",
+        "cards": [
+          "wheat",
+          "mouse",
+          "owl"
+        ],
+        "why": "The mouse eats the wheat, and the owl eats the mouse.",
+        "goal": "3Be.01"
+      },
+      {
+        "id": "q5",
+        "ask": "Food chain: start with the plant.",
+        "cards": [
+          "grass",
+          "grasshopper",
+          "frog",
+          "snake"
+        ],
+        "why": "The grasshopper eats grass, the frog eats the grasshopper, and the snake eats the frog.",
+        "goal": "3Be.01"
+      },
+      {
+        "id": "q6",
+        "ask": "Food chain: start with the plant.",
+        "cards": [
+          "grass",
+          "zebra",
+          "lion"
+        ],
+        "why": "The zebra eats the grass, and the lion eats the zebra.",
+        "goal": "3Be.01"
+      },
+      {
+        "id": "q7",
+        "ask": "Food chain: start with the plant.",
+        "cards": [
+          "cabbage",
+          "slug",
+          "hedgehog"
+        ],
+        "why": "The slug eats the cabbage, and the hedgehog eats the slug.",
+        "goal": "3Be.01"
+      },
+      {
+        "id": "q8",
+        "ask": "Food chain: start with the plant.",
+        "cards": [
+          "berries",
+          "blackbird",
+          "hawk"
+        ],
+        "why": "The blackbird eats the berries, and the hawk eats the blackbird.",
+        "goal": "3Be.01"
+      },
+      {
+        "id": "q9",
+        "ask": "Food chain: start with the plant.",
+        "cards": [
+          "rose leaf",
+          "greenfly",
+          "ladybird"
+        ],
+        "why": "The greenfly drinks from the leaf, and the ladybird eats the greenfly.",
+        "goal": "3Be.01"
+      },
+      {
+        "id": "q10",
+        "ask": "Food chain: start with the plant.",
+        "cards": [
+          "acorns",
+          "squirrel",
+          "fox"
+        ],
+        "why": "The squirrel eats the acorns, and a fox can catch the squirrel.",
+        "goal": "3Be.01"
+      },
+      {
+        "id": "q11",
+        "ask": "Food chain: start with the plant.",
+        "cards": [
+          "pondweed",
+          "tadpole",
+          "newt"
+        ],
+        "why": "The tadpole nibbles the pondweed. A newt lives in ponds and eats tadpoles.",
+        "goal": "3Be.01"
+      },
+      {
+        "id": "q12",
+        "ask": "Food chain: start with the plant.",
+        "cards": [
+          "flower",
+          "butterfly",
+          "frog"
+        ],
+        "why": "The butterfly drinks from the flower, and the frog eats the butterfly.",
+        "goal": "3Be.01"
+      }
+    ]
+  }
+}

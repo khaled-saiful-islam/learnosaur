@@ -1,0 +1,105 @@
+{
+  "title": "Bones and where they are",
+  "subject": "science",
+  "year": 4,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "match",
+    "pairs": [
+      {
+        "id": "q1",
+        "why": "It's the hard box of bone in your head.",
+        "goal": "4Bs.01",
+        "left": "skull",
+        "right": "keeps your brain safe"
+      },
+      {
+        "id": "q2",
+        "why": "Put a hand on your chin and pretend to chew.",
+        "goal": "4Bs.01",
+        "left": "jaw",
+        "right": "moves when you chew"
+      },
+      {
+        "id": "q3",
+        "why": "You can feel them as a row of bumps down your back.",
+        "goal": "4Bs.01",
+        "left": "spine",
+        "right": "many small bones in your back"
+      },
+      {
+        "id": "q4",
+        "why": "The ribs go round your chest like a cage.",
+        "goal": "4Bs.01",
+        "left": "rib cage",
+        "right": "keeps your heart and lungs safe"
+      },
+      {
+        "id": "q5",
+        "why": "Your leg turns in it when you walk.",
+        "goal": "4Bs.01",
+        "left": "hip",
+        "right": "joins your leg to your body"
+      },
+      {
+        "id": "q6",
+        "why": "It covers the front of your knee.",
+        "goal": "4Bs.01",
+        "left": "kneecap",
+        "right": "the round bone that you kneel on"
+      },
+      {
+        "id": "q7",
+        "why": "It's the longest bone in your body.",
+        "goal": "4Bs.01",
+        "left": "thigh bone",
+        "right": "from your hip to your knee",
+        "table": 2
+      },
+      {
+        "id": "q8",
+        "why": "You feel it at the front of your lower leg.",
+        "goal": "4Bs.01",
+        "left": "shin bone",
+        "right": "from your knee to your ankle",
+        "table": 2
+      },
+      {
+        "id": "q9",
+        "why": "There's only one bone in this part of your arm.",
+        "goal": "4Bs.01",
+        "left": "upper arm bone",
+        "right": "from your shoulder to your elbow",
+        "table": 2
+      },
+      {
+        "id": "q10",
+        "why": "They turn round each other when you turn your hand.",
+        "goal": "4Bs.01",
+        "left": "two lower arm bones",
+        "right": "from your elbow to your wrist",
+        "table": 2
+      },
+      {
+        "id": "q11",
+        "why": "Most fingers have three, and your thumb has two.",
+        "goal": "4Bs.01",
+        "left": "finger bones",
+        "right": "at the end of your hand",
+        "table": 2
+      },
+      {
+        "id": "q12",
+        "why": "Your big toe has two. Most others have three.",
+        "goal": "4Bs.01",
+        "left": "toe bones",
+        "right": "at the end of your foot",
+        "table": 2
+      }
+    ]
+  }
+}

@@ -169,7 +169,7 @@ SLIPS: dict[str, Any] = {
             "true": [f"Three {it}s."],
             "slip": f"Two {it}.",
             "fix": f"Two {it}s.",
-            "why": "Add an s.",
+            "why": f"Add an s, as in {it}land.",
             "goal": PLURALS.code,
         }
         for it in NOUNS
@@ -214,7 +214,7 @@ def about(subject: Subject, *kinds: GameType) -> str:
     return "\n\n".join([prompts.write, *(prompts.kinds[it] for it in kinds)])
 
 
-@pytest.mark.parametrize("subject", SUBJECTS)
+@pytest.mark.parametrize("subject", ["maths", "english"])
 async def test_with_all_five_the_writer_is_sent_what_it_always_was(subject: Subject) -> None:
     """To the letter. Every number of our Maths and English trials belongs to it, but for how many
     questions it's asked for: twelve, and five to spare (D-32)."""

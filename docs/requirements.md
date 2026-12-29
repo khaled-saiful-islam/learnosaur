@@ -137,7 +137,7 @@ Asked for by the owner on 2026-12-29, with room for the lead to work it out ([pl
 | CURR-2 | The syllabus is recorded exactly, so games can cover all of it. | Confirmed |
 | CURR-3 | The app is designed to support more curricula later, such as the Malaysian one. | Confirmed |
 | CURR-4 | There are five subjects, including Maths, Science and English. | Confirmed |
-| CURR-5 | The other two subjects are Computing and Humanities. | Confirmed |
+| CURR-5 | The other two subjects are Computing and Humanities. Both are dropped for now: "forget about computing now, I dont need it" and "drop the humanities subject as well" (owner, 2026-12-29). | Confirmed |
 | CURR-9 | English means Cambridge Primary English (0058), for first-language speakers. English as a Second Language comes later. | Confirmed |
 | CURR-6 | Every game is linked to at least one syllabus objective. | Confirmed |
 | CURR-7 | The parent can check each child's progress by learning objective, on a syllabus map: what's practised, what's left and how they're doing. | Confirmed |

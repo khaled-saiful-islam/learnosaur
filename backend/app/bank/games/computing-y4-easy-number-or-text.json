@@ -1,0 +1,109 @@
+{
+  "title": "Number or text?",
+  "subject": "computing",
+  "year": 4,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Number"
+      },
+      {
+        "id": "g2",
+        "label": "Text"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "You measure it, and you can compare it.",
+        "goal": "4MD.05",
+        "text": "the height of a child",
+        "group": "g1"
+      },
+      {
+        "id": "q2",
+        "why": "A name is made of letters.",
+        "goal": "4MD.05",
+        "text": "a pet's name",
+        "group": "g2"
+      },
+      {
+        "id": "q3",
+        "why": "You count them.",
+        "goal": "4MD.05",
+        "text": "how many goals a team scored",
+        "group": "g1"
+      },
+      {
+        "id": "q4",
+        "why": "You write a word, such as red.",
+        "goal": "4MD.05",
+        "text": "the colour of a bike",
+        "group": "g2"
+      },
+      {
+        "id": "q5",
+        "why": "You can add prices together.",
+        "goal": "4MD.05",
+        "text": "the price of an apple",
+        "group": "g1"
+      },
+      {
+        "id": "q6",
+        "why": "You write it with letters.",
+        "goal": "4MD.05",
+        "text": "the name of a street",
+        "group": "g2"
+      },
+      {
+        "id": "q7",
+        "why": "A thermometer shows it, such as 24.",
+        "goal": "4MD.05",
+        "text": "the temperature outside",
+        "group": "g1"
+      },
+      {
+        "id": "q8",
+        "why": "You write a word, such as rice.",
+        "goal": "4MD.05",
+        "text": "a favourite food",
+        "group": "g2"
+      },
+      {
+        "id": "q9",
+        "why": "You count them.",
+        "goal": "4MD.05",
+        "text": "how many pages a book has",
+        "group": "g1"
+      },
+      {
+        "id": "q10",
+        "why": "It's made of words.",
+        "goal": "4MD.05",
+        "text": "the title of a book",
+        "group": "g2"
+      },
+      {
+        "id": "q11",
+        "why": "Scales show it, such as 3.",
+        "goal": "4MD.05",
+        "text": "the weight of a bag",
+        "group": "g1"
+      },
+      {
+        "id": "q12",
+        "why": "You write its name.",
+        "goal": "4MD.05",
+        "text": "the city where you live",
+        "group": "g2"
+      }
+    ]
+  }
+}

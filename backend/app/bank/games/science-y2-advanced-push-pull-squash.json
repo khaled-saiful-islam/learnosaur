@@ -1,0 +1,159 @@
+{
+  "title": "Push, pull, squash",
+  "subject": "science",
+  "year": 2,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "You open a drawer, then close it. What do you do?",
+        "choices": [
+          "pull, then pull",
+          "push, then pull",
+          "pull, then push"
+        ],
+        "why": "It comes towards you, and then it goes away from you.",
+        "answer": 2,
+        "goal": "2Pf.01"
+      },
+      {
+        "id": "q2",
+        "ask": "Which one is a push?",
+        "choices": [
+          "tugging a rope",
+          "pressing a bell",
+          "pulling up a sock"
+        ],
+        "why": "Your finger goes away from you, onto the bell.",
+        "answer": 1,
+        "goal": "2Pf.01"
+      },
+      {
+        "id": "q3",
+        "ask": "Which one is a pull?",
+        "choices": [
+          "getting a carrot out",
+          "kicking a ball",
+          "pressing a bell"
+        ],
+        "why": "The carrot is in the ground, and you bring it up towards you.",
+        "answer": 0,
+        "goal": "2Pf.01"
+      },
+      {
+        "id": "q4",
+        "ask": "Which makes a ball roll faster?",
+        "choices": [
+          "no push",
+          "a big push",
+          "a small push"
+        ],
+        "why": "The harder you push, the faster it goes.",
+        "answer": 1,
+        "goal": "2Pf.01"
+      },
+      {
+        "id": "q5",
+        "ask": "You want a rolling ball to go faster. Where do you push?",
+        "choices": [
+          "from the front",
+          "from behind",
+          "from above"
+        ],
+        "why": "You push it the way that it's rolling already.",
+        "answer": 1,
+        "goal": "2Pf.03"
+      },
+      {
+        "id": "q6",
+        "ask": "A ball rolls to you and you stop it. What does your hand do?",
+        "choices": [
+          "It pulls the ball",
+          "It does nothing",
+          "It pushes the ball"
+        ],
+        "why": "Your hand pushes against the way that it rolls.",
+        "answer": 2,
+        "goal": "2Pf.03"
+      },
+      {
+        "id": "q7",
+        "ask": "A toy car stands still. What does not move it?",
+        "choices": [
+          "looking at it",
+          "pulling its string",
+          "pushing it"
+        ],
+        "why": "Nothing starts to move without a push or a pull.",
+        "answer": 0,
+        "goal": "2Pf.03"
+      },
+      {
+        "id": "q8",
+        "ask": "A rolling ball turns left. Why?",
+        "choices": [
+          "It got tired",
+          "It wanted to",
+          "Something pushed or pulled it"
+        ],
+        "why": "Things only turn if something makes them turn.",
+        "answer": 2,
+        "goal": "2Pf.03"
+      },
+      {
+        "id": "q9",
+        "ask": "What makes a ball of clay flat?",
+        "choices": [
+          "looking at it",
+          "lifting it",
+          "pressing it"
+        ],
+        "why": "It can't stay round under your hand.",
+        "answer": 2,
+        "goal": "2Pf.02"
+      },
+      {
+        "id": "q10",
+        "ask": "You make a rubber band longer. What do your hands do?",
+        "choices": [
+          "They pull",
+          "They push",
+          "They press"
+        ],
+        "why": "Each hand goes its own way, and the band gets longer.",
+        "answer": 0,
+        "goal": "2Pf.02"
+      },
+      {
+        "id": "q11",
+        "ask": "You squeeze a sponge. What do your fingers do?",
+        "choices": [
+          "They do nothing",
+          "They push",
+          "They pull"
+        ],
+        "why": "They press on it from both sides, and it gets thinner.",
+        "answer": 1,
+        "goal": "2Pf.02"
+      },
+      {
+        "id": "q12",
+        "ask": "You sit on a cushion. What changes?",
+        "choices": [
+          "its shape",
+          "its smell",
+          "its colour"
+        ],
+        "why": "You push it down, so it's flatter for a while.",
+        "answer": 0,
+        "goal": "2Pf.02"
+      }
+    ]
+  }
+}

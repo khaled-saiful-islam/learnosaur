@@ -1,0 +1,105 @@
+{
+  "title": "Where do they live?",
+  "subject": "science",
+  "year": 2,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "match",
+    "pairs": [
+      {
+        "id": "q1",
+        "why": "It hides between the rocks by the sea.",
+        "goal": "2Be.02",
+        "left": "a crab",
+        "right": "a rocky beach"
+      },
+      {
+        "id": "q2",
+        "why": "It can go for days without a drink.",
+        "goal": "2Be.02",
+        "left": "a camel",
+        "right": "a hot desert"
+      },
+      {
+        "id": "q3",
+        "why": "Its thick fur keeps it warm on the ice.",
+        "goal": "2Be.02",
+        "left": "a polar bear",
+        "right": "the icy north"
+      },
+      {
+        "id": "q4",
+        "why": "It swims and finds its food in the water.",
+        "goal": "2Be.02",
+        "left": "a duck",
+        "right": "a pond"
+      },
+      {
+        "id": "q5",
+        "why": "It climbs in the tall trees and eats fruit.",
+        "goal": "2Be.02",
+        "left": "a monkey",
+        "right": "a rainforest"
+      },
+      {
+        "id": "q6",
+        "why": "It hides in the long grass and eats it.",
+        "goal": "2Be.02",
+        "left": "a grasshopper",
+        "right": "a meadow"
+      },
+      {
+        "id": "q7",
+        "why": "It keeps water in its thick stem.",
+        "goal": "2Be.02",
+        "left": "a cactus",
+        "right": "a dry desert",
+        "table": 2
+      },
+      {
+        "id": "q8",
+        "why": "It needs salty water to grow in.",
+        "goal": "2Be.02",
+        "left": "seaweed",
+        "right": "the sea",
+        "table": 2
+      },
+      {
+        "id": "q9",
+        "why": "Its leaves float on still water.",
+        "goal": "2Be.02",
+        "left": "a water lily",
+        "right": "a quiet lake",
+        "table": 2
+      },
+      {
+        "id": "q10",
+        "why": "It digs through the ground and eats dead leaves.",
+        "goal": "2Be.02",
+        "left": "an earthworm",
+        "right": "the soil",
+        "table": 2
+      },
+      {
+        "id": "q11",
+        "why": "It pecks at the bark to find insects.",
+        "goal": "2Be.02",
+        "left": "a woodpecker",
+        "right": "a wood with old trees",
+        "table": 2
+      },
+      {
+        "id": "q12",
+        "why": "Its feet hold on well to the rocks.",
+        "goal": "2Be.02",
+        "left": "a mountain goat",
+        "right": "a steep mountain",
+        "table": 2
+      }
+    ]
+  }
+}

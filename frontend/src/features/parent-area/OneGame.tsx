@@ -110,6 +110,12 @@ function ReadyGame({ game, family, onSaved, at, madeFor, children }: ReadyGamePr
         <p className="gutter mt-2 text-center text-lg">
           {SUBJECTS[subject]}, {LEVELS[level]}, for Year {year}
         </p>
+        {game.read_first && (
+          <p className="cut mx-auto mt-3 w-fit max-w-[min(46ch,calc(100%-2rem))] bg-shell px-5 py-2.5 text-center text-balance">
+            AI made this game. Play it first and read the reasons too. Now and then one is wrong, or
+            a second answer fits. Change or delete it before you share.
+          </p>
+        )}
         <Share game={game} family={family} sharing={sharing}>
           <Button
             look="main"

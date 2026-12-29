@@ -110,7 +110,7 @@ function WordBox({ words, onAsk }: { words: string; onAsk: (words: string) => vo
   }, [typed]);
   return (
     <form
-      className="relative min-w-0 flex-[1_1_13rem] sm:max-w-[24rem]"
+      className="relative min-w-0 flex-[1_1_13rem] sm:max-w-[24rem] sm:basis-[18rem]"
       onSubmit={(event) => {
         event.preventDefault();
         onAsk(typed.trim());

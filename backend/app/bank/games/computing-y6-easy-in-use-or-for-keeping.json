@@ -1,0 +1,109 @@
+{
+  "title": "In use or for keeping?",
+  "subject": "computing",
+  "year": 6,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Primary (work in use)"
+      },
+      {
+        "id": "g2",
+        "label": "Secondary (for keeping)"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "It's only in the program so far.",
+        "goal": "6CS.06",
+        "text": "a drawing you haven't saved yet",
+        "group": "g1"
+      },
+      {
+        "id": "q2",
+        "why": "Your files are still there tomorrow.",
+        "goal": "6CS.06",
+        "text": "a hard drive",
+        "group": "g2"
+      },
+      {
+        "id": "q3",
+        "why": "It changes all the time while you play.",
+        "goal": "6CS.06",
+        "text": "your score in a game that's still running",
+        "group": "g1"
+      },
+      {
+        "id": "q4",
+        "why": "You carry saved files on it.",
+        "goal": "6CS.06",
+        "text": "a memory stick",
+        "group": "g2"
+      },
+      {
+        "id": "q5",
+        "why": "It only holds things while there's power.",
+        "goal": "6CS.06",
+        "text": "memory that's empty after you switch off",
+        "group": "g1"
+      },
+      {
+        "id": "q6",
+        "why": "What you saved stays there for years.",
+        "goal": "6CS.06",
+        "text": "a place that keeps files without any power",
+        "group": "g2"
+      },
+      {
+        "id": "q7",
+        "why": "They wait there for a moment.",
+        "goal": "6CS.06",
+        "text": "words you've just copied, to paste them",
+        "group": "g1"
+      },
+      {
+        "id": "q8",
+        "why": "It was kept, though the computer was off many times.",
+        "goal": "6CS.06",
+        "text": "a photo you saved last year",
+        "group": "g2"
+      },
+      {
+        "id": "q9",
+        "why": "It's there because you're using it.",
+        "goal": "6CS.06",
+        "text": "the web page that's open now",
+        "group": "g1"
+      },
+      {
+        "id": "q10",
+        "why": "It keeps your photos when the camera is off.",
+        "goal": "6CS.06",
+        "text": "a memory card for a camera",
+        "group": "g2"
+      },
+      {
+        "id": "q11",
+        "why": "They have to be ready very quickly.",
+        "goal": "6CS.06",
+        "text": "the instructions the processor needs next",
+        "group": "g1"
+      },
+      {
+        "id": "q12",
+        "why": "It stays until you delete it.",
+        "goal": "6CS.06",
+        "text": "a film you downloaded for the holidays",
+        "group": "g2"
+      }
+    ]
+  }
+}

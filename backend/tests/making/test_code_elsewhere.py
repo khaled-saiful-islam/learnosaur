@@ -29,7 +29,9 @@ async def checked(
 
     async def read(_: str, sent: dict[str, Any]) -> Answer:
         faults = {} if title_is_fine else {"title": "untrue: these aren't"}
-        return Answer({"steps": dict.fromkeys(sent["questions"], "Fine."), "faults": faults}, 1)
+        return Answer(
+            {"steps": dict.fromkeys(sent["questions"], "Fine."), "hurts": {}, "faults": faults}, 1
+        )
 
     return await check(draft, {}, Checkers(read, (solve, solve)), Random(5)), asked  # noqa: S311
 
