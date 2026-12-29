@@ -4,7 +4,7 @@ RUN := $(COMPOSE) run --rm --build --quiet-pull
 # Its installed packages live in an unnamed volume: about 170 MB that Docker would never delete.
 DROP_WEB := $(COMPOSE) rm --stop --force --volumes web
 
-.PHONY: help up down logs demo test test-api test-web lint format docs e2e e2e-now check
+.PHONY: help up down logs demo test test-now test-api test-web lint format docs e2e e2e-now check
 
 help: ## Show these commands
 	@grep -hE '^[a-z0-9-]+:.*##' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  make %-10s %s\n", $$1, $$2}'
@@ -26,7 +26,10 @@ logs: ## Follow what the app is doing
 demo: .env ## Add the demo family, or put it back to how it started
 	$(RUN) api sh -c "alembic upgrade head && python -m app.syllabus.load && python -m app.tools.demo"
 
-test: test-api test-web ## Run the server and screen tests
+test: .env ## Run the server and screen tests
+	@python3 scripts/wait_turn.py $(MAKE) test-now
+
+test-now: test-api test-web
 
 test-api: .env ## Run the server tests only
 	$(RUN) api-test

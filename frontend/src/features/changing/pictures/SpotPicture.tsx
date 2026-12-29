@@ -1,17 +1,19 @@
 import { C } from "../../../ui/art/paint";
 import { CRACKS } from "../../games/boards/spot/shapes";
-import { Rock, SANDS } from "../../games/boards/spot/Stone";
+import { longestOf, Rock, SANDS } from "../../games/boards/spot/Stone";
 import { RightOne } from "../RightOne";
 import { WordsBox } from "../WordsBox";
 import { AskPaper } from "./AskPaper";
 import { withText, type PictureProps } from "./picture";
 
-const lookOf = ({ length }: string) =>
-  length <= 18 ? "font-display text-[min(1.375rem,9vw)]" : "text-[1.0625rem] font-bold";
+/** All lines in one size, as in the game */
+const lookOf = (longest: number) =>
+  longest <= 18 ? "font-display text-[min(1.375rem,9vw)]" : "text-[1.0625rem] font-bold";
 
 /** The wall of stones. The one with the mistake has cracks, and below is what was behind it. */
 export function SpotPicture({ question, problems, held, onChange }: PictureProps<"spot">) {
   const { ask, lines, wrong, fix } = question.item;
+  const look = lookOf(longestOf([...lines, fix]));
   return (
     <>
       <AskPaper
@@ -36,7 +38,7 @@ export function SpotPicture({ question, problems, held, onChange }: PictureProps
                     value={line}
                     problems={problems}
                     held={held}
-                    className={lookOf(line)}
+                    className={look}
                     onChange={(words) => {
                       onChange({ lines: withText(lines, i, words) });
                     }}
@@ -66,7 +68,7 @@ export function SpotPicture({ question, problems, held, onChange }: PictureProps
               value={fix}
               problems={problems}
               held={held}
-              className={lookOf(fix)}
+              className={look}
               onChange={(words) => {
                 onChange({ fix: words });
               }}

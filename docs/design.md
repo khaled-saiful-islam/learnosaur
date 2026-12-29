@@ -62,6 +62,7 @@ The frame around a game is always the same: the question on paper at the top, sm
 - A tap in the first half second of a new question doesn't count, because it was meant for the last one. Buttons that read aloud always work.
 - In Years 1 and 2 everything can be heard, also the stop question and the buttons at the end. What's being read lights up.
 - A word or number on a flower, stone or egg is never split. The letters get smaller first, then the flowers stand in two rows.
+- In "find the slip", all lines of a question have letters of one size, by its longest line. A short line in big letters would look like the answer.
 
 ## Making a game
 

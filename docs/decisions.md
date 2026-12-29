@@ -32,7 +32,7 @@ What was decided, by whom and why. Add new entries at the bottom. If a decision 
 | D-26 | 2026-12-28 | How making games works: limits, what we keep, and what we may use | Decided by owner |
 | D-27 | 2026-12-28 | Which AI models write and check games | Decided by lead, after a trial |
 | D-28 | 2026-12-28 | Progress, more AI trials, and two limits | Decided by owner |
-| D-29 | 2026-12-29 | On to English and Phase 6, with 7.5 million tokens in all | Decided by owner |
+| D-29 | 2026-12-29 | On to English and Phase 6, with 8.5 million tokens in all | Decided by owner |
 | D-30 | 2026-12-29 | How we check answers that code can't work out, and which subjects are on | Decided by lead, after a trial |
 
 ## D-1 Name
@@ -302,7 +302,7 @@ The owner's words, when asked about confirming a parent's email: "email: dont ne
 
 - **English games don't wait** for the owner's own test of Maths any more. This replaces the last point of D-26.
 - **Phase 6 is approved** with the suggestions in [its plan](plans/phase-6-three-more-subjects.md): Computing first, the 2020 edition for Science, no pictures, and Humanities waits until somebody can give us its list.
-- **ILMU tokens:** 2.5 million more, so 7.5 million in all. Ask before going over.
+- **ILMU tokens:** 2.5 million more, so 7.5 million in all. Later the same day the owner said yes to 1 million more, to finish Phase 6: **8.5 million in all is the limit now.** Ask before going over.
 - **The Science document** may be downloaded from pea.ae, only to make our own list. It stays out of the repo. Computing is read on its web page, without a download.
 
 ## D-30 Checking answers that code can't work out
@@ -329,6 +329,6 @@ The owner's words, when asked about confirming a parent's email: "email: dont ne
 - **English is on.** The lead read every question of the 24 games and found no wrong answer. Then QA read 484 questions of 25 games more strictly. None marks a wrong answer as right, but one had a second right answer ("You are ___." goes with "right", and "too" was on the same table), one whole game gave its answers away (only the wrong line was never a full sentence), and two reasons gave a rule that isn't one. Code now finds games like the second. It also checks what a reason says about letters: in a game made in the app itself, both models had let "'occasion' has two 'c's and two 's's" through, because they can't count letters. For the other two only the prompts were made clearer, so expect one now and then. The two that weren't made: matching where many pairs have the same answer, and putting long sentences in order.
 - **Science is off.** The trial isn't finished: the plan asks for 20 games, at least 3 for each year. Two of the first seven games had wrong ones, about shadows and about changes that can be undone. The four made since the rules above have no wrong answer, but in one about changes that can be undone, three of 18 could be argued about ("cutting a string", "mixing flour and sugar", "washing off mud"). "Find the slip" about shadows was refused twice, which is right: a lamp that's off does make a shadow.
 - **Computing is off.** Four of eight were made, and one of those can't be played: "What is 1?" for a secret code that the child never sees. The writer and the reader now know that a code stands in the question itself, but that isn't tried yet. In Year 5 the writer's questions were longer than our 80 letters, three rounds long. Sorting and quick-fire work so far; order, slips and matching didn't in one try each.
-- **To finish both,** the trials need about 1 million more tokens (D-29). The owner has to say yes first. Then it's one word in each list to switch a subject on ([curriculum.md](curriculum.md#loading-it-and-going-back)).
+- **To finish both,** the trials need about 1 million more tokens (D-29). The owner said yes on 2026-12-29. Then it's one word in each list to switch a subject on ([curriculum.md](curriculum.md#loading-it-and-going-back)).
 
 **Watch out:** all games were read by the lead, an AI. No teacher has read any yet.

@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { StrictMode } from "react";
 import { afterEach, beforeEach, expect, onTestFinished, test, vi } from "vitest";
@@ -93,6 +93,27 @@ test("finding the mistake shows the right line in its place, long enough to read
   await read();
   expect(stones()).not.toContain(item.fix);
   expect(stones()).not.toEqual(expect.arrayContaining(fine));
+});
+
+test.each([
+  { long: "the right line", other: "It was big.", fix: "It was a giant footprint, and very long." },
+  { long: "another line", other: "It was a very big egg, and it was round.", fix: "It was giant." },
+])("all lines have letters of one size, also when $long is long", async ({ other, fix }) => {
+  const lines = ["The egg hatched.", "It was gient.", other];
+  const items = YEAR_3.items.map((it) => ({ ...it, lines, wrong: 1, fix }));
+  const { user } = await start({ ...YEAR_3, items });
+  const wall = screen.getByRole("list", { name: "Stones" });
+  /** Also of the words that only keep room, and of a stone that's falling */
+  const sizes = () =>
+    [...wall.querySelectorAll(".text-balance")].map(
+      (it) => /text-(lg|xl|\[\S+)/.exec(it.className)?.[1],
+    );
+  expect(sizes()).toHaveLength(6);
+  expect(new Set(sizes())).toEqual(new Set(["lg"]));
+  await tap(user, lines[1] ?? "");
+  expect(within(wall).getByRole("button", { name: fix })).toBeVisible();
+  expect(sizes().length).toBeGreaterThan(6);
+  expect(new Set(sizes())).toEqual(new Set(["lg"]));
 });
 
 test("the right line isn't on the page before the mistake is found", async () => {

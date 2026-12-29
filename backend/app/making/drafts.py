@@ -18,6 +18,7 @@ from app.games.content import (
     SortItem,
     SpotItem,
     nothing_hidden,
+    seen_alone,
 )
 from app.making.parts import GameType
 from app.values import Subject, Text
@@ -30,6 +31,9 @@ WITH_CAPITALS: frozenset[Subject] = frozenset({"english", "computing"})
 _TITLE = TypeAdapter[str](Annotated[Text, AfterValidator(nothing_hidden)])
 _ONE_SENTENCE = re.compile(r"\bsentence\b", re.IGNORECASE)
 _ITS_END = re.compile(r"[.?!\u2026]+$")
+# Where a word may be split or mustn't be, and the mark that a text begins. Not a space without a
+# width: there may have to be a real one.
+_UNSEEN = re.compile("[\u00ad\u2060\ufeff]")
 _SIGNS = (
     # "An £80 bike". Not "a £10 toy" or "a 1,800 m walk".
     (re.compile(r"\b([Aa]) (?=£?(?:8\d*|1[18])(?:,\d{3})*(?![\d,]*\d))"), r"\1n "),
@@ -130,7 +134,7 @@ def _question(
 ) -> Question | tuple[str, str]:
     """Or what it was, and why we can't use it"""
     if not isinstance(raw, dict):
-        return str(raw)[:_MOST_SHOWN], "it isn't an object"
+        return _short(str(raw)), "it isn't an object"
     goal = goals[0] if len(goals) == 1 else raw.get("goal")
     if goal not in goals:
         return _shown(raw), "its `goal` isn't one of the `goals`"
@@ -138,19 +142,25 @@ def _question(
     if draft.type == "spot" and "slip" in clean and clean["slip"] == clean.get("fix"):
         return _shown(raw), "its `slip` and its `fix` are the same, so nothing is wrong in it"
     try:
-        return _SHAPES[draft.type](
-            {"id": "new", "why": clean["why"], "goal": goal}, clean, draft, rng
-        )
+        base = {"id": "new", "why": clean["why"], "goal": goal}
+        return seen_alone(_SHAPES[draft.type](base, clean, draft, rng))
     except ValidationError as error:
         return _shown(raw), _in_words(error)
     except (LookupError, TypeError, AttributeError, StopIteration):
         return _shown(raw), "a field is missing, or it has another shape than we asked for"
+    except ValueError as error:
+        return _shown(raw), str(error)
 
 
 def _shown(raw: dict[str, Any]) -> str:
     """Enough to know which one it is"""
     texts = (it for name, it in raw.items() if name not in ("why", "goal") and it)
-    return " | ".join(map(str, texts))[:_MOST_SHOWN]
+    return _short(" | ".join(map(str, texts)))
+
+
+def _short(text: str) -> str:
+    """Half an emoji can't be sent, so a "?" takes its place."""
+    return text[:_MOST_SHOWN].encode(errors="replace").decode()
 
 
 def _in_words(error: ValidationError) -> str:
@@ -168,7 +178,7 @@ def _in_words(error: ValidationError) -> str:
 
 def _cleaned(part: Any, subject: Subject) -> Any:
     if isinstance(part, str):
-        return signs(" ".join(part.split()), subject)
+        return signs(" ".join(_UNSEEN.sub("", part).split()), subject)
     if isinstance(part, int | float):  # It left the quotes out.
         return str(part)
     return [_cleaned(it, subject) for it in part] if isinstance(part, list) else part

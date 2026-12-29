@@ -13,7 +13,7 @@ import { inOrder } from "../shuffle";
 import { Stage } from "../Stage";
 import { useIsOpen } from "../useIsOpen";
 import { useReadAloud } from "../useReadAloud";
-import { Stone } from "./spot/Stone";
+import { longestOf, Stone } from "./spot/Stone";
 import { usePecker } from "./spot/usePecker";
 import { useReadingTime } from "./spot/useReadingTime";
 
@@ -165,6 +165,7 @@ export function Spot({ content, order, onTry, phase, listen, voice, calm }: Boar
                   stone={stone}
                   line={line}
                   fix={found && stone === item.wrong ? item.fix : null}
+                  longest={longestOf([...item.lines, item.fix])}
                   fossil={{ id: item.id, kind: at }}
                   shaken={shaken[stone] ?? 0}
                   listen={listen}

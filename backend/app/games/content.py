@@ -240,6 +240,15 @@ def _can_be_seen(content: GameContent) -> GameContent:
     return content
 
 
+def seen_alone[Q: Question](question: Q) -> Q:
+    """The same for one question, so a new game can go on without it."""
+    raw = question.model_dump()
+    for text in texts_in(raw):
+        nothing_hidden(text)
+    type(question).model_validate(_as_seen(raw))
+    return question
+
+
 def _as_seen(part: object) -> object:
     """The same content with only what a child can see. Checked again, equal answers come out."""
     if isinstance(part, str):

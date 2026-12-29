@@ -44,20 +44,25 @@ const Print = ({ stone }: { stone: number }) => (
   </svg>
 );
 
-/** Few letters are big, and a sentence is still easy to read. */
-const sizeOf = ({ length }: string) => {
-  if (length <= 16) return "font-display text-[clamp(1.5rem,3.4vw,2rem)] leading-tight";
-  return length <= 34 ? "text-xl leading-tight font-bold" : "text-lg leading-snug font-bold";
+/**
+ * Few letters are big, and a sentence is still easy to read. It's by the longest line of the
+ * question, because a short one in bigger letters would look like the answer.
+ */
+const sizeOf = (longest: number) => {
+  if (longest <= 16) return "font-display text-[clamp(1.5rem,3.4vw,2rem)] leading-tight";
+  return longest <= 34 ? "text-xl leading-tight font-bold" : "text-lg leading-snug font-bold";
 };
-const Words = ({ children }: { children: string }) => (
-  <span className={`relative block text-balance ${sizeOf(children)}`}>{children}</span>
+export const longestOf = (lines: string[]) => Math.max(...lines.map(({ length }) => length));
+type WordsProps = { longest: number; children: string };
+const Words = ({ longest, children }: WordsProps) => (
+  <span className={`relative block text-balance ${sizeOf(longest)}`}>{children}</span>
 );
 
-type FaceProps = { stone: number; line: string; isFine?: boolean };
+type FaceProps = { stone: number; line: string; longest: number; isFine?: boolean };
 // Below the line. A phone held sideways has room beside it, and none below.
 const LINE_AND_MARK =
   "sideways:flex sideways:flex-wrap sideways:items-center sideways:justify-center sideways:gap-x-4";
-const Face = ({ stone, line, isFine = false }: FaceProps) => (
+const Face = ({ stone, line, longest, isFine = false }: FaceProps) => (
   <>
     <Rock
       stone={stone}
@@ -67,7 +72,7 @@ const Face = ({ stone, line, isFine = false }: FaceProps) => (
     <Print stone={stone} />
     <span className="relative grid min-h-full place-content-center items-center px-[20px] py-1 *:[grid-area:1/1] sm:px-[48px]">
       <span className={isFine ? LINE_AND_MARK : "py-2 sideways:py-0"}>
-        <Words>{line}</Words>
+        <Words longest={longest}>{line}</Words>
         {isFine && (
           <span className="animate-note mt-0.5 flex items-center justify-center gap-[6px] text-base leading-tight">
             <svg viewBox="0 0 40 40" className="w-[20px] shrink-0 overflow-visible">
@@ -79,7 +84,7 @@ const Face = ({ stone, line, isFine = false }: FaceProps) => (
       </span>
       {/* Its room is there from the start, or the stones below would move when it comes. */}
       <span className={`invisible ${LINE_AND_MARK}`}>
-        <Unseen words={line} className={`text-balance ${sizeOf(line)}`} />
+        <Unseen words={line} className={`text-balance ${sizeOf(longest)}`} />
         <Unseen
           words={PHRASES.noMistakeHere}
           className="mt-0.5 pl-[26px] text-base leading-tight"
@@ -126,16 +131,17 @@ const Falling = (face: FaceProps) => (
 type HoleProps = {
   stone: number;
   fix: string;
+  longest: number;
   fossil: { id: string; kind: number };
   calm: boolean;
 };
 /** What was behind it: the right line, and someone who wakes up. */
-const Hole = ({ stone, fix, fossil, calm }: HoleProps) => (
+const Hole = ({ stone, fix, longest, fossil, calm }: HoleProps) => (
   <>
     <Rock stone={stone} fill={C.plum} edge={C.plumDeep} />
     <span className="relative grid min-h-full grid-cols-[minmax(0,1fr)_auto_minmax(62px,1fr)] items-center gap-[8px] px-[14px] py-2.5 text-shell sm:px-[24px]">
       <span />
-      <Words>{fix}</Words>
+      <Words longest={longest}>{fix}</Words>
       <motion.span
         layoutId={fossil.id}
         transition={calm ? { duration: 0 } : undefined}
@@ -154,6 +160,8 @@ type StoneProps = {
   line: string;
   /** The right line, once the mistake is found here */
   fix: string | null;
+  /** How many letters the question's longest line has */
+  longest: number;
   fossil: { id: string; kind: number };
   /** It was tapped, and there's no mistake here. `shaken` is new each time. */
   shaken: number;
@@ -167,7 +175,7 @@ type StoneProps = {
 
 /** A line of words cut in a stone. If it's the mistake, the right line is behind it. */
 export function Stone(props: StoneProps) {
-  const { stone, line, fix, fossil, shaken, listen, lit, asleep, calm, onChoose } = props;
+  const { stone, line, fix, longest, fossil, shaken, listen, lit, asleep, calm, onChoose } = props;
   const isFine = shaken > 0;
   const words = fix ?? line;
   return (
@@ -189,12 +197,12 @@ export function Stone(props: StoneProps) {
             className={`relative grid ${isFine ? "animate-no" : "animate-set"}`}
             style={isFine ? undefined : { animationDelay: `${String(stone * 0.07)}s` }}
           >
-            <Face stone={stone} line={line} isFine={isFine} />
+            <Face stone={stone} line={line} longest={longest} isFine={isFine} />
           </span>
         ) : (
           <>
-            <Hole stone={stone} fix={fix} fossil={fossil} calm={calm} />
-            <Falling stone={stone} line={line} />
+            <Hole stone={stone} fix={fix} longest={longest} fossil={fossil} calm={calm} />
+            <Falling stone={stone} line={line} longest={longest} />
           </>
         )}
       </button>

@@ -5,7 +5,7 @@ from typing import Any
 
 import pytest
 
-from app.games.content import MOST_QUESTIONS, Pair, SpotItem
+from app.games.content import MOST_QUESTIONS, Pair, QuickItem, SpotItem
 from app.making.answers import Fits
 from app.making.drafts import read_draft, without_doubles
 from app.making.ilmu import NoAnswerError
@@ -47,6 +47,40 @@ async def test_nothing_right_is_worth_saying_too() -> None:
     ai.changes[SECOND] = says("one cat?", [])
     (said,) = await heard(ai)
     assert said.endswith("without knowing your answer, somebody found none of them right")
+
+
+@pytest.mark.parametrize("sign", ["\u00ad", "\u2060", "\ufeff"])
+@pytest.mark.parametrize("where", ["ask", "right", "why"])
+def test_a_sign_nobody_sees_is_taken_out(sign: str, where: str) -> None:
+    """Models put one in now and then, to show where a word can be split."""
+    odd = QUESTIONS[0] | {where: sign.join(QUESTIONS[0][where])}
+    draft, plain = (
+        read_draft(with_questions(it), "quick", [odd["goal"]], Random(1), "english")  # noqa: S311
+        for it in (odd, QUESTIONS[0])
+    )
+    assert draft
+    assert draft.questions
+    assert draft == plain
+
+
+@pytest.mark.parametrize(
+    "odd",
+    [
+        {"ask": "What is\u202e more than one cat?"},
+        {"ask": "What is more\u200bthan one cat?"},
+        {"why": "Add\u3164 an s."},
+        {"right": "\u2764", "wrong": ["\u2764\ufe0f", "no"]},
+        {"ask": "What is more than one cat \ud83e?"},
+    ],
+)
+def test_one_question_with_something_hidden_does_not_lose_the_game(odd: dict[str, Any]) -> None:
+    """Our last check refuses a whole game for it. That's too late to leave out one question."""
+    said = with_questions(QUESTIONS[0] | odd, QUESTIONS[1])
+    draft = read_draft(said, "quick", [QUESTIONS[0]["goal"]], Random(1), "english")  # noqa: S311
+    assert draft
+    assert [it.ask for it in draft.questions if isinstance(it, QuickItem)] == [QUESTIONS[1]["ask"]]
+    ((shown, _),) = draft.unread
+    assert shown.encode(), "ILMU can't be sent half an emoji"
 
 
 async def test_a_question_we_could_not_read() -> None:

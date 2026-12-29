@@ -16,21 +16,20 @@ Phase 6 is half finished ([plan](plans/phase-6-three-more-subjects.md)). The lis
 
 **Still to prove for Maths and English,** each fixed since `qa` found a fault: MAKE-4 (levels that clearly get harder, also in Year 1), MAKE-5 (nothing from a later year), MAKE-7 (30 ordinary English wishes, none refused) and GAME-4 (no question with two right answers, in English). Each needs a sample of new games, so more tokens.
 
-**The next steps, when the owner says yes to about 1 million more tokens:**
+**The next steps.** The owner said yes to 1 million more tokens on 2026-12-29:
 
 1. Computing first: does the writer now put the code into the question, and stay within 80 letters? If not, let `ask` be longer for Computing, and look at every kind of game with 120 letters at 390 px.
 2. Go on with the trials: Science needs 8 more games and Computing 12, at least 3 for each year. Leave out the kinds of game that don't suit a subject, such as "find the slip" for shadows.
 3. Known wrong questions, five times each, for both subjects.
 4. Read every question of 6 games of each by hand. If they're good, switch the subject on ([how](curriculum.md#loading-it-and-going-back)), and let `qa` make games in it.
 
-**ILMU tokens:** 7.5 million in all is the limit (D-29). About 7.16 million were used by 2026-12-29 at 13:00. Nearly all of the rest is kept for the owner's own games. The trial is `python -m app.making.trial` in the `api` container. It prints what each game cost: add it up here.
+**ILMU tokens:** 8.5 million in all is the limit (D-29). About 7.25 million were used by 2026-12-29 at 14:15, so about 1.25 million are left. Keep 200,000 of them for the owner's own games. The trial is `python -m app.making.trial` in the `api` container. It prints what each game cost: add it up here.
 
 **Can go when the owner doesn't need it:** the test account `games@demo.test` (48 AI games to look at), and the local branches `backup-phase-4` and `joined-phase-6`.
 
 ## Waiting for the owner
 
-- **Test it:** make a Maths and an English game for each child, and play them. No person has read our AI games yet, only AIs.
-- **More tokens?** About 1 million, to finish Science and Computing and to prove the four features above.
+- **Test it:** make a Maths and an English game for each child, and play them. No person has read our AI games yet, only AIs. One is waiting in the demo family's home: Dino's Spelling Slip.
 - **Phase 7,** ready to launch: its plan is written, with six questions ([plan](plans/phase-7-ready-to-launch.md)). It isn't approved, so don't start it.
 - **Humanities (0065) and the newest Science list (0097)** aren't public. Does the owner know a Cambridge school or teacher who can download them?
 
@@ -83,3 +82,4 @@ Phase 6 is half finished ([plan](plans/phase-6-three-more-subjects.md)). The lis
 | 2026-12-28 | All 40 trial games once more: 38 made, no wrong answer found in 739 questions. Phases 4 and 5 saved into this repo. The owner stopped all building and testing to try it first, so QA's fourth round is still to do. |
 | 2026-12-28 | Owner restarted the work: finish everything up to and including Phase 6. QA's round four, the check for English games and the search for the 1-pixel fault started together. |
 | 2026-12-29 | Owner allowed 7.5 million tokens in all (D-29) and the download of the Science document. English is on, Science and Computing are built but off (D-30). QA's fifth round found a true match that was called wrong, and its sixth read 1,223 questions one by one: eight smaller things, all fixed the same day. Everything is now in this repo, and the plan for Phase 7 is written. |
+| 2026-12-29 | The lead made one English wish three times with the real AI, twice in the owner's app. Once it was refused, though nothing was wrong with it. Once the whole game was lost to a crash. Once it was made, with a false reason ("two 's's" in "occasion") and one line in bigger letters. The crash, the reason and the letters are fixed, each with a test. QA then found that the new check of letters called true explanations untrue, and that one invisible character could still lose a game. Both are fixed. |

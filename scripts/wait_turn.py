@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Run a command that needs the whole computer, after any other copy of the project has finished.
+"""Run a command that needs the whole computer, after any other one, in any copy of the project.
 
 Usage: python3 scripts/wait_turn.py make e2e-now
 
-Two sets of browser tests at once run out of memory, and then fail for no reason. The lock belongs
-to this process, so it's never left behind, even if a run is stopped halfway.
+`make test`, `make check` and `make e2e` use it. Two of them at once run out of memory, and then
+good tests fail for no reason. The lock belongs to this process, so it's never left behind, even
+if a run is stopped halfway.
 """
 
 import fcntl
@@ -13,7 +14,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-LOCK = Path(tempfile.gettempdir()) / "learnosaur-browser-tests.lock"
+LOCK = Path(tempfile.gettempdir()) / "learnosaur-tests.lock"
 
 
 def main(command: list[str]) -> int:
@@ -24,7 +25,7 @@ def main(command: list[str]) -> int:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
-            print("Another copy is running its browser tests. Waiting for our turn...", flush=True)
+            print("Other tests are running. Waiting for our turn...", flush=True)
             fcntl.flock(lock, fcntl.LOCK_EX)
         return subprocess.run(command, check=False).returncode
 

@@ -42,6 +42,12 @@ async function goWrong(page: Page, piece: string) {
   for (let tries = 0; tries < 12; tries++) {
     // New pieces have to arrive first.
     await page.waitForTimeout(2_000);
+    // The flowers are shuffled. Once in 81 games the first one is right all four times.
+    const again = page.getByRole("button", { name: "Play again" });
+    if (await again.isVisible()) {
+      await again.click();
+      await page.waitForTimeout(2_000);
+    }
     const before = await placesOf(page);
     await page.locator(piece).first().click();
     if (piece.includes("half")) {
