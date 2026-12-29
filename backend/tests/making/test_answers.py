@@ -7,6 +7,7 @@ from app.making.answers import (
     another_is_as_much,
     false_sums,
     fits,
+    has_a_month_of_four_weeks,
     in_order,
     put_in_order,
     right_choices,
@@ -404,4 +405,4 @@ def test_a_reason_with_a_wrong_sum(why: str, false: bool) -> None:
     ],
 )
 def test_a_month_is_more_than_four_weeks(why: str, false: bool) -> None:
-    assert false_sums(why) is false
+    assert has_a_month_of_four_weeks(why) is false

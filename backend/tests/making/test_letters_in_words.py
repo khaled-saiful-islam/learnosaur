@@ -3,7 +3,7 @@
 import pytest
 
 from app.games.content import SpotItem
-from app.making.by_code import has_false_reason
+from app.making.by_code import false_reason
 from app.making.letters_in_words import is_wrong_about_letters
 
 
@@ -69,5 +69,6 @@ def slip(why: str) -> SpotItem:
 
 
 def test_a_question_with_such_a_reason_is_left_out() -> None:
-    assert has_false_reason(slip("The word 'occasion' has two 'c's and two 's's."), "english")
-    assert not has_false_reason(slip("The word 'occasion' has two 'c's and one 's'."), "english")
+    wrong, right = (f"The word 'occasion' has two 'c's and {it}." for it in ("two 's's", "one 's'"))
+    assert false_reason(slip(wrong), "english") == "letters"
+    assert false_reason(slip(right), "english") is None

@@ -9,6 +9,7 @@ from app.games.content import GameContent, check_changed
 from app.making.changed import ChangeChecker
 from app.making.ilmu import Answer, NoAnswerError
 from app.making.parts import Changed
+from app.values import Subject
 
 FINE: dict[str, Any] = {"steps": {"1": "6 × 8 = 48"}, "faults": {}}
 
@@ -44,6 +45,7 @@ async def check(
     solve: Any = None,
     question: str = "i8",
     title: str = "Dino eggs",
+    subject: Subject = "maths",
 ) -> tuple[str | None, list[dict[str, Any]]]:
     asked = []
 
@@ -57,7 +59,7 @@ async def check(
             raise NoAnswerError("late")
         return Answer(reply, 10)
 
-    return await ChangeChecker(ask)(Changed(3, "maths", title, content, question)), asked
+    return await ChangeChecker(ask)(Changed(3, subject, title, content, question)), asked
 
 
 async def test_a_right_change_is_fine() -> None:
@@ -79,12 +81,22 @@ async def test_a_right_change_is_fine() -> None:
             "More than one of these",
         ),
         ({"why": "6 × 8 = 46."}, "sum in the reason"),
+        ({"why": "A month has 4 weeks."}, "longer than 4 weeks"),
     ],
 )
 async def test_a_wrong_change_says_what_is_wrong(changes: dict[str, Any], says: str) -> None:
     problem, asked = await check(quick(**changes))
     assert problem
     assert says in problem
+    assert not asked
+
+
+async def test_a_reason_that_miscounts_letters_says_so() -> None:
+    why = "The word 'occasion' has two 's's."
+    content = quick(ask="Which is right?", choices=["occasion", "ocassion"], answer=0, why=why)
+    problem, asked = await check(content, subject="english")
+    assert problem
+    assert "about the letters" in problem
     assert not asked
 
 

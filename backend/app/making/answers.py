@@ -512,11 +512,13 @@ _MONTH_OF_FOUR_WEEKS = re.compile(
 )
 
 
+def has_a_month_of_four_weeks(text: str) -> bool:
+    return _MONTH_OF_FOUR_WEEKS.search(tidy(text)) is not None
+
+
 def false_sums(text: str) -> bool:
     """Whether a reason has a sum in it that isn't true, such as "7 + 5 = 13"."""
     words = tidy(text)
-    if _MONTH_OF_FOUR_WEEKS.search(words):
-        return True
     shared_out = list(_LEFT_OVER.finditer(words))
     rounded_off = list(_ROUNDED_SUM.finditer(words))
     if not all(map(_is_shared_out, shared_out)) or any(map(_is_rounded_wrong, rounded_off)):

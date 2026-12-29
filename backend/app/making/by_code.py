@@ -8,6 +8,7 @@ good English. So outside Maths code judges less, and what it finds right, others
 import re
 from collections.abc import Sequence
 from dataclasses import dataclass, field
+from typing import Literal
 
 from app.games.content import OrderItem, Pair, Question, QuickItem, SortItem, SpotItem
 from app.making import alphabet, answers
@@ -20,6 +21,8 @@ from app.making.letters_in_words import is_wrong_about_letters
 from app.making.pairs import Unclear, has_open_gap, unclear
 from app.making.solids import needs_its_base
 from app.values import Subject
+
+type FalseReason = Literal["sum", "month", "letters"]
 
 _DIGIT = re.compile(r"\d")
 _MAYBE_BINARY = re.compile(r"(?<![\d.,])[01]{2,}(?![\d.,]*\d)")
@@ -70,16 +73,19 @@ def in_the_right_order(question: OrderItem, subject: Subject) -> OrderItem:
     return question.model_copy(update={"cards": tuple(cards)}) if cards else question
 
 
-def has_false_reason(question: Question, subject: Subject) -> bool:
+def false_reason(question: Question, subject: Subject) -> FalseReason | None:
+    """What isn't true in the reason, if code can tell"""
     why = question.why
     if isinstance(question, SpotItem):
         # The slip may be repeated to talk about it, although we ask the writer not to.
         why = why.replace(question.lines[question.wrong], "")
+    if answers.has_a_month_of_four_weeks(why):
+        return "month"
     if not code_knows(subject):
         if is_wrong_about_letters(why):
-            return True
+            return "letters"
         why = _SAID_TO_BE_FALSE.sub("", why)
-    return not _may_be_binary(subject, why) and answers.false_sums(why)
+    return "sum" if not _may_be_binary(subject, why) and answers.false_sums(why) else None
 
 
 def cannot_be_known(question: Question, draft: Draft) -> Unclear | None:

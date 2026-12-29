@@ -8,10 +8,11 @@ from app.making.answers import Fits
 from app.making.blind import solve, what_fits
 from app.making.by_code import (
     ByCode,
+    FalseReason,
     by_code,
     cannot_be_known,
+    false_reason,
     has_another_right_one,
-    has_false_reason,
 )
 from app.making.check import NOT_CHECKED, faults_in, with_reasons
 from app.making.checkers import CHECKERS, checkers_for, code_knows
@@ -39,6 +40,11 @@ _UNCLEAR: dict[Unclear, str] = {
     "base": "How many it has depends on its base. Say which one you mean, such as "
     '"square pyramid".',
     "letter": "This letter looks like a 1 or a 0. Take another one, such as n.",
+}
+_FALSE: dict[FalseReason, str] = {
+    "sum": "A sum in the reason isn't right.",
+    "month": "A month is longer than 4 weeks. Please change the reason.",
+    "letters": "What the reason says about the letters isn't right. Please count them again.",
 }
 _NOT_CERTAIN = "We came to another answer. Please check this question again."
 # The model's own words are never shown.
@@ -70,8 +76,8 @@ class ChangeChecker:
             draft = draft.only(
                 it for it in draft.questions if isinstance(it, Pair) and it.table == question.table
             )
-        if has_false_reason(question, changed.subject):
-            return "A sum in the reason isn't right."
+        if false := false_reason(question, changed.subject):
+            return _FALSE[false]
         if why := cannot_be_known(question, draft):
             return _UNCLEAR[why]
         code = by_code(draft)

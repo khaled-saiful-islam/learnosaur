@@ -15,9 +15,10 @@ from typing import Any
 from app.games.content import OrderItem, Pair, Question, QuickItem, SortItem, SpotItem
 from app.making.blind import in_parts, puzzle, solve, to_solve, what_fits
 from app.making.by_code import (
+    FalseReason,
     by_code,
     cannot_be_known,
-    has_false_reason,
+    false_reason,
     in_the_right_order,
 )
 from app.making.checkers import Checkers, code_knows
@@ -76,6 +77,11 @@ _UNCLEAR: dict[Unclear, str] = {
     "base": "how many corners, faces or edges a pyramid or a prism has depends on its base: say "
     'which, such as "a square pyramid" or "a triangular prism"',
     "letter": "on the screen this letter looks like a 1 or a 0: take another one, such as n",
+}
+_FALSE: dict[FalseReason, str] = {
+    "sum": "a sum in `why` isn't true",
+    "month": "`why` says that a month has 4 weeks, and nearly all are longer",
+    "letters": "what `why` says about the letters of a word isn't true: go through them one by one",
 }
 _NO_TITLE = (
     "we can't use the title, and only the title says why these two belong together. Give the game "
@@ -163,8 +169,8 @@ async def _read(draft: Draft, about: dict[str, Any], by: Checkers) -> dict[str, 
 
 
 def _at_first_sight(question: Question, draft: Draft) -> str | None:
-    if has_false_reason(question, draft.subject):
-        return "a sum in `why` isn't true"
+    if false := false_reason(question, draft.subject):
+        return _FALSE[false]
     if why := cannot_be_known(question, draft):
         return _UNCLEAR[why]
     if isinstance(question, SortItem):
