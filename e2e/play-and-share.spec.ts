@@ -195,7 +195,7 @@ test("a child can't reach a game that isn't shared with them", async ({ page }) 
   await says(page, "That game isn't in your nest.");
   for (const address of [`/game#${nests.id}`, `/game/play#${nests.id}`]) {
     await page.goto(address);
-    await expect(page.getByRole("heading", { name: "For parents" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Welcome back" })).toBeVisible();
     await expect(page.getByText("Rounding nests")).toHaveCount(0);
   }
   expect((await page.request.get("/api/games")).status()).toBe(403);

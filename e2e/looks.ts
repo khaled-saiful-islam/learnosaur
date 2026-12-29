@@ -11,13 +11,21 @@ export const SCREENS = [
   [1440, 900],
 ] as const;
 
+/**
+ * What's measured first can be drawn a moment later still on a busy computer. So look again for this
+ * long. What's really cut off stays cut off.
+ */
+const settled = { timeout: 1_500, intervals: [50, 100, 200] };
+
 /** No page may scroll sideways, cut its text off, cover it, or let two pieces of text overlap. */
 export async function expectNothingCutOff(page: Page, widths = WIDTHS) {
   const before = page.viewportSize();
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
     await page.evaluate(drawnAgain);
-    expect(await page.evaluate(findProblems), `at ${String(width)} px`).toEqual([]);
+    await expect
+      .poll(() => page.evaluate(findProblems), { ...settled, message: `at ${String(width)} px` })
+      .toEqual([]);
   }
   if (before) await page.setViewportSize(before);
 }
@@ -28,7 +36,13 @@ export async function expectWholeWords(page: Page, widths: number[], where = "bo
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
     await page.evaluate(drawnAgain);
-    expect.soft(await page.evaluate(findSplitWords, where), `at ${String(width)} px`).toEqual([]);
+    await expect
+      .configure({ soft: true })
+      .poll(() => page.evaluate(findSplitWords, where), {
+        ...settled,
+        message: `at ${String(width)} px`,
+      })
+      .toEqual([]);
   }
   if (before) await page.setViewportSize(before);
 }
@@ -91,6 +105,9 @@ function findProblems(): string[] {
   // it ends up, below everything.
   const bars = document.querySelectorAll<HTMLElement>("[data-held]");
   bars.forEach((bar) => (bar.style.position = "static"));
+  // A nest grows while its name is read out. That's larger for a moment, and not cut off.
+  const nests = document.querySelectorAll<HTMLElement>("[data-bowl]");
+  nests.forEach((nest) => (nest.style.cssText += "scale: none; transition: none"));
   const texts = [...document.querySelectorAll<HTMLElement>(TEXTS)]
     // Words only for screen readers are hidden on purpose.
     .filter((element) => element.checkVisibility() && !element.matches(".sr-only"))
@@ -173,7 +190,7 @@ function findProblems(): string[] {
     }),
   );
 
-  return [
+  const problems = [
     ...(root.scrollWidth > root.clientWidth ? ["the page scrolls sideways"] : []),
     ...texts.flatMap(({ element, box }) => [
       ...(box.left < 0 || box.right > root.clientWidth ? [`${name(element)} is off the page`] : []),
@@ -184,6 +201,11 @@ function findProblems(): string[] {
     ...papers.map((paper) => `<${paper.className}> is off the page`),
     ...overlapping,
   ];
+  nests.forEach((nest) => {
+    nest.style.scale = "";
+    nest.style.transition = "";
+  });
+  return problems;
 }
 
 /** Dark words are only readable in the sky, not on the dark hill or the volcano. */
@@ -205,7 +227,9 @@ export async function expectDarkWordsInTheSky(
 
 function findWordsOnDarkLand(): string[] {
   const DARK = ["hill", "wine", "plum", "verm"].map((name) => `var(--color-${name})`);
-  const words = [...document.querySelectorAll("h1, h1 + p, h1 + div p")].filter(
+  /** A sheet that covers the land, so what lies behind it doesn't matter */
+  const isPaper = (it: Element) => it.matches(".on-paper");
+  const words = [...document.querySelectorAll("h1, h1 + p, h1 + div p, [data-in-the-sky]")].filter(
     (element) => !element.matches(".cut"),
   );
   return words.flatMap((element) => {
@@ -215,10 +239,10 @@ function findWordsOnDarkLand(): string[] {
     const onDark = [...text.getClientRects()].some(({ left, right, top, bottom }) => {
       for (let x = left + 1; x < right; x += 10)
         for (const y of [top + 4, bottom - 4]) {
-          const scenery = document
+          const [under] = document
             .elementsFromPoint(x, y)
-            .filter((under) => under.closest("svg")?.matches(".scenery"));
-          if (DARK.includes(scenery[0]?.getAttribute("fill") ?? "")) return true;
+            .filter((it) => it.closest("svg")?.matches(".scenery") || isPaper(it));
+          if (DARK.includes(under?.getAttribute("fill") ?? "")) return true;
         }
       return false;
     });

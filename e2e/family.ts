@@ -27,7 +27,7 @@ export async function newParent(page: Page, email = newEmail()) {
 
 export type Child = { nickname: string; avatar: string; year: number; pin: string };
 export const AINA: Child = { nickname: "Aina", avatar: "trike", year: 3, pin: "1234" };
-export const DANISH: Child = { ...AINA, nickname: "Danish", avatar: "rex", year: 5 };
+export const DANISH: Child = { nickname: "Danish", avatar: "rex", year: 5, pin: "5678" };
 
 /** Add children through the API. Says each one's ID, in the same order. */
 export async function addChildren(page: Page, children: Child[]) {
@@ -47,15 +47,15 @@ export async function openChildrensArea(page: Page, children = [AINA, DANISH]) {
   await addChildren(page, children);
   await page.reload();
   await page.getByRole("button", { name: "Children's area" }).click();
-  await expect(page.getByRole("heading", { name: "Who's playing?" })).toBeVisible();
+  await expect(typeYourPin(page)).toBeVisible();
   return parent;
 }
 
-/** Choose a child and tap their PIN. */
-export async function enterAs(page: Page, { nickname, pin }: Child) {
-  await page.getByRole("button", { name: nickname, exact: true }).click();
-  await tap(page, pin);
-}
+/** Where children come in. It says nothing about who lives here. */
+export const typeYourPin = (page: Page) => page.getByRole("heading", { name: "Type your PIN" });
+
+/** Tap a child's PIN. That says who they are. */
+export const enterAs = (page: Page, { pin }: Child) => tap(page, pin);
 
 export async function tap(page: Page, pin: string) {
   for (const digit of pin) await page.getByRole("button", { name: digit, exact: true }).click();

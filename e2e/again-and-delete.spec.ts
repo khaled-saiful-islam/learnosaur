@@ -27,6 +27,9 @@ test("a game is made again with another level, and the old one stays", async ({ 
   await newFamily(page);
   await page.goto("/parent");
   await page.getByRole("link", { name: "Make a game" }).click();
+  await expect(sentence(page)).toBeVisible();
+  // On a phone the list's button comes where the link was, and a second tap there does nothing.
+  await pause(page);
   await page.getByRole("button", { name: /^Pick what to practise/ }).click();
   await page.getByRole("checkbox").first().check();
   await button(page, "Done").click();

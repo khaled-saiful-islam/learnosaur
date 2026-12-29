@@ -1,5 +1,7 @@
-import { createContext, use, useEffect, type ReactNode } from "react";
+import { createContext, use, useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import type { AvatarName } from "../ui/art/Avatar";
+import { rise } from "../ui/move";
+import { forgetNotesHere } from "./notes";
 import { onChangedHands } from "./otherTabs";
 import { useLoad } from "./useLoad";
 
@@ -23,9 +25,25 @@ export function MeProvider({ children, waiting, failed }: MeProviderProps) {
   const { data: me, problem, reload, tryAgain, replace } = useLoad<Me>("/api/me");
   // Close first and ask then: the internet may be slow, or gone.
   useEffect(() => onChangedHands(tryAgain), [tryAgain]);
+  const isNobody = me?.role === "guest";
+  useEffect(() => {
+    if (isNobody) forgetNotesHere();
+  }, [isNobody]);
+  useRiseFor(me);
   if (problem) return failed(problem.message, tryAgain);
   if (!me) return waiting;
   return <MeContext value={{ me, refresh: reload, show: replace }}>{children}</MeContext>;
+}
+
+/** Somebody else is using the device now, so another page is there. It rises. */
+function useRiseFor(me: Me | null) {
+  const who = me && `${me.role} ${me.child?.id ?? ""}`;
+  const before = useRef(who);
+  useLayoutEffect(() => {
+    const page = document.getElementById("root");
+    if (page && before.current && who && who !== before.current) rise(page);
+    before.current = who;
+  }, [who]);
 }
 
 function useKnown(): Known {

@@ -28,6 +28,8 @@ A web app and installable PWA where parents make practice games with AI and shar
 | [docs/plans/phase-3-maths-syllabus.md](docs/plans/phase-3-maths-syllabus.md) | Phase 3 in steps: the Maths syllabus |
 | [docs/plans/phase-4-make-games-with-ai.md](docs/plans/phase-4-make-games-with-ai.md) | Phase 4 in steps: make games with AI |
 | [docs/plans/phase-5-progress.md](docs/plans/phase-5-progress.md) | Phase 5 in steps: how each child is doing |
+| [docs/plans/feedback-1-easier-and-fuller.md](docs/plans/feedback-1-easier-and-fuller.md) | The owner's feedback of 2026-12-29: what we make of each point, and who does it |
+| [docs/plans/games-bank.md](docs/plans/games-bank.md) | The Games bank: ready-made games for every year. After the feedback |
 | [docs/plans/phase-6-three-more-subjects.md](docs/plans/phase-6-three-more-subjects.md) | Phase 6 in steps: Science, Computing and Humanities |
 | [docs/plans/phase-7-ready-to-launch.md](docs/plans/phase-7-ready-to-launch.md) | The detailed steps for Phase 7: emails, safety and going online. A draft for the owner to approve |
 | [docs/features.json](docs/features.json) | Test steps for every requirement, and which ones pass |

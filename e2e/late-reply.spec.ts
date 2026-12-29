@@ -1,12 +1,12 @@
 import http from "node:http";
 import type { AddressInfo } from "node:net";
 import { expect, test, type Page } from "@playwright/test";
-import { AINA, newEmail, openChildrensArea, typeIn } from "./family";
+import { AINA, newEmail, openChildrensArea, pause, tap, typeIn, typeYourPin } from "./family";
 import { holdReplyTo } from "./slowLine";
 
 /**
- * On a slow line, a parent asks for their area and then goes somewhere else. By the time the reply
- * comes, a child may be holding the device, so nothing may open (ACC-10, D-21).
+ * On a slow line, someone asks for their area and then goes somewhere else. By the time the reply
+ * comes, somebody else may be holding the device, so nothing may open (ACC-10, D-21).
  */
 
 const password = (page: Page) => page.getByLabel("Your password");
@@ -41,7 +41,7 @@ const anotherSite = async (page: Page) => {
 };
 
 const WAYS_TO_LEAVE: Record<string, (page: Page, address: string) => Promise<unknown>> = {
-  "a link": (page) => link(page, "Children's area"),
+  "a link": (page) => link(page, "Children"),
   Back: (page) => page.goBack(),
   "the address bar": (page, address) => page.goto(`${address}/play`),
   "another site": anotherSite,
@@ -52,13 +52,44 @@ for (const [way, leave] of Object.entries(WAYS_TO_LEAVE))
     const parent = await openChildrensArea(page, [AINA]);
     const line = await holdReplyTo("/api/parent-session");
     await page.goto(line.address);
-    await link(page, "For parents");
+    await link(page, "Parents");
+    await link(page, "Children");
+    await page.goto(`${line.address}/parent`);
     await typeIn(password(page), parent.password);
     await press(page, "Open");
     await line.waiting;
     await leave(page, line.address);
     line.release();
     await expectParentAreaClosed(page, line.address);
+    line.close();
+  });
+
+for (const [way, leave] of [
+  ["a link", (page: Page) => link(page, "Parents")],
+  ["Back", (page: Page) => page.goBack()],
+] as const)
+  test(`a late reply to a PIN opens nothing after leaving by ${way}`, async ({ page }) => {
+    await openChildrensArea(page, [AINA]);
+    const line = await holdReplyTo("/api/child-session");
+    await page.goto(`${line.address}/sign-in`);
+    await link(page, "Children");
+    await tap(page, AINA.pin);
+    await line.waiting;
+    await leave(page);
+    await expect(page).toHaveURL(/sign-in$/);
+    line.release();
+    await page.waitForTimeout(500);
+    expect(await (await page.request.get("/api/me")).json()).toEqual({
+      role: "device",
+      child: null,
+    });
+    for (const come of [() => link(page, "Children"), () => page.goto(`${line.address}/play`)]) {
+      await come();
+      await expect(typeYourPin(page)).toBeVisible();
+      await expect(page.getByText(AINA.nickname)).toHaveCount(0);
+    }
+    await tap(page, AINA.pin);
+    await expect(page.getByRole("heading", { name: `Hi ${AINA.nickname}!` })).toBeVisible();
     line.close();
   });
 
@@ -175,7 +206,10 @@ test("a new account doesn't open after leaving while the egg hatches", async ({
   const made = page.waitForResponse("**/api/auth/sign-up");
   await press(page, "Create account");
   await made;
+  // On a phone the page scrolls, and "Sign in" is then where "Create account" was
+  await pause(page);
   await link(page, "Sign in");
+  await expect(page).toHaveURL(/sign-in$/);
   await page.waitForTimeout(1500);
   await expectParentAreaClosed(page, baseURL ?? "");
 });

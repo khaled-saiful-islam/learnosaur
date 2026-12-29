@@ -1,4 +1,3 @@
-from collections.abc import Sequence
 from datetime import timedelta
 from math import ceil
 from typing import Annotated, Literal
@@ -19,7 +18,6 @@ from app.access.deps import (
 from app.accounts.schemas import ConfirmPassword, Email, PagesHalf
 from app.children.models import Child
 from app.children.schemas import ChildCard, Pin
-from app.children.service import ChildNotFoundError, list_children
 from app.db import Database
 
 router = APIRouter(prefix="/api", tags=["access"])
@@ -31,8 +29,17 @@ class SignIn(BaseModel):
 
 
 class EnterAsChild(BaseModel):
-    child_id: UUID
     pin: Pin
+    child_id: UUID | None = None
+    """Only if two have the same PIN, and we asked who it is"""
+
+
+class AtTheDoor(BaseModel):
+    """`child` is in, once the page has stored its half of the key. Or two have this PIN."""
+
+    key: str | None = None
+    child: ChildCard | None = None
+    same_pin: list[ChildCard] = []
 
 
 class Me(BaseModel):
@@ -64,14 +71,15 @@ async def sign_in(
 ) -> PagesHalf:
     with password_replies(wrong="That email and password don't match."):
         parent = await service.check_password(db, details.email, details.password, device_token)
-    key = await service.link_device(db, response, parent, device_token)
+    linked = await service.link_device(db, response, parent, device_token)
     await db.commit()
-    return PagesHalf(key=key)
+    return PagesHalf(key=linked.key, is_new_here=linked.is_new)
 
 
 @router.post("/auth/sign-out", status_code=status.HTTP_204_NO_CONTENT)
 async def sign_out(actor: CurrentActor, db: Database) -> None:
-    """The parent signs out, or gives the device to the children. It stays the family's (D-24)."""
+    """The parent signs out, or gives the device to the children. A PIN still opens it, and until
+    then it shows no names (D-31)."""
     if actor:
         await service.end_session(db, actor.device_id, "parent")
 
@@ -82,17 +90,12 @@ async def forget_device(actor: SignedInParent, db: Database, response: Response)
     await service.unlink_device(db, response, actor.device_id)
 
 
-@router.get("/device/children", response_model=list[ChildCard])
-async def whos_playing(device: LinkedDevice, db: Database) -> Sequence[Child]:
-    return await list_children(db, device.parent_id)
-
-
-@router.post("/child-session", status_code=status.HTTP_204_NO_CONTENT)
+@router.post("/child-session")
 async def enter_as_child(
     details: EnterAsChild, device: LinkedDevice, db: Database, response: Response
-) -> None:
+) -> AtTheDoor:
     try:
-        await pins.enter_as_child(db, response, device, details.child_id, details.pin)
+        entered = await pins.enter_as_child(db, response, device, details.pin, details.child_id)
     except pins.WrongPinError as error:
         raise HTTPException(
             status.HTTP_401_UNAUTHORIZED, "Not quite. Try again.", wait_for(error.pause)
@@ -103,10 +106,15 @@ async def enter_as_child(
             "Too many tries. Wait 1 minute.",
             wait_for(error.pause),
         ) from error
-    except ChildNotFoundError as error:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "We can't find that child.") from error
+    except pins.NoChildrenError as error:
+        raise HTTPException(
+            status.HTTP_404_NOT_FOUND, "Ask your parent to add you first."
+        ) from error
     except service.DeviceGoneError as error:
         raise sign_in_first() from error
+    if isinstance(entered, pins.Entered):
+        return AtTheDoor(key=entered.key, child=ChildCard.model_validate(entered.child))
+    return AtTheDoor(same_pin=[ChildCard.model_validate(it) for it in entered])
 
 
 @router.delete("/child-session", status_code=status.HTTP_204_NO_CONTENT)

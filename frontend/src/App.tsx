@@ -6,7 +6,7 @@ import { AskAParent } from "./features/child-area/AskAParent";
 import { ChangePage } from "./features/changing/ChangePage";
 import { ChangesProvider } from "./features/changing/Changes";
 import { ChildsPlace } from "./features/child-area/ChildsPlace";
-import { WhosPlaying } from "./features/child-area/WhosPlaying";
+import { TypePin } from "./features/child-area/TypePin";
 import { useWaitingResults } from "./features/games/useWaitingResults";
 import { OpenParentArea } from "./features/parent-area/OpenParentArea";
 import { MakePage } from "./features/making/MakePage";
@@ -23,7 +23,7 @@ type Role = Me["role"];
 
 /** Where each person starts, and where they go from an address that isn't for them. */
 const START: Record<Role, string> = {
-  guest: "/sign-up",
+  guest: "/sign-in",
   device: "/play",
   child: "/play",
   parent: "/parent",
@@ -44,7 +44,7 @@ const PAGES: Record<string, Record<Role, ReactNode>> = {
   "/make": forParents(<MakePage />),
   "/play": {
     guest: <AskAParent />,
-    device: <WhosPlaying />,
+    device: <TypePin />,
     child: <ChildsPlace />,
     parent: <CheckAgain />,
   },

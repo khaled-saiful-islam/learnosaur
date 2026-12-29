@@ -15,16 +15,25 @@ export const LOOKS = {
   light: `${PRESS} min-h-12 bg-shell px-5 py-2.5 text-ink hover:bg-pink`,
 };
 
-type ButtonProps = ComponentProps<"button"> & { look?: keyof typeof LOOKS };
+type ButtonProps = ComponentProps<"button"> & {
+  look?: keyof typeof LOOKS;
+  /** It works while something else is being sent too. */ always?: boolean;
+};
 
 /** Does nothing while something is being saved. A form's own button is held back by `useSave`. */
-export function Button({ look = "light", className = "", onClick, ...rest }: ButtonProps) {
-  const { busy } = useBusy();
+export function Button({
+  look = "light",
+  always = false,
+  className = "",
+  onClick,
+  ...rest
+}: ButtonProps) {
+  const waits = useBusy().busy && !always;
   return (
     <button
       type="button"
-      aria-disabled={busy}
-      onClick={busy ? undefined : onClick}
+      aria-disabled={waits}
+      onClick={waits ? undefined : onClick}
       className={`${LOOKS[look]} ${className}`}
       {...rest}
     />

@@ -42,7 +42,7 @@ export function Land({ children, ground = "land", className = "" }: LandProps) {
         <path d={shape} className="-translate-y-2 fill-plum opacity-15" />
         <path d={shape} />
       </svg>
-      <div className="gutter mx-auto w-full max-w-[1280px]">{children}</div>
+      <div className="gutter mx-auto w-full max-w-(--page)">{children}</div>
     </section>
   );
 }

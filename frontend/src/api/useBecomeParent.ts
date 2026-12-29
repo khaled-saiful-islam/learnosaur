@@ -1,57 +1,26 @@
-import { onLeave } from "../ui/onLeave";
-import { api, ApiError } from "./client";
-import { useShowMe } from "./me";
+import { forgetNotes } from "./notes";
+import { useOpenArea } from "./useOpenArea";
 
-const A_WEEK = 7 * 24 * 60 * 60;
+type LetIn = {
+  key: string;
+  /** This device didn't belong to their family until now. */ is_new_here?: boolean;
+};
 
-/** Another tab may be in front, where a child is playing. */
-const untilSeen = () =>
-  new Promise<void>((resolve) => {
-    const look = () => {
-      if (document.hidden) return;
-      document.removeEventListener("visibilitychange", look);
-      resolve();
-    };
-    document.addEventListener("visibilitychange", look);
-    look();
-  });
-
-function storeOurHalf(key: string) {
-  const secure = window.location.protocol === "https:" ? "; Secure" : "";
-  document.cookie = `learnosaur_page=${key}; Path=/; Max-Age=${String(A_WEEK)}; SameSite=Lax${secure}`;
-}
-
-/**
- * Send what makes this person the parent, then open their area. If they leave the page before that,
- * a child may be holding the device by then, so nothing opens (ACC-10). The browser stores its half
- * of the parent's key by itself, but the server also wants the half that only this page has (D-21).
- */
+/** Send what makes this person the parent, then open their area. */
 export function useBecomeParent() {
-  const showMe = useShowMe();
+  const open = useOpenArea();
   return async (path: string, json: unknown, celebrate?: () => Promise<void>) => {
-    const stop = new AbortController();
-    let left = false;
-    const stopWatching = onLeave(() => {
-      left = true;
-      stop.abort();
+    await open<LetIn>(path, {
+      json,
+      celebrate,
+      away: "You were away, so type your password again.",
+      // The server may have let another family in, and next time it no longer says they're new.
+      onLeft: forgetNotes,
+      who: ({ is_new_here: isNewHere }) => {
+        // Another family may have used this tab before.
+        if (isNewHere) forgetNotes();
+        return { role: "parent", child: null };
+      },
     });
-    /** A function, because it can change during any wait. */
-    const hasLeft = () => left;
-    try {
-      const { key } = await api<{ key: string }>(path, { method: "POST", json, stop });
-      await celebrate?.();
-      await untilSeen();
-      if (!hasLeft()) {
-        storeOurHalf(key);
-        // No need to ask who this is now. That would be one more wait to walk away from.
-        showMe({ role: "parent", child: null });
-        return;
-      }
-    } catch (error) {
-      if (!hasLeft()) throw error;
-    } finally {
-      stopWatching();
-    }
-    throw new ApiError(401, "You were away, so type your password again.");
   };
 }

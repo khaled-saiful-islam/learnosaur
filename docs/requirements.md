@@ -53,13 +53,13 @@ Version 1 is deliberately simple: parents can make games, and nothing else. More
 | ACC-4 | Each child has a year (1–6) and a curriculum. Only Cambridge Primary is offered in version 1. | Confirmed |
 | ACC-5 | Each child has a nickname and a dinosaur avatar. | Confirmed |
 | ACC-6 | The parent sets a PIN for each child. | Confirmed |
-| ACC-7 | The PIN is 4 digits, and the parent can reset it, which sends out anyone using the old one. After 5 wrong tries, entry pauses for 1 minute. | Confirmed |
+| ACC-7 | The PIN is 4 digits, and the parent can reset it, which sends out anyone using the old one. After 5 wrong tries, entry pauses for 1 minute, for the whole family. | Confirmed |
 | ACC-8 | Children can use the parent's device or their own. | Confirmed |
-| ACC-9 | The parent signs in once on each device. Before that, the device shows no child's name or avatar. | Confirmed |
+| ACC-9 | The parent signs in once on each device, and then the PINs work there. No child's name or avatar shows before a PIN or the password, on screen or in a reply from the server. | Confirmed |
 | ACC-10 | Leaving the child's area for the parent's area needs the parent's password. | Confirmed |
 | ACC-11 | The parent can change a child's year. Earlier games and results stay. | Confirmed |
-| ACC-12 | The sign-in page has a section for children, who enter there with their PIN. | Confirmed |
-| ACC-13 | After the parent signs out, the children's nests stay on the device and their PINs still work. **Forget this device** takes every name off it. | Confirmed |
+| ACC-12 | The way in has two parts, **Parents** and **Children**. Children enter with only their PIN: it says who they are. | Confirmed |
+| ACC-13 | After the parent signs out, nothing about the children shows or stays in the browser, and their PINs still work. After **Forget this device** they don't. | Confirmed |
 
 ### Making a game
 
@@ -78,6 +78,15 @@ Version 1 is deliberately simple: parents can make games, and nothing else. More
 | MAKE-11 | Objectives are shown in plain words, grouped by topic, each with the child's progress beside it. | Confirmed |
 | MAKE-12 | A parent can pick up to 3 objectives for one game. **Suggest a prompt** uses the ones they picked. | Confirmed |
 | MAKE-13 | If the parent picks none, the app links the game to the closest objective and shows which one. The parent can change it. | Confirmed |
+
+### Games bank
+
+Asked for by the owner on 2026-12-29, with room for the lead to work it out ([plan](plans/games-bank.md)). It comes after the feedback of that day.
+
+| ID | Requirement | Status |
+|---|---|---|
+| BANK-1 | A page **Games bank** has ready-made games for Years 1 to 6. | Confirmed |
+| BANK-2 | Those games are kept in the database. | Confirmed |
 
 ### Checking and sharing
 
@@ -133,8 +142,8 @@ Version 1 is deliberately simple: parents can make games, and nothing else. More
 
 - **SHARE-2:** Given a game that isn't shared, when a child opens their dashboard or the game's direct address, then they can't see it.
 - **SHARE-3:** Given two children, when the parent shares with one, then only that child sees the game.
-- **ACC-9:** Given a device where no parent has signed in, when anyone opens the app, then no child's name or avatar appears.
-- **ACC-13:** Given a parent who has signed out, when a child opens the sign-in page on that device, then they tap their nest, type their PIN and are in. They never see a box for an email unless someone taps **For parents**.
+- **ACC-9:** Given any device where nobody has typed a PIN or a password, when anyone opens the app or asks the server, then no child's name, avatar or number of children appears.
+- **ACC-13:** Given a parent who has signed out, when a child opens **Children** on that device and types their PIN, then their own page opens. If two children have the same PIN, they tap their name after typing it.
 - **ACC-10:** Given a child is playing on the parent's device, when they try to open the parent area, then they're asked for the parent's password. It has to be typed or pasted, on every device: one that the browser fills in doesn't count, or it would let the child in (D-20).
 - **MAKE-3:** Given a child, subject and level, when the parent taps **Suggest a prompt**, then a prompt that fits them appears in an editable box, and nothing is built until they run it.
 - **MAKE-10:** Given a parent who picks no objective, when they write a prompt and run it, then the game is built as normal.
@@ -205,3 +214,4 @@ Version 1 is deliberately simple: parents can make games, and nothing else. More
 | 2026-12-27 | 1.2 | Owner said email isn't needed now, so the email check and password reset wait until before launch |
 | 2026-12-28 | 1.3 | Owner decided when the ten games come back, and that making a game again counts (COST-1, D-26) |
 | 2026-12-28 | 1.3 | Owner agreed to at most 30 tries in 24 hours (COST-1), and that progress stays when a game is deleted (SAFE-1), both in D-28 |
+| 2026-12-29 | 1.4 | Owner's feedback: no child's name shows after signing out, and children type only a PIN (ACC-9, ACC-12, ACC-13, D-31). Added the Games bank (BANK-1, BANK-2) |

@@ -16,7 +16,7 @@ export function Tick({ children, problem, ...rest }: TickProps) {
           type="checkbox"
           aria-invalid={Boolean(problem)}
           aria-describedby={problem ? id : undefined}
-          className="peer size-9 flex-none appearance-none rounded-[9px_7px_10px_8px] bg-shell checked:bg-yolk aria-invalid:shadow-[0_0_0_4px_var(--color-verm)]"
+          className="peer size-9 flex-none appearance-none fill-in rounded-[9px_7px_10px_8px] checked:bg-yolk"
           {...rest}
         />
         <svg

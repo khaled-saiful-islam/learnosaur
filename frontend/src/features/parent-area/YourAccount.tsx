@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { api } from "../../api/client";
 import { useRefreshMe } from "../../api/me";
+import { forgetNotes } from "../../api/notes";
 import { tellOtherTabs } from "../../api/otherTabs";
 import { useForm } from "../../api/useForm";
 import { useSave } from "../../api/useSave";
@@ -13,7 +14,7 @@ import { PasswordField } from "../accounts/PasswordField";
 
 export function YourAccount() {
   const refresh = useRefreshMe();
-  const { problem, save } = useSave();
+  const { problem, save } = useSave({ always: true });
   const [deleting, setDeleting] = useState<"no" | "asking" | "kept">("no");
   if (deleting === "asking") {
     return (
@@ -24,16 +25,18 @@ export function YourAccount() {
       />
     );
   }
+  // What they wrote goes first. The reply may get lost, and then the server has let them out already.
   const signOut = () =>
     save(async () => {
+      forgetNotes();
       await api("/api/auth/sign-out", { method: "POST" });
       tellOtherTabs();
       await refresh();
-      // The children's way in is there too.
       goTo("/sign-in");
     });
   const forget = () =>
     save(async () => {
+      forgetNotes();
       await api("/api/device", { method: "DELETE" });
       tellOtherTabs();
       await refresh();
@@ -42,13 +45,18 @@ export function YourAccount() {
     <div key="look">
       <LandHeading arriving={deleting === "kept"}>Your account</LandHeading>
       <p className="mt-2 max-w-[38rem]">
-        After you sign out, your children can still play here with their PIN. If this isn't your
-        device, forget it instead: that takes your family's names off it, and deletes nothing else.
+        After you sign out, nobody sees your children's names here. They can still play: they type
+        their PIN. Isn't this your device? Then forget it, and their PINs stop working here too.
+        Nothing is deleted.
       </p>
       {problem && <Notice>{problem.message}</Notice>}
       <div className="mt-5 flex flex-wrap items-center gap-3">
-        <Button onClick={() => void signOut()}>Sign out</Button>
-        <Button onClick={() => void forget()}>Forget this device</Button>
+        <Button always onClick={() => void signOut()}>
+          Sign out
+        </Button>
+        <Button always onClick={() => void forget()}>
+          Forget this device
+        </Button>
         <Button
           onClick={() => {
             setDeleting("asking");
@@ -69,6 +77,7 @@ function DeleteAccount({ onCancel }: { onCancel: () => void }) {
     secret: "password",
     send: async (json) => {
       await api("/api/account", { method: "DELETE", json });
+      forgetNotes();
       tellOtherTabs();
       await refresh();
     },

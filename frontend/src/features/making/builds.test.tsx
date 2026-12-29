@@ -80,6 +80,17 @@ test("questions that aren't good enough are written again, and the egg keeps its
   expect(paint()).toBe("2");
 });
 
+test("at home, the brightest thing leads to a new game, and a game on its way wears its subject's paint", async () => {
+  const page = openMaking(HERE, [{ step: "writing" }]);
+  await make(page);
+  await heading("Making a game for Aina");
+  await page.user.click(await button("Back to nests"));
+  const egg = await screen.findByRole("link", { name: "Making your game…" });
+  expect(screen.getByTestId("light")).toHaveAttribute("aria-hidden", "true");
+  expect(within(egg).getByTestId("egg").dataset.painted).toBe("1");
+  expect(screen.queryByTestId("golden-egg")).toBeNull();
+});
+
 test("a new game can be played, looked through, shared, and says what it practises", async () => {
   const { user } = openMaking(BUILD, [READY]);
   await heading("Nests of ten is ready!");
@@ -384,7 +395,7 @@ test("when the session ends, the page asks for the password and then goes on", a
     "POST /api/parent-session": LET_IN,
   });
   await make(page);
-  await heading("For parents");
+  await heading("Welcome back");
   await page.user.type(await screen.findByLabelText("Your password"), "dino-eggs-42");
   await page.user.click(await button("Open"));
   expect(await heading("Making a game for Aina")).toBeVisible();

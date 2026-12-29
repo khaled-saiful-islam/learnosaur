@@ -1,8 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
-import { AINA, DANISH, enterAs, openChildrensArea, tap, typeIn } from "./family";
+import { AINA, DANISH, enterAs, openChildrensArea, tap, typeIn, typeYourPin } from "./family";
 import { expectNothingCutOff } from "./looks";
 
-const whosPlaying = (page: Page) => page.getByRole("heading", { name: "Who's playing?" });
 const hello = (page: Page, name: string) => page.getByRole("heading", { name: `Hi ${name}!` });
 const games = (page: Page) => page.getByText("No games yet.");
 const password = (page: Page) => page.getByLabel("Your password");
@@ -23,7 +22,6 @@ async function parentInAnotherTab(page: Page, parent: { password: string }) {
 
 test("forgetting the device in another tab closes the PIN pad here", async ({ page }) => {
   const parent = await openChildrensArea(page);
-  await page.getByRole("button", { name: "Aina" }).click();
   const other = await parentInAnotherTab(page, parent);
   expect((await other.request.delete("/api/device")).status()).toBe(204);
   // Without coming back to this tab first: the server refuses, and the page closes.
@@ -32,19 +30,18 @@ test("forgetting the device in another tab closes the PIN pad here", async ({ pa
   await expect(page.getByText("Aina")).toHaveCount(0);
 });
 
-test("a child deleted in another tab can't get in, and their nest goes", async ({ page }) => {
+test("a child deleted in another tab can't get in, and the other one still can", async ({
+  page,
+}) => {
   const parent = await openChildrensArea(page);
-  await page.getByRole("button", { name: "Aina" }).click();
   const other = await parentInAnotherTab(page, parent);
   const [aina] = (await (await other.request.get("/api/children")).json()) as { id: string }[];
   expect((await other.request.delete(`/api/children/${aina?.id ?? ""}`)).status()).toBe(204);
   expect((await other.request.post("/api/auth/sign-out")).status()).toBe(204);
   await tap(page, AINA.pin);
-  await expect(page.getByRole("alert")).toHaveText("We can't find that child.");
-  await comeBackTo(page);
-  await expect(whosPlaying(page)).toBeVisible();
-  await expect(page.getByText("Aina")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Danish" })).toBeVisible();
+  await expect(page.getByRole("alert")).toHaveText("Not quite. Try again.");
+  await enterAs(page, DANISH);
+  await expect(hello(page, "Danish")).toBeVisible();
 });
 
 test("a new PIN from another tab sends out the child who was inside", async ({ page }) => {
@@ -59,7 +56,7 @@ test("a new PIN from another tab sends out the child who was inside", async ({ p
   expect(changed.status()).toBe(204);
   expect((await other.request.post("/api/auth/sign-out")).status()).toBe(204);
   await comeBackTo(page);
-  await expect(whosPlaying(page)).toBeVisible();
+  await expect(typeYourPin(page)).toBeVisible();
   await enterAs(page, AINA);
   await expect(page.getByRole("alert")).toHaveText("Not quite. Try again.");
   await tap(page, "9876");
@@ -107,30 +104,34 @@ test("Back and Forward never open anything new", async ({ page }) => {
   await page.goBack();
   await expect(hello(page, "Aina")).toBeVisible();
   await page.getByRole("button", { name: "Change player" }).click();
-  await expect(whosPlaying(page)).toBeVisible();
+  await expect(typeYourPin(page)).toBeVisible();
   await page.goForward();
   await expect(password(page)).toBeVisible();
   await page.goBack();
-  await expect(whosPlaying(page)).toBeVisible();
+  await expect(typeYourPin(page)).toBeVisible();
 });
 
-test("Back while a PIN is being checked still opens the child's area", async ({ page }) => {
+test("a parent's tab opened while a PIN is being checked stays closed to the child", async ({
+  page,
+}) => {
   await openChildrensArea(page);
   await page.route("**/api/child-session", async (route) => {
     await new Promise((done) => setTimeout(done, 400));
     await route.continue();
   });
   await enterAs(page, AINA);
-  await page.goBack();
-  await expect(whosPlaying(page)).toBeVisible();
-  await expect(games(page)).toBeVisible();
-  await page.waitForTimeout(200);
-  await expect(hello(page, "Aina")).toBeVisible();
+  await page.getByRole("link", { name: "Parents" }).click();
+  await page.waitForTimeout(800);
+  await expect(password(page)).toBeVisible();
+  await expect(page.getByText("Aina")).toHaveCount(0);
+  // Nor does it open for whoever comes next: they type a PIN too
+  await page.getByRole("link", { name: "Children" }).click();
+  await expect(typeYourPin(page)).toBeVisible();
+  await expect(page.getByText("Aina")).toHaveCount(0);
 });
 
 test("a lost connection says so, and the PIN works once it's back", async ({ page, context }) => {
   await openChildrensArea(page);
-  await page.getByRole("button", { name: "Aina" }).click();
   await context.setOffline(true);
   await tap(page, AINA.pin);
   await expect(page.getByRole("alert")).toContainText("We can't reach Learnosaur");
@@ -142,7 +143,6 @@ test("a lost connection says so, and the PIN works once it's back", async ({ pag
 
 test("a slow PIN is sent once, and says it's opening", async ({ page }) => {
   await openChildrensArea(page);
-  await page.getByRole("button", { name: "Aina" }).click();
   let sent = 0;
   await page.route("**/api/child-session", async (route) => {
     sent += 1;
@@ -158,10 +158,7 @@ test("a slow PIN is sent once, and says it's opening", async ({ page }) => {
 
 test("the children's area works with the keyboard alone", async ({ page }) => {
   await openChildrensArea(page);
-  await page.keyboard.press("Tab");
-  await expect(page.getByRole("button", { name: "Aina" })).toBeFocused();
-  await page.keyboard.press("Enter");
-  await expect(hello(page, "Aina")).toBeFocused();
+  await expect(typeYourPin(page)).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("button", { name: "1", exact: true })).toBeFocused();
   // Held down: the browser sends it again and again.

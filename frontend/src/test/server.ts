@@ -11,9 +11,15 @@ export const takeSurprises = () => surprises.splice(0);
 /** What one request asked for, in a form that's easy to compare. */
 export type Sent = { route: string; body: unknown };
 
-/** The question which subjects a parent can choose from */
+/** The question which subjects a parent can choose from, and which kinds of game each of them has */
 export const OFFERED = "GET /api/syllabus";
-export const offering = (...subjects: string[]): Reply => ({ body: { subjects } });
+export const EVERY_KIND = ["sort", "match", "order", "spot", "quick"];
+export const offeringKinds = (kinds: Record<string, string[]>): Reply => ({
+  body: { subjects: Object.keys(kinds), kinds },
+});
+/** These subjects, each with every kind of game */
+export const offering = (...subjects: string[]): Reply =>
+  offeringKinds(Object.fromEntries(subjects.map((subject) => [subject, EVERY_KIND])));
 const USUAL: Record<string, Answer> = {
   "GET /api/games": { body: [] },
   [OFFERED]: offering("maths"),

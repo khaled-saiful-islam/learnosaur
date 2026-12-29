@@ -1,9 +1,11 @@
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { PaintedEgg } from "../../ui/art/Egg";
+import { GoldenEgg, Light } from "../../ui/art/GoldenEgg";
 import { LOOKS } from "../../ui/Button";
 import { Link } from "../../ui/route";
 import { Nickname } from "../children/ChildNest";
 import type { FamilyChild } from "../children/useChildren";
+import type { Subject } from "../games/content";
 import { makeFor } from "./address";
 import { isGoing, isOver, type Build } from "./builds";
 import { onTheirWay } from "./draft";
@@ -29,12 +31,13 @@ export function MakeEgg({ childId, family, onReady }: MakeEggProps) {
   );
   return (
     <div className="flex w-full flex-wrap items-end justify-center gap-x-2.5 gap-y-4 @[46rem]:max-w-[min(480px,calc(2*max(9.5rem,clamp(150px,17vw,220px))+0.625rem))]">
-      {eggs.map(({ id, childId: its, nickname }) => (
+      {eggs.map(({ id, childId: its, nickname, subject }) => (
         // It leads to the child it's for, whoever's nest is open now.
         <OnItsWay
           key={id}
           childId={its}
           buildId={id}
+          subject={subject}
           name={eggs.length > 1 ? nickname : null}
           // It never got there, or we can't ask. Their words are still on the page itself.
           instead={id === newest.id && <Blank childId={its} />}
@@ -45,12 +48,21 @@ export function MakeEgg({ childId, family, onReady }: MakeEggProps) {
   );
 }
 
+/** The brightest thing on the page. The words are on a sign, so the light never makes them hard to read. */
 const Blank = ({ childId }: { childId: string }) => (
-  <EggLink to={makeFor(childId)} painted={0}>
-    <span className="absolute inset-x-[10%] top-[43%] text-center font-display text-[min(1.75rem,12vw)] leading-[1.05] text-verm-deep md:text-[clamp(1.75rem,2.6vw,2.5rem)]">
-      Make a game
-    </span>
-  </EggLink>
+  <div className="relative isolate mt-[calc(44px*var(--big))] mb-[calc(24px*var(--big))] w-[min(100%,15rem)] [--egg:calc(clamp(136px,13vw,184px)*var(--big))]">
+    <Link to={makeFor(childId)} className="peer group grid justify-items-center outline-offset-8">
+      <span className="block w-(--egg) animate-rock">
+        <span className="block transition-[rotate,scale] duration-200 group-hover:scale-107 group-hover:-rotate-4">
+          <GoldenEgg />
+        </span>
+      </span>
+      <span className="cut cast relative -mt-[1.6rem] bg-plum px-6 py-3 text-center font-display text-[min(1.75rem,11vw)] leading-[1.05] text-sun transition-[scale,background-color] duration-200 group-hover:scale-105 group-hover:bg-verm-deep group-hover:text-shell">
+        Make a game
+      </span>
+    </Link>
+    <Light />
+  </div>
 );
 
 /**
@@ -80,12 +92,13 @@ const PAINTED = { reading: 0, writing: 1, checking: 2, ready: 3, refused: 0, fai
 type OnItsWayProps = {
   childId: string;
   buildId: string;
+  subject?: Subject;
   /** Whose game it is, if there's another one to tell it from */ name: string | null;
   /** What's here if we can't say how it goes */ instead: ReactNode;
   onReady: () => void;
 };
 
-function OnItsWay({ childId, buildId, name, instead, onReady }: OnItsWayProps) {
+function OnItsWay({ childId, buildId, subject, name, instead, onReady }: OnItsWayProps) {
   const { data, problem } = useBuild(buildId);
   const isReady = data?.step === "ready";
   const says = useId();
@@ -99,6 +112,7 @@ function OnItsWay({ childId, buildId, name, instead, onReady }: OnItsWayProps) {
       to={makeFor(childId, buildId)}
       painted={data ? PAINTED[data.step] : 0}
       moves={!data || isGoing(data)}
+      subject={subject}
       namedBy={says}
     >
       <span
@@ -130,21 +144,25 @@ type EggLinkProps = {
   to: string;
   painted: number;
   moves?: boolean;
+  subject?: Subject;
   /** Where its name is. A browser doesn't look for one inside a status. */ namedBy?: string;
   children: ReactNode;
 };
 
-const EggLink = ({ to, painted, moves = false, namedBy, children }: EggLinkProps) => (
-  <Link
-    to={to}
-    aria-labelledby={namedBy}
-    className="group relative block w-[min(100%,max(158px,9.5rem))] outline-offset-8 md:w-[max(9.5rem,clamp(150px,17vw,220px))]"
-  >
-    <span
-      className={`mx-auto block transition-[rotate,scale] duration-200 group-hover:scale-104 group-hover:-rotate-4 ${moves ? "w-[72%] animate-rock" : ""}`}
+const EggLink = ({ to, painted, moves = false, subject, namedBy, children }: EggLinkProps) => (
+  <div className="relative isolate w-[min(100%,max(158px,9.5rem))] [--egg:calc(clamp(104px,10vw,150px)*var(--big))] md:w-[max(9.5rem,clamp(150px,17vw,220px))]">
+    <Link
+      to={to}
+      aria-labelledby={namedBy}
+      className="peer group relative block w-full outline-offset-8"
     >
-      <PaintedEgg painted={painted} hatched={false} />
-    </span>
-    {children}
-  </Link>
+      <span
+        className={`mx-auto block w-(--egg) max-w-full transition-[rotate,scale] duration-200 group-hover:scale-104 group-hover:-rotate-4 ${moves ? "animate-rock" : ""}`}
+      >
+        <PaintedEgg painted={painted} hatched={false} subject={subject} />
+      </span>
+      {children}
+    </Link>
+    <Light />
+  </div>
 );

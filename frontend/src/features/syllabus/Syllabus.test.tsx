@@ -371,13 +371,12 @@ test("a year with nothing in it says so", async () => {
 test("signed out meanwhile: the page closes", async () => {
   open(undefined, {
     "GET /api/me": [me("parent"), me("guest")],
-    "GET /api/device/children": { body: [] },
     "GET /api/children": [{ body: [AINA] }, { status: 401, body: { detail: "Sign in first." } }],
     [listOf(3)]: [{ body: YEAR_3 }, { status: 401, body: { detail: "Sign in first." } }],
   });
   await screen.findByText(firstOf(3));
   lookAgain();
-  expect(await heading("Welcome back")).toBeVisible();
+  expect(await heading("Sign in")).toBeVisible();
   expect(screen.queryByText(firstOf(3))).not.toBeInTheDocument();
 });
 
@@ -400,9 +399,8 @@ test.each(["child", "device"] as const)(
 test("a guest is asked to sign in", async () => {
   const { listsAsked, subjectsAsked } = open(undefined, {
     "GET /api/me": me("guest"),
-    "GET /api/device/children": { body: [] },
   });
-  expect(await heading("Welcome back")).toBeVisible();
+  expect(await heading("Sign in")).toBeVisible();
   expect([...listsAsked(), ...subjectsAsked()]).toEqual([]);
 });
 

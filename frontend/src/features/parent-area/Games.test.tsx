@@ -337,7 +337,6 @@ test.each(["guest", "device", "child"] as const)("a %s can't open a game's page"
   window.history.replaceState(null, "", "/game#rounding-nests");
   const sent = fakeServer({
     "GET /api/me": me(role),
-    "GET /api/device/children": { body: [] },
   });
   render(<App />);
   expect(await screen.findByLabelText("Your password")).toBeVisible();

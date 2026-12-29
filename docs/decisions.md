@@ -24,16 +24,17 @@ What was decided, by whom and why. Add new entries at the bottom. If a decision 
 | D-18 | 2026-12-27 | The app sends no emails until just before launch | Decided by owner |
 | D-19 | 2026-12-27 | A separate reviewer reads the code at set points | Decided by owner |
 | D-20 | 2026-12-28 | A saved password doesn't count: it has to be typed or pasted | Lead's choice, owner told |
-| D-21 | 2026-12-28 | The parent's key comes in two halves, and the page has to be there to take one | Lead's choice |
+| D-21 | 2026-12-28 | Every key comes in two halves, and the page has to be there to take one | Lead's choice |
 | D-22 | 2026-12-28 | Children enter from the sign-in page too, with their PIN | Decided by owner |
 | D-23 | 2026-12-28 | ILMU is our AI, for the voice as well as for making games | Decided by owner |
-| D-24 | 2026-12-28 | Signing out keeps the children's nests on the device | Decided by owner |
+| D-24 | 2026-12-28 | Signing out keeps the children's nests on the device | Replaced by D-31 |
 | D-25 | 2026-12-28 | Maths first, then AI makes Maths games, then English | Decided by owner |
 | D-26 | 2026-12-28 | How making games works: limits, what we keep, and what we may use | Decided by owner |
 | D-27 | 2026-12-28 | Which AI models write and check games | Decided by lead, after a trial |
 | D-28 | 2026-12-28 | Progress, more AI trials, and two limits | Decided by owner |
 | D-29 | 2026-12-29 | On to English and Phase 6, with 8.5 million tokens in all | Decided by owner |
 | D-30 | 2026-12-29 | How we check answers that code can't work out, and which subjects are on | Decided by lead, after a trial |
+| D-31 | 2026-12-29 | One door, and nothing about the children before a PIN | Decided by owner |
 
 ## D-1 Name
 
@@ -172,10 +173,10 @@ The owner's words, when asked about confirming a parent's email: "email: dont ne
 
 **Status:** the lead's choice, made on 2026-12-28 to keep a confirmed rule. The owner has been told and can change it.
 
-## D-21 The parent's key comes in two halves
+## D-21 Every key comes in two halves
 
-**How:** when a parent signs up, signs in or opens the parent area, the server makes a key in two halves. One is an ordinary cookie, which the browser stores by itself. The other comes in the reply, and `useBecomeParent` stores it only if the parent never left that page and it's in front. The server opens the parent area only for both. A child's key is one half, as before.
-**Why:** on a slow line a parent can tap **Open** and then go back, or to another site. The browser stores the cookie anyway, even for a page nobody is looking at, so the parent area opened later by itself, maybe in a child's hands (ACC-10).
+**How:** when a parent signs up, signs in or opens the parent area, or a child types a PIN, the server makes a key in two halves. One is an ordinary cookie, which the browser stores by itself. The other comes in the reply, and `useOpenArea` stores it only if they never left that page and it's in front. The server opens an area only for both.
+**Why:** on a slow line a parent can tap **Open** and then go back, or to another site. The browser stores the cookie anyway, even for a page nobody is looking at, so the parent area opened later by itself, maybe in a child's hands (ACC-10). Until 2026-12-29 a child's key was one half, and QA got into a child's area without a PIN the same way: type it, go back, and let the next person tap **Children**.
 
 **Alternatives**
 
@@ -184,7 +185,7 @@ The owner's words, when asked about confirming a parent's email: "email: dont ne
 
 **What counts as leaving:** another page, another site, or another tab or app for more than a minute (`ui/onLeave.ts`). A typed password is emptied then too.
 **Pages that come back:** browsers can keep a page alive after someone opens another site, and Back shows it exactly as it was, with a typed password or a family's names. Ours is hidden as they leave, and loads again from the start (`ui/startAgain.ts`).
-**Watch out:** anything new that opens the parent area must go through `useBecomeParent` and `open_for_parent`. A parent who leaves too early has to type the password again.
+**Watch out:** anything new that opens an area must go through `useOpenArea` and `start_session`. Whoever leaves too early has to type their password or PIN again.
 
 ## D-22 Children enter from the sign-in page too
 
@@ -316,6 +317,7 @@ The owner's words, when asked about confirming a parent's email: "email: dont ne
 - **If a model is silent,** it's asked once more, in groups of three questions and for 12 seconds. Only the group with the hard question is lost.
 - **Maths keeps code and one model.** Since QA's round five, code also works out what a name says about a number: "Divisible by 5" next to 700. That pair had been on a table with "Divisible by 10", so a child was told off for a right answer. None of the 59 matching games made before had this fault. Since round six the writer also hears what's learnt two years later, not only one: a Year 2 game went on to change hours into minutes, which is for Year 4.
 - **A goal that Cambridge repeats in later years** under another code stays a goal of its own in each year.
+- **Each subject offers only the kinds of game that suit it,** one line each in `backend/app/making/kinds.py`. Science and Humanities start without "find the slip", because nearly every "wrong" fact has an exception. It's only about new games: older ones stay as they are.
 
 **The numbers,** with the code of 2026-12-29:
 
@@ -332,3 +334,17 @@ The owner's words, when asked about confirming a parent's email: "email: dont ne
 - **To finish both,** the trials need about 1 million more tokens (D-29). The owner said yes on 2026-12-29. Then it's one word in each list to switch a subject on ([curriculum.md](curriculum.md#loading-it-and-going-back)).
 
 **Watch out:** all games were read by the lead, an AI. No teacher has read any yet.
+
+## D-31 One door, and nothing about the children before a PIN
+
+**The owner said:** "Signup and Signin and Children sign in, all are confusing, make it easy. After log out, why it is showing my children name or nest, disgustingly insecure." And later: "there are unnecessary gaps in the middle".
+**Decided:** this replaces D-24, and the nests on the sign-in page of D-22.
+
+- **One sheet with two parts,** Parents and Children, on every page before somebody is in. A parent signs in, or creates an account. A child types a PIN and nothing else.
+- **The PIN says who it is.** The server compares it with both children's PINs, and always checks two, also for one child, so the time doesn't say how many there are. Only if both have the same PIN does it send their names, after it was typed, and the child taps theirs.
+- **No name, avatar or number of children leaves the server before that.** The address that listed them is gone.
+- **Wrong PINs count for the family,** not for one child. Otherwise the pause itself would say which child it was, and there would be twice as many tries. After ten minutes they no longer count.
+- **The device still remembers the family,** or a child couldn't come in without the parent. Whoever holds it can try PINs, five at a time. **Forget this device** ends that.
+- **Nothing a parent was writing outlives signing out.** The words for a new game can hold a child's name and what they find hard. The tab keeps them so a reload loses nothing, and they go from every tab at once, also from one that's opened again later (`api/notes.ts`). Handing the device to a child keeps them. They also go when the server says that no family belongs to this browser, and when somebody leaves while their password is being checked. A reply that comes later puts nothing back. Sign out never waits for something else that's being sent. What stays: results that still have to be sent, under random numbers, and such numbers in the browser's own history. They open nothing.
+
+**Watch out:** a parent who gives both children the same PIN makes them choose a name each time. That's fine, and we don't warn about it: a warning would tell one child the other's PIN.

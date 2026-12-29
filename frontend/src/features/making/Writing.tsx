@@ -53,8 +53,14 @@ const isAboutPrompt = (problem: ApiError | null) =>
 /** The page Make a game, until something is being made (MAKE-1 to MAKE-4, MAKE-7, MAKE-8). */
 export function Writing({ child, family, work, miss, onStart }: WritingProps) {
   const { draft, change, again, before } = work;
-  const { subject, year, level, goals: codes, prompt } = draft;
-  const { subjects } = useSubjects();
+  const { subject, year, level, type, goals: codes, prompt } = draft;
+  const { subjects, kinds } = useSubjects();
+  const ways = kinds?.[subject] ?? null;
+  // They chose another subject, or it comes from an older game or from words this tab kept.
+  const isWayGone = type !== null && ways !== null && !ways.includes(type);
+  useEffect(() => {
+    if (isWayGone) change({ type: null });
+  }, [isWayGone, change]);
   const list = useSyllabus(subject, year);
   const goals = findGoals(list.data, codes);
   // Without the list we can't show them, but they're still picked.
@@ -104,7 +110,13 @@ export function Writing({ child, family, work, miss, onStart }: WritingProps) {
       }
       if (isLost && !first) work.takeBack(sent.id, null); // It never got there.
       const ask = draft.id === miss?.id ? work.renew() : draft;
-      work.addSent({ id: ask.id, childId: child.id, hasArrived: false, isTold: false });
+      work.addSent({
+        id: ask.id,
+        childId: child.id,
+        hasArrived: false,
+        isTold: false,
+        subject: ask.subject,
+      });
       try {
         const json = { ...ask, goals: picked, prompt: prompt.trim() };
         const build = await api<Build>("/api/builds", { method: "POST", json });
@@ -142,13 +154,13 @@ export function Writing({ child, family, work, miss, onStart }: WritingProps) {
   }, [starting.problem]);
   return (
     <main className="flex min-h-dvh flex-col">
-      <header className="gutter mx-auto flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-3 py-3.5">
+      <header className="gutter mx-auto flex w-full max-w-(--page) flex-wrap items-center justify-between gap-3 py-3.5">
         <BackToNests to={child.id} isFar={again !== null} />
         <Logo />
       </header>
-      <div className="gutter mx-auto w-full max-w-[1280px] flex-1 pt-1 pb-[clamp(64px,9vw,120px)]">
+      <div className="gutter mx-auto w-full max-w-(--page) flex-1 pt-1 pb-[clamp(64px,9vw,120px)]">
         <div className="max-w-[780px] md:w-[calc(100%-26vw)] md:min-w-[55%] xl:w-full">
-          <Sentence child={child} family={family} work={work} subjects={subjects} />
+          <Sentence child={child} family={family} work={work} subjects={subjects} ways={ways} />
           {subjects && !subjects.includes(subject) && (
             <p role="status" className="mt-4 max-w-[60ch] font-bold wrap-anywhere">
               We can't make {SUBJECTS[subject]} games right now. Tap “{SUBJECTS[subject]}” to choose

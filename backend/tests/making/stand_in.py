@@ -26,6 +26,7 @@ from app.games.content import (
     questions,
 )
 from app.games.samples import SAMPLES
+from app.making.kinds import KINDS
 from app.making.parts import Changed, Failed, Goal, Made, Refused, Understood, Used, Wish
 from app.making.wiring import Parts
 from tests.sums import is_true, value
@@ -75,7 +76,8 @@ STAND_IN = Parts(read=read, make=make, check=check)
 
 def sample_for(wish: Wish) -> tuple[str, GameContent]:
     """One of our samples, with the goals that were asked for in turn."""
-    type_, year = wish.type or "match", 1 if wish.year < 3 else 3
+    kinds, year = KINDS[wish.subject], 1 if wish.year < 3 else 3
+    type_ = wish.type or ("match" if "match" in kinds else kinds[0])
     sample = next(it for it in SAMPLES if (it.content.type, it.year) == (type_, year))
     return sample.title, with_goals(sample.content, *(goal.code for goal in wish.goals))
 

@@ -17,6 +17,7 @@ from pydantic import (
 )
 
 from app.children.schemas import Year
+from app.making.parts import GameType
 from app.values import Subject, Text
 
 Practice = Literal["game", "together"]
@@ -125,6 +126,8 @@ class SubjectsOut(BaseModel):
     """The subjects with an offered list. The others aren't named."""
 
     subjects: list[Subject]
+    # For each of them, the kinds of game that a parent can choose for a new one (D-30).
+    kinds: dict[Subject, tuple[GameType, ...]]
 
 
 class SyllabusOut(BaseModel):

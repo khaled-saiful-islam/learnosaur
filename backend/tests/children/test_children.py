@@ -110,8 +110,7 @@ async def test_saving_again_after_a_lost_reply_does_not_add_a_second_child(
     assert (again.status_code, again.json()["id"]) == (201, same["id"])
     children = (await parent_client.get("/api/children")).json()
     assert [(child["nickname"], child["year"]) for child in children] == [("Zara", 2)]
-    entry = {"child_id": same["id"], "pin": "9999"}
-    assert (await parent_client.post("/api/child-session", json=entry)).status_code == 204
+    assert (await parent_client.post("/api/child-session", json={"pin": "9999"})).status_code == 200
 
 
 async def test_another_familys_child_cannot_be_replaced(

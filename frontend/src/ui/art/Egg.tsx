@@ -1,12 +1,11 @@
 import { useId } from "react";
-import { C, Dot, Eye, Leaf, range, Ring, Rosette } from "./paint";
+import type { Subject } from "../../features/games/content";
+import { across, C, Dot, Eye, Leaf } from "./paint";
+import { OUR_OWN, SHELLS } from "./shells";
 
 export const EGG_SHAPE =
   "M50 4C74 4 94 40 94 72C94 100 75 118 50 118C25 118 6 100 6 72C6 40 26 4 50 4Z";
 export const CRACK = "M0 66L14 58L25 70L38 57L50 71L62 58L75 70L87 57L100 66V130H0Z";
-
-export const across = (step: number) =>
-  range(Math.ceil(104 / step)).map((i) => i * step + step / 2 - 2);
 
 /** A cream shell with thin outlines: not painted yet. */
 const Unpainted = () => (
@@ -48,36 +47,40 @@ export const Hatchling = () => (
   </g>
 );
 
+type PaintedEggProps = {
+  /** From 0 (plain) to 3 (finished) */ painted: number;
+  hatched: boolean;
+  /** Whose colours and picture it gets. Without one, it's the app's own egg. */ subject?: Subject;
+};
+
 /**
- * The egg on the sign-up page. Each thing the parent fills in paints one more part of it,
- * from 0 (plain) to 3 (finished). Then it hatches.
+ * An egg that's painted step by step: by each answer on the sign-up page, and while a game is made.
+ * On the sign-up page it hatches at the end.
  */
-export function PaintedEgg({ painted, hatched }: { painted: number; hatched: boolean }) {
+export function PaintedEgg({ painted, hatched, subject }: PaintedEggProps) {
   const id = useId();
+  const { base, a, b, Band, Edge, picture, Picture } = subject ? SHELLS[subject] : OUR_OWN;
   const shell = (
     <g clipPath={`url(#${id}egg)`}>
       <Unpainted />
       {painted > 0 && (
         <g className="animate-paint">
-          <rect width="100" height="122" fill={C.yolk} />
-          <path d="M0 23H100" stroke={C.ink} strokeWidth="1.6" />
-          {across(9).map((x) => (
-            <Dot key={x} x={x} y={30} r={2.4} c={C.verm} />
-          ))}
+          <rect width="100" height="122" fill={base} />
+          <path d="M0 23H100" stroke={b} strokeWidth="1.6" />
+          <Band y={30} c={a} />
         </g>
       )}
       {painted > 1 && (
         <g className="animate-paint">
-          <path d="M0 36.5H100M0 98H100" stroke={C.ink} strokeWidth="1.6" />
-          {across(12).map((x) => (
-            <path key={x} d={`M${String(x - 6)} 109l6 -10l6 10Z`} fill={C.ink} />
-          ))}
+          <path d="M0 36.5H100M0 98H100" stroke={b} strokeWidth="1.6" />
+          <Edge y={108} c={b} />
         </g>
       )}
       {painted > 2 && (
         <g className="animate-paint">
-          <Rosette x={50} y={69} r={24} count={8} petal={C.verm} heart={C.ink} seed={C.yolk} />
-          <Ring x={50} y={69} radius={21} count={8} start={Math.PI / 8} r={2.4} c={C.shell} />
+          <g data-picture={picture}>
+            <Picture />
+          </g>
         </g>
       )}
       <path d="M72 -4C104 44 96 104 40 126L112 126V-4Z" fill={C.plum} opacity=".13" />

@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { api } from "../../api/client";
+import { tellOtherTabs } from "../../api/otherTabs";
 import { useRefreshMe } from "../../api/me";
 import { useGuarded } from "../../api/useGuarded";
 import { useSave } from "../../api/useSave";
@@ -18,7 +19,7 @@ import { prefersStillness } from "../../ui/stillness";
 import { Nickname } from "../children/ChildNest";
 import { isLongName } from "../children/isLongName";
 import { useWhenSaved } from "../games/useWhenSaved";
-import { ForParents } from "./ChildPage";
+import { ForParents } from "./ForParents";
 import type { ChildsGame, ChildsHome } from "./childsGames";
 import { PLAYING, type LastGame } from "./ChildsPlace";
 import { Shelves } from "./Shelves";
@@ -138,6 +139,7 @@ function ChangePlayer() {
   const leave = () =>
     save(async () => {
       await api("/api/child-session", { method: "DELETE" });
+      tellOtherTabs();
       await refresh();
     });
   return (

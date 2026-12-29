@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { api, ApiError } from "../../api/client";
+import { onNotesForgotten } from "../../api/notes";
 import { useMe, useRefreshMe } from "../../api/me";
 import type { OpenGame } from "../games/games";
 import { isSame, onTopOf, questionIn, tidy, type Question } from "./question";
@@ -133,6 +134,18 @@ export function ChangesProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     keep(all);
   }, [all]);
+  /** Goes up when they sign out. A check that began before that has nothing left to say (D-31). */
+  const timesForgotten = useRef(0);
+  useEffect(
+    () =>
+      onNotesForgotten(() => {
+        timesForgotten.current += 1;
+        checking.current.clear();
+        setAll({});
+        setDeleted(null);
+      }),
+    [],
+  );
 
   const set = useCallback((gameId: string, change: Change) => {
     setAll((old) => ({ ...old, [keyOf(gameId, change.now.item.id)]: change }));
@@ -156,13 +169,17 @@ export function ChangesProvider({ children }: { children: ReactNode }) {
       const key = keyOf(gameId, change.now.item.id);
       if (checking.current.has(key)) return;
       checking.current.add(key);
-      set(gameId, { ...change, state: "checking", problem: null });
+      const before = timesForgotten.current;
+      const say = (now: Partial<Change>) => {
+        if (before === timesForgotten.current) set(gameId, { ...change, problem: null, ...now });
+      };
+      say({ state: "checking" });
       try {
         onNewest(await checkAndSave(gameId, change, onNewest));
-        settle(gameId, change);
+        say({ state: "saved" });
       } catch (error) {
         const problem = error instanceof ApiError ? error : null;
-        set(gameId, { ...change, state: "writing", problem });
+        say({ state: "writing", problem });
         if (!problem) throw error;
         // Perhaps the parent area has locked, or another tab signed out. Then this page must close.
         if (problem.isRefusal) void refresh();
@@ -170,7 +187,7 @@ export function ChangesProvider({ children }: { children: ReactNode }) {
         checking.current.delete(key);
       }
     },
-    [refresh, set, settle],
+    [refresh, set],
   );
 
   const changes = useMemo<Changes>(

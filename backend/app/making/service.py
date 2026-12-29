@@ -13,6 +13,7 @@ from app import clock
 from app.children.service import list_children, lock_family
 from app.games.service import find_game
 from app.making import limits
+from app.making.kinds import KINDS
 from app.making.models import Build
 from app.making.names import without_names
 from app.making.not_yet import YEARS_AHEAD
@@ -46,6 +47,10 @@ class ClosedSubjectError(HTTPException):
 
 class UnknownGoalsError(Exception):
     """A goal that isn't in the list for this year and subject, or that a game can't practise."""
+
+
+class UnknownKindError(Exception):
+    """A kind of game that this subject doesn't have (D-30)."""
 
 
 class NothingAskedError(Exception):
@@ -92,6 +97,8 @@ async def add_build(
     if await db.scalar(select(Build.id).where(Build.id == new.id)):
         return await find_build(db, parent_id, new.id), None
     offered = await offered_goals(db, new.subject, new.year, new.goals)
+    if new.type and new.type not in KINDS[new.subject]:
+        raise UnknownKindError
     later = [
         await learnt_a_year_later(db, new.subject, year)
         for year in range(new.year, new.year + YEARS_AHEAD)

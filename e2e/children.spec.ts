@@ -198,7 +198,7 @@ test("a parent deletes their account, and it's gone", async ({ page }) => {
   await page.getByRole("button", { name: "Delete account" }).click();
   await typeIn(page.getByLabel("Your password"), parent.password);
   await page.getByRole("button", { name: "Delete everything" }).click();
-  await expect(page.getByRole("heading", { name: "Welcome back" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
 
   await page.goto("/sign-in");
   await typeIn(page.getByLabel("Your email"), parent.email);

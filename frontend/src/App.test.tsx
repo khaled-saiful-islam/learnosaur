@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, test, vi } from "vitest";
 import { App } from "./App";
+import { AINA } from "./test/family";
 import { fakeServer, me } from "./test/server";
 
 const open = (path: string) => {
@@ -9,20 +10,30 @@ const open = (path: string) => {
   render(<App />);
 };
 
-test("someone new starts by creating an account", async () => {
+const front = () => screen.findByRole("heading", { name: "Sign in" });
+
+test("a new device opens on one page, with every way in", async () => {
   fakeServer({ "GET /api/me": me("guest") });
   open("/");
-  expect(await screen.findByRole("button", { name: "Create account" })).toBeInTheDocument();
-  expect(document.title).toBe("Create an account | Learnosaur");
+  expect(await front()).toHaveFocus();
+  expect(document.title).toBe("Sign in | Learnosaur");
+  const ways = screen.getAllByRole("link").map((it) => [it.textContent, it.getAttribute("href")]);
+  expect(ways).toEqual([
+    ["Parents", "/sign-in"],
+    ["Children", "/play"],
+    ["Create an account", "/sign-up"],
+  ]);
 });
 
-test("a guest can go between creating an account and signing in", async () => {
+test("a guest can go between signing in and creating an account", async () => {
   fakeServer({ "GET /api/me": me("guest") });
   open("/");
-  await userEvent.setup().click(await screen.findByRole("link", { name: "Sign in" }));
-  expect(screen.getByRole("heading", { name: "Welcome back" })).toHaveFocus();
-  await userEvent.setup().click(screen.getByRole("link", { name: "Create account" }));
-  expect(screen.getByRole("button", { name: "Create account" })).toBeInTheDocument();
+  const user = userEvent.setup();
+  await user.click(await screen.findByRole("link", { name: "Create an account" }));
+  expect(screen.getByRole("heading", { name: "Create your account" })).toHaveFocus();
+  expect(screen.getByRole("link", { name: "Parents" })).toHaveAttribute("aria-current", "true");
+  await user.click(screen.getByRole("link", { name: "Sign in" }));
+  expect(await front()).toHaveFocus();
 });
 
 test.each(["guest", "device", "child"] as const)(
@@ -45,19 +56,25 @@ test.each(["/", "/sign-in", "/sign-up"])(
   },
 );
 
-test("signing out leads to the children's nests, not to a form", async () => {
+// The owner signed out and still saw the children's names (D-31).
+test("after signing out nobody sees a child's name, and nothing asks for one", async () => {
   const sent = fakeServer({
     "GET /api/me": [me("parent"), me("device")],
-    "GET /api/children": { body: [] },
+    "GET /api/children": { body: [AINA] },
     "POST /api/auth/sign-out": { status: 204 },
-    "GET /api/device/children": { body: [{ id: "a1", nickname: "Aina", avatar: "trike" }] },
   });
   open("/parent");
-  await userEvent.setup().click(await screen.findByRole("button", { name: "Sign out" }));
-  expect(await screen.findByRole("button", { name: "Aina" })).toBeInTheDocument();
+  const user = userEvent.setup();
+  expect((await screen.findAllByText("Aina")).length).toBeGreaterThan(0);
+  await user.click(await screen.findByRole("button", { name: "Sign out" }));
+  expect(await front()).toBeInTheDocument();
   expect(window.location.pathname).toBe("/sign-in");
-  expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
-  expect(sent.map(({ route }) => route)).toContain("POST /api/auth/sign-out");
+  const before = sent.length;
+  for (const name of ["Children", "Parents"]) {
+    expect(document.body).not.toHaveTextContent("Aina");
+    await user.click(screen.getByRole("link", { name }));
+  }
+  expect(sent).toHaveLength(before);
 });
 
 test("a forgotten device goes back to signing in", async () => {
@@ -87,7 +104,7 @@ test("says so when signing out didn't work", async () => {
 test("an address that doesn't exist leads somewhere useful", async () => {
   fakeServer({ "GET /api/me": me("guest") });
   open("/no-such-page");
-  expect(await screen.findByRole("button", { name: "Create account" })).toBeInTheDocument();
+  expect(await front()).toBeInTheDocument();
 });
 
 test("offers to try again when the server can't be reached", async () => {
@@ -103,5 +120,5 @@ test("offers to try again when the server can't be reached", async () => {
   expect(screen.getByRole("status")).toHaveTextContent("Opening…");
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   answer();
-  expect(await screen.findByRole("button", { name: "Create account" })).toBeInTheDocument();
+  expect(await front()).toBeInTheDocument();
 });

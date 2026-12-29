@@ -85,6 +85,12 @@ async def lock_child(db: AsyncSession, parent_id: UUID, child_id: UUID) -> Child
     return child
 
 
+async def lock_children(db: AsyncSession, parent_id: UUID) -> Sequence[Child]:
+    """All of a family's children, always locked in the same order, until a commit."""
+    family = select(Child).where(Child.parent_id == parent_id).order_by(Child.created_at, Child.id)
+    return (await db.scalars(family.with_for_update())).all()
+
+
 async def change_child(
     db: AsyncSession, parent_id: UUID, child_id: UUID, changes: ChildChanges
 ) -> Child:

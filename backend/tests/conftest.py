@@ -6,7 +6,7 @@ from collections.abc import AsyncIterator, Callable, Iterator
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from typing import Any
+from typing import Any, get_args
 
 import pytest
 from alembic import command
@@ -19,6 +19,8 @@ from app.accounts.service import create_parent
 from app.config import settings
 from app.db import Base, SessionFactory, engine
 from app.main import app
+from app.making.kinds import KINDS
+from app.making.parts import GameType
 from app.making.running import stop_all
 from app.making.wiring import get_parts
 from tests.helpers import (
@@ -57,14 +59,22 @@ async def empty_tables(migrated_database: None) -> AsyncIterator[None]:
             await connection.execute(text(f"TRUNCATE {names} CASCADE"))
 
 
+@pytest.fixture(autouse=True)
+def every_kind_in_every_subject(monkeypatch: pytest.MonkeyPatch) -> None:
+    """So no test depends on our table, which changes with every trial (D-30)."""
+    for subject in KINDS:
+        monkeypatch.setitem(KINDS, subject, get_args(GameType))
+
+
 def new_client() -> AsyncClient:
-    """A browser with our page open. It stores its half of the parent's key."""
+    """A browser with our page open. It stores its half of a parent's or a child's key."""
     client = AsyncClient(transport=ASGITransport(app), base_url="https://test")
 
     async def store_pages_half(reply: Response) -> None:
         await reply.aread()
-        if reply.is_success and "key" in reply.text:
-            client.cookies.set("learnosaur_page", reply.json()["key"], domain="test.local")
+        said = reply.json() if reply.is_success and '"key"' in reply.text else {}
+        if said.get("key"):
+            client.cookies.set("learnosaur_page", said["key"], domain="test.local")
 
     client.event_hooks = {"response": [store_pages_half]}
     return client

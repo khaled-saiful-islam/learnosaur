@@ -24,7 +24,9 @@ export function Share({ game, family, sharing, children }: ShareProps) {
   // Only an egg that's put in now drops in. The others were there already.
   const [alreadyIn] = useState(game.shared_with);
   const nest = (child: FamilyChild, place: string) => (
-    <div className={`grid w-full max-w-[300px] justify-items-center gap-3 ${place}`}>
+    <div
+      className={`grid w-full max-w-[calc(300px*var(--big))] justify-items-center gap-3 ${place}`}
+    >
       <NestAndSign
         avatar={child.avatar}
         note={`Year ${String(child.year)}`}
@@ -54,9 +56,9 @@ export function Share({ game, family, sharing, children }: ShareProps) {
   return (
     // In rem, so large text counts too: a name must fit on its sign.
     <div className="@container mt-5">
-      <div className="mx-auto grid nests max-w-[1120px] items-end justify-items-center gap-x-2.5 gap-y-7 px-4 @[46rem]:grid-cols-[1fr_auto_1fr] @[46rem]:items-start">
+      <div className="mx-auto grid nests max-w-[calc(var(--page)*0.875)] items-end justify-items-center gap-x-2.5 gap-y-7 px-4 @[46rem]:grid-cols-[1fr_auto_1fr] @[46rem]:items-start">
         <div className="col-span-full grid justify-items-center gap-4 @[46rem]:order-2 @[46rem]:col-span-1">
-          <div className="w-[clamp(120px,17vw,200px)]">
+          <div data-egg={game.id} className="w-[calc(clamp(120px,17vw,200px)*var(--big))]">
             <GameEgg {...game} />
           </div>
           {children}

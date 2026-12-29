@@ -37,7 +37,7 @@ async def sign_in(client: AsyncClient, parent: Family, **changes: Any) -> Respon
 
 
 def leave_page(client: AsyncClient) -> None:
-    """The parent went elsewhere before the reply came, so no page stored its half of the key."""
+    """They went elsewhere before the reply came, so no page stored its half of the key."""
     client.cookies.delete("learnosaur_page")
 
 
@@ -74,9 +74,8 @@ async def new_kid(client: AsyncClient, nickname: str = "Aina", pin: str = "1234"
 
 
 async def enter(client: AsyncClient, kid: Kid, pin: str | None = None) -> Response:
-    """Tap a child's avatar and type a PIN: their own, unless you say otherwise."""
-    body = {"child_id": kid.id, "pin": kid.pin if pin is None else pin}
-    return await client.post("/api/child-session", json=body)
+    """Type a PIN: this child's own, unless you say otherwise. It says who it is."""
+    return await client.post("/api/child-session", json={"pin": kid.pin if pin is None else pin})
 
 
 async def hand_over(client: AsyncClient) -> Response:

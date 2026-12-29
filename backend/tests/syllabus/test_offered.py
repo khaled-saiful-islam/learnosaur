@@ -32,9 +32,11 @@ def science(offered: bool) -> Raw:
 
 
 async def offered(client: AsyncClient) -> Any:
+    """The subjects. What each of them has is in `tests/making/test_kinds.py`."""
     reply = await client.get("/api/syllabus")
     assert reply.status_code == 200, reply.text
-    return reply.json()
+    assert list(reply.json()["kinds"]) == reply.json()["subjects"]
+    return reply.json()["subjects"]
 
 
 async def suggest(client: AsyncClient, **changes: Any) -> Response:
@@ -61,14 +63,12 @@ async def science_game(
 async def test_the_offered_subjects_in_the_order_of_the_app(
     tmp_path: Path, parent_client: AsyncClient
 ) -> None:
-    assert await offered(parent_client) == {"subjects": []}
+    assert await offered(parent_client) == []
     others = {it: small(BONES, subject=it) for it in ("computing", "english", "science")}
     trial = small(BONES, subject="humanities", offered=False)
     stones = small(BONES, subject="stones", offered=False)
     await load_files(tmp_path, a_trial=trial, b_stones=stones, **others, maths=syllabus())
-    assert await offered(parent_client) == {
-        "subjects": ["maths", "english", "science", "computing"]
-    }
+    assert await offered(parent_client) == ["maths", "english", "science", "computing"]
 
 
 @pytest.mark.parametrize("person", ["guest", "device", "child"])
@@ -92,7 +92,7 @@ async def test_its_file_alone_turns_a_subject_on_and_off(
     for is_on in (False, True, False, True):
         await load_files(tmp_path, science=science(is_on))
         subjects = ["maths", "science"] if is_on else ["maths"]
-        assert await offered(parent_client) == {"subjects": subjects}
+        assert await offered(parent_client) == subjects
         replies = [
             await parent_client.get(where),
             await progress(parent_client, kid),

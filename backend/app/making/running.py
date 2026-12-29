@@ -16,6 +16,7 @@ from app.errors import log_where
 from app.games.samples import NewGame
 from app.games.service import add_game
 from app.making import limits
+from app.making.kinds import KINDS
 from app.making.models import Build
 from app.making.not_yet import not_yet
 from app.making.parts import Failed, Goal, Made, Refused, Understood, Used, Wish
@@ -156,7 +157,7 @@ async def _move(build_id: UUID, step: str) -> None:
 async def _save(job: Job, made: Made, used: list[Used]) -> None:
     """The game and the end of its build are stored together, or neither."""
     wish = job.wish
-    if wish.type and made.content.type != wish.type:
+    if made.content.type not in ((wish.type,) if wish.type else KINDS[wish.subject]):
         raise NotWhatWeAskedError
     game = NewGame(
         title=made.title,

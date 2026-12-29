@@ -8,8 +8,8 @@ import { Field } from "../../ui/Field";
 import { Notice } from "../../ui/Notice";
 import { prefersStillness } from "../../ui/stillness";
 import { Tick } from "../../ui/Tick";
-import { AccountPage } from "./AccountPage";
 import { ASK_FOR_EMAIL, isEmail, newPasswordProblem } from "./answers";
+import { FrontDoor, Instead } from "./FrontDoor";
 import { PasswordField } from "./PasswordField";
 
 const HATCHING_MS = 1300;
@@ -38,18 +38,18 @@ export function SignUp() {
   const painted = Object.values(problems).filter((it) => !it).length;
 
   return (
-    <AccountPage
+    <FrontDoor
+      who="parents"
       tab="Create an account"
-      title="Practice games, made by you"
-      lead="Create your account, add your children, then make their first game."
-      other={{ to: "/sign-in", label: "Sign in" }}
+      title="Create your account"
+      welcome="Practice games, made by you"
       picture={
         <Nest>
           <PaintedEgg painted={painted} hatched={hatched} />
         </Nest>
       }
     >
-      <form noValidate onSubmit={submit} className="grid gap-x-10 gap-y-6 lg:grid-cols-2">
+      <form noValidate onSubmit={submit} className="mt-6 grid gap-y-5">
         <Field
           label="Your email"
           name="email"
@@ -83,13 +83,12 @@ export function SignUp() {
           I'm their parent or guardian. Learnosaur may keep each child's nickname, year, curriculum,
           avatar, PIN and game results. I can delete them at any time.
         </Tick>
-        <div className="grid content-start justify-items-start gap-4">
-          {failure && <Notice>{failure}</Notice>}
-          <Button type="submit" look="main">
-            {saving ? "Creating your account…" : "Create account"}
-          </Button>
-        </div>
+        {failure && <Notice>{failure}</Notice>}
+        <Button type="submit" look="main">
+          {saving ? "Creating your account…" : "Create account"}
+        </Button>
       </form>
-    </AccountPage>
+      <Instead ask="Have an account?" to="/sign-in" label="Sign in" />
+    </FrontDoor>
   );
 }

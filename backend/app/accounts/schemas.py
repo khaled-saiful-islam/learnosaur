@@ -53,6 +53,8 @@ class PagesHalf(BaseModel):
     """The page stores this, if the parent is still there. Without it nothing opens (D-21)."""
 
     key: str
+    is_new_here: bool = False
+    """The device didn't belong to this family until now."""
 
 
 class ConfirmPassword(BaseModel):

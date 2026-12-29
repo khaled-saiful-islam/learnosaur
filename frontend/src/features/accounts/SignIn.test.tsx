@@ -1,8 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, expect, test } from "vitest";
+import { beforeEach, expect, test, vi } from "vitest";
 import { App } from "../../App";
 import { fakeServer, LET_IN, me } from "../../test/server";
+import * as stillness from "../../ui/stillness";
 
 const SIGN_IN = "POST /api/auth/sign-in";
 
@@ -30,6 +31,25 @@ test("opens the parent area", async () => {
     email: "mum@mail.com",
     password: "dino-eggs-42",
   });
+});
+
+test("never waits for a movement: someone could walk away meanwhile", async () => {
+  vi.spyOn(stillness, "prefersStillness").mockReturnValue(false);
+  const startViewTransition = vi.fn(() => ({
+    ready: Promise.resolve(),
+    finished: Promise.resolve(),
+  }));
+  Object.assign(document, { startViewTransition });
+  fakeServer({
+    "GET /api/me": [me("guest"), me("parent")],
+    "GET /api/children": { body: [] },
+    [SIGN_IN]: LET_IN,
+  });
+  render(<App />);
+  await signIn("mum@mail.com", "dino-eggs-42");
+  expect(await screen.findByRole("button", { name: "Sign out" })).toBeInTheDocument();
+  expect(startViewTransition).not.toHaveBeenCalled();
+  Reflect.deleteProperty(document, "startViewTransition");
 });
 
 test.each([

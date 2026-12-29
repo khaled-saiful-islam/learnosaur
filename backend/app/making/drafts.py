@@ -5,7 +5,7 @@ from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, replace
 from functools import partial
 from random import Random
-from typing import Annotated, Any, get_args
+from typing import Annotated, Any
 
 from pydantic import AfterValidator, TypeAdapter, ValidationError
 
@@ -20,6 +20,7 @@ from app.games.content import (
     nothing_hidden,
     seen_alone,
 )
+from app.making.kinds import KINDS
 from app.making.parts import GameType
 from app.values import Subject, Text
 from app.voice.spaced import with_commas
@@ -95,10 +96,13 @@ def read_draft(
     rng: Random,
     subject: Subject = "maths",
 ) -> Draft | None:
-    """None if there's nothing in it that we can use."""
-    type_ = next((it for it in get_args(GameType) if it == said.get("type")), None)
+    """None if there's nothing in it that we can use, or if it's another kind of game than `wanted`.
+    Without that, any kind will do that the subject has.
+    """
+    kinds = (wanted,) if wanted else KINDS[subject]
+    type_ = next((it for it in kinds if it == said.get("type")), None)
     title, asked = said.get("title"), said.get("questions")
-    if type_ is None or (wanted and type_ != wanted) or not isinstance(asked, list):
+    if type_ is None or not isinstance(asked, list):
         return None
     draft = Draft(type_, _title(title, subject), subject=subject)
     groups = _groups(said.get("groups"), draft) if type_ == "sort" else ()

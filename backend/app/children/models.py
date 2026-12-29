@@ -24,6 +24,7 @@ class Child(Base):
     avatar: Mapped[str] = mapped_column(String(20))
     pin_hash: Mapped[str]
     wrong_pins: Mapped[int] = mapped_column(SmallInteger, default=0)
+    # In the past, it's when the last wrong PIN was typed or a pause ended.
     pin_paused_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: clock.now()

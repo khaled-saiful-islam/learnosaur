@@ -4,7 +4,7 @@ from app.config import settings
 
 DEVICE = "learnosaur_device"
 SESSION = "learnosaur_session"
-# The other half of a parent's key. The page stores this one, so scripts have to be able to set it.
+# The other half of the key. The page stores this one, so scripts have to be able to set it.
 PAGE = "learnosaur_page"
 
 

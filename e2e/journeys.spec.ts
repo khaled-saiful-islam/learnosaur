@@ -13,6 +13,8 @@ const says = (page: Page, text: string) =>
 async function signUp(page: Page) {
   const email = newEmail();
   await page.goto("/");
+  await page.getByRole("link", { name: "Create an account" }).click();
+  await expect(heading(page, "Create your account")).toBeVisible();
   await typeIn(page.getByLabel("Your email"), email);
   await typeIn(page.getByLabel("Choose a password"), PASSWORD);
   await page.getByRole("checkbox").check();
@@ -56,7 +58,7 @@ test("a parent sets up the family, changes it and signs out", async ({ page }) =
   await says(page, "Danish's nest is deleted.");
 
   await press(page, "Forget this device");
-  await expect(heading(page, "Welcome back")).toBeVisible();
+  await expect(heading(page, "Sign in")).toBeVisible();
   await expect(page.getByText("Aina")).toHaveCount(0);
   await page.goto("/play");
   await expect(heading(page, "Ask your parent to sign in")).toBeVisible();
@@ -82,7 +84,7 @@ test("a child enters, can't reach the parent area, and loses the internet", asyn
   await expectNothingCutOff(page);
 
   await page.goBack();
-  await expect(heading(page, "For parents")).toBeVisible();
+  await expect(heading(page, "Welcome back")).toBeVisible();
   await expect(page.getByText("Aina")).toHaveCount(0);
   await typeIn(page.getByLabel("Your password"), "let me in");
   await press(page, "Open");

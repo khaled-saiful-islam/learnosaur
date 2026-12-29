@@ -115,9 +115,7 @@ async def test_after_signing_out_the_children_can_still_enter(
     assert (await client.post("/api/auth/sign-out")).status_code == 204
     assert "learnosaur_page" in client.cookies
     assert await role(client) == "device", "the parent's old key must not work"
-    names = [child["nickname"] for child in (await client.get("/api/device/children")).json()]
-    assert names == [kid.nickname]
-    assert (await enter(client, kid)).status_code == 204
+    assert (await enter(client, kid)).status_code == 200
     assert await role(client) == "child"
 
 
@@ -141,13 +139,13 @@ async def test_a_forgotten_device_knows_nobody(
     client: AsyncClient, parent: Family, db: AsyncSession
 ) -> None:
     await sign_in(client, parent)
-    await new_kid(client)
+    kid = await new_kid(client)
     copied = dict(client.cookies)
     assert (await client.delete("/api/device")).status_code == 204
     assert not client.cookies
     client.cookies.update(copied)
     assert await role(client) == "guest", "an old copy of the cookies must not work"
-    assert (await client.get("/api/device/children")).status_code == 401
+    assert (await enter(client, kid)).status_code == 401
     assert (await db.scalars(select(Device))).all() == []
 
 
@@ -181,19 +179,30 @@ async def test_a_parent_who_leaves_while_signing_in_again_still_has_the_nests(
     client.cookies.clear()
     client.cookies.update(before)
     assert await role(client) == "device"
-    assert (await enter(client, kid)).status_code == 204
+    assert (await enter(client, kid)).status_code == 200
     clock.move(days=300)
     assert await role(client) != "guest", "the year begins again with each sign-in"
+
+
+async def test_signing_in_says_if_the_device_belonged_to_somebody_else(
+    client: AsyncClient, parent: Family, other_parent: Family
+) -> None:
+    """The page then forgets what the family before was still writing (D-31)."""
+    said = [
+        (await sign_in(client, who)).json()["is_new_here"]
+        for who in (parent, parent, other_parent, parent)
+    ]
+    assert said == [True, False, True, True]
 
 
 async def test_another_family_signing_in_takes_the_device_over(
     client: AsyncClient, other_client: AsyncClient, parent: Family, db: AsyncSession
 ) -> None:
     await sign_in(client, parent)
-    await new_kid(client)
+    kid = await new_kid(client)
     before = dict(client.cookies)
     assert (await sign_up(client, email="dad@mail.com")).is_success
-    assert (await client.get("/api/device/children")).json() == []
+    assert (await enter(client, kid)).status_code == 404, "that family has no children yet"
     other_client.cookies.update(before)
     assert await role(other_client) == "guest"
     assert len((await db.scalars(select(Device))).all()) == 1

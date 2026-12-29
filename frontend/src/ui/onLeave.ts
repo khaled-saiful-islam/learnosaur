@@ -1,4 +1,4 @@
-import { onMove } from "./route";
+import { onLeaving } from "./route";
 
 const LONG = 60_000;
 
@@ -19,7 +19,7 @@ export function onLeave(then: () => void) {
     if (document.hidden) awaySince = Date.now();
     else if (Date.now() - awaySince > LONG) then();
   };
-  const stopMoves = onMove(moved);
+  const stopMoves = onLeaving(moved);
   window.addEventListener("pagehide", then);
   document.addEventListener("visibilitychange", looked);
   return () => {

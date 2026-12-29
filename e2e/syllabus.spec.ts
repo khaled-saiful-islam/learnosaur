@@ -229,8 +229,11 @@ const english = (year: number) => ({
     },
   ],
 });
-const offer = (page: Page, ...subjects: string[]) =>
-  page.route("**/api/syllabus", (route) => route.fulfill({ json: { subjects } }));
+const KINDS = ["sort", "match", "order", "spot", "quick"];
+const offer = (page: Page, ...subjects: string[]) => {
+  const kinds = Object.fromEntries(subjects.map((name) => [name, KINDS]));
+  return page.route("**/api/syllabus", (route) => route.fulfill({ json: { subjects, kinds } }));
+};
 async function offerEnglish(page: Page) {
   await offer(page, "maths", "english");
   await page.route("**/api/syllabus/english?*", (route) => {

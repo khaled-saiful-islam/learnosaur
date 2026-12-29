@@ -26,7 +26,7 @@ export function Dock({ egg, avatar, children }: DockProps) {
         <Avatar name={avatar} />
       </div>
       <Land className="pb-4">
-        <div className="mx-auto flex min-h-[68px] max-w-[1240px] items-center justify-between gap-4">
+        <div className="mx-auto flex min-h-[68px] max-w-[calc(var(--page)-40px)] items-center justify-between gap-4">
           {/* On wider screens the egg stands on its own, so leave its place free. */}
           <div className="flex min-w-0 flex-wrap items-center gap-x-[18px] gap-y-2 md:mr-[calc(clamp(150px,17vw,240px)+16px)]">
             {children}

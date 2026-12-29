@@ -9,7 +9,7 @@ from itertools import chain, zip_longest
 from math import ceil
 from random import Random, SystemRandom
 from time import monotonic
-from typing import Any, Literal, get_args
+from typing import Any, Literal
 
 from pydantic import ValidationError
 
@@ -26,6 +26,7 @@ from app.making.check import Checked, check
 from app.making.checkers import CHECKERS, checkers_for, code_knows
 from app.making.drafts import WITH_CAPITALS, Draft, read_draft, traces, without_doubles
 from app.making.ilmu import Ask, NoAnswerError
+from app.making.kinds import KINDS
 from app.making.pairs import named
 from app.making.parts import Failed, GameType, Goal, Made, Refused, Used, Wish
 from app.making.prompts import about_child, prompts_for
@@ -110,11 +111,10 @@ _BAD_IDEA = (
     "clear: ask in another way, about things that are right or wrong without any doubt"
 )
 
-_CHOOSE = {
-    False: "the game that suits the goals best",
-    # Otherwise it's a game for one of them, and the others have no place in it.
-    True: "a game that can practise every one of the goals. In `quick`, nearly every goal can be",
-}
+_CHOOSE = "the game that suits the goals best"
+# Otherwise it's a game for one of them, and the others have no place in it.
+_CHOOSE_FOR_MORE = "a game that can practise every one of the goals"
+_QUICK_IS_FOR_MORE = ". In `quick`, nearly every goal can be"
 
 type Now = Callable[[Literal["writing", "checking"]], Awaitable[None]]
 type Watch = Callable[[str, object], None]
@@ -270,7 +270,7 @@ class _Work:
         at_least = {it: each for it in kinds if (each := self._at_least(it))}
         if len(kinds) > 1:
             how_many = {it: self._to_ask(it) for it in kinds}
-            brief |= {"choose": _CHOOSE[len(self.wish.goals) > 1], "questions": how_many}
+            brief |= {"choose": self._how_to_choose, "questions": how_many}
             return brief | ({"at_least": at_least} if at_least else {})
         brief["questions"] = self._to_ask(kinds[0])
         if at_least:
@@ -282,8 +282,16 @@ class _Work:
         return brief
 
     @property
+    def _how_to_choose(self) -> str:
+        if len(self.wish.goals) < 2:
+            return _CHOOSE
+        has_quick = "quick" in KINDS[self.wish.subject]
+        return _CHOOSE_FOR_MORE + (_QUICK_IS_FOR_MORE if has_quick else "")
+
+    @property
     def kinds(self) -> list[GameType]:
-        kinds = [self.type] if self.type else get_args(GameType)
+        """What the writer can choose from. There's always one: each subject has at least two."""
+        kinds = [self.type] if self.type else KINDS[self.wish.subject]
         return [it for it in kinds if self.type or it != self._not_this_one]
 
     def start_again_if_hopeless(self) -> None:

@@ -61,7 +61,7 @@ class NewPin(BaseModel):
 
 
 class ChildCard(BaseModel):
-    """All that a linked device may show before a PIN is entered."""
+    """Who a child is. A device never gets it before their PIN is typed (D-31)."""
 
     model_config = ConfigDict(from_attributes=True)
 

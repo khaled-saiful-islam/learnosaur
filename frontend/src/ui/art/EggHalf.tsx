@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { Subject } from "../../features/games/content";
-import { SHELLS } from "./GameEgg";
 import { C } from "./paint";
+import { SHELLS } from "./shells";
 
 /** The crack is the same on every half, so it never shows what belongs together. */
 const CRACK = "V3L88 9L75 2L62 9.5L50 3L38 9L25 2L13 8L0 3";

@@ -261,18 +261,16 @@ test("no internet at the start can be tried again", async () => {
 test("a child whose turn is over can't go on", async () => {
   const { user } = open("/play", {
     "GET /api/me": [AINAS_TURN, me("device")],
-    "GET /api/device/children": { body: [] },
     [START]: { status: 401, body: { detail: "Sign in first." } },
   });
   await user.click(await button(/Rounding nests/));
-  expect(await screen.findByText("Ask your parent to add you.")).toBeVisible();
+  expect(await screen.findByRole("heading", { name: "Type your PIN" })).toBeVisible();
 });
 
 test.each(["guest", "device"] as const)("a %s can't open a child's game", async (role) => {
   window.history.replaceState(null, "", "/play/game#g1");
   const sent = fakeServer({
     "GET /api/me": me(role),
-    "GET /api/device/children": { body: [] },
   });
   render(<App />);
   await waitFor(() => {

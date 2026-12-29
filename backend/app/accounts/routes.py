@@ -21,9 +21,9 @@ async def sign_up(
         raise HTTPException(
             status.HTTP_409_CONFLICT, "This email already has an account. Sign in instead."
         ) from error
-    key = await link_device(db, response, parent, device_token)
+    linked = await link_device(db, response, parent, device_token)
     await db.commit()
-    return PagesHalf(key=key)
+    return PagesHalf(key=linked.key, is_new_here=linked.is_new)
 
 
 @router.delete("/account", status_code=status.HTTP_204_NO_CONTENT)

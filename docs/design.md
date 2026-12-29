@@ -28,14 +28,28 @@ The logo's egg in front of the sun, standing on the near hill. It's drawn once, 
 - The egg stays inside a circle 80% as wide as the icon, because phones cut icons to their own shape.
 - A browser tab is too small for the scene, so it shows the egg alone.
 
-## Signing in
+## The way in
 
-One page for both, in two parts (D-22, D-24). Signing out leads here.
+Before anybody is in, every page is one landscape as wide as the screen (D-31). Nothing lies on top of it that doesn't belong there: the owner found a card with its own picture and its own green "weird".
 
-- **Children** come first, under the sun: their nests stand on the hill, where other pages have a drawing. Tap a nest, then type the PIN.
-- **Parents** tap **For parents** on the ground below. Their form opens there, and the device's Back button closes it. A child sees nothing to type an email in.
-- On a new device there's one empty nest, no names, and words that say a parent signs in first. There the form is open.
-- The form never moves when the nests arrive.
+- **The picture:** the sun comes up behind a nest that stands on the hill. In it lies an egg, and each answer or number paints it. No dinosaur sits there, because someone could take it for a child's own.
+- **The one job** is on a sheet of cream paper that stands on the same hill, beside the nest. On a phone the nest looks out from behind the paper, and a low screen leaves it out.
+- **Parents** and **Children** stand at the top of the paper, always in the same place.
+- On paper, a box to fill in has a thin line around it, and pale things such as unpainted eggs lie on a dark strip.
+- A child sees four eggs and ten large numbers. The numbers never move, also not when a message appears.
+- No name and no avatar, and nothing that says how many children there are.
+
+## Large screens and small ones
+
+- From 1800 px on, everything grows: text by an eighth, and from 2400 px by a quarter (`--big`). The page grows too (`--page`), so a large screen isn't half empty.
+- What someone came for is on the first screen. A long list stands on a shelf with pages.
+
+## From page to page
+
+- Further in, the next page rises like a hill in front of the old one. On the way back it sinks again. It takes half a second.
+- A game's egg flies from where it was tapped to its place on the next page, and back.
+- Another view of the same page, such as another year, changes without it. So does everything for someone who asked their device for less movement.
+- After a password or a PIN the next page is there at once, and then it rises. Nobody can walk away in between (ACC-10).
 
 ## Games on the screen
 
@@ -67,6 +81,7 @@ The frame around a game is always the same: the question on paper at the top, sm
 ## Making a game
 
 - **Making a game is finishing a sentence:** "A Maths game for Aina, at Medium level, played by whatever fits best." The sentence is the page's heading. Tap a word, and its choices open right under it.
+- **How it's played** has only the kinds of game that suit the subject. If the next subject doesn't have the one that was chosen, it's "whatever fits best" again.
 - **What it's about** is written on paper: the parent's own words, a suggestion they can change, or up to three goals picked from the flowers of **What a child learns**. Picking goals is never needed.
 - **While it's made,** the parent sees the real step: reading, writing, checking. There's no made-up percentage. They can leave, and it goes on without them.
 - **When it's ready,** the same address shows the game's own page: play it first, then share it.
@@ -138,21 +153,25 @@ Colour is never the only clue. Add a shape, a motif or a word.
 
 Cut paper and folk art, like a printed picture book. `design/mockup/art.js` has every approved drawing. The ones already in the app are in `frontend/src/ui/art/`.
 
-- Flat shapes with dark, simple outlines, decorated with small painted ornament: petals, dots, leaves and zigzags. No gradients, gloss or 3D.
+- Flat shapes with dark, simple outlines, decorated with small painted ornament: petals, dots, leaves and zigzags. No gradients, gloss or 3D. The one exception is the light around **Make a game**.
 - One soft shadow where paper overlaps, and a very faint paper grain over everything.
 - Dinosaurs are friendly but not babyish. Each has one large flower or sun ornament on its body. The six a child can choose are Triceratops, T. rex, Stegosaurus, Long-neck, Pterosaur and Ankylosaurus, in `frontend/src/ui/art/dinosaurs/`.
 
 **Eggs**
 
-| Subject | Shell | Motif |
+| Subject | Shell | Picture |
 |---|---|---|
-| Maths | `yolk` | Eight-petal flower |
-| English | `verm` | Tulip |
-| Science | `mint` | Leafy branch with berries |
-| Computing | `lilac` | Diamonds |
-| Humanities | `pink` | Sunrise over mountains |
+| Maths | `yolk` | Four tiles: plus, minus, times and divide. Around it: circles, triangles and squares |
+| English | `verm` | An open book with A and a. Around it: joined-up writing |
+| Science | `mint` | A flask that bubbles. Around it: buds |
+| Computing | `lilac` | A robot. Around it: pixels |
+| Humanities | `pink` | A globe on its stand. Around it: waves |
+
+The picture says the subject to someone who can't read yet or can't tell the colours apart (the owner's wish).
 
 - **Level:** Easy has one painted band, Medium has two, and Advanced also has dark painted ends.
+- **Make a game:** a golden egg with a crack from one side to the other. It shines only while someone points at it, reaches it with the keyboard or presses it: then its lid lifts, light comes out, rays turn behind it and sparks go up. It's the only thing in the app with a glow, and no sun stands on that page.
+- **Being made:** the subject's own colours, painted step by step. The picture comes last.
 - **Not made yet:** a cream shell with thin outlines. On the sign-up page, each answer paints more of the egg, and it hatches when the account is made.
 
 ## Controls
@@ -176,7 +195,7 @@ Cut paper and folk art, like a printed picture book. `design/mockup/art.js` has 
 
 ## Movement and sound
 
-- Things move when someone taps, or to show something new. A new egg rocks now and then, and nothing else moves by itself.
+- Things move when someone taps, or to show something new. A new egg rocks now and then. Nothing else moves by itself.
 - Movement stops when the device asks for reduced motion.
 - Sounds are short and soft, follow a tap, and can be switched off. The mockup's sounds and its **Read it to me** voice haven't been checked on a real device.
 

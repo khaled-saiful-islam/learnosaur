@@ -14,9 +14,9 @@ async function openTwice(page: Page) {
 }
 
 for (const [name, leads] of [
-  ["Children's area", "For parents"],
-  ["Sign out", "For parents"],
-  ["Forget this device", "Welcome back"],
+  ["Children's area", "Welcome back"],
+  ["Sign out", "Welcome back"],
+  ["Forget this device", "Sign in"],
 ] as const)
   test(`${name} also closes the parent's other tab`, async ({ page }) => {
     const other = await openTwice(page);

@@ -1,6 +1,8 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 
 const SIZES = {
+  /** In a box that isn't as wide as the page */
+  box: "text-[min(clamp(1.75rem,3vw,2.25rem),10vw)]",
   /** For a long name on a page that has to fit on one small screen */
   small: "text-[min(clamp(1.625rem,5.4vw,3.75rem),13vw)]",
   large: "text-[min(clamp(2.25rem,5.4vw,3.75rem),13vw)]",

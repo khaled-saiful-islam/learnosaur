@@ -439,3 +439,53 @@ test("the keyboard is enough, and the bar never hides where it is", async ({ pag
     await page.keyboard.press("Tab");
   }
 });
+
+test("the golden egg shines only while someone points at it or reaches it with the keyboard", async ({
+  page,
+  isMobile,
+  hasTouch,
+}) => {
+  await newParent(page);
+  await addChildren(page, [AINA]);
+  await page.reload();
+  const egg = page.getByRole("link", { name: "Make a game" });
+  const light = page.getByTestId("light");
+  await expect(egg).toBeVisible();
+  await expect(light).toHaveCSS("opacity", "0");
+  if (!isMobile && !hasTouch) {
+    await egg.hover();
+    await expect(light).toHaveCSS("opacity", "1");
+    await page.mouse.move(5, 5);
+    await expect(light).toHaveCSS("opacity", "0");
+  }
+  await page.keyboard.press("Tab");
+  while (!(await egg.evaluate((it) => it === document.activeElement)))
+    await page.keyboard.press("Tab");
+  await expect(light).toHaveCSS("opacity", "1");
+});
+
+for (const name of ["Sign out", "Forget this device"])
+  test(`after ${name}, nothing a parent wrote stays in any tab`, async ({ page, context }) => {
+    await newParent(page);
+    const [id = ""] = await addChildren(page, [AINA]);
+    const tabs = [page, await context.newPage()];
+    for (const tab of tabs) {
+      await tab.goto(`/make#${id}`);
+      await prompt(tab).fill("Aina mixes up her 7 times table");
+    }
+    const kept = (tab: Page) =>
+      tab.evaluate(() =>
+        JSON.stringify([localStorage, sessionStorage].map((it) => Object.entries(it))),
+      );
+    for (const tab of tabs) expect(await kept(tab)).toContain("7 times table");
+    await page.goto("/parent");
+    await button(page, name).click();
+    await expect(page).toHaveURL(/sign-in$/);
+    for (const tab of tabs) {
+      await expect.poll(() => kept(tab)).not.toMatch(/Aina|times table/);
+      expect(await kept(tab)).not.toContain(id);
+      await tab.reload();
+      await expect(tab.getByText("Aina")).toHaveCount(0);
+      expect(await kept(tab)).not.toMatch(/Aina|times table/);
+    }
+  });

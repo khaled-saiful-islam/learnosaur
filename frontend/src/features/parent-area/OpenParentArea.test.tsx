@@ -1,10 +1,10 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vitest";
 import { App } from "../../App";
 import { pass } from "../../test/clock";
 import { AINA } from "../../test/family";
-import { lookAgain } from "../../test/lookAgain";
+import { beAway, lookAgain } from "../../test/lookAgain";
 import { browserFillsIn, WAYS_TO_FILL_IN } from "../../test/savedPassword";
 import { fakeServer, LET_IN, me, storedKey } from "../../test/server";
 
@@ -17,8 +17,7 @@ const password = () => screen.findByLabelText("Your password");
 
 function open(path: string, routes: Parameters<typeof fakeServer>[0]) {
   window.history.replaceState(null, "", path);
-  // The sign-in page shows the family's nests too.
-  const sent = fakeServer({ "GET /api/device/children": { body: [] }, ...routes });
+  const sent = fakeServer(routes);
   render(<App />);
   return { sent, user: userEvent.setup() };
 }
@@ -37,7 +36,7 @@ test("a child's button to the parent area asks for the password, and Back return
   const { user } = open("/play", { "GET /api/me": me("child"), ...HOME });
   await user.click(await screen.findByRole("link", { name: "For parents" }));
   expect(await password()).toBeInTheDocument();
-  await user.click(screen.getByRole("link", { name: "Children's area" }));
+  await user.click(screen.getByRole("link", { name: "Children" }));
   expect(await screen.findByRole("heading", { name: "Hi Aina!" })).toBeInTheDocument();
 });
 
@@ -46,10 +45,9 @@ test("the Back button after handing over asks for the password", async () => {
     "GET /api/me": [me("parent"), me("device")],
     ...CHILDREN,
     "POST /api/auth/sign-out": { status: 204 },
-    "GET /api/device/children": { body: [AINA] },
   });
   await user.click(await screen.findByRole("button", { name: "Children's area" }));
-  expect(await screen.findByRole("heading", { name: "Who's playing?" })).toBeInTheDocument();
+  expect(await screen.findByRole("heading", { name: "Type your PIN" })).toBeInTheDocument();
   expect(window.location.pathname).toBe("/play");
   window.history.back();
   expect(await password()).toBeInTheDocument();
@@ -72,7 +70,6 @@ async function openSlowly() {
   const { reply, arrive } = late();
   const { user } = open("/parent", {
     "GET /api/me": me("device"),
-    "GET /api/device/children": { body: [AINA] },
     ...CHILDREN,
     [UNLOCK]: reply,
   });
@@ -85,9 +82,9 @@ const parentArea = () => screen.queryByRole("button", { name: "Sign out" });
 // By the time the reply comes, a child may be holding the device.
 test("a late reply opens nothing for someone who left, even if they came back", async () => {
   const { user, arrive } = await openSlowly();
-  await user.click(screen.getByRole("link", { name: "Children's area" }));
-  await screen.findByRole("heading", { name: "Who's playing?" });
-  await user.click(screen.getByRole("link", { name: "For parents" }));
+  await user.click(screen.getByRole("link", { name: "Children" }));
+  await screen.findByRole("heading", { name: "Type your PIN" });
+  await user.click(screen.getByRole("link", { name: "Parents" }));
   await password();
   arrive();
   await pass(50);
@@ -95,15 +92,14 @@ test("a late reply opens nothing for someone who left, even if they came back", 
   expect(storedKey()).toBeUndefined();
 });
 
-test("a late reply to signing in opens nothing after going back to the nests", async () => {
+test("a late reply to signing in opens nothing after going to the children's tab", async () => {
   const { reply, arrive } = late();
   const { user } = open("/sign-in", { "GET /api/me": me("device"), [SIGN_IN]: reply });
-  await user.click(await screen.findByRole("link", { name: "For parents" }));
   await user.type(await screen.findByLabelText("Your email"), "mum@mail.com");
   await user.type(await password(), "dino-eggs-42");
   await user.click(screen.getByRole("button", { name: "Sign in" }));
-  window.history.back();
-  await screen.findByRole("link", { name: "For parents" });
+  await user.click(screen.getByRole("link", { name: "Children" }));
+  await screen.findByRole("heading", { name: "Type your PIN" });
   arrive();
   await pass(50);
   expect(parentArea()).not.toBeInTheDocument();
@@ -152,27 +148,15 @@ test("nothing opens if they were away for more than a minute, and the password i
   expect(storedKey()).toBeUndefined();
 });
 
-test.each(["/parent", "/sign-in#parents", "/sign-up"])(
+test.each(["/parent", "/sign-in", "/sign-up"])(
   "a typed password doesn't stay at %s when they're away for more than a minute",
   async (path) => {
     const { user } = open(path, { "GET /api/me": me("device") });
     const box = await screen.findByLabelText(/^(Your|Choose a) password$/);
     await user.type(box, "dino-eggs-42");
-    const hidden = vi.spyOn(document, "hidden", "get");
-    const comeBackAfter = (ms: number) => {
-      const now = Date.now();
-      hidden.mockReturnValue(true);
-      document.dispatchEvent(new Event("visibilitychange"));
-      const clock = vi.spyOn(Date, "now").mockReturnValue(now + ms);
-      hidden.mockReturnValue(false);
-      act(() => {
-        document.dispatchEvent(new Event("visibilitychange"));
-      });
-      clock.mockRestore();
-    };
-    comeBackAfter(50_000);
+    beAway(50_000);
     expect(box).toHaveValue("dino-eggs-42");
-    comeBackAfter(61_000);
+    beAway(61_000);
     expect(box).toHaveValue("");
   },
 );
@@ -189,7 +173,7 @@ test("leaving while the egg hatches opens nothing", async () => {
   });
   await user.click(screen.getByRole("link", { name: "Sign in" }));
   await pass(1500);
-  expect(screen.getByRole("heading", { name: "Welcome back" })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "Sign in" })).toBeInTheDocument();
   expect(storedKey()).toBeUndefined();
 });
 
@@ -258,9 +242,9 @@ const YOURSELF = /^Type your password yourself\./;
 describe.each(WAYS_TO_FILL_IN)("a password that %s filled in", (_, happened) => {
   test.each([
     ["child", "/parent", "Open", UNLOCK],
-    ["child", "/sign-in#parents", "Sign in", SIGN_IN],
+    ["child", "/sign-in", "Sign in", SIGN_IN],
     // A child can get here too, for example by creating an account and signing out.
-    ["guest", "/sign-in#parents", "Sign in", SIGN_IN],
+    ["guest", "/sign-in", "Sign in", SIGN_IN],
   ] as const)("doesn't count for a %s at %s", async (who, path, button, send) => {
     const { sent, user } = open(path, { "GET /api/me": me(who), [send]: { status: 204 } });
     browserFillsIn(await password(), "dino-eggs-42", happened);
@@ -288,7 +272,7 @@ test("a password may be pasted, and put right", async () => {
 });
 
 test("what one person typed isn't left for the next", async () => {
-  const { user } = open("/sign-in#parents", { "GET /api/me": [me("guest"), me("child")] });
+  const { user } = open("/sign-in", { "GET /api/me": [me("guest"), me("child")] });
   await user.type(await screen.findByLabelText("Your email"), "mum@mail.com");
   await user.type(await password(), "dino-eggs-42");
   lookAgain();

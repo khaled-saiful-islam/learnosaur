@@ -62,7 +62,7 @@ export function Building({ child, step, isOld, asked }: BuildingProps) {
         <Scenery />
         {/* In rem, so large text counts too. */}
         <div className="@[62rem]:grid @[62rem]:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] @[62rem]:grid-rows-[auto_1fr]">
-          <header className="gutter mx-auto flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-3 py-3.5 @[62rem]:col-span-2">
+          <header className="gutter mx-auto flex w-full max-w-(--page) flex-wrap items-center justify-between gap-3 py-3.5 @[62rem]:col-span-2">
             <BackToNests to={child.id} />
             <Logo />
           </header>
@@ -82,7 +82,11 @@ export function Building({ child, step, isOld, asked }: BuildingProps) {
           </div>
           {/* Beside the words it leaves room for the tail, which is longer than its paper. */}
           <div className="mx-auto mt-6 w-[min(100%,520px)] pb-[clamp(20px,4.4vw,64px)] @[62rem]:mt-2 @[62rem]:mr-[max(8%,calc(50%-26rem))] @[62rem]:w-[min(82%,640px)] @[62rem]:self-end">
-            <Workshop step={step} painted={isChecked ? 2 : step === "writing" ? 1 : 0} />
+            <Workshop
+              step={step}
+              painted={isChecked ? 2 : step === "writing" ? 1 : 0}
+              subject={asked?.subject}
+            />
           </div>
         </div>
       </div>

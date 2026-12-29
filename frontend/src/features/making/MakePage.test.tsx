@@ -344,7 +344,7 @@ test("a browser that keeps nothing can still make a game", async () => {
 
 test("the page is only for a parent", async () => {
   openMaking(HERE, undefined, { "GET /api/me": me("device") });
-  expect(await heading("For parents")).toBeVisible();
+  expect(await heading("Welcome back")).toBeVisible();
 });
 
 const WITH_ENGLISH = {

@@ -388,16 +388,18 @@ test.describe("when the internet is back", () => {
       await page.waitForTimeout(1_500);
       await route.continue();
     });
+    // Kept here, because the page itself forgets everything when somebody has to sign in (ACC-13).
+    const said: string[] = [];
+    await page.exposeFunction("remember", (words: string) => void said.push(words));
     await page.getByRole("status").evaluate((status) => {
-      const remember = () => {
-        const said = sessionStorage.getItem("said") ?? "";
-        sessionStorage.setItem("said", `${said}${status.textContent}`);
-      };
-      new MutationObserver(remember).observe(status, { childList: true });
+      const { remember } = window as unknown as { remember: (words: string) => void };
+      new MutationObserver(() => {
+        remember(status.textContent);
+      }).observe(status, { childList: true });
     });
     await tryAgain(page).click();
     await expect(page.getByRole("button", { name: "Sign in" })).toBeVisible();
-    expect(await page.evaluate(() => sessionStorage.said as string)).toBe("Looking…");
+    expect(said.join("")).toBe("Looking…");
   });
 
   test("a form they were filling in is still there, and can be sent", async ({ page, context }) => {

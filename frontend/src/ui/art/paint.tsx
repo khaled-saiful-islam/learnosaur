@@ -26,6 +26,10 @@ export const C = {
 
 export const range = (count: number) => Array.from({ length: count }, (_, i) => i);
 
+/** Where the pieces of a row stand, so it goes all the way around a shell */
+export const across = (step: number) =>
+  range(Math.ceil(104 / step)).map((i) => i * step + step / 2 - 2);
+
 type DotProps = { x: number; y: number; r: number; c: string };
 export const Dot = ({ x, y, r, c }: DotProps) => <circle cx={x} cy={y} r={r} fill={c} />;
 

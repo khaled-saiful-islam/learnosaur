@@ -52,12 +52,11 @@ async def find_actor(
 ) -> Actor | None:
     """None means a guest: no parent has signed in on this device."""
     now = clock.now()
-    # A child's key is the first half alone. A parent's is both (open_for_parent).
-    first_half = session_token or ""
-    keys = [hash_token(first_half), hash_token(first_half + (page_token or ""))]
+    # The browser's half and the page's half. One alone opens nothing (start_session).
+    key = (session_token or "") + (page_token or "")
     is_current = and_(
         Session.device_id == Device.id,
-        Session.token_hash.in_(keys),
+        Session.token_hash == hash_token(key),
         Session.expires_at > now,
     )
     found = await db.execute(
@@ -196,10 +195,18 @@ async def _email_of(db: AsyncSession, parent_id: UUID) -> str | None:
     return email
 
 
+@dataclass(frozen=True)
+class Linked:
+    key: str
+    """The page's half of the parent's key"""
+    is_new: bool
+    """Until now the device was nobody's, or another family's."""
+
+
 async def link_device(
     db: AsyncSession, response: Response, parent: Parent, old_token: str | None
-) -> str:
-    """Remember this browser as the family's. Returns the page's half of the parent's key.
+) -> Linked:
+    """Remember this browser as the family's, and let the parent in.
 
     A browser that's theirs already stays the same device. If the parent leaves before our reply
     comes, the browser keeps its old cookie, and the children can still enter with it.
@@ -217,6 +224,7 @@ async def link_device(
             .values(expires_at=expires_at)
             .returning(Device.id)
         )
+    is_new = device_id is None
     if device_id is None:
         await db.execute(delete(Device).where(Device.token_hash == hash_token(token)))
         token = new_token()
@@ -226,7 +234,7 @@ async def link_device(
         device_id = device.id
     max_age = int(limits.DEVICE_LASTS.total_seconds())
     cookies.set_cookie(response, cookies.DEVICE, token, max_age)
-    return await open_for_parent(db, response, device_id)
+    return Linked(key=await open_for_parent(db, response, device_id), is_new=is_new)
 
 
 async def hold_device(db: AsyncSession, device_id: UUID) -> None:
@@ -237,16 +245,8 @@ async def hold_device(db: AsyncSession, device_id: UUID) -> None:
 
 
 async def open_for_parent(db: AsyncSession, response: Response, device_id: UUID) -> str:
-    """Let the parent in, once the page that asked has stored the half of the key we return.
-
-    On a slow line the parent may have left that page before the reply comes, and a child may be
-    holding the device. The browser stores its half anyway, so that half alone opens nothing (D-21).
-    """
-    pages_half = new_token()
-    await start_session(
-        db, response, device_id, "parent", limits.PARENT_LOCKS_AFTER, pages_half=pages_half
-    )
-    return pages_half
+    """Let the parent in. Returns the page's half of the key."""
+    return await start_session(db, response, device_id, "parent", limits.PARENT_LOCKS_AFTER)
 
 
 async def start_session(
@@ -256,14 +256,18 @@ async def start_session(
     role: SessionRole,
     lasts: timedelta,
     child_id: UUID | None = None,
-    pages_half: str = "",
-) -> None:
-    """Whoever used the device before is signed out: it has room for only one session."""
-    token = new_token()
+) -> str:
+    """Let someone in, once the page that asked has stored the half of the key we return.
+
+    On a slow line they may have left that page before the reply comes, and somebody else may be
+    holding the device. The browser stores its half anyway, so that half alone opens nothing (D-21).
+    Whoever used the device before is signed out: it has room for only one session.
+    """
+    browsers_half, pages_half = new_token(), new_token()
     values = {
         "role": role,
         "child_id": child_id,
-        "token_hash": hash_token(token + pages_half),
+        "token_hash": hash_token(browsers_half + pages_half),
         "expires_at": clock.now() + lasts,
     }
     await db.execute(
@@ -272,7 +276,9 @@ async def start_session(
         .on_conflict_do_update(index_elements=[Session.device_id], set_=values)
     )
     # The server decides when a session ends, so the cookie only has to last long enough.
-    cookies.set_cookie(response, cookies.SESSION, token, int(limits.DEVICE_LASTS.total_seconds()))
+    max_age = int(limits.DEVICE_LASTS.total_seconds())
+    cookies.set_cookie(response, cookies.SESSION, browsers_half, max_age)
+    return pages_half
 
 
 async def end_session(db: AsyncSession, device_id: UUID, role: SessionRole) -> None:

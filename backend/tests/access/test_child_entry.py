@@ -2,7 +2,7 @@ import asyncio
 import re
 from collections.abc import Callable
 from datetime import timedelta
-from unittest.mock import AsyncMock
+from unittest.mock import ANY, AsyncMock, Mock
 from uuid import UUID
 
 import pytest
@@ -15,6 +15,8 @@ from app import clock
 from app.access.models import Device, Session, SignInFailure
 from app.access.service import check_password
 from app.children.models import Child
+from app.children.service import MAX_CHILDREN
+from app.main import app
 from tests.conftest import Clock
 from tests.helpers import (
     PASSWORD,
@@ -32,37 +34,63 @@ from tests.helpers import (
 )
 
 
-async def test_a_linked_device_offers_the_familys_children(
-    device_client: AsyncClient, kid: Kid
-) -> None:
-    offered = (await device_client.get("/api/device/children")).json()
-    assert offered == [{"id": kid.id, "nickname": "Aina", "avatar": "trike"}]
-
-
-async def test_a_device_that_is_not_linked_shows_no_children(client: AsyncClient, kid: Kid) -> None:
-    client.cookies.clear()
-    reply = await client.get("/api/device/children")
-    assert reply.status_code == 401
-    assert kid.nickname not in reply.text
+async def test_nobody_learns_a_name_before_a_pin(parent_client: AsyncClient) -> None:
+    """The owner signed out and still saw the children's names (D-31)."""
+    kids = [await new_kid(parent_client, *it) for it in (("Aina", "1234"), ("Danish", "5678"))]
+    await hand_over(parent_client)
+    paths = [path for path in app.openapi()["paths"] if "{" not in path]
+    assert "/api/me" in paths
+    said = [await parent_client.get(path) for path in paths]
+    said += [await enter(parent_client, kids[0], "0000")]
+    everything = " ".join(it.text for it in said)
+    assert [it.nickname for it in kids if it.nickname in everything or it.id in everything] == []
 
 
 async def test_the_right_pin_opens_the_childs_area(device_client: AsyncClient, kid: Kid) -> None:
-    assert (await enter(device_client, kid)).status_code == 204
+    entered = await enter(device_client, kid)
+    assert entered.status_code == 200
+    # With who it is, so the page needn't ask again. They could walk away meanwhile.
+    card = {"id": kid.id, "nickname": "Aina", "avatar": "trike"}
+    assert entered.json() == {"key": ANY, "child": card, "same_pin": []}
     home = (await device_client.get("/api/child/home")).json()
     assert home == {"nickname": "Aina", "avatar": "trike", "games": []}
     me = (await device_client.get("/api/me")).json()
-    assert me == {
-        "role": "child",
-        "child": {"id": kid.id, "nickname": "Aina", "avatar": "trike"},
-    }
+    assert me == {"role": "child", "child": card}
 
 
-async def test_the_same_pin_opens_the_right_child(parent_client: AsyncClient) -> None:
+async def test_a_pin_says_which_child_it_is(parent_client: AsyncClient) -> None:
+    kids = [await new_kid(parent_client, *it) for it in (("Aina", "1234"), ("Danish", "5678"))]
+    for kid in kids:
+        assert (await enter(parent_client, kid)).status_code == 200
+        assert (await parent_client.get("/api/child/home")).json()["nickname"] == kid.nickname
+
+
+async def test_two_with_the_same_pin_say_who_they_are(parent_client: AsyncClient) -> None:
     twins = [await new_kid(parent_client, name, "1234") for name in ("Aina", "Danish")]
+    await hand_over(parent_client)
     for twin in twins:
-        await enter(parent_client, twin)
-        home = (await parent_client.get("/api/child/home")).json()
-        assert home["nickname"] == twin.nickname
+        which = await enter(parent_client, twin)
+        assert which.status_code == 200
+        cards = [{"id": it.id, "nickname": it.nickname, "avatar": "trike"} for it in twins]
+        assert which.json() == {"key": None, "child": None, "same_pin": cards}
+        assert "set-cookie" not in which.headers, "nobody is in yet"
+        entry = {"pin": "1234", "child_id": twin.id}
+        assert (await parent_client.post("/api/child-session", json=entry)).status_code == 200
+        assert (await parent_client.get("/api/child/home")).json()["nickname"] == twin.nickname
+
+
+async def test_saying_who_you_are_still_needs_the_pin(parent_client: AsyncClient) -> None:
+    aina = await new_kid(parent_client, "Aina", "1234")
+    danish = await new_kid(parent_client, "Danish", "5678")
+    await hand_over(parent_client)
+    entry = {"pin": aina.pin, "child_id": danish.id}
+    assert (await parent_client.post("/api/child-session", json=entry)).status_code == 401
+    assert await role(parent_client) == "device"
+
+
+async def test_a_family_without_children_is_told_what_to_do(parent_client: AsyncClient) -> None:
+    reply = await parent_client.post("/api/child-session", json={"pin": "1234"})
+    assert (reply.status_code, reply.json()["detail"]) == (404, "Ask your parent to add you first.")
 
 
 @pytest.mark.parametrize("pin", ["123", "12345", "12a4", "١٢٣٤", ""])
@@ -71,7 +99,7 @@ async def test_a_pin_that_is_not_4_digits_is_not_a_try(
 ) -> None:
     for _ in range(6):
         assert (await enter(device_client, kid, pin)).status_code == 422
-    assert (await enter(device_client, kid)).status_code == 204
+    assert (await enter(device_client, kid)).status_code == 200
 
 
 async def test_5_wrong_pins_pause_for_1_minute(
@@ -88,7 +116,7 @@ async def test_5_wrong_pins_pause_for_1_minute(
     clock.move(seconds=0.5)
     assert (await enter(device_client, kid)).status_code == 429
     clock.move(seconds=1)
-    assert (await enter(device_client, kid)).status_code == 204
+    assert (await enter(device_client, kid)).status_code == 200
 
 
 async def test_after_a_pause_there_are_5_new_tries(
@@ -105,7 +133,7 @@ async def test_the_right_pin_clears_earlier_mistakes(device_client: AsyncClient,
     for _ in range(2):
         for _ in range(4):
             await enter(device_client, kid, "0000")
-        assert (await enter(device_client, kid)).status_code == 204
+        assert (await enter(device_client, kid)).status_code == 200
 
 
 async def test_many_guesses_at_once_still_stop_at_5(device_client: AsyncClient, kid: Kid) -> None:
@@ -114,21 +142,77 @@ async def test_many_guesses_at_once_still_stop_at_5(device_client: AsyncClient, 
     assert (codes.count(401), codes.count(429)) == (5, 4)
 
 
-async def test_a_brothers_mistakes_do_not_pause_his_sister(parent_client: AsyncClient) -> None:
-    aina, danish = [await new_kid(parent_client, name) for name in ("Aina", "Danish")]
-    for _ in range(6):
-        await enter(parent_client, danish, "0000")
-    assert (await enter(parent_client, aina)).status_code == 204
+async def test_a_wrong_pin_counts_for_the_whole_family(
+    parent_client: AsyncClient, clock: Clock
+) -> None:
+    """Nobody said whose PIN it was meant to be."""
+    kids = [await new_kid(parent_client, *it) for it in (("Aina", "1234"), ("Danish", "5678"))]
+    for _ in range(5):
+        await enter(parent_client, kids[0], "0000")
+    for kid in kids:
+        assert (await enter(parent_client, kid)).status_code == 429
+    clock.move(minutes=1)
+    for kid in kids:
+        assert (await enter(parent_client, kid)).status_code == 200
 
 
-async def test_a_sisters_right_pin_does_not_end_his_pause(parent_client: AsyncClient) -> None:
-    aina, danish = [await new_kid(parent_client, name) for name in ("Aina", "Danish")]
+async def test_your_own_pin_gives_no_new_tries_for_your_brothers(
+    parent_client: AsyncClient,
+) -> None:
+    aina = await new_kid(parent_client, "Aina", "1234")
+    danish = await new_kid(parent_client, "Danish", "5678")
     for _ in range(4):
         await enter(parent_client, danish, "0000")
-    assert (await enter(parent_client, aina)).status_code == 204
+    assert (await enter(parent_client, aina)).status_code == 200
     assert "Retry-After" in (await enter(parent_client, danish, "0000")).headers
-    assert (await enter(parent_client, aina)).status_code == 204
-    assert (await enter(parent_client, danish)).status_code == 429
+    for kid in (aina, danish):
+        assert (await enter(parent_client, kid)).status_code == 429
+
+
+async def test_a_mistake_from_yesterday_no_longer_counts(
+    parent_client: AsyncClient, clock: Clock
+) -> None:
+    """Danish hardly plays. Aina's one mistake a day made the whole family wait on the fifth."""
+    aina = await new_kid(parent_client, "Aina", "1234")
+    await new_kid(parent_client, "Danish", "5678")
+    for _ in range(9):
+        assert "Retry-After" not in (await enter(parent_client, aina, "0000")).headers
+        assert (await enter(parent_client, aina)).status_code == 200
+        clock.move(minutes=11)
+
+
+async def test_checking_a_pin_takes_as_long_for_one_child_as_for_two(
+    parent_client: AsyncClient, kid: Kid, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Or the wait would tell a stranger how many children there are (D-31)."""
+    check = Mock(return_value=False)
+    monkeypatch.setattr("app.access.pins.verify_secret", check)
+    await enter(parent_client, kid)
+    assert check.call_count == MAX_CHILDREN
+    check.reset_mock()
+    await new_kid(parent_client, "Danish", "5678")
+    await enter(parent_client, kid)
+    assert check.call_count == MAX_CHILDREN
+
+
+async def test_a_new_pin_ends_the_wait_for_the_whole_family(parent_client: AsyncClient) -> None:
+    aina = await new_kid(parent_client, "Aina", "1234")
+    danish = await new_kid(parent_client, "Danish", "5678")
+    for _ in range(5):
+        await enter(parent_client, danish, "0000")
+    await parent_client.put(f"/api/children/{danish.id}/pin", json={"pin": "9999"})
+    assert (await enter(parent_client, danish, "9999")).status_code == 200
+    assert (await enter(parent_client, aina)).status_code == 200
+
+
+async def test_a_new_pin_clears_the_whole_familys_mistakes(parent_client: AsyncClient) -> None:
+    """Or Aina's next mistake, days later, would be the fifth."""
+    aina = await new_kid(parent_client, "Aina", "1234")
+    danish = await new_kid(parent_client, "Danish", "5678")
+    for _ in range(4):
+        await enter(parent_client, danish, "0000")
+    await parent_client.put(f"/api/children/{danish.id}/pin", json={"pin": "9999"})
+    assert "Retry-After" not in (await enter(parent_client, aina, "0000")).headers
 
 
 async def test_a_new_pin_works_at_once_and_the_old_one_stops(
@@ -138,14 +222,15 @@ async def test_a_new_pin_works_at_once_and_the_old_one_stops(
         await enter(parent_client, kid, "0000")
     await parent_client.put(f"/api/children/{kid.id}/pin", json={"pin": "9999"})
     assert (await enter(parent_client, kid)).status_code == 401
-    assert (await enter(parent_client, kid, "9999")).status_code == 204
+    assert (await enter(parent_client, kid, "9999")).status_code == 200
 
 
 async def test_a_new_pin_sends_out_whoever_is_inside(
     parent_client: AsyncClient, other_client: AsyncClient, parent: Family
 ) -> None:
     """A parent usually changes a PIN because someone else knows it."""
-    aina, danish = await new_kid(parent_client, "Aina"), await new_kid(parent_client, "Danish")
+    aina = await new_kid(parent_client, "Aina", "1234")
+    danish = await new_kid(parent_client, "Danish", "5678")
     await sign_in(other_client, parent)
     await enter(other_client, aina)
 
@@ -176,7 +261,7 @@ async def test_a_child_stays_in_for_12_hours(
     assert await role(device_client) == "device"
 
 
-async def test_leaving_goes_back_to_whos_playing(child_client: AsyncClient) -> None:
+async def test_leaving_goes_back_to_the_pin(child_client: AsyncClient) -> None:
     for _ in range(2):
         assert (await child_client.delete("/api/child-session")).status_code == 204
         assert await role(child_client) == "device"
@@ -219,6 +304,18 @@ async def test_nothing_opens_if_the_parent_left_before_the_reply(child_client: A
     assert (await child_client.get("/api/children")).status_code == 403
 
 
+async def test_nothing_opens_if_they_left_before_the_pin_was_checked(
+    device_client: AsyncClient, kid: Kid
+) -> None:
+    """Whoever comes next types a PIN too, instead of finding Aina's games open (ACC-10)."""
+    await enter(device_client, kid)
+    leave_page(device_client)
+    assert await role(device_client) == "device"
+    assert (await device_client.get("/api/child/home")).status_code == 403
+    assert (await enter(device_client, kid)).status_code == 200
+    assert await role(device_client) == "child"
+
+
 async def test_a_child_can_enter_where_a_page_still_has_an_old_half(
     device_client: AsyncClient, kid: Kid
 ) -> None:
@@ -230,7 +327,8 @@ async def test_a_child_can_enter_where_a_page_still_has_an_old_half(
 async def test_two_devices_work_at_the_same_time(
     parent_client: AsyncClient, other_client: AsyncClient, parent: Family
 ) -> None:
-    aina, danish = [await new_kid(parent_client, name) for name in ("Aina", "Danish")]
+    aina = await new_kid(parent_client, "Aina", "1234")
+    danish = await new_kid(parent_client, "Danish", "5678")
     await sign_in(other_client, parent)
     await enter(parent_client, aina)
     await enter(other_client, danish)

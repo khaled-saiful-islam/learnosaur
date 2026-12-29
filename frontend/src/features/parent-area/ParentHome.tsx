@@ -157,6 +157,7 @@ function Family({ family, reload, reloadGames, games, noGames }: FamilyProps) {
       <ParentSky
         title={first ? "Who's going to play?" : "What will they play next?"}
         tab="Home"
+        sun={first}
         header={
           <>
             <Logo />
@@ -167,7 +168,7 @@ function Family({ family, reload, reloadGames, games, noGames }: FamilyProps) {
         {/* The egg stands between the nests where there's room. In rem, so large text counts too. */}
         <div className="@container">
           <div
-            className={`mx-auto mt-4 grid max-w-[1120px] items-end justify-items-center gap-x-2.5 gap-y-3 px-4 ${first ? "" : "nests @[46rem]:grid-cols-[1fr_auto_1fr] @[46rem]:gap-x-5"}`}
+            className={`mx-auto mt-4 grid max-w-[calc(var(--page)*0.875)] items-end justify-items-center gap-x-2.5 gap-y-3 px-4 ${first ? "" : "nests @[46rem]:grid-cols-[1fr_auto_1fr] @[46rem]:gap-x-5"}`}
           >
             {family[0] && (
               <div className="col-span-full flex w-full justify-center @[46rem]:order-2 @[46rem]:col-span-1 @[46rem]:mb-[clamp(20px,5vw,72px)]">

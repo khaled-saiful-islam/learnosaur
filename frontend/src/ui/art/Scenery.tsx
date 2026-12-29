@@ -61,8 +61,8 @@ export const Hills = ({ id, far, near }: HillsProps) => (
 );
 
 type SceneryProps = {
-  /** Where the sun stands on wide screens. On phones it's always in the middle. */
-  sun?: "side" | "middle";
+  /** Where the sun stands on wide screens. On phones it's in the middle. None if something else shines. */
+  sun?: "side" | "middle" | "none";
   /** The valley has a volcano, on the right. */
   place?: "meadow" | "valley";
 };
@@ -91,7 +91,7 @@ export function Scenery({ sun = "side", place = "meadow" }: SceneryProps) {
         </>
       ) : (
         <>
-          <g className={sun === "side" ? "lg:hidden" : ""}>
+          <g className={sun === "side" ? "lg:hidden" : sun === "none" ? "hidden" : ""}>
             <Sun x={720} />
           </g>
           {sun === "side" && (

@@ -43,6 +43,8 @@ async def start_build(
         build, job = await service.add_build(db, parent.parent_id, new)
     except service.UnknownGoalsError as error:
         raise wrong("goals") from error
+    except service.UnknownKindError as error:
+        raise wrong("type") from error
     except service.NothingAskedError as error:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, NOTHING_LEFT) from error
     except service.NoneLeftError as error:

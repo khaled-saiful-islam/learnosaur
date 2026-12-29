@@ -339,7 +339,7 @@ test("a child being added never shows on a nest that was filled somewhere else",
   expect(screen.getByRole("status")).toHaveTextContent("Two children is the most");
 });
 
-test("nothing else can be pressed while something is being saved", async () => {
+test("only signing out works while something is being saved", async () => {
   let answer = () => {};
   const slow = new Promise<void>((resolve) => {
     answer = resolve;
@@ -349,8 +349,9 @@ test("nothing else can be pressed while something is being saved", async () => {
   });
   await user.click(await screen.findByRole("button", { name: "Delete" }));
   await user.click(button("Delete Aina"));
-  for (const name of ["Keep Aina", "Deleting…", "Children's area", "Sign out"])
-    await user.click(button(name));
+  for (const name of ["Keep Aina", "Deleting…", "Children's area"]) await user.click(button(name));
+  for (const name of ["Sign out", "Forget this device"])
+    expect(button(name)).toHaveAttribute("aria-disabled", "false");
   await user.click(await nest(/Danish/));
   expect(screen.getByRole("heading", { name: "Delete Aina?" })).toBeInTheDocument();
   expect(button("Deleting…")).toBeInTheDocument();
@@ -455,10 +456,9 @@ test("the children's area opens once there's a child, and closes this one", asyn
   const { sent, user } = openHome([AINA], {
     "GET /api/me": [me("parent"), me("device")],
     "POST /api/auth/sign-out": { status: 204 },
-    "GET /api/device/children": { body: [AINA] },
   });
   await user.click(await screen.findByRole("button", { name: "Children's area" }));
-  expect(await screen.findByRole("heading", { name: "Who's playing?" })).toBeInTheDocument();
+  expect(await screen.findByRole("heading", { name: "Type your PIN" })).toBeInTheDocument();
   expect(window.location.pathname).toBe("/play");
   expect(sent.map(({ route }) => route)).toContain("POST /api/auth/sign-out");
 });

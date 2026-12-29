@@ -1,6 +1,8 @@
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
 import { useEffect, useId, useState } from "react";
+import type { Subject } from "../games/content";
 import { EGG_SHAPE, PaintedEgg } from "../../ui/art/Egg";
+import { SHELLS } from "../../ui/art/shells";
 import { LongBody, LongHead } from "../../ui/art/LongNeck";
 import { Neck } from "../../ui/art/Neck";
 import { Nest } from "../../ui/art/Nest";
@@ -81,13 +83,14 @@ type WorkshopProps = {
   step: Work;
   /** How far the egg has got. It never goes back, even if some questions are written again. */
   painted: number;
+  /** Whose colours it gets, if we know */ subject?: Subject;
 };
 
 /**
  * Two of our animals make the game: the long-neck reads what was asked and paints the egg, and the
  * pterosaur holds the paper and then tests the shell. Each one works only while its step goes on.
  */
-export function Workshop({ step, painted }: WorkshopProps) {
+export function Workshop({ step, painted, subject }: WorkshopProps) {
   const id = useId();
   const head = usePoint(HEADS[step]);
   const beak = usePoint(BEAKS[step]);
@@ -99,7 +102,12 @@ export function Workshop({ step, painted }: WorkshopProps) {
     done: {},
   });
   const row = rows.current % ROWS.length;
-  const colour = COLOURS[rows.current % COLOURS.length] ?? COLOURS[0];
+  /** Paint that would be lost on this shell becomes cream. */
+  const paintOf = (turn: number) => {
+    const next = COLOURS[turn % COLOURS.length] ?? COLOURS[0];
+    return subject && SHELLS[subject].base === next ? C.shell : next;
+  };
+  const colour = paintOf(rows.current);
 
   useEffect(() => {
     void head.goTo(HEADS[step]);
@@ -132,7 +140,7 @@ export function Workshop({ step, painted }: WorkshopProps) {
       if (!isOn()) return;
       setRows(({ current, done }) => ({
         current: current + 1,
-        done: { ...done, [i]: COLOURS[current % COLOURS.length] ?? COLOURS[0] },
+        done: { ...done, [i]: paintOf(current) },
       }));
       stroke.jump(0);
       await head.goTo({ x: 176, y: y - 118 }, seconds(0.8));
@@ -171,7 +179,7 @@ export function Workshop({ step, painted }: WorkshopProps) {
       <div className="absolute bottom-[4%] left-[43.7%] w-[41%]">
         <Nest>
           <span className="relative left-1/2 block w-[132%] -translate-x-1/2">
-            <PaintedEgg painted={painted} hatched={false} />
+            <PaintedEgg painted={painted} hatched={false} subject={subject} />
           </span>
         </Nest>
       </div>

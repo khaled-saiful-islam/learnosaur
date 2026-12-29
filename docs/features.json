@@ -32,7 +32,7 @@
     "id": "ACC-5",
     "phase": 1,
     "steps": [
-      "Add a child with a nickname and each dinosaur in turn. Both show on the parent's home and on 'Who's playing?'.",
+      "Add a child with a nickname and each dinosaur in turn. Both show on the parent's home and in the child's own area.",
       "Use a long nickname, one in Chinese, one in Arabic and one with an emoji. Each shows in full."
     ],
     "passes": true
@@ -70,8 +70,8 @@
     "phase": 1,
     "steps": [
       "Open the app on a device where no parent has signed in, including the direct address of the children's area. No name or avatar appears, on screen or in the API reply.",
-      "Sign in, close the browser and open it again. The children are still offered without signing in.",
-      "Tap Forget this device. No name or avatar is left on it, on screen or in the API reply."
+      "Sign in, sign out, close the browser and open it again. No name or avatar appears, on screen or in any API reply, and nothing says how many children there are. A right PIN opens that child's area.",
+      "Tap Forget this device. The same PIN doesn't work any more."
     ],
     "passes": true
   },
@@ -183,9 +183,10 @@
     "id": "ACC-12",
     "phase": 2,
     "steps": [
-      "Open the sign-in page on a device where the parent has signed in. Each child's nest is there. Tap one, type the PIN, and that child's area opens.",
-      "Open it on a device where no parent has signed in. The section is there without any name or avatar, and says what to do first.",
-      "Tap For parents and sign in as the parent on the same page. It works as before."
+      "Open the sign-in page. Tap Children and type a child's PIN. That child's area opens, without choosing a name first.",
+      "Give both children the same PIN and type it. Only then their names show. Tap one, and that child's area opens.",
+      "Tap Children on a device where no parent has signed in. It says what to do first, without a name.",
+      "Tap Parents and sign in on the same page. It works."
     ],
     "passes": true
   },
@@ -193,10 +194,12 @@
     "id": "ACC-13",
     "phase": 2,
     "steps": [
-      "As the parent, sign out. The sign-in page opens with each child's nest, and no box for an email or a password.",
-      "Tap a nest and type the PIN. That child's area opens. The parent area still asks for the password.",
-      "Tap For parents. The email and password appear, and signing in works. The phone's own Back button leads back to the nests.",
-      "Tap Forget this device in the parent area. The nests are gone, also in another open tab and after closing the browser. As a child, the same request to the server is refused."
+      "As the parent, sign out. The sign-in page opens. No child's name, avatar or nest is on it, nor behind the Back button.",
+      "Write a child's name in the box of Make a game, in two tabs, then sign out in one. Neither tab's storage in the browser has the words or the child any more.",
+      "On a slow connection, type a child's PIN and go to Parents before it opens. Tap Children again: it asks for a PIN.",
+      "Type a child's PIN under Children. Their area opens. The parent area still asks for the password.",
+      "Type five wrong PINs. Every PIN of the family waits for a minute, and nothing says whose it was close to.",
+      "Sign in and tap Forget this device. The PINs stop working there, also in another open tab and after closing the browser. As a child, the same request to the server is refused."
     ],
     "passes": true
   },

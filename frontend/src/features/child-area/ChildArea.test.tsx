@@ -4,19 +4,21 @@ import { beforeEach, expect, test, vi } from "vitest";
 import { App } from "../../App";
 import { pass } from "../../test/clock";
 import { AINA, DANISH } from "../../test/family";
-import { lookAgain } from "../../test/lookAgain";
-import { fakeServer, me, type Sent } from "../../test/server";
+import { beAway, lookAgain } from "../../test/lookAgain";
+import { fakeServer, me, storedKey, type Sent } from "../../test/server";
 
-const LIST = "GET /api/device/children";
 const ENTER = "POST /api/child-session";
 const WRONG = { status: 401, body: { detail: "Not quite. Try again." } };
-const OPEN = { status: 204 };
+/** The page's half of the key, and who's in, so nobody has to ask that */
+const OPEN = { body: { key: "our-half", child: AINA, same_pin: [] } };
+const SAME_PIN = { body: { key: null, child: null, same_pin: [AINA, DANISH] } };
 const HOME = { "GET /api/child/home": { body: { nickname: "Aina", avatar: "trike", games: [] } } };
 
-const nest = (name: string) => screen.findByRole("button", { name });
+const pad = () => screen.findByRole("heading", { name: "Type your PIN" });
 const eggs = () => screen.getByRole("status", { name: "PIN" }).textContent;
 
 beforeEach(() => {
+  document.cookie = "learnosaur_page=; Max-Age=0; Path=/";
   window.history.replaceState(null, "", "/play");
 });
 
@@ -24,7 +26,6 @@ beforeEach(() => {
 function openPlay(routes: Parameters<typeof fakeServer>[0] = {}) {
   const sent = fakeServer({
     "GET /api/me": me("device"),
-    [LIST]: { body: [AINA, DANISH] },
     ...routes,
   });
   render(<App />);
@@ -42,9 +43,9 @@ function later(reply: { status?: number; body?: unknown }) {
 
 const pinsSent = (sent: Sent[]) => sent.filter(({ route }) => route === ENTER);
 
-/** Choose Aina, and tap the numbers of a PIN. */
+/** Tap the numbers of a PIN. */
 async function tapPin(user: ReturnType<typeof userEvent.setup>, pin = "1234") {
-  await user.click(await nest("Aina"));
+  await pad();
   for (const digit of pin) await user.click(screen.getByRole("button", { name: digit }));
 }
 
@@ -53,22 +54,56 @@ test("a device where no parent has signed in shows no names", async () => {
   expect(await screen.findByRole("heading", { name: "Ask your parent to sign in" })).toHaveFocus();
   expect(screen.queryByText("Aina")).not.toBeInTheDocument();
   expect(sent.map(({ route }) => route)).toEqual(["GET /api/me"]);
-  expect(screen.getByRole("link", { name: "For parents" })).toHaveAttribute("href", "/sign-in");
+  for (const name of ["Parents", "I'm the parent"])
+    expect(screen.getByRole("link", { name })).toHaveAttribute("href", "/sign-in");
 });
 
-test("a linked device opens on who's playing", async () => {
+test("a family's device opens on the PIN, and doesn't even ask for names", async () => {
   window.history.replaceState(null, "", "/");
-  openPlay();
-  const aina = await nest("Aina");
-  expect(within(aina).getByTestId("avatar")).toHaveAttribute("data-avatar", "trike");
-  expect(await nest("Danish")).toBeInTheDocument();
-  expect(screen.queryByText(/Year/)).not.toBeInTheDocument();
+  const { sent } = openPlay();
+  expect(await pad()).toHaveFocus();
+  expect(sent.map(({ route }) => route)).toEqual(["GET /api/me"]);
   expect(window.location.pathname).toBe("/play");
+  expect(screen.getByRole("link", { name: "Children" })).toHaveAttribute("aria-current", "true");
+  expect(screen.getByRole("link", { name: "Parents" })).toHaveAttribute("href", "/sign-in");
 });
 
 test("a family without children is told what to do", async () => {
-  openPlay({ [LIST]: { body: [] } });
-  expect(await screen.findByText("Ask your parent to add you.")).toBeInTheDocument();
+  const { user } = openPlay({
+    [ENTER]: { status: 404, body: { detail: "Ask your parent to add you first." } },
+  });
+  await tapPin(user);
+  expect(await screen.findByRole("alert")).toHaveTextContent("Ask your parent to add you first.");
+});
+
+test("two children with the same PIN say who they are", async () => {
+  const { sent, user } = openPlay({
+    "GET /api/me": [me("device"), me("child")],
+    [ENTER]: [SAME_PIN, OPEN],
+    ...HOME,
+  });
+  await tapPin(user);
+  expect(await screen.findByRole("heading", { name: "Who are you?" })).toHaveFocus();
+  const aina = screen.getByRole("button", { name: "Aina" });
+  expect(within(aina).getByTestId("avatar")).toHaveAttribute("data-avatar", "trike");
+  // A number typed now is no new PIN.
+  await user.keyboard("5678");
+  await user.click(aina);
+  expect(await screen.findByRole("heading", { name: "Hi Aina!" })).toHaveFocus();
+  expect(pinsSent(sent).map(({ body }) => body)).toEqual([
+    { pin: "1234" },
+    { pin: "1234", child_id: AINA.id },
+  ]);
+});
+
+test("if that doesn't work, the names are gone and the PIN is asked again", async () => {
+  const { user } = openPlay({ [ENTER]: [SAME_PIN, WRONG] });
+  await tapPin(user);
+  await user.click(await screen.findByRole("button", { name: "Danish" }));
+  expect(await screen.findByRole("alert")).toHaveTextContent("Not quite. Try again.");
+  expect(await pad()).toBeInTheDocument();
+  expect(screen.queryByText("Danish")).not.toBeInTheDocument();
+  expect(eggs()).toBe("0 of 4");
 });
 
 test("the right PIN opens that child's own dashboard", async () => {
@@ -79,14 +114,13 @@ test("the right PIN opens that child's own dashboard", async () => {
   });
   await tapPin(user);
   expect(await screen.findByRole("heading", { name: "Hi Aina!" })).toHaveFocus();
-  expect(sent).toContainEqual({ route: ENTER, body: { child_id: "a1", pin: "1234" } });
+  expect(sent).toContainEqual({ route: ENTER, body: { pin: "1234" } });
   expect(screen.getByText("No games yet. Your parent can make one for you.")).toBeInTheDocument();
 });
 
 test("the PIN can be typed on a keyboard, and corrected", async () => {
   const { sent, user } = openPlay({ [ENTER]: WRONG });
-  await user.click(await nest("Danish"));
-  expect(screen.getByRole("heading", { name: "Hi Danish!" })).toHaveFocus();
+  await pad();
   expect(eggs()).toBe("0 of 4");
   await user.keyboard("12x");
   expect(eggs()).toBe("2 of 4");
@@ -94,7 +128,7 @@ test("the PIN can be typed on a keyboard, and corrected", async () => {
   expect(eggs()).toBe("1 of 4");
   await user.keyboard("567");
   await waitFor(() => {
-    expect(sent).toContainEqual({ route: ENTER, body: { child_id: "d2", pin: "1567" } });
+    expect(sent).toContainEqual({ route: ENTER, body: { pin: "1567" } });
   });
 });
 
@@ -115,14 +149,14 @@ test("a PIN is sent once, however fast the taps are", async () => {
   const slow = new Promise<void>((resolve) => {
     answer = resolve;
   });
-  const { sent, user } = openPlay({ [ENTER]: () => slow.then(() => WRONG) });
-  await user.click(await nest("Aina"));
+  const { sent } = openPlay({ [ENTER]: () => slow.then(() => WRONG) });
+  await pad();
   for (const key of ["1", "2", "3", "4", "5", "6", "Backspace", "4"])
     fireEvent.keyDown(window, { key });
   answer();
   await screen.findByRole("alert");
   expect(sent.filter(({ route }) => route === ENTER)).toEqual([
-    { route: ENTER, body: { child_id: "a1", pin: "1234" } },
+    { route: ENTER, body: { pin: "1234" } },
   ]);
 });
 
@@ -195,8 +229,8 @@ test("a pause without a time still says what's wrong", async () => {
 });
 
 test("a key held down counts once", async () => {
-  const { sent, user } = openPlay();
-  await user.click(await nest("Aina"));
+  const { sent } = openPlay();
+  await pad();
   fireEvent.keyDown(window, { key: "1" });
   for (let i = 0; i < 5; i++) fireEvent.keyDown(window, { key: "1", repeat: true });
   expect(eggs()).toBe("1 of 4");
@@ -205,7 +239,7 @@ test("a key held down counts once", async () => {
 
 test("Enter and Space press the key that has focus, once", async () => {
   const { sent, user } = openPlay({ [ENTER]: WRONG });
-  await user.click(await nest("Aina"));
+  await pad();
   screen.getByRole("button", { name: "7" }).focus();
   await user.keyboard("{Enter}");
   expect(eggs()).toBe("1 of 4");
@@ -213,7 +247,7 @@ test("Enter and Space press the key that has focus, once", async () => {
   expect(eggs()).toBe("2 of 4");
   await user.keyboard("12");
   await waitFor(() => {
-    expect(pinsSent(sent)).toEqual([{ route: ENTER, body: { child_id: "a1", pin: "7712" } }]);
+    expect(pinsSent(sent)).toEqual([{ route: ENTER, body: { pin: "7712" } }]);
   });
 });
 
@@ -227,40 +261,44 @@ test("numbers tapped straight after a wrong PIN aren't lost", async () => {
   slow.arrive();
 });
 
-test("Back while the PIN is being checked doesn't go too far", async () => {
-  window.history.replaceState(null, "", "/parent");
-  window.history.pushState({ inside: true }, "", "/play");
+test("someone who goes to the other tab while the PIN is being checked stays there", async () => {
   const slow = later(OPEN);
-  const { user } = openPlay({
-    "GET /api/me": [me("device"), me("child")],
-    [ENTER]: slow.answer,
-    ...HOME,
-  });
+  const { user } = openPlay({ [ENTER]: slow.answer });
   await tapPin(user);
-  window.history.back();
-  expect(await screen.findByRole("heading", { name: "Who's playing?" })).toBeInTheDocument();
-  expect(screen.getByText("Opening…")).toHaveRole("status");
+  await user.click(screen.getByRole("link", { name: "Parents" }));
+  expect(await screen.findByRole("heading", { name: "Sign in" })).toBeInTheDocument();
   slow.arrive();
-  expect(await screen.findByText(/No games yet/)).toBeInTheDocument();
-  // Going back takes the browser a moment.
   await pass(50);
-  expect(window.location.pathname).toBe("/play");
-  expect(screen.getByRole("heading", { name: "Hi Aina!" })).toBeInTheDocument();
+  expect(window.location.pathname).toBe("/sign-in");
+  // Somebody else may be holding the device by now, so they type a PIN too (ACC-10)
+  await user.click(screen.getByRole("link", { name: "Children" }));
+  expect(await pad()).toBeInTheDocument();
+  expect(screen.queryByText(/Aina/)).not.toBeInTheDocument();
+  expect(storedKey()).toBeUndefined();
+});
+
+test("two names don't stay on the screen for whoever comes along later", async () => {
+  const { user } = openPlay({ [ENTER]: SAME_PIN });
+  await tapPin(user);
+  await screen.findByRole("heading", { name: "Who are you?" });
+  beAway(61_000);
+  expect(await pad()).toBeInTheDocument();
+  expect(screen.queryByText("Danish")).not.toBeInTheDocument();
+  expect(eggs()).toBe("0 of 4");
 });
 
 test("while one PIN is being checked, a new one can't get stuck", async () => {
   const slow = later(WRONG);
   const { user } = openPlay({ [ENTER]: slow.answer });
   await tapPin(user);
-  window.history.back();
-  await screen.findByRole("heading", { name: "Who's playing?" });
-  window.history.forward();
-  await screen.findByRole("heading", { name: "Hi Aina!" });
+  await user.click(screen.getByRole("link", { name: "Parents" }));
+  await user.click(screen.getByRole("link", { name: "Children" }));
+  await pad();
   for (const key of "5678") fireEvent.keyDown(window, { key });
   expect(eggs()).toBe("0 of 4");
   expect(await screen.findByText("Opening…")).toBeInTheDocument();
   slow.arrive();
-  expect(await screen.findByText("Type your PIN.")).toBeInTheDocument();
+  expect(await screen.findByText("Forgot it? Ask your parent.")).toBeInTheDocument();
   fireEvent.keyDown(window, { key: "5" });
   await waitFor(() => {
     expect(eggs()).toBe("1 of 4");
@@ -268,7 +306,7 @@ test("while one PIN is being checked, a new one can't get stuck", async () => {
 });
 
 test("a slow reply says that it's on its way", async () => {
-  const slow = later({ status: 204 });
+  const slow = later(OPEN);
   const { user } = openPlay({
     "GET /api/me": [me("device"), me("child")],
     [ENTER]: slow.answer,
@@ -276,7 +314,7 @@ test("a slow reply says that it's on its way", async () => {
   });
   await tapPin(user);
   expect(screen.getByText("Opening…")).toHaveRole("status");
-  expect(screen.queryByText("Type your PIN.")).not.toBeInTheDocument();
+  expect(screen.queryByText("Forgot it? Ask your parent.")).not.toBeInTheDocument();
   slow.arrive();
   expect(await screen.findByText(/No games yet/)).toBeInTheDocument();
 });
@@ -301,69 +339,16 @@ test("a PIN that can't be sent says so, and can be typed again", async () => {
   expect(pinsSent(sent)).toHaveLength(2);
 });
 
-test("a right PIN still counts when the connection breaks just after it", async () => {
+test("a right PIN opens at once, without asking again who it is", async () => {
   const { sent, user } = openPlay({
-    "GET /api/me": [me("device"), { status: 502 }, me("child")],
+    "GET /api/me": [me("device"), { status: 502 }],
     [ENTER]: OPEN,
     ...HOME,
   });
   await tapPin(user);
-  await user.click(await screen.findByRole("button", { name: "Try again" }));
   expect(await screen.findByText(/No games yet/)).toBeInTheDocument();
-  expect(pinsSent(sent)).toHaveLength(1);
-});
-
-test("going back from the PIN pad shows everyone again", async () => {
-  const { user } = openPlay();
-  await user.click(await nest("Aina"));
-  await user.click(screen.getByRole("button", { name: "Back" }));
-  expect(await nest("Danish")).toBeInTheDocument();
-  expect(screen.getByRole("heading", { name: "Who's playing?" })).toHaveFocus();
-});
-
-test("a child who was deleted a moment ago can go back", async () => {
-  const { user } = openPlay({
-    [LIST]: [{ body: [AINA, DANISH] }, { body: [DANISH] }],
-    [ENTER]: { status: 404, body: { detail: "We can't find that child." } },
-  });
-  await tapPin(user);
-  expect(await screen.findByRole("alert")).toHaveTextContent("We can't find that child.");
-  await user.click(screen.getByRole("button", { name: "Back" }));
-  await waitFor(() => {
-    expect(screen.queryByText("Aina")).not.toBeInTheDocument();
-  });
-});
-
-test("a child deleted in another tab can't be chosen any more", async () => {
-  const { user } = openPlay({ [LIST]: [{ body: [AINA, DANISH] }, { body: [DANISH] }] });
-  await user.click(await nest("Aina"));
-  lookAgain();
-  expect(await screen.findByRole("heading", { name: "Who's playing?" })).toHaveFocus();
-  expect(screen.queryByText("Aina")).not.toBeInTheDocument();
-});
-
-test("a new name from another tab shows on the PIN pad, and the PIN isn't lost", async () => {
-  const { user } = openPlay({
-    [LIST]: [{ body: [AINA, DANISH] }, { body: [{ ...AINA, nickname: "Aina Sofia" }, DANISH] }],
-  });
-  await user.click(await nest("Aina"));
-  await user.keyboard("12");
-  lookAgain();
-  expect(await screen.findByRole("heading", { name: "Hi Aina Sofia!" })).toBeInTheDocument();
-  expect(eggs()).toBe("2 of 4");
-});
-
-test("doesn't ask anyone to tap a nest before there is one", async () => {
-  const slow = later({ body: [AINA] });
-  openPlay({ [LIST]: slow.answer });
-  await waitFor(() => {
-    expect(document.title).not.toBe("");
-  });
-  expect(await screen.findByText("Opening…")).toBeInTheDocument();
-  expect(screen.queryByText("Tap your nest.")).not.toBeInTheDocument();
-  slow.arrive();
-  expect(await screen.findByText("Tap your nest.")).toBeInTheDocument();
-  expect(screen.getByRole("heading", { name: "Who's playing?" })).toHaveFocus();
+  expect(storedKey()).toBe("our-half");
+  expect(sent.filter(({ route }) => route === "GET /api/me")).toHaveLength(1);
 });
 
 test("another player can take a turn", async () => {
@@ -372,9 +357,17 @@ test("another player can take a turn", async () => {
     "DELETE /api/child-session": { status: 204 },
     ...HOME,
   });
+  const otherTab = new BroadcastChannel("learnosaur-changed-hands");
+  const heardThere = new Promise((resolve) => {
+    otherTab.onmessage = resolve;
+  });
   await user.click(await screen.findByRole("button", { name: "Change player" }));
-  expect(await nest("Danish")).toBeInTheDocument();
+  expect(await pad()).toBeInTheDocument();
+  expect(screen.queryByText("Aina")).not.toBeInTheDocument();
   expect(sent.map(({ route }) => route)).toContain("DELETE /api/child-session");
+  // Their games may be open in another tab too
+  await heardThere;
+  otherTab.close();
 });
 
 const NOT_FROM_HERE = { status: 403, body: { detail: "You can't open this from here." } };
@@ -422,7 +415,7 @@ test("says so when changing players didn't work", async () => {
   expect(screen.getByRole("heading", { name: "Hi Aina!" })).toBeInTheDocument();
 });
 
-test("a visit that has ended goes back to who's playing, without a warning", async () => {
+test("a visit that has ended goes back to the PIN, without a warning", async () => {
   const slow = later(me("device"));
   openPlay({
     "GET /api/me": [me("child"), slow.answer],
@@ -434,7 +427,7 @@ test("a visit that has ended goes back to who's playing, without a warning", asy
   await pass(20);
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   slow.arrive();
-  expect(await nest("Aina")).toBeInTheDocument();
+  expect(await pad()).toBeInTheDocument();
 });
 
 test("a refusal that nothing explains is shown, with a way to try again", async () => {
@@ -447,21 +440,11 @@ test("a refusal that nothing explains is shown, with a way to try again", async 
   expect(await screen.findByRole("heading", { name: "Hi Aina!" })).toHaveFocus();
 });
 
-test("signing out in another tab takes the names away here too", async () => {
+test("forgetting the device in another tab stops the PINs here too", async () => {
   openPlay({ "GET /api/me": [me("device"), me("guest")] });
-  await nest("Aina");
+  await pad();
   lookAgain();
   expect(await screen.findByText("Ask your parent to sign in")).toBeInTheDocument();
-  expect(screen.queryByText("Aina")).not.toBeInTheDocument();
-});
-
-test("offers to try again when the children can't be loaded", async () => {
-  const { user } = openPlay({
-    [LIST]: [{ status: 500, body: { detail: "Something went wrong." } }, { body: [AINA] }],
-  });
-  expect(await screen.findByRole("alert")).toHaveTextContent("Something went wrong.");
-  await user.click(screen.getByRole("button", { name: "Try again" }));
-  expect(await nest("Aina")).toBeInTheDocument();
 });
 
 test("a parent still signed in goes to their own area, not the children's", async () => {

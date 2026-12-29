@@ -30,7 +30,7 @@ export function ChildNest(props: ChildNestProps) {
       aria-pressed={open}
       aria-disabled={busy}
       onClick={busy ? undefined : onOpen}
-      className={`group grid w-full max-w-[340px] justify-items-center outline-offset-8 ${className}`}
+      className={`group grid w-full max-w-[calc(340px*var(--big))] justify-items-center outline-offset-8 ${className}`}
     >
       <NestAndSign avatar={avatar} note={year ? noteFor(year, eggs.length) : null} eggs={eggs}>
         {nickname.trim() ? <Nickname>{nickname}</Nickname> : "Add a child"}
@@ -41,13 +41,6 @@ export function ChildNest(props: ChildNestProps) {
 
 const noteFor = (year: number, games: number) =>
   `Year ${String(year)}${games > 0 ? `, ${countGames(games)}` : ""}`;
-
-/** Nothing to see: it keeps the room a nest with a short name takes, until the nests arrive. */
-export const RoomForANest = () => (
-  <div aria-hidden="true" className="invisible grid w-full max-w-[340px] justify-items-center">
-    <NestAndSign avatar={null}>&nbsp;</NestAndSign>
-  </div>
-);
 
 type NestAndSignProps = Pick<ChildNestProps, "avatar"> & {
   /** Under the name */ note?: string | null;

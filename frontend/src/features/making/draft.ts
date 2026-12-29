@@ -23,6 +23,7 @@ export type Sent = {
   /** Who it's for */ childId: string;
   /** The server has it. Until we know that, its reply may have been lost. */ hasArrived: boolean;
   /** They know how it ended. */ isTold: boolean;
+  /** For its egg. Work that a tab kept earlier doesn't have this. */ subject?: Subject;
 };
 
 type Work = {
