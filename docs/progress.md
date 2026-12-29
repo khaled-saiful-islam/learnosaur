@@ -14,22 +14,18 @@ Phase 3, the Maths syllabus, is built, checked and committed: 288 learning objec
 
 **The owner restarted the work** on 2026-12-28 at 18:14: "go ahead, finish until phase 6 and let me know. you can proceed your remaining tasks as well". So English games no longer wait for the owner's own test, and Phase 6 is approved with its suggestions. Their data was backed up first, in `~/.learnosaur-backups/`.
 
-**Finished on 2026-12-28, not in this repo yet:** QA's round four, the check for subjects that code can't judge, the 1-pixel fault (a longer reason pushed the cards down), and the pages for more than one subject. The last three are joined in the copy `learnosaur-join2`, port 1401, where all server and screen tests pass.
+**Everything new is joined, but not on `main` yet.** It's in the copy `learnosaur-join2` (port 1401) in the session's scratchpad, and as the local branch `joined-phase-6` here. That branch has its own history, so don't merge it: copy its files over `main` when the checks below have passed. It has English games, a Science and a Computing list, two checkers that answer without seeing ours, every picked goal practised, nothing of a later year, and a prompt that stays with its child.
 
-**What QA found:** with three goals picked, all questions were for one of them (serious); some Advanced games had work of a later year; three questions of 1,059 had a second right answer; one child's prompt stood ready for the other child.
+**How it stands (2026-12-29, 13:00):**
 
-**Going on now, side by side.** The copies are in the session's scratchpad, and each one hands in a `.patch` there:
+- All server and screen tests pass. So do the browser tests, after two were changed because English is on.
+- **English:** 24 of the 26 requests tried in the last trials became a game, and no wrong answer was found in them. It's switched on in the joined copy.
+- **Science:** 7 of the first 10. Two of those had doubtful questions ("a candle makes no shadow"), because dropped questions came back in the next round. They can't any more. The second trial is running.
+- **Computing:** all planted faults in five sets were found, one set had no answer in time. The trial of games comes next.
+- `qa`'s round five is running on everything that's joined.
+- **Then:** the full checks once more, onto `main`, and the owner's app on 1001.
 
-| Who | What | Copy |
-|---|---|---|
-| `backend` | Every picked goal practised, and nothing of a later year | `learnosaur-be-goals`, 1411 |
-| A second `backend` | Phase 6, Task 2, and `GET /api/syllabus` | `learnosaur-be-years`, 1421 |
-| `frontend` | A prompt stays with its child; subjects from the new address | `learnosaur-fe-draft`, 1431 |
-| Two more | The lists for Computing and Science (Phase 6, Task 1) | `learnosaur-lists-computing`, `learnosaur-lists-science` |
-| `reviewer` | Reads the check with two models | `learnosaur-review4` |
-| Lead | English prompts and requests, and the trial with the real AI | `learnosaur-join2` |
-
-**ILMU tokens:** 7.5 million in all is the limit (D-29). `spent.py` in the scratchpad counts them; run it before each trial. About 4.8 million were used on the morning of 2026-12-29.
+**ILMU tokens:** 7.5 million in all is the limit (D-29). `spent.py` in the scratchpad counts them; run it before each trial. About 6.5 million were used on 2026-12-29 at 13:00, and 300,000 are kept for the owner's own games.
 
 **At the end:** the branch `backup-phase-4`, the copies in the scratchpad and the test account `games@demo.test` (48 AI games, for the owner to look at) can go when the owner doesn't need them.
 
