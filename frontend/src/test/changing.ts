@@ -27,6 +27,12 @@ export function changed(game: OpenGame, id: string, part: object): OpenGame {
   const key = game.content.type === "match" ? "pairs" : "items";
   return { ...game, content: { ...game.content, [key]: items } };
 }
+/** The same game without one question */
+export function without(game: OpenGame, id: string): OpenGame {
+  const items = itemsOf(game.content).filter((it) => it.id !== id);
+  const key = game.content.type === "match" ? "pairs" : "items";
+  return { ...game, content: { ...game.content, [key]: items } };
+}
 export function itemIn({ content }: OpenGame, id: string) {
   const question = questionIn(content, id);
   if (!question) throw new Error(`There's no ${id}`);
@@ -53,8 +59,16 @@ export function openGame(address: string, game: OpenGame, routes: Routes = {}) {
     [`GET /api/games/${game.id}`]: () => ({ body: server.game }),
     [`PUT /api/games/${game.id}/items/*`]: () =>
       isLate() ? { status: 409, body: { detail: LATE } } : { body: save() },
+    [`GET /api/games/${game.id}/round`]: () => ({ body: server.game }),
+    [`DELETE /api/games/${game.id}/items/*`]: () => ({ body: remove() }),
     ...routes,
   });
+  /** What the server does with a question that isn't needed */
+  function remove() {
+    const id = sent.at(-1)?.route.split("/").at(-1) ?? "";
+    server.game = without(server.game, id);
+    return server.game;
+  }
   const bodies = () =>
     sent.filter(({ route }) => route.startsWith("PUT")).map(({ body }) => body as Body);
   const last = () => bodies().at(-1) as Body;
@@ -72,6 +86,12 @@ export function openGame(address: string, game: OpenGame, routes: Routes = {}) {
     user: userEvent.setup(),
     sent,
     save,
+    remove,
+    /** The questions that were deleted, by their ID */
+    deleted: () =>
+      sent
+        .filter(({ route }) => route.startsWith("DELETE"))
+        .map(({ route }) => route.split("/").at(-1)),
     /** Someone else changes it on their own device. */
     elsewhere: (id: string, part: object) => {
       server.game = changed(server.game, id, part);

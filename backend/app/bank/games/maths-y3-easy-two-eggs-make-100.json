@@ -1,0 +1,107 @@
+{
+  "title": "Two eggs make 100",
+  "subject": "maths",
+  "year": 3,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "match",
+    "pairs": [
+      {
+        "id": "q1",
+        "left": "10",
+        "right": "90",
+        "why": "10 and 90 make 100.",
+        "goal": "3Ni.03"
+      },
+      {
+        "id": "q2",
+        "left": "40",
+        "right": "60",
+        "why": "40 and 60 make 100.",
+        "goal": "3Ni.03"
+      },
+      {
+        "id": "q3",
+        "left": "70",
+        "right": "30",
+        "why": "70 and 30 make 100.",
+        "goal": "3Ni.03"
+      },
+      {
+        "id": "q4",
+        "left": "20",
+        "right": "80",
+        "why": "20 and 80 make 100.",
+        "goal": "3Ni.03"
+      },
+      {
+        "id": "q5",
+        "left": "50",
+        "right": "50",
+        "why": "50 and 50 make 100.",
+        "table": 2,
+        "goal": "3Ni.03"
+      },
+      {
+        "id": "q6",
+        "left": "95",
+        "right": "5",
+        "why": "95 and 5 make 100.",
+        "table": 2,
+        "goal": "3Ni.03"
+      },
+      {
+        "id": "q7",
+        "left": "25",
+        "right": "75",
+        "why": "25 and 75 make 100.",
+        "table": 2,
+        "goal": "3Ni.03"
+      },
+      {
+        "id": "q8",
+        "left": "85",
+        "right": "15",
+        "why": "85 and 15 make 100.",
+        "table": 2,
+        "goal": "3Ni.03"
+      },
+      {
+        "id": "q9",
+        "left": "98",
+        "right": "2",
+        "why": "98 and 2 make 100.",
+        "table": 3,
+        "goal": "3Ni.03"
+      },
+      {
+        "id": "q10",
+        "left": "45",
+        "right": "55",
+        "why": "45 and 55 make 100.",
+        "table": 3,
+        "goal": "3Ni.03"
+      },
+      {
+        "id": "q11",
+        "left": "65",
+        "right": "35",
+        "why": "65 and 35 make 100.",
+        "table": 3,
+        "goal": "3Ni.03"
+      },
+      {
+        "id": "q12",
+        "left": "99",
+        "right": "1",
+        "why": "99 and 1 make 100.",
+        "table": 3,
+        "goal": "3Ni.03"
+      }
+    ]
+  }
+}

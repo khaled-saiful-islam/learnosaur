@@ -98,23 +98,29 @@ export function ChildPanel(props: ChildPanelProps) {
   }
   return (
     <div key="look">
-      <LandHeading arriving={arriving || returning}>{name}</LandHeading>
-      <p className="mt-2">
-        Year {year}, Cambridge Primary.{count && ` ${count}.`}
-      </p>
-      <div className="mt-5 flex flex-wrap gap-3">
-        <Link
-          to={syllabusOf(id, FIRST_SUBJECT)}
-          className={`${LOOKS.light} inline-flex max-w-full items-center gap-3 font-bold`}
-        >
-          <span className="w-9 shrink-0">
-            <Bloom kind={2} petals={7} />
-          </span>
-          <span>What {name} learns</span>
-        </Link>
-        {makeGame}
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+        <div className="min-w-0">
+          <LandHeading arriving={arriving || returning}>{name}</LandHeading>
+          <p className="mt-1">
+            Year {year}, Cambridge Primary.{count && ` ${count}.`}
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <Link
+            to={syllabusOf(id, FIRST_SUBJECT)}
+            className={`${LOOKS.light} inline-flex max-w-full items-center gap-3 font-bold`}
+          >
+            <span className="w-9 shrink-0">
+              <Bloom kind={2} petals={7} />
+            </span>
+            <span>What {name} learns</span>
+          </Link>
+          {makeGame}
+        </div>
       </div>
-      <div className="mt-5 flex flex-wrap items-center gap-3">
+      {games}
+      {/* Not needed often, so they're last and quiet. */}
+      <div className="mt-8 flex flex-wrap items-center gap-3">
         {(
           [
             ["details", "Change details"],
@@ -124,6 +130,7 @@ export function ChildPanel(props: ChildPanelProps) {
         ).map(([what, label]) => (
           <Button
             key={what}
+            look="quiet"
             onClick={() => {
               onTurn();
               setDoing(what);
@@ -133,7 +140,6 @@ export function ChildPanel(props: ChildPanelProps) {
           </Button>
         ))}
       </div>
-      {games}
     </div>
   );
 }

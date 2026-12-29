@@ -32,7 +32,7 @@ def in_round(ai: TwoModels, number: int, change: Change) -> Change:
 
 async def test_it_never_comes_back_into_the_same_game() -> None:
     """In our trial "A torch makes a shadow" was dropped, asked again, and then it was in."""
-    ai = TwoModels(written=[QUICK | {"questions": QUESTIONS[:15]}, QUICK, QUICK])
+    ai = TwoModels(written=[QUICK | {"questions": QUESTIONS[:9]}, QUICK, QUICK])
     ai.changes[SECOND] = in_round(ai, 1, says("one cat?", []))
     result = await make(ai)
     assert isinstance(result, Made)
@@ -41,7 +41,7 @@ async def test_it_never_comes_back_into_the_same_game() -> None:
 
 
 async def test_the_writer_hears_that_it_cannot_come_back() -> None:
-    first = QUICK | {"questions": QUESTIONS[:15]}
+    first = QUICK | {"questions": QUESTIONS[:9]}
     ai = TwoModels(written=[first, first, QUICK])
     ai.changes[SECOND] = in_round(ai, 1, says("one cat?", []))
     assert isinstance(await make(ai), Made)
@@ -55,8 +55,8 @@ async def test_the_writer_hears_that_it_cannot_come_back() -> None:
 
 async def test_an_egg_never_moves_to_the_other_nest_and_back_into_the_game() -> None:
     """ "Shredding paper" was dropped from "can be undone", and came back in the other nest."""
-    animals = ["cat", "dog", "hen", "cow", "pig", "ant", "bee", "owl", "bat"]
-    things = ["cup", "pen", "bed", "map", "net", "pan", "pot"]
+    animals = ["cat", "dog", "hen", "cow", "pig", "bat"]
+    things = ["cup", "pen", "bed", "map"]
 
     def eggs(**nests: str) -> list[dict[str, str]]:
         return [
@@ -72,7 +72,7 @@ async def test_an_egg_never_moves_to_the_other_nest_and_back_into_the_game() -> 
     ]
     ai = TwoModels(
         {it["text"]: [it["group"]] for it in [*eggs(bat="Things"), *more]},
-        [sort | {"questions": eggs()}, sort | {"questions": [*eggs(bat="Things")[8:9], *more]}],
+        [sort | {"questions": eggs()}, sort | {"questions": [*eggs(bat="Things")[5:6], *more]}],
     )
     result = await make(ai, "sort")
     assert isinstance(result, Made)
@@ -147,11 +147,11 @@ async def test_if_half_is_uncertain_the_idea_is_wrong() -> None:
 
 
 async def test_less_than_half_is_only_those() -> None:
-    ai = TwoModels(written=[QUICK | {"questions": QUESTIONS[:16]}, QUICK])
+    ai = TwoModels(written=[QUICK | {"questions": QUESTIONS[:10]}, QUICK])
     seen: list[tuple[str, Any]] = []
     ai.changes[FIRST] = in_round(ai, 1, says("one cat?", []))
     assert isinstance(await make(ai, seen=seen), Made)
-    assert len(ai.briefs[1]["already_have"]) == 15
+    assert len(ai.briefs[1]["already_have"]) == 9
 
 
 async def test_the_second_try_is_shorter(monkeypatch: pytest.MonkeyPatch) -> None:

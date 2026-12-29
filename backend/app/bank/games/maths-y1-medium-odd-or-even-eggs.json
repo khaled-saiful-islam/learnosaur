@@ -1,0 +1,109 @@
+{
+  "title": "Odd or even eggs",
+  "subject": "maths",
+  "year": 1,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Even"
+      },
+      {
+        "id": "g2",
+        "label": "Odd"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "Make pairs from 3. One is left over, so it is odd.",
+        "goal": "1Nc.05",
+        "text": "3",
+        "group": "g2"
+      },
+      {
+        "id": "q2",
+        "why": "You can make two pairs of 2, so it is even.",
+        "goal": "1Nc.05",
+        "text": "4",
+        "group": "g1"
+      },
+      {
+        "id": "q3",
+        "why": "Make pairs from 5. One is left over, so it is odd.",
+        "goal": "1Nc.05",
+        "text": "5",
+        "group": "g2"
+      },
+      {
+        "id": "q4",
+        "why": "Make pairs from 9. One is left over, so it is odd.",
+        "goal": "1Nc.05",
+        "text": "9",
+        "group": "g2"
+      },
+      {
+        "id": "q5",
+        "why": "You can make five pairs of 2, so it is even.",
+        "goal": "1Nc.05",
+        "text": "10",
+        "group": "g1"
+      },
+      {
+        "id": "q6",
+        "why": "Make pairs from 11. One is left over, so it is odd.",
+        "goal": "1Nc.05",
+        "text": "11",
+        "group": "g2"
+      },
+      {
+        "id": "q7",
+        "why": "You can make six pairs of 2, so it is even.",
+        "goal": "1Nc.05",
+        "text": "12",
+        "group": "g1"
+      },
+      {
+        "id": "q8",
+        "why": "Make pairs from 13. One is left over, so it is odd.",
+        "goal": "1Nc.05",
+        "text": "13",
+        "group": "g2"
+      },
+      {
+        "id": "q9",
+        "why": "You can make seven pairs of 2, so it is even.",
+        "goal": "1Nc.05",
+        "text": "14",
+        "group": "g1"
+      },
+      {
+        "id": "q10",
+        "why": "Make pairs from 15. One is left over, so it is odd.",
+        "goal": "1Nc.05",
+        "text": "15",
+        "group": "g2"
+      },
+      {
+        "id": "q11",
+        "why": "You can make eight pairs of 2, so it is even.",
+        "goal": "1Nc.05",
+        "text": "16",
+        "group": "g1"
+      },
+      {
+        "id": "q12",
+        "why": "You can make ten pairs of 2, so it is even.",
+        "goal": "1Nc.05",
+        "text": "20",
+        "group": "g1"
+      }
+    ]
+  }
+}

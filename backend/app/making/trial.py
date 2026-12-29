@@ -4,6 +4,7 @@
     docker compose run --rm api python -m app.making.trial make --only m01,m02 --writer ilmu-v3.1
     docker compose run --rm api python -m app.making.trial check --checker ilmu-glm-5.3-flash
     docker compose run --rm api python -m app.making.trial check --subject english --times 5
+    docker compose run --rm api python -m app.making.trial ideas --subject maths --count 20
 
 It costs tokens. It needs `ILMU_API_KEY`, and no database.
 """
@@ -25,6 +26,7 @@ from app.games.content import SortContent, questions, read_content
 from app.making.check import check
 from app.making.checkers import CHECKERS, checkers_for, code_knows
 from app.making.drafts import Draft
+from app.making.ideas.trial import a_wish, all_of, one_idea
 from app.making.ilmu import Ilmu, NoAnswerError
 from app.making.make import WRITER, GameMaker, about_game, patience_for
 from app.making.not_yet import YEARS_AHEAD, not_yet
@@ -208,10 +210,11 @@ def _counted(runs: Sequence[Found], faults: dict[str, str]) -> Found:
 
 def _chosen() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
-    parser.add_argument("what", choices=["read", "make", "check"])
+    parser.add_argument("what", choices=["read", "make", "check", "ideas"])
     parser.add_argument("--subject", choices=get_args(Subject), default="maths")
     parser.add_argument("--only", default="", help="IDs, such as m01,n03")
     parser.add_argument("--times", type=int, default=1, help="how often to check each game")
+    parser.add_argument("--count", type=int, help="how many ideas")
     parser.add_argument("--at-once", type=int, default=4)
     parser.add_argument("--reader", default=READER)
     parser.add_argument("--writer", default=WRITER)
@@ -228,6 +231,10 @@ def _chosen() -> argparse.Namespace:
         parser.error("--times: at least 1")
     if chosen.times > 1 and chosen.what != "check":
         parser.error("--times is only for check")
+    if chosen.count is not None and chosen.what != "ideas":
+        parser.error("--count is only for ideas")
+    if chosen.count is not None and chosen.count < 1:
+        parser.error("--count: at least 1")
     return chosen
 
 
@@ -268,7 +275,17 @@ async def main() -> None:
         runs = await asyncio.gather(*once)
         _say({"wish": raw["title"]} | (_counted(runs, raw["faults"]) if len(runs) > 1 else runs[0]))
 
-    if chosen.what == "check":
+    async def try_idea(number: int) -> Found:
+        wish = a_wish(chosen.subject, goals_of, number)
+        found = await _timed(gate, lambda: one_idea(wish, ask, chosen.writer))
+        _say(found)
+        return found
+
+    if chosen.what == "ideas":
+        goals_of = {year: tuple(it.goals.values()) for year, it in known.items() if it.goals}
+        every = await asyncio.gather(*(try_idea(it) for it in range(chosen.count or 20)))
+        _say(all_of(every))
+    elif chosen.what == "check":
         name = "checks" if chosen.subject == "maths" else f"checks-{chosen.subject}"
         games = [(it, _to_check(it, chosen.subject, known)) for it in _from(f"{name}.json")]
         await asyncio.gather(*(try_check(*it) for it in games))

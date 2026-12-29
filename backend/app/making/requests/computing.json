@@ -206,6 +206,36 @@
     "6DC.04"
    ],
    "prompt": "wifi"
+  },
+  {
+   "id": "c21",
+   "year": 5,
+   "level": "medium",
+   "type": null,
+   "goals": [
+    "5DC.01"
+   ],
+   "prompt": ""
+  },
+  {
+   "id": "c22",
+   "year": 5,
+   "level": "medium",
+   "type": null,
+   "goals": [
+    "5CS.04"
+   ],
+   "prompt": ""
+  },
+  {
+   "id": "c23",
+   "year": 5,
+   "level": "medium",
+   "type": null,
+   "goals": [
+    "5CT.03"
+   ],
+   "prompt": ""
   }
  ],
  "advanced": [],

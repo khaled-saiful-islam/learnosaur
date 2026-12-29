@@ -27,7 +27,7 @@ export type Left = { left: number; next_at: string | null };
 export type Suggestion = { prompt: string; goals: string[] };
 
 export const MOST_GOALS = 3;
-export const LONGEST_PROMPT = 300;
+export const LONGEST_PROMPT = 600;
 
 export const isGoing = ({ step }: Build) =>
   step === "reading" || step === "writing" || step === "checking";

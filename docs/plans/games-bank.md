@@ -6,7 +6,7 @@
 
 The owner: "There will be a page called games bank where all the pre-generated games will be there. It will have year 1 - year 6 based games. We will save it in the db so that it will persist. This is the high level requirements, you can enhance it, make it more robust and practical. You can do it after the feedback."
 
-It starts when [feedback 1](feedback-1-easier-and-fuller.md) is finished. New tables in the database are part of what the owner asked for.
+It starts when [feedback 1](feedback-1-easier-and-fuller.md) is finished. After it comes the rest of [Phase 6](phase-6-three-more-subjects.md), and then the team stops (the owner, 2026-12-29). New tables in the database are part of what the owner asked for.
 
 **Goal:** a parent who has two minutes finds a good game for their child, without waiting for AI.
 
@@ -25,6 +25,8 @@ It starts when [feedback 1](feedback-1-easier-and-fuller.md) is finished. New ta
 
 ## Where the games come from
 
+The owner, the same day: "you created so many games already, use those in there." So it starts with **106 games**: 88 from our trials and 18 written by the lead for shelves that were too thin. No new tokens. Every year, subject and level has at least two. Code checked each one by today's rules. The lead read every question, and `qa` solved the 641 that code can't prove without seeing our answers: all were the same. Then 84 were improved, because some could be guessed. No teacher has read them.
+
 1. **From our trials:** they answered 40 different wishes for Maths and 29 for English, and most Maths wishes several times (counted on 2026-12-29). Maths has at least one game for every year and level already. English has none that's easy for Years 5 and 6. Those that pass today's checks go in, with 12 questions each. This costs no tokens.
 2. **New ones for the gaps:** at least two games for each year, subject and level. That's 72 for Maths and English. What it costs is counted first, and the owner is asked if it goes over the limit (D-29).
 3. **Science and Computing** join when they're switched on.
@@ -33,20 +35,27 @@ It starts when [feedback 1](feedback-1-easier-and-fuller.md) is finished. New ta
 
 ### Task 1: The bank itself (BANK-1, BANK-2, BANK-7, BANK-8)
 
-- [ ] Tables, the loader from files, and the list with filters and pages
-- [ ] The first games, from the trials: checked again, read, and written to files
+- [x] Tables, the loader from files, and the list with filters and pages
+- [x] The first games, from the trials: checked again, read, and written to files
 
 ### Task 2: The page (BANK-1, BANK-3, BANK-4, BANK-5)
 
-- [ ] The page, by the same rules as every page of feedback 1, with shelves for each topic
-- [ ] Looking inside and playing
+- [x] The page, by the same rules as every page of feedback 1, with shelves for each topic
+- [x] Looking inside and playing
+
+How it was built ([design.md](../design.md#the-games-bank) has the look):
+
+- **Two shelves at most, not one for each topic:** what's good for the child now, and the rest. With fewer than four games on either, it's one. A year has about 17 games in ten topics, so most of those shelves would have had one egg. The topic stands under each egg instead.
+- **The server's pages aren't seen.** The page asks for all of them at once and turns its own. If a year ever has more than about 60 games, look at this again.
+- **Code:** `frontend/src/features/bank/`. The shelf, the menu, dragging, the nests on a game's page and the try-out are the ones of the family's own games.
+- **Tests:** the screen tests beside the code, and `e2e/games-bank.spec.ts`.
 
 ### Task 3: Into a nest (BANK-6)
 
-- [ ] A copy for the family, also by dragging, and "You have this one"
+- [x] A copy for the family, also by dragging, and "You have this one"
 
 ### Task 4: Full shelves (BANK-7)
 
-- [ ] Count what the gaps cost, ask the owner if needed, then make, check and read them
-- [ ] `qa` reads a third of them without knowing what we think of them
+- [x] Fill the gaps: 18 games written by hand, so no new tokens. Checked and read like the others
+- [x] `qa` solves them without seeing our answers: every question that code can't prove, not only a third
 - [ ] `make check`, `make e2e`, and the lead shows the owner

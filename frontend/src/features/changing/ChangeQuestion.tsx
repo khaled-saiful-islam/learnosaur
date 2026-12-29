@@ -9,6 +9,7 @@ import type { OpenGame } from "../games/games";
 import { ParentSky } from "../parent-area/ParentSky";
 import { gameAt } from "./address";
 import { useChanges, type Change } from "./Changes";
+import { DeleteQuestion } from "./DeleteQuestion";
 import { Picture } from "./Picture";
 import { isSame, onTopOf, problemsIn, type Question } from "./question";
 import { Reason } from "./Reason";
@@ -115,6 +116,11 @@ export function ChangeQuestion({ game, newest, onNewest }: ChangeQuestionProps) 
                 start(newest);
               }}
             />
+            <div className="mt-8">
+              <DeleteQuestion game={game} itemId={now.item.id} held={held} onDeleted={leave}>
+                Delete this question
+              </DeleteQuestion>
+            </div>
           </div>
           <Notes practises={goal?.words} />
         </div>

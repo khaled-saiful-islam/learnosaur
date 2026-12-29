@@ -4,8 +4,8 @@ from collections import Counter
 
 import pytest
 
-from app.games.content import FEWEST_ON_A_TABLE, Pair
-from app.making.tables import fair_share
+from app.games.content import FEWEST_ON_A_TABLE, MOST_QUESTIONS, Pair
+from app.making.tables import fair_share, lay
 
 
 def on_tables(*sizes: int) -> list[Pair]:
@@ -39,6 +39,51 @@ def test_every_table_keeps_enough(sizes: tuple[int, ...], kept: tuple[int, ...])
     left = Counter(it.table for it in fair_share(on_tables(*sizes), 24))
     assert sorted(left.values(), reverse=True) == list(kept)
     assert min(left.values()) >= FEWEST_ON_A_TABLE
+
+
+@pytest.mark.parametrize(
+    ("sizes", "kept"),
+    [
+        ((9,), (9,)),
+        ((17,), (12,)),
+        ((9, 8), (6, 6)),
+        ((9, 4), (8, 4)),
+        ((5, 4, 4), (4, 4, 4)),
+        ((4, 4, 4, 4), (4, 4, 4)),
+    ],
+)
+def test_twelve_pairs_are_on_three_tables_at_most(
+    sizes: tuple[int, ...], kept: tuple[int, ...]
+) -> None:
+    left = Counter(it.table for it in fair_share(on_tables(*sizes), MOST_QUESTIONS))
+    assert sorted(left.values(), reverse=True) == list(kept)
+    assert sorted(left) == [*range(1, len(kept) + 1)]
+
+
+def test_a_table_that_stays_too_small_gives_back_what_it_took() -> None:
+    """Pairs are only moved to a table that gets enough of them. Otherwise they'd be lost with it,
+    and of twelve we can't lose any."""
+    fine = [pair(n, f"{n} × 2", str(2 * n)) for n in range(6, 13)]
+    ten = [pair(20 + n, f"{n} + {10 - n}", "10") for n in range(3)]
+    laid, nowhere = lay([*fine, *ten], NOTHING_ELSE_FITS)
+    tables = Counter(it.table for it in laid)
+    # The first one has eight and lends three to the next. The last one needs three too.
+    assert sorted(tables.values()) == [4, 5]
+    assert [it.id for it in nowhere] == ["i22"]
+
+
+class NothingElse(dict[tuple[str, str], bool | None]):
+    """Somebody looked, and no other two of them go together."""
+
+    def get(self, *_: object) -> bool:
+        return False
+
+
+NOTHING_ELSE_FITS = NothingElse()
+
+
+def pair(number: int, left: str, right: str) -> Pair:
+    return Pair(id=f"i{number}", left=left, right=right, why="Count.")
 
 
 def for_goals(*tables: str) -> list[Pair]:

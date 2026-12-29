@@ -4,18 +4,11 @@ import { useMe, useRefreshMe } from "../../api/me";
 import { newId } from "../../api/newId";
 import { Button } from "../../ui/Button";
 import { Failed, Waiting } from "../../ui/Moments";
-import type { GameContent } from "../games/content";
 import { Game } from "../games/Game";
+import type { GameToPlay } from "../games/games";
 import { saveResult, type Outcome } from "../games/results";
 import { PHRASES } from "../games/phrases";
 import type { Tries } from "../games/stars";
-import type { ChildsGame } from "./childsGames";
-
-/** `listen` is for a child who may not be able to read yet. */
-type GameToPlay = Pick<ChildsGame, "id" | "title" | "subject" | "level"> & {
-  listen: boolean;
-  content: GameContent;
-};
 
 type PlayGameProps = {
   id: string;
@@ -27,33 +20,38 @@ type PlayGameProps = {
 export function PlayGame({ id, onLeave, onGone }: PlayGameProps) {
   const { child } = useMe();
   const refresh = useRefreshMe();
-  const [round, setRound] = useState(newId);
+  const [first] = useState(newId);
+  const [round, setRound] = useState(first);
   const [game, setGame] = useState<GameToPlay | null>(null);
   const [problem, setProblem] = useState<ApiError | null>(null);
   const [isGone, setGone] = useState(false);
   const [saved, setSaved] = useState<{ round: string; outcome: Outcome } | null>(null);
 
   // The screen chooses the round's ID, so asking twice still makes only one.
-  const start = useCallback(async () => {
-    try {
-      const path = `/api/child/games/${encodeURIComponent(id)}/rounds`;
-      const answer = await api<GameToPlay>(path, { method: "POST", json: { id: round } });
-      return { answer, error: null };
-    } catch (error) {
-      if (!(error instanceof ApiError)) throw error;
-      return { answer: null, error };
-    }
-  }, [id, round]);
+  const start = useCallback(
+    async (round: string) => {
+      try {
+        const path = `/api/child/games/${encodeURIComponent(id)}/rounds`;
+        const answer = await api<GameToPlay>(path, { method: "POST", json: { id: round } });
+        return { answer, error: null };
+      } catch (error) {
+        if (!(error instanceof ApiError)) throw error;
+        return { answer: null, error };
+      }
+    },
+    [id],
+  );
 
   const begin = useCallback(
-    () =>
-      start().then(({ answer, error }) => {
+    (round: string) =>
+      start(round).then(({ answer, error }) => {
         if (answer) setGame((now) => now ?? answer);
         else if (error.status === 404) setGone(true);
         else {
           setProblem(error);
           if (error.isRefusal) void refresh();
         }
+        return answer?.content ?? null;
       }),
     [start, refresh],
   );
@@ -64,8 +62,8 @@ export function PlayGame({ id, onLeave, onGone }: PlayGameProps) {
   }, [isGone, onGone]);
 
   useEffect(() => {
-    void begin();
-  }, [begin]);
+    void begin(first);
+  }, [begin, first]);
 
   async function finish(tries: Tries) {
     if (!child) return;
@@ -79,7 +77,7 @@ export function PlayGame({ id, onLeave, onGone }: PlayGameProps) {
         problem={problem.message}
         tryAgain={() => {
           setProblem(null);
-          void begin();
+          void begin(first);
         }}
         leave={<Button onClick={onLeave}>Back</Button>}
       />
@@ -97,7 +95,10 @@ export function PlayGame({ id, onLeave, onGone }: PlayGameProps) {
       note={outcome && noteFor(outcome)}
       onFinish={(tries) => void finish(tries)}
       onAgain={() => {
-        setRound(newId());
+        const next = newId();
+        setRound(next);
+        // Also in a short game: the parent may have changed or deleted a question meanwhile.
+        return begin(next);
       }}
       onLeave={onLeave}
     />

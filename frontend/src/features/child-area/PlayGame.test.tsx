@@ -73,6 +73,8 @@ test("one tap on an egg opens its game, and a second one starts it", async () =>
   const { sent, user } = open("/play");
   await user.click(await button(/Rounding nests/));
   expect(await screen.findByRole("heading", { level: 1, name: "Rounding nests" })).toHaveFocus();
+  // The egg they tapped flies here (`ui/move.ts`).
+  expect(screen.getByTestId("game-egg").closest("[data-egg]")).toHaveAttribute("data-egg", "g1");
   await user.click(await button("Play"));
   expect(await screen.findByRole("list", { name: "Nests" })).toBeVisible();
   expect(sent).toContainEqual({ route: START, body: { id: "round-1" } });
@@ -105,6 +107,63 @@ test("playing again is one tap, and it's a new round", async () => {
       { id: "round-2" },
     ]);
   });
+});
+
+/** A round of a longer game: some of its eggs, and all the nests */
+const roundOf = (from: number) => {
+  const items = content.items.filter((_, i) => i % 6 >= from && i % 6 < from + 2);
+  return { status: 201, body: { ...TO_PLAY.body, content: { ...content, items }, more: true } };
+};
+const bodies = (sent: ReturnType<typeof fakeServer>, method: string) =>
+  sent.filter(({ route }) => route.startsWith(method)).map(({ body }) => body);
+const eachOnce = ({ body }: ReturnType<typeof roundOf>) => ({
+  tries: Object.fromEntries(body.content.items.map(({ id }) => [id, 1])),
+});
+
+test("a longer game asks other questions the next time", async () => {
+  const [first, second] = [roundOf(0), roundOf(2)];
+  const { sent, user } = await playToTheEnd({
+    [START]: [first, second],
+    "PUT /api/child/rounds/round-2": { body: { stars: 3, best_stars: 3 } },
+  });
+  await user.click(await button("Play again"));
+  expect(await screen.findByRole("list", { name: "Nests" })).toBeVisible();
+  await sortRight(user, content);
+  await button("Play again");
+  expect(bodies(sent, "POST")).toEqual([{ id: "round-1" }, { id: "round-2" }]);
+  expect(bodies(sent, "PUT")).toEqual([eachOnce(first), eachOnce(second)]);
+});
+
+test("a question that the parent has deleted meanwhile isn't asked again, also in a short game", async () => {
+  const [gone, ...items] = content.items;
+  if (!gone) throw new Error("There are no questions");
+  const { sent, user } = await playToTheEnd({
+    [START]: [TO_PLAY, { ...TO_PLAY, body: { ...TO_PLAY.body, content: { ...content, items } } }],
+    "PUT /api/child/rounds/round-2": { body: { stars: 3, best_stars: 3 } },
+  });
+  await user.click(await button("Play again"));
+  expect(await screen.findByRole("list", { name: "Nests" })).toBeVisible();
+  await sortRight(user, { ...content, items });
+  await button("Play again");
+  expect(bodies(sent, "PUT")[1]).toEqual({
+    tries: Object.fromEntries(items.map((it) => [it.id, 1])),
+  });
+});
+
+test("without internet it asks the same ones again, and they count for the new round", async () => {
+  const first = roundOf(0);
+  const { sent, user } = await playToTheEnd({
+    [START]: [first, NO_INTERNET, roundOf(2)],
+    "PUT /api/child/rounds/round-2": [GONE, { body: { stars: 3, best_stars: 3 } }],
+  });
+  await user.click(await button("Play again"));
+  expect(await screen.findByRole("list", { name: "Nests" })).toBeVisible();
+  await sortRight(user, content);
+  await button("Play again");
+  await waitFor(() => {
+    expect(bodies(sent, "PUT")).toEqual([eachOnce(first), eachOnce(first), eachOnce(first)]);
+  });
+  expect(localStorage).toHaveLength(0);
 });
 
 test("going home shows what has changed", async () => {

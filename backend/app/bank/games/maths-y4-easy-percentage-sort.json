@@ -1,0 +1,109 @@
+{
+  "title": "Percentage sort",
+  "subject": "maths",
+  "year": 4,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Less than 50%"
+      },
+      {
+        "id": "g2",
+        "label": "More than 50%"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "75 is more than 50, so it is more than 50%.",
+        "goal": "4Nf.06",
+        "text": "75%",
+        "group": "g2"
+      },
+      {
+        "id": "q2",
+        "why": "10 is less than 50, so it is less than 50%.",
+        "goal": "4Nf.06",
+        "text": "10%",
+        "group": "g1"
+      },
+      {
+        "id": "q3",
+        "why": "60 is more than 50, so it is more than 50%.",
+        "goal": "4Nf.06",
+        "text": "60%",
+        "group": "g2"
+      },
+      {
+        "id": "q4",
+        "why": "88 is more than 50, so it is more than 50%.",
+        "goal": "4Nf.06",
+        "text": "88%",
+        "group": "g2"
+      },
+      {
+        "id": "q5",
+        "why": "33 is less than 50, so it is less than 50%.",
+        "goal": "4Nf.06",
+        "text": "33%",
+        "group": "g1"
+      },
+      {
+        "id": "q6",
+        "why": "51 is more than 50, so it is more than 50%.",
+        "goal": "4Nf.06",
+        "text": "51%",
+        "group": "g2"
+      },
+      {
+        "id": "q7",
+        "why": "5 is less than 50, so it is less than 50%.",
+        "goal": "4Nf.06",
+        "text": "5%",
+        "group": "g1"
+      },
+      {
+        "id": "q8",
+        "why": "77 is more than 50, so it is more than 50%.",
+        "goal": "4Nf.06",
+        "text": "77%",
+        "group": "g2"
+      },
+      {
+        "id": "q9",
+        "why": "21 is less than 50, so it is less than 50%.",
+        "goal": "4Nf.06",
+        "text": "21%",
+        "group": "g1"
+      },
+      {
+        "id": "q10",
+        "why": "12 is less than 50, so it is less than 50%.",
+        "goal": "4Nf.06",
+        "text": "12%",
+        "group": "g1"
+      },
+      {
+        "id": "q11",
+        "why": "100 is more than 50, so it is more than 50%.",
+        "goal": "4Nf.06",
+        "text": "100%",
+        "group": "g2"
+      },
+      {
+        "id": "q12",
+        "why": "38 is less than 50, so it is less than 50%.",
+        "goal": "4Nf.06",
+        "text": "38%",
+        "group": "g1"
+      }
+    ]
+  }
+}

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { addChildren, AINA, DANISH, enterAs, newParent, typeIn, typeYourPin } from "./family";
+import { boxesOf, framesOf, pixelsThatMoved, placesWhile } from "./frames";
 import { expectNothingCutOff, SCREENS, setTextSize } from "./looks";
 
 /**
@@ -122,4 +123,84 @@ test("all of the way in is on the first screen, whatever its size", async ({ pag
     await expectNothingCutOff(page);
     await setTextSize(page, 100);
   }
+});
+
+/** Where everything stands that both tabs have. */
+const standing = (page: Page) =>
+  page.evaluate(() => {
+    const place = (what: string) => {
+      const box = document.querySelector(what)?.getBoundingClientRect();
+      return box ? [box.x, box.y, box.width, box.height].map(Math.round) : `${what} isn't there`;
+    };
+    const things = ["tabs", "egg", "paper"].map((name) => `[data-door="${name}"]`);
+    return Object.fromEntries([...things, "main svg.scenery"].map((it) => [it, place(it)]));
+  });
+
+/** A family's device where nobody is in, so the tab for children asks for a PIN */
+async function familysDevice(page: Page) {
+  await newParent(page);
+  await addChildren(page, FAMILY);
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(page.getByLabel("Your email")).toBeVisible();
+}
+const heading = (page: Page, name: string) => page.getByRole("heading", { name, exact: true });
+
+test("both tabs have everything in the same place, whatever the screen", async ({ page }) => {
+  const compare = async (children: string) => {
+    for (const [width, height] of [...SCREENS, [2560, 1267] as const]) {
+      await page.setViewportSize({ width, height });
+      await page.goto("/sign-in");
+      await expect(heading(page, "Sign in")).toBeVisible();
+      const before = await standing(page);
+      await tab(page, "Children");
+      await expect(heading(page, children)).toBeVisible();
+      const where = `${children} at ${String(width)} x ${String(height)}`;
+      await expect.soft.poll(() => standing(page), where).toEqual(before);
+    }
+  };
+  await compare("Ask your parent to sign in");
+  await familysDevice(page);
+  await compare("Type your PIN");
+});
+
+test("from one tab to the other only the words change, in every frame", async ({ page }) => {
+  await familysDevice(page);
+  const changing = ["words", "tabs", "job"].map((name) => `[data-door="${name}"]`);
+  await page.mouse.move(5, 5);
+  // The page still rises after signing out.
+  await expect.poll(() => page.evaluate(() => document.getAnimations().length)).toBe(0);
+  for (const [name, next] of [
+    ["Children", "Type your PIN"],
+    ["Parents", "Sign in"],
+  ] as const) {
+    const before = await boxesOf(page, changing);
+    const frames = await framesOf(page, async () => {
+      // Without the mouse, because the tab under it gets another colour.
+      await page.getByRole("link", { name, exact: true }).press("Enter");
+      await expect(heading(page, next)).toBeVisible();
+    });
+    // It's a movement and not a jump, and all the rest stands still. The owner saw it flicker.
+    expect(frames.length).toBeGreaterThan(8);
+    const boxes = [...before, ...(await boxesOf(page, changing))];
+    expect(await pixelsThatMoved(page, frames, boxes), name).toEqual(frames.map(() => 0));
+  }
+});
+
+test("a tab with more on it lets the picture glide, and it never jumps", async ({ page }) => {
+  await page.goto("/sign-up");
+  await expect(heading(page, "Create your account")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Parents", exact: true })).toBeVisible();
+  const places = await placesWhile(page, ["paper", "egg", "tabs"], async () => {
+    await page.getByRole("link", { name: "Children", exact: true }).press("Enter");
+    await expect(heading(page, "Ask your parent to sign in")).toBeVisible();
+  });
+  for (const [part, seen] of Object.entries(places)) {
+    const [first = 0, last = 0] = [seen.at(0), seen.at(-1)];
+    const way = Math.abs(last - first);
+    if (way < 1) continue; // On a phone only the end of the paper is somewhere else.
+    // The largest step between two frames. A jump is the whole way at once.
+    const steps = seen.slice(1).map((it, i) => Math.abs(it - (seen[i] ?? it)));
+    expect.soft(Math.max(...steps), `${part}, on a way of ${String(way)}`).toBeLessThan(way / 2);
+  }
+  expect(places.paper?.length).toBeGreaterThan(8);
 });

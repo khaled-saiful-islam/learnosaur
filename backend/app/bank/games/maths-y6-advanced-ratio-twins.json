@@ -1,0 +1,107 @@
+{
+  "title": "Ratio twins",
+  "subject": "maths",
+  "year": 6,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "match",
+    "pairs": [
+      {
+        "id": "q1",
+        "why": "Multiply both parts of 3:4 by 3 to get 9:12.",
+        "goal": "6Nf.13",
+        "left": "3 : 4",
+        "right": "9 : 12"
+      },
+      {
+        "id": "q2",
+        "why": "Multiply both parts of 4:7 by 3 to get 12:21.",
+        "goal": "6Nf.13",
+        "left": "4 : 7",
+        "right": "12 : 21"
+      },
+      {
+        "id": "q3",
+        "why": "Multiply both parts of 7:9 by 2 to get 14:18.",
+        "goal": "6Nf.13",
+        "left": "7 : 9",
+        "right": "14 : 18"
+      },
+      {
+        "id": "q4",
+        "why": "Multiply both parts of 8:11 by 2 to get 16:22.",
+        "goal": "6Nf.13",
+        "left": "8 : 11",
+        "right": "16 : 22"
+      },
+      {
+        "id": "q5",
+        "why": "Multiply both parts of 5:12 by 2 to get 10:24.",
+        "goal": "6Nf.13",
+        "left": "5 : 12",
+        "right": "10 : 24",
+        "table": 2
+      },
+      {
+        "id": "q6",
+        "why": "Multiply both parts of 9:25 by 2 to get 18:50.",
+        "goal": "6Nf.13",
+        "left": "9 : 25",
+        "right": "18 : 50",
+        "table": 2
+      },
+      {
+        "id": "q7",
+        "why": "Multiply both parts of 11:30 by 2 to get 22:60.",
+        "goal": "6Nf.13",
+        "left": "11 : 30",
+        "right": "22 : 60",
+        "table": 2
+      },
+      {
+        "id": "q8",
+        "why": "Multiply both parts of 8:21 by 3 to get 24:63.",
+        "goal": "6Nf.13",
+        "left": "8 : 21",
+        "right": "24 : 63",
+        "table": 2
+      },
+      {
+        "id": "q9",
+        "why": "Multiply both parts of 10:33 by 2 to get 20:66.",
+        "goal": "6Nf.13",
+        "left": "10 : 33",
+        "right": "20 : 66",
+        "table": 3
+      },
+      {
+        "id": "q10",
+        "why": "Multiply both parts of 13:40 by 2 to get 26:80.",
+        "goal": "6Nf.13",
+        "left": "13 : 40",
+        "right": "26 : 80",
+        "table": 3
+      },
+      {
+        "id": "q11",
+        "why": "Multiply both parts of 14:45 by 2 to get 28:90.",
+        "goal": "6Nf.13",
+        "left": "14 : 45",
+        "right": "28 : 90",
+        "table": 3
+      },
+      {
+        "id": "q12",
+        "why": "Multiply both parts of 18:65 by 2 to get 36:130.",
+        "goal": "6Nf.13",
+        "left": "18 : 65",
+        "right": "36 : 130",
+        "table": 3
+      }
+    ]
+  }
+}

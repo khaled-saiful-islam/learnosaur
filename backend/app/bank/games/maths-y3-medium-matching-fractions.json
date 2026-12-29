@@ -1,0 +1,107 @@
+{
+  "title": "Matching fractions",
+  "subject": "maths",
+  "year": 3,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "match",
+    "pairs": [
+      {
+        "id": "q1",
+        "why": "If you cut a shape into 4 parts, 2 of them is the same as 1/2.",
+        "goal": "3Nf.06",
+        "left": "1/2",
+        "right": "2/4"
+      },
+      {
+        "id": "q2",
+        "why": "If you cut a shape into 10 parts, 2 of them is the same as 1/5.",
+        "goal": "3Nf.06",
+        "left": "1/5",
+        "right": "2/10"
+      },
+      {
+        "id": "q3",
+        "why": "If you cut a shape into 10 parts, 4 of them is the same as 2/5.",
+        "goal": "3Nf.06",
+        "left": "2/5",
+        "right": "4/10"
+      },
+      {
+        "id": "q4",
+        "why": "If you cut a shape into 10 parts, 6 of them is the same as 3/5.",
+        "goal": "3Nf.06",
+        "left": "3/5",
+        "right": "6/10"
+      },
+      {
+        "id": "q5",
+        "why": "If you cut something into 12 parts, 3 of them is one quarter.",
+        "goal": "3Nf.06",
+        "left": "1/4",
+        "right": "3/12",
+        "table": 2
+      },
+      {
+        "id": "q6",
+        "why": "If you cut something into 30 parts, 3 of them is one tenth.",
+        "goal": "3Nf.06",
+        "left": "1/10",
+        "right": "3/30",
+        "table": 2
+      },
+      {
+        "id": "q7",
+        "why": "If you cut something into 20 parts, 4 of them is one fifth.",
+        "goal": "3Nf.06",
+        "left": "1/5",
+        "right": "4/20",
+        "table": 2
+      },
+      {
+        "id": "q8",
+        "why": "If you cut something into 20 parts, 8 of them is two fifths.",
+        "goal": "3Nf.06",
+        "left": "2/5",
+        "right": "8/20",
+        "table": 2
+      },
+      {
+        "id": "q9",
+        "why": "If you cut something into 20 parts, 10 of them is half.",
+        "goal": "3Nf.06",
+        "left": "1/2",
+        "right": "10/20",
+        "table": 3
+      },
+      {
+        "id": "q10",
+        "why": "If you cut something into 15 parts, 9 of them is three fifths.",
+        "goal": "3Nf.06",
+        "left": "3/5",
+        "right": "9/15",
+        "table": 3
+      },
+      {
+        "id": "q11",
+        "why": "If you cut something into 8 parts, 6 of them is three quarters.",
+        "goal": "3Nf.06",
+        "left": "3/4",
+        "right": "6/8",
+        "table": 3
+      },
+      {
+        "id": "q12",
+        "why": "If you cut something into 15 parts, 6 of them is two fifths.",
+        "goal": "3Nf.06",
+        "left": "2/5",
+        "right": "6/15",
+        "table": 3
+      }
+    ]
+  }
+}

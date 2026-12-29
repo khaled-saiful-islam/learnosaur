@@ -302,7 +302,7 @@
                 5
               ],
               "words": "Make algorithms in which two objects affect each other, such as a ball that bounces off a bat",
-              "practice": "game"
+              "practice": "together"
             },
             {
               "code": "5CT.06",
@@ -342,7 +342,7 @@
                 6
               ],
               "words": "Understand the flowchart shapes for start, stop, decision, process (a step), connector and procedure (sub-routine)",
-              "practice": "together"
+              "practice": "game"
             },
             {
               "code": "6CT.03",
@@ -512,7 +512,7 @@
                 2
               ],
               "words": "Find and fix the mistakes in a program (debug it), so that it runs and does what you want",
-              "practice": "game"
+              "practice": "together"
             },
             {
               "code": "2P.08",
@@ -560,7 +560,7 @@
                 3
               ],
               "words": "Change a detail in a set of code blocks to get what you want, such as how far a character (sprite) moves",
-              "practice": "game"
+              "practice": "together"
             },
             {
               "code": "3P.06",
@@ -608,7 +608,7 @@
                 4
               ],
               "words": "Add notes (comments) that say what parts of the code do, and explain why such notes help",
-              "practice": "game"
+              "practice": "together"
             },
             {
               "code": "4P.02",
@@ -930,7 +930,7 @@
                 2
               ],
               "words": "Talk about the kinds of data a question could give you: numbers (statistical) or not (non-statistical)",
-              "practice": "game"
+              "practice": "together"
             },
             {
               "code": "2MD.06",
@@ -1034,7 +1034,7 @@
                 4
               ],
               "words": "Use a database (an organised collection of data) to find the answer to one question",
-              "practice": "game"
+              "practice": "together"
             },
             {
               "code": "4MD.07",
@@ -1154,7 +1154,7 @@
                 6
               ],
               "words": "Search a database for an exact phrase to find information",
-              "practice": "game"
+              "practice": "together"
             },
             {
               "code": "6MD.07",

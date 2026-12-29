@@ -1,0 +1,107 @@
+{
+  "title": "Time twister",
+  "subject": "maths",
+  "year": 4,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "match",
+    "pairs": [
+      {
+        "id": "q1",
+        "why": "There are 24 hours in a day. 5 × 24 = 120.",
+        "goal": "4Gt.01",
+        "left": "5 days",
+        "right": "120 hours"
+      },
+      {
+        "id": "q2",
+        "why": "There are 60 minutes in an hour. 7 × 60 = 420.",
+        "goal": "4Gt.01",
+        "left": "7 hours",
+        "right": "420 minutes"
+      },
+      {
+        "id": "q3",
+        "why": "There are 24 hours in a day. 1 × 24 = 24.",
+        "goal": "4Gt.01",
+        "left": "1 day",
+        "right": "24 hours"
+      },
+      {
+        "id": "q4",
+        "why": "There are 24 hours in a day. 6 × 24 = 144.",
+        "goal": "4Gt.01",
+        "left": "6 days",
+        "right": "144 hours"
+      },
+      {
+        "id": "q5",
+        "why": "There are 60 minutes in an hour. 8 × 60 = 480.",
+        "goal": "4Gt.01",
+        "left": "8 hours",
+        "right": "480 minutes",
+        "table": 2
+      },
+      {
+        "id": "q6",
+        "why": "There are 24 hours in a day. 10 × 24 = 240.",
+        "goal": "4Gt.01",
+        "left": "10 days",
+        "right": "240 hours",
+        "table": 2
+      },
+      {
+        "id": "q7",
+        "why": "There are 60 minutes in an hour. 12 × 60 = 720.",
+        "goal": "4Gt.01",
+        "left": "12 hours",
+        "right": "720 minutes",
+        "table": 2
+      },
+      {
+        "id": "q8",
+        "why": "There are 60 minutes in an hour. 18 × 60 = 1080.",
+        "goal": "4Gt.01",
+        "left": "18 hours",
+        "right": "1080 minutes",
+        "table": 2
+      },
+      {
+        "id": "q9",
+        "why": "There are 60 minutes in an hour. 24 × 60 = 1440.",
+        "goal": "4Gt.01",
+        "left": "24 hours",
+        "right": "1440 minutes",
+        "table": 3
+      },
+      {
+        "id": "q10",
+        "why": "There are 60 minutes in an hour. 28 × 60 = 1680.",
+        "goal": "4Gt.01",
+        "left": "28 hours",
+        "right": "1680 minutes",
+        "table": 3
+      },
+      {
+        "id": "q11",
+        "why": "There are 60 minutes in an hour. 22 × 60 = 1320.",
+        "goal": "4Gt.01",
+        "left": "22 hours",
+        "right": "1320 minutes",
+        "table": 3
+      },
+      {
+        "id": "q12",
+        "why": "There are 60 minutes in an hour. 21 × 60 = 1260.",
+        "goal": "4Gt.01",
+        "left": "21 hours",
+        "right": "1260 minutes",
+        "table": 3
+      }
+    ]
+  }
+}

@@ -4,6 +4,7 @@ A route that isn't in the table fails the last test, so nobody can add an unprot
 accident.
 """
 
+from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
@@ -14,6 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.games.content import questions
 from app.main import app
 from app.making.models import Build
+from tests.bank.games import bank_id, load_bank, quick
 from tests.helpers import (
     PASSWORD,
     Family,
@@ -38,11 +40,13 @@ FOR_WHAT = {"year": 1, "subject": "maths", "level": "easy", "goals": ["1Dd.01"]}
 NEW_BUILD = {**FOR_WHAT, "id": "0b3a8c52-6a8e-4a53-8a0c-3f1f6e2f9d10", "type": None, "prompt": ""}
 
 # "Stranger" is the parent of another family. KID is a child of the first family. GAME is shared
-# with that child, who has started ROUND. The first family has asked for BUILD.
+# with that child, who has started ROUND. The first family has asked for BUILD. BANK is a ready-made
+# game, for every family.
 KID = "{child_id}"
 GAME = "{game_id}"
 ROUND = "{round_id}"
 BUILD = "{build_id}"
+BANK = "{bank_id}"
 ITEM = "{item_id}"
 SUBJECT = "{subject}"
 ROUND_ID = "6f1d0c0e-3b0a-4c39-9d55-0d1f6d3c8a11"
@@ -74,7 +78,16 @@ TABLE: list[tuple[str, str, Any, tuple[int, int, int, int, int]]] = [
         (401, 403, 403, 200, 404),
     ),
     ("PUT", f"/api/games/{GAME}/items/{ITEM}", SAME_QUESTION, (401, 403, 403, 200, 404)),
+    ("DELETE", f"/api/games/{GAME}/items/{ITEM}", None, (401, 403, 403, 200, 404)),
+    ("GET", f"/api/games/{GAME}/round", None, (401, 403, 403, 200, 404)),
     ("DELETE", f"/api/games/{GAME}", None, (401, 403, 403, 204, 404)),
+    ("GET", "/api/bank", None, (401, 403, 403, 200, 200)),
+    ("GET", f"/api/bank?child_id={KID}", None, (401, 403, 403, 200, 404)),
+    ("GET", f"/api/bank/{BANK}", None, (401, 403, 403, 200, 200)),
+    ("GET", f"/api/bank/{BANK}?child_id={KID}", None, (401, 403, 403, 200, 404)),
+    ("GET", f"/api/bank/{BANK}/round", None, (401, 403, 403, 200, 200)),
+    ("POST", f"/api/bank/{BANK}/copy", {"child_ids": []}, (401, 403, 403, 201, 201)),
+    ("POST", f"/api/bank/{BANK}/copy", {"child_ids": [KID]}, (401, 403, 403, 201, 404)),
     ("POST", "/api/builds", NEW_BUILD, (401, 403, 403, 201, 201)),
     ("GET", "/api/builds/left", None, (401, 403, 403, 200, 200)),
     ("GET", f"/api/builds/{BUILD}", None, (401, 403, 403, 200, 404)),
@@ -126,6 +139,7 @@ async def test_who_can_do_what(
     parent: Family,
     other_parent: Family,
     dinosaur_list: None,
+    tmp_path: Path,
     db: AsyncSession,
     method: str,
     path: str,
@@ -136,7 +150,9 @@ async def test_who_can_do_what(
     build_id = uuid4()
     db.add(Build(**{**NEW_BUILD, "id": build_id}, parent_id=parent.id, step="failed"))
     await db.commit()
+    await load_bank(tmp_path / "bank", {"stomps": quick("Stomps")})
     ids = {
+        BANK: await bank_id("stomps"),
         KID: kid.id,
         GAME: shared_game,
         ROUND: ROUND_ID,

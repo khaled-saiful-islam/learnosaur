@@ -1,0 +1,147 @@
+{
+  "title": "ABC order",
+  "subject": "english",
+  "year": 2,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "order",
+    "items": [
+      {
+        "id": "q1",
+        "why": "Look at the first letter of each word: 'a' comes before 'c', and 'c' comes before 'd'.",
+        "goal": "2Rv.03",
+        "ask": "Put these words in ABC order",
+        "cards": [
+          "ant",
+          "cat",
+          "dog"
+        ]
+      },
+      {
+        "id": "q2",
+        "why": "Look at the first letter of each word: 'h' comes before 'p', and 'p' comes before 's'.",
+        "goal": "2Rv.03",
+        "ask": "Put these words in ABC order",
+        "cards": [
+          "hat",
+          "pig",
+          "sun"
+        ]
+      },
+      {
+        "id": "q3",
+        "why": "Look at the first letter of each word: 'a' comes before 'b', and 'b' comes before 'e'.",
+        "goal": "2Rv.03",
+        "ask": "Put these words in ABC order",
+        "cards": [
+          "apple",
+          "bed",
+          "egg"
+        ]
+      },
+      {
+        "id": "q4",
+        "why": "Look at the first letter of each word: 'j' comes before 'k', and 'k' comes before 'm'.",
+        "goal": "2Rv.03",
+        "ask": "Put these words in ABC order",
+        "cards": [
+          "jam",
+          "kite",
+          "milk"
+        ]
+      },
+      {
+        "id": "q5",
+        "why": "Look at the first letter of each word: 'b' comes before 'y', and 'y' comes before 'z'.",
+        "goal": "2Rv.03",
+        "ask": "Put these words in ABC order",
+        "cards": [
+          "box",
+          "yak",
+          "zip"
+        ]
+      },
+      {
+        "id": "q6",
+        "why": "Look at the first letter of each word: 'p' comes before 'q', and 'q' comes before 'r'.",
+        "goal": "2Rv.03",
+        "ask": "Put these words in ABC order",
+        "cards": [
+          "pen",
+          "queen",
+          "red"
+        ]
+      },
+      {
+        "id": "q7",
+        "why": "Look at the first letter of each word: 't' comes before 'v', and 'v' comes before 'w'.",
+        "goal": "2Rv.03",
+        "ask": "Put these words in ABC order",
+        "cards": [
+          "top",
+          "van",
+          "web"
+        ]
+      },
+      {
+        "id": "q8",
+        "why": "Look at the first letter of each word: 'c' comes before 'f', and 'f' comes before 'g'.",
+        "goal": "2Rv.03",
+        "ask": "Put these words in ABC order",
+        "cards": [
+          "cup",
+          "fish",
+          "goat"
+        ]
+      },
+      {
+        "id": "q9",
+        "why": "Look at the first letter of each word: 'm' comes before 'n', and 'n' comes before 'o'.",
+        "goal": "2Rv.03",
+        "ask": "Put these words in ABC order",
+        "cards": [
+          "man",
+          "nest",
+          "orange"
+        ]
+      },
+      {
+        "id": "q10",
+        "why": "Look at the first letter of each word: 'j' comes before 'k', and 'k' comes before 'l'.",
+        "goal": "2Rv.03",
+        "ask": "Put these words in ABC order",
+        "cards": [
+          "jug",
+          "king",
+          "lamp"
+        ]
+      },
+      {
+        "id": "q11",
+        "why": "Look at the first letter of each word: 'r' comes before 's', and 's' comes before 't'.",
+        "goal": "2Rv.03",
+        "ask": "Put these words in ABC order",
+        "cards": [
+          "rat",
+          "snake",
+          "tiger"
+        ]
+      },
+      {
+        "id": "q12",
+        "why": "Look at the first letter of each word: 'u' comes before 'v', and 'v' comes before 'w'.",
+        "goal": "2Rv.03",
+        "ask": "Put these words in ABC order",
+        "cards": [
+          "up",
+          "vet",
+          "win"
+        ]
+      }
+    ]
+  }
+}

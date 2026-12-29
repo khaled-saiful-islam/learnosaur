@@ -69,11 +69,11 @@ The file is `backend/app/syllabus/data/cambridge-primary-science-0097.json`, in 
 | | Year 1 | Year 2 | Year 3 | Year 4 | Year 5 | Year 6 | All |
 |---|---|---|---|---|---|---|---|
 | Objectives | 35 | 44 | 51 | 63 | 59 | 59 | 311 |
-| Marked `together` | 16 | 18 | 14 | 13 | 17 | 19 | 97 |
+| Marked `together` | 17 | 19 | 16 | 15 | 18 | 21 | 106 |
 
 - **The document:** "Version 1", published September 2020. Downloaded on 2026-12-29 from the address in the table above, after the owner said yes. SHA-256 `843b3e3988c549068b09e424f615162b0b1ed6fa5492999a8d02378f0757b85e`. The second copy has the same codes for Years 1 and 6.
-- **Not the latest edition (CURR-1).** Version 3.0 (February 2023) reportedly changes only the guidance on human reproduction. Our two objectives about that, 6Bs.03 and 6Bp.01, are `together`, so no game is ever made from them. Replace the list when somebody can give us the newer one.
-- **`game` or `together` (CURR-8):** experiments, measuring, drawing, looking at real things, puberty and reproduction are `together`. Knowing facts, sorting, matching and putting steps in order are `game`.
+- **Not the latest edition (CURR-1).** Version 2.0 (August 2021) reportedly changes only 5Cm.02, which then also has the words "water vapour". Version 3.0 (February 2023) reportedly changes only the guidance on human reproduction. Our two objectives about that, 6Bs.03 and 6Bp.01, are `together`, so no game is ever made from them. Replace the list when somebody can give us the newer one.
+- **`game` or `together` (CURR-8):** experiments, measuring, drawing, looking at real things, puberty and reproduction are `together`. Knowing facts, sorting, matching and putting steps in order are `game`. After `qa` read the list on 2026-12-29, nine more became `together`: saying what you think will happen, because no prediction is right or wrong before you try (Years 1 to 4), keys and food webs, because they're drawn, and testing which materials let light through. Predicting with what you know (Years 5 and 6) stays `game`.
 - **47 sentences come back in later years** under another code, in "Working like a scientist" and "Science in everyday life". Cambridge expects more of an older child, so each code is an objective of its own, with its own progress. English does the same.
 - **"Science in everyday life"** is our own name for a group that has no topics in the document.
 - **Checked by a `qa` on 2026-12-29,** all 311 against the document. The codes were right. 22 wordings changed: 9 said something a little different (such as "melting point of water" instead of ice), 9 were too close to Cambridge's sentence, and 4 weren't clear.
@@ -85,10 +85,10 @@ The file is `backend/app/syllabus/data/cambridge-primary-computing-0059.json`, i
 | | Year 1 | Year 2 | Year 3 | Year 4 | Year 5 | Year 6 | All |
 |---|---|---|---|---|---|---|---|
 | Objectives | 28 | 31 | 36 | 39 | 41 | 40 | 215 |
-| Marked `together` | 4 | 6 | 8 | 7 | 11 | 15 | 51 |
+| Marked `together` | 4 | 8 | 9 | 9 | 12 | 15 | 57 |
 
 - **The document:** "Version 1.0", published September 2021 for first teaching in September 2022. Its text was read on 2026-12-29 on the page in the table above. No file was downloaded, so there's no checksum.
-- **`game` or `together` (CURR-8):** making or running a program, using a real device, making forms or charts, and flowcharts are `together`. Following steps, finding a mistake in them, and knowing what things do are `game`.
+- **`game` or `together` (CURR-8):** making or running a program, using a real device, making forms or charts, and drawing flowcharts are `together`. Following steps, finding a mistake in them, and knowing what things do are `game`. After `qa` read the list on 2026-12-29, seven more became `together`, all of which need a real program or a talk, and 6CT.02 became `game`: which shape means what can be asked in words. In 4DC.06 a game can only do the Caesar Cipher, because Pigpen is drawn.
 - **The document has five groups and no topics,** so each area has one topic with the same goals.
 - **Checked by a `qa` on 2026-12-29,** all 215 against the document. The codes were right. 21 wordings changed: 3 said something a little different (such as "safety" for security), 9 were too close to Cambridge's sentence, and 9 weren't clear.
 

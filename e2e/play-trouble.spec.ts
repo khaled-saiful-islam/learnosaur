@@ -119,7 +119,7 @@ test("a parent's tab opened while a PIN is being checked stays closed to the chi
     await new Promise((done) => setTimeout(done, 400));
     await route.continue();
   });
-  await enterAs(page, AINA);
+  await tap(page, AINA.pin); // And straight on, while it's still being checked
   await page.getByRole("link", { name: "Parents" }).click();
   await page.waitForTimeout(800);
   await expect(password(page)).toBeVisible();

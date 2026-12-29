@@ -1,0 +1,159 @@
+{
+  "title": "Tail or tale?",
+  "subject": "english",
+  "year": 2,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "The dog wags its ___.",
+        "choices": [
+          "tail",
+          "tale",
+          "tayl"
+        ],
+        "why": "A 'tail' is on an animal. A 'tale' is a story.",
+        "answer": 0,
+        "goal": "2Ww.07"
+      },
+      {
+        "id": "q2",
+        "ask": "Gran told us a ___ about a giant.",
+        "choices": [
+          "tail",
+          "tayl",
+          "tale"
+        ],
+        "why": "A 'tale' is a story. A 'tail' is on an animal.",
+        "answer": 2,
+        "goal": "2Ww.07"
+      },
+      {
+        "id": "q3",
+        "ask": "The boat has a white ___.",
+        "choices": [
+          "sale",
+          "sayl",
+          "sail"
+        ],
+        "why": "A 'sail' catches the wind. At a 'sale' you buy things.",
+        "answer": 2,
+        "goal": "2Ww.07"
+      },
+      {
+        "id": "q4",
+        "ask": "This house is for ___.",
+        "choices": [
+          "sail",
+          "sale",
+          "sayl"
+        ],
+        "why": "'For sale' means that you can buy it.",
+        "answer": 1,
+        "goal": "2Ww.07"
+      },
+      {
+        "id": "q5",
+        "ask": "We swam in the ___.",
+        "choices": [
+          "sea",
+          "se",
+          "see"
+        ],
+        "why": "The 'sea' is water. You 'see' with your eyes.",
+        "answer": 0,
+        "goal": "2Ww.07"
+      },
+      {
+        "id": "q6",
+        "ask": "I can ___ a rainbow.",
+        "choices": [
+          "se",
+          "see",
+          "sea"
+        ],
+        "why": "You 'see' with your eyes. The 'sea' is water.",
+        "answer": 1,
+        "goal": "2Ww.07"
+      },
+      {
+        "id": "q7",
+        "ask": "There are seven days in a ___.",
+        "choices": [
+          "weke",
+          "weak",
+          "week"
+        ],
+        "why": "A 'week' is seven days. 'Weak' means not strong.",
+        "answer": 2,
+        "goal": "2Ww.07"
+      },
+      {
+        "id": "q8",
+        "ask": "I was ill and felt ___.",
+        "choices": [
+          "weke",
+          "week",
+          "weak"
+        ],
+        "why": "'Weak' means not strong. A 'week' is seven days.",
+        "answer": 2,
+        "goal": "2Ww.07"
+      },
+      {
+        "id": "q9",
+        "ask": "Look both ways before you cross the ___.",
+        "choices": [
+          "roed",
+          "rode",
+          "road"
+        ],
+        "why": "Cars drive on a 'road'. 'Rode' is what you did on a bike.",
+        "answer": 2,
+        "goal": "2Ww.07"
+      },
+      {
+        "id": "q10",
+        "ask": "Yesterday I ___ my bike.",
+        "choices": [
+          "roed",
+          "road",
+          "rode"
+        ],
+        "why": "'Rode' is the past of 'ride'. Cars drive on a 'road'.",
+        "answer": 2,
+        "goal": "2Ww.07"
+      },
+      {
+        "id": "q11",
+        "ask": "Let's ___ at the park gate.",
+        "choices": [
+          "meat",
+          "mete",
+          "meet"
+        ],
+        "why": "You 'meet' a friend. 'Meat' is food.",
+        "answer": 2,
+        "goal": "2Ww.07"
+      },
+      {
+        "id": "q12",
+        "ask": "A lion eats ___.",
+        "choices": [
+          "meet",
+          "mete",
+          "meat"
+        ],
+        "why": "'Meat' is food. You 'meet' a friend.",
+        "answer": 2,
+        "goal": "2Ww.07"
+      }
+    ]
+  }
+}

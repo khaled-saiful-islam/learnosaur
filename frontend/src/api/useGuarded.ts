@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { useRefreshMe } from "./me";
-import { useLoad } from "./useLoad";
+import { useLoad, type Read } from "./useLoad";
 
 /** Get something only this person may see. If the server refuses, their page must close. */
-export function useGuarded<T>(path: string): ReturnType<typeof useLoad<T>> {
+export function useGuarded<T>(path: string, read?: Read<T>): ReturnType<typeof useLoad<T>> {
   const refreshMe = useRefreshMe();
-  const loaded = useLoad<T>(path);
+  const loaded = useLoad<T>(path, read);
   const refusal = loaded.problem?.isRefusal ? loaded.problem : null;
   const [unexplained, setUnexplained] = useState(refusal);
   useEffect(() => {

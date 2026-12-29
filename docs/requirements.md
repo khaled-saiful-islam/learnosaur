@@ -9,6 +9,7 @@
 **Status of each requirement**
 
 - **Confirmed**: the owner asked for it or approved it.
+- **Decided by lead**: a detail of something the owner asked for and left to the lead. The owner can still change it.
 - **Proposed**: a new suggestion. It needs the owner's yes before it's built. There are none right now.
 
 ## 1. Goal
@@ -30,7 +31,7 @@ Version 1 is deliberately simple: parents can make games, and nothing else. More
 
 1. Signs in and picks a child and a subject.
 2. Sees the learning objectives for that year and subject, and picks some or skips this step.
-3. Writes a prompt, or uses **Suggest a prompt** and edits it. Then sets the level and runs it.
+3. Writes a prompt, or uses **Suggest an idea** and edits it. Then sets the level and runs it.
 4. Plays the finished game.
 5. Shares it with one child or both, or changes it first.
 6. Later, checks the child's progress against the learning objectives.
@@ -67,7 +68,7 @@ Version 1 is deliberately simple: parents can make games, and nothing else. More
 |---|---|---|
 | MAKE-1 | The parent makes a game based on the child's year and a subject. | Confirmed |
 | MAKE-2 | The parent can start from a syllabus topic or write their own prompt. | Confirmed |
-| MAKE-3 | **Suggest a prompt** writes a prompt the parent can edit and then run. | Confirmed |
+| MAKE-3 | **Suggest an idea** writes a new, detailed idea each time: a story, what to practise, which mistakes to use as traps, and how it gets harder. The parent can edit it and then run it. | Confirmed |
 | MAKE-4 | The parent sets the level: Easy, Medium or Advanced. | Confirmed |
 | MAKE-5 | Every level stays within the child's year. Advanced is harder, not next year's work. | Confirmed |
 | MAKE-6 | A parent's own prompt is matched to a syllabus objective for that year and subject. | Confirmed |
@@ -76,7 +77,7 @@ Version 1 is deliberately simple: parents can make games, and nothing else. More
 | MAKE-9 | While the game is being built, the parent sees what's happening. If it fails, they can try again without losing their prompt. | Confirmed |
 | MAKE-10 | Before making a game, the parent can see the learning objectives for the child's year and subject, and pick from them. This is optional: they can go ahead without picking any. | Confirmed |
 | MAKE-11 | Objectives are shown in plain words, grouped by topic, each with the child's progress beside it. | Confirmed |
-| MAKE-12 | A parent can pick up to 3 objectives for one game. **Suggest a prompt** uses the ones they picked. | Confirmed |
+| MAKE-12 | A parent can pick up to 3 objectives for one game. **Suggest an idea** uses the ones they picked. | Confirmed |
 | MAKE-13 | If the parent picks none, the app links the game to the closest objective and shows which one. The parent can change it. | Confirmed |
 
 ### Games bank
@@ -85,8 +86,14 @@ Asked for by the owner on 2026-12-29, with room for the lead to work it out ([pl
 
 | ID | Requirement | Status |
 |---|---|---|
-| BANK-1 | A page **Games bank** has ready-made games for Years 1 to 6. | Confirmed |
-| BANK-2 | Those games are kept in the database. | Confirmed |
+| BANK-1 | A page **Games bank** in the parent's area has ready-made games for Years 1 to 6. | Confirmed |
+| BANK-2 | Those games are in the database and stay there. They come from files in this repo, so every server has the same ones. | Confirmed |
+| BANK-3 | The page opens on the year of the child whose nest is open. The parent can choose any year, subject and level, or type a word, and turn pages. | Decided by lead |
+| BANK-4 | What's good for that child now comes first: games of their year for goals they haven't practised yet, or are still practising. There and in the rest, the subjects take turns, so the first page shows all of them. | Decided by lead |
+| BANK-5 | The parent can look inside a game and play it before taking it. | Decided by lead |
+| BANK-6 | **Put in a nest** gives the family its own copy, which they can change, share and delete like any other game. It doesn't count towards the ten new games (COST-1). A game they have already says so. | Decided by lead |
+| BANK-7 | A game goes in only if it passed every check and two of the team have read every question. One with a mistake can be taken out for everybody. Families who have a copy keep it. | Decided by lead |
+| BANK-8 | Children never see the bank, only what their parent shares (SHARE-2). | Decided by lead |
 
 ### Checking and sharing
 
@@ -94,8 +101,8 @@ Asked for by the owner on 2026-12-29, with room for the lead to work it out ([pl
 |---|---|---|
 | SHARE-1 | The parent can look through a game or play it, before sharing it and after. Children can't play in the parent's area. | Confirmed |
 | SHARE-2 | A child can't see a game until the parent shares it. | Confirmed |
-| SHARE-3 | The parent can share with either child or both. | Confirmed |
-| SHARE-4 | The parent can edit a question, rebuild, unshare or delete a game. | Confirmed |
+| SHARE-3 | The parent can share with either child or both: by dragging the game's egg into a nest, or with a button. | Confirmed |
+| SHARE-4 | The parent can edit or delete a question, and rebuild, unshare or delete a game. | Confirmed |
 | SHARE-5 | If the children are in different years, sharing with both shows a warning. | Confirmed |
 | SHARE-6 | If a game is unshared while a child is playing, they can finish that round. | Confirmed |
 
@@ -105,7 +112,7 @@ Asked for by the owner on 2026-12-29, with room for the lead to work it out ([pl
 |---|---|---|
 | CHILD-1 | A child enters with their PIN and sees their own dashboard. | Confirmed |
 | CHILD-2 | A child can play a shared game as many times as they want. | Confirmed |
-| CHILD-3 | The dashboard shows new games first, with the subject and best result for each. | Confirmed |
+| CHILD-3 | The dashboard is one picture that fills the screen. It shows the next game to play large, and the others along a path, new ones first, with the subject and best result for each. A game finished with 3 stars lives on in the picture as a small dinosaur. | Confirmed |
 | CHILD-4 | Stars reward learning, never time spent. | Confirmed |
 | CHILD-5 | There is no chat, advert, outside link or contact with other families. | Confirmed |
 
@@ -118,7 +125,7 @@ Asked for by the owner on 2026-12-29, with room for the lead to work it out ([pl
 | GAME-3 | Version 1 has five game types: sort, match, put in order, spot the mistake, and a quick-fire challenge. | Confirmed |
 | GAME-4 | Answers are checked before the parent sees the game. A game that fails the check is fixed or rebuilt. | Confirmed |
 | GAME-5 | A wrong move gets a short, kind explanation of why. | Confirmed |
-| GAME-6 | A game takes about 5–10 minutes. | Confirmed |
+| GAME-6 | A game has 10 to 12 questions, which takes about 5 minutes. | Confirmed |
 | GAME-7 | In Years 1–2, a child can play by listening. | Confirmed |
 | GAME-8 | Playing again changes the order of the items. | Confirmed |
 
@@ -141,11 +148,15 @@ Asked for by the owner on 2026-12-29, with room for the lead to work it out ([pl
 ## 5. Acceptance checks for the main rules
 
 - **SHARE-2:** Given a game that isn't shared, when a child opens their dashboard or the game's direct address, then they can't see it.
+- **CHILD-3:** Given a child with games, when they open their dashboard on a computer or a tablet on its side, then the next game with its **Play** and the first games on the path are all there without scrolling. The next game is a new one. Without a new one, it's the one with the fewest stars.
 - **SHARE-3:** Given two children, when the parent shares with one, then only that child sees the game.
+- **SHARE-3, dragging:** Given a game that waits for a nest, when the parent drags its egg into a child's nest, then that child has the game, and the parent can take it out again right there. Dropped anywhere else, it goes back and nothing changes. Dragged from one nest to the other, it moves. The button under each egg does the same without dragging.
+- **SHARE-4:** Given a game with more than 6 questions, when the parent deletes one, then it's gone from the list and from every new round, and a child who's playing with it still gets all their stars.
+- **GAME-6:** Given any game, when a child plays it, then they get at most 12 questions. If the game has more, each round picks its own 12, so the next one has others among them. After the parent changes or deletes a question, the next round knows it.
 - **ACC-9:** Given any device where nobody has typed a PIN or a password, when anyone opens the app or asks the server, then no child's name, avatar or number of children appears.
 - **ACC-13:** Given a parent who has signed out, when a child opens **Children** on that device and types their PIN, then their own page opens. If two children have the same PIN, they tap their name after typing it.
 - **ACC-10:** Given a child is playing on the parent's device, when they try to open the parent area, then they're asked for the parent's password. It has to be typed or pasted, on every device: one that the browser fills in doesn't count, or it would let the child in (D-20).
-- **MAKE-3:** Given a child, subject and level, when the parent taps **Suggest a prompt**, then a prompt that fits them appears in an editable box, and nothing is built until they run it.
+- **MAKE-3:** Given a child, subject and level, when the parent taps **Suggest an idea**, then within about 15 seconds an idea that fits them appears in an editable box, also when AI is silent, and nothing is built until they run it. **Another idea** tells another story, the parent can go one back, and their own words are never lost. On a phone the page moves to the idea when it comes.
 - **MAKE-10:** Given a parent who picks no objective, when they write a prompt and run it, then the game is built as normal.
 - **MAKE-7:** Given an unsuitable prompt, when the parent runs it, then no game is built, and they see the reason and an alternative.
 - **GAME-4:** Given AI content with a wrong answer, when the check runs, then the parent never sees that version.
@@ -214,4 +225,5 @@ Asked for by the owner on 2026-12-29, with room for the lead to work it out ([pl
 | 2026-12-27 | 1.2 | Owner said email isn't needed now, so the email check and password reset wait until before launch |
 | 2026-12-28 | 1.3 | Owner decided when the ten games come back, and that making a game again counts (COST-1, D-26) |
 | 2026-12-28 | 1.3 | Owner agreed to at most 30 tries in 24 hours (COST-1), and that progress stays when a game is deleted (SAFE-1), both in D-28 |
-| 2026-12-29 | 1.4 | Owner's feedback: no child's name shows after signing out, and children type only a PIN (ACC-9, ACC-12, ACC-13, D-31). Added the Games bank (BANK-1, BANK-2) |
+| 2026-12-29 | 1.4 | Owner's feedback: no child's name shows after signing out, and children type only a PIN (ACC-9, ACC-12, ACC-13, D-31). Added the Games bank (BANK-1, BANK-2). About 12 questions in a game (GAME-6), and a way to delete one (SHARE-4), both in D-32 |
+| 2026-12-29 | 1.4 | Lead worked out the rest of the Games bank (BANK-3 to BANK-8), as the owner allowed |

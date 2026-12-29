@@ -3,7 +3,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.games.content import GameContent
+from app.games.content import MOST_IN_OLDER_GAMES, GameContent, Id
 
 
 class _Seen(BaseModel):
@@ -52,10 +52,15 @@ class ChildsGame(_Seen):
 
 
 class GameToPlay(_Seen):
-    """`id` is the game's. The screen already knows the round's, because it chose it."""
+    """`id` is the game's. The screen already knows the round's, because it chose it.
+
+    `content` has only the questions of this round. `more` says that the game has others too, so
+    the next round is worth asking for.
+    """
 
     listen: bool
     content: GameContent
+    more: bool
 
 
 class ShareWith(BaseModel):
@@ -76,11 +81,17 @@ class NewRound(BaseModel):
 
 
 class Tries(BaseModel):
-    """How many tries each item took. 1 is right first time."""
+    """How many tries each item took. 1 is right first time.
+
+    Items that the game doesn't have may be in it, but never more than any game had.
+    """
 
     model_config = ConfigDict(extra="forbid")
 
-    tries: dict[str, Annotated[int, Field(strict=True, ge=1, le=99)]]
+    tries: Annotated[
+        dict[Id, Annotated[int, Field(strict=True, ge=1, le=99)]],
+        Field(max_length=MOST_IN_OLDER_GAMES),
+    ]
 
 
 class Result(BaseModel):

@@ -1,0 +1,159 @@
+{
+  "title": "Homophone helper",
+  "subject": "english",
+  "year": 4,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "why": "The ball belongs to the boys, so use their.",
+        "goal": "4Ww.05",
+        "ask": "The boys are playing with ___ ball.",
+        "choices": [
+          "they're",
+          "there",
+          "their"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q2",
+        "why": "Over there tells you a place.",
+        "goal": "4Ww.05",
+        "ask": "Please put the book over ___.",
+        "choices": [
+          "there",
+          "their",
+          "they're"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q3",
+        "why": "The cat is in a place, so use there.",
+        "goal": "4Ww.05",
+        "ask": "The cat is sleeping ___.",
+        "choices": [
+          "their",
+          "they're",
+          "there"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q4",
+        "why": "Do not go to a place, so use there.",
+        "goal": "4Ww.05",
+        "ask": "Do not go ___.",
+        "choices": [
+          "their",
+          "there",
+          "they're"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q5",
+        "why": "Sit in a place, so use there.",
+        "goal": "4Ww.05",
+        "ask": "Let's sit ___.",
+        "choices": [
+          "their",
+          "they're",
+          "there"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q6",
+        "why": "They are can be shortened to they're.",
+        "goal": "4Ww.05",
+        "ask": "___ coming to the party.",
+        "choices": [
+          "Their",
+          "They're",
+          "There"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q7",
+        "why": "The classroom belongs to them, so use their.",
+        "goal": "4Ww.05",
+        "ask": "Is this ___ classroom?",
+        "choices": [
+          "they're",
+          "there",
+          "their"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q8",
+        "why": "They are can be shortened to they're.",
+        "goal": "4Ww.05",
+        "ask": "___ not at home.",
+        "choices": [
+          "Their",
+          "There",
+          "They're"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q9",
+        "why": "They are can be shortened to they're.",
+        "goal": "4Ww.05",
+        "ask": "___ very happy today.",
+        "choices": [
+          "Their",
+          "They're",
+          "There"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q10",
+        "why": "The garden belongs to them, so use their.",
+        "goal": "4Ww.05",
+        "ask": "We are visiting ___ garden.",
+        "choices": [
+          "they're",
+          "their",
+          "there"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q11",
+        "why": "The idea belongs to them, so use their.",
+        "goal": "4Ww.05",
+        "ask": "That is ___ idea.",
+        "choices": [
+          "their",
+          "they're",
+          "there"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q12",
+        "why": "They are can be shortened to they're.",
+        "goal": "4Ww.05",
+        "ask": "I hope ___ having fun.",
+        "choices": [
+          "their",
+          "they're",
+          "there"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

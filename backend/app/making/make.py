@@ -14,12 +14,13 @@ from typing import Any, Literal
 from pydantic import ValidationError
 
 from app.games.content import (
+    FEWEST_QUESTIONS,
     MOST_QUESTIONS,
     GameContent,
     Pair,
     Question,
+    SortItem,
     check_content,
-    least_questions,
 )
 from app.games.samples import Level
 from app.making.check import Checked, check
@@ -267,14 +268,17 @@ class _Work:
         }
         if self.mistakes:
             brief["mistakes"] = self.mistakes[:_MOST_MISTAKES]
-        at_least = {it: each for it in kinds if (each := self._at_least(it))}
+        at_least = self._at_least
         if len(kinds) > 1:
-            how_many = {it: self._to_ask(it) for it in kinds}
-            brief |= {"choose": self._how_to_choose, "questions": how_many}
-            return brief | ({"at_least": at_least} if at_least else {})
-        brief["questions"] = self._to_ask(kinds[0])
+            # Each kind with its own number, as the instructions for the writer say
+            brief |= {
+                "choose": self._how_to_choose,
+                "questions": dict.fromkeys(kinds, self._to_ask),
+            }
+            return brief | ({"at_least": dict.fromkeys(kinds, at_least)} if at_least else {})
+        brief["questions"] = self._to_ask
         if at_least:
-            brief["at_least"] = at_least[kinds[0]]
+            brief["at_least"] = at_least
         if self._kept:
             brief["already_have"] = [_gist(it) for it in self._kept.questions]
             if self._kept.groups:
@@ -301,8 +305,8 @@ class _Work:
         """
         if not self._kept:
             return
-        least = least_questions(self._kept.type, self.wish.year)
-        if 2 * len(self._kept.questions) >= least and not self._has_goal_without_a_place():
+        has_half = 2 * len(self._kept.questions) >= FEWEST_QUESTIONS
+        if has_half and not self._has_goal_without_a_place():
             return
         if not self.wish.type:
             self._not_this_one, self.type, self.mistakes = self._kept.type, None, []
@@ -322,26 +326,28 @@ class _Work:
     @property
     def _too_few(self) -> dict[str, int]:
         """The goals we promised that still need questions, and how many"""
-        if not self._kept or self.wish.found_by_us:
-            return {}
-        return self._missing(self._kept.type)
+        return {} if not self._kept or self.wish.found_by_us else self._missing
 
-    def _missing(self, kind: GameType) -> dict[str, int]:
-        codes = [it.code for it in self.wish.goals]
-        return missing(self._chosen, codes, self._fewest(kind))
+    @property
+    def _missing(self) -> dict[str, int]:
+        return missing(self._chosen, [it.code for it in self.wish.goals], self._fewest)
 
-    def _fewest(self, kind: GameType) -> int:
-        return fewest_each(least_questions(kind, self.wish.year), len(self.wish.goals))
+    @property
+    def _fewest(self) -> int:
+        return fewest_each(FEWEST_QUESTIONS, len(self.wish.goals))
 
-    def _at_least(self, kind: GameType) -> dict[str, int]:
+    @property
+    def _at_least(self) -> dict[str, int]:
         """What we ask for each goal that has too few, with its part of the spare ones"""
-        still = self._missing(kind)
+        still = self._missing
         return {code: n + ceil(_SPARE / len(still)) for code, n in still.items()}
 
-    def _to_ask(self, kind: GameType) -> int:
+    @property
+    def _to_ask(self) -> int:
+        """Enough for the longest game, and some to spare. The same for every kind of game."""
         have = len(self._kept.questions) if self._kept else 0
-        in_all = least_questions(kind, self.wish.year) - have + _SPARE
-        return min(max(in_all, sum(self._at_least(kind).values())), _MOST_ASKED)
+        in_all = MOST_QUESTIONS - have + _SPARE
+        return min(max(in_all, sum(self._at_least.values())), _MOST_ASKED)
 
     def pay(self, tokens: int) -> None:
         self.used = replace(self.used, tokens=self.used.tokens + tokens)
@@ -396,7 +402,10 @@ class _Work:
     def is_enough(self) -> bool:
         if not self._kept or self._too_few:
             return False
-        return len(self._kept.questions) >= least_questions(self._kept.type, self.wish.year)
+        nests = {it.group for it in self._chosen if isinstance(it, SortItem)}
+        if self._kept.groups and len(nests) < 2:
+            return False
+        return len(self._kept.questions) >= FEWEST_QUESTIONS
 
     @property
     def _chosen(self) -> tuple[Question, ...]:
@@ -406,7 +415,7 @@ class _Work:
         if self._kept.type != "match":
             return at_most(self._kept.questions, MOST_QUESTIONS)
         pairs = [it for it in self._kept.questions if isinstance(it, Pair)]
-        return fair_share(pairs, MOST_QUESTIONS, self._fewest("match"))
+        return fair_share(pairs, MOST_QUESTIONS, self._fewest)
 
     def content(self) -> GameContent | None:
         if not self._kept or not self.is_enough:
@@ -418,7 +427,7 @@ class _Work:
             used = {getattr(it, "group", None) for it in asked}
             raw["groups"] = [it.model_dump() for it in self._kept.groups if it.id in used]
         try:
-            return check_content(raw, self.wish.year)
+            return check_content(raw)
         except ValidationError as error:
             kinds = ", ".join({it["type"] for it in error.errors()})
             logger.warning("A checked game doesn't fit its shape: %s", kinds)

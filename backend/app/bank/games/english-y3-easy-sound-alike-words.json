@@ -1,0 +1,107 @@
+{
+  "title": "Sound-alike words",
+  "subject": "english",
+  "year": 3,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "match",
+    "pairs": [
+      {
+        "id": "q1",
+        "why": "Use 'to' when you are going somewhere.",
+        "goal": "3Ww.04",
+        "left": "I want to go ___ the park.",
+        "right": "to"
+      },
+      {
+        "id": "q2",
+        "why": "Use 'two' for the number 2.",
+        "goal": "3Ww.04",
+        "left": "I have ___ brothers.",
+        "right": "two"
+      },
+      {
+        "id": "q3",
+        "why": "Use 'too' when you mean 'also' or 'very'.",
+        "goal": "3Ww.04",
+        "left": "This is ___ big!",
+        "right": "too"
+      },
+      {
+        "id": "q4",
+        "why": "Use 'write' when you use a pen.",
+        "goal": "3Ww.04",
+        "left": "I will ___ my name.",
+        "right": "write"
+      },
+      {
+        "id": "q5",
+        "why": "Use 'right' for the direction.",
+        "goal": "3Ww.04",
+        "left": "Turn ___ at the corner.",
+        "right": "right",
+        "table": 2
+      },
+      {
+        "id": "q6",
+        "why": "Use 'too' when you mean 'also' or 'very'.",
+        "goal": "3Ww.04",
+        "left": "I have ___ many sweets.",
+        "right": "too",
+        "table": 2
+      },
+      {
+        "id": "q7",
+        "why": "Use 'two' for the number 2.",
+        "goal": "3Ww.04",
+        "left": "There are ___ dogs.",
+        "right": "two",
+        "table": 2
+      },
+      {
+        "id": "q8",
+        "why": "Use 'write' when you use a pen.",
+        "goal": "3Ww.04",
+        "left": "Please ___ a story.",
+        "right": "write",
+        "table": 2
+      },
+      {
+        "id": "q9",
+        "why": "Use 'two' for the number 2.",
+        "goal": "3Ww.04",
+        "left": "I have ___ hands.",
+        "right": "two",
+        "table": 3
+      },
+      {
+        "id": "q10",
+        "why": "Use 'too' when you mean 'also' or 'very'.",
+        "goal": "3Ww.04",
+        "left": "She is ___ tall for the ride.",
+        "right": "too",
+        "table": 3
+      },
+      {
+        "id": "q11",
+        "why": "Use 'right' when something is correct.",
+        "goal": "3Ww.04",
+        "left": "Is this the ___ way?",
+        "right": "right",
+        "table": 3
+      },
+      {
+        "id": "q12",
+        "why": "'To' shows who gets the ball.",
+        "goal": "3Ww.04",
+        "left": "Give the ball ___ me.",
+        "right": "to",
+        "table": 3
+      }
+    ]
+  }
+}

@@ -1,5 +1,6 @@
 import { Button } from "../../ui/Button";
-import { goBack, goTo } from "../../ui/route";
+import { cameFrom, goBack, goTo } from "../../ui/route";
+import { BANK } from "../bank/address";
 import { nestsWith } from "./nestsWith";
 
 type BackToNestsProps = {
@@ -7,7 +8,7 @@ type BackToNestsProps = {
   /** They came from another page than the nests, such as a game's. */ isFar?: boolean;
 };
 
-/** The parent's home as they left it. */
+/** The parent's home as they left it. From a game they took in the Games bank, it's back to there. */
 export const BackToNests = ({ to, isFar = false }: BackToNestsProps) => (
   <Button
     onClick={() => {
@@ -15,6 +16,6 @@ export const BackToNests = ({ to, isFar = false }: BackToNestsProps) => (
       else goBack(nestsWith(to));
     }}
   >
-    Back to nests
+    {!isFar && cameFrom()?.startsWith(BANK) ? "Back to the Games bank" : "Back to nests"}
   </Button>
 );

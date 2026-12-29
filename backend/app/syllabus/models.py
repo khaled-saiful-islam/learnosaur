@@ -11,6 +11,7 @@ from sqlalchemy import (
     text,
 )
 from sqlalchemy.dialects.postgresql import ARRAY
+from sqlalchemy.ext.hybrid import hybrid_property
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db import Base
@@ -65,3 +66,8 @@ class Objective(Base):
     practice: Mapped[str] = mapped_column(String(10))
     # Its place in the whole file, counted from 0.
     position: Mapped[int] = mapped_column(SmallInteger)
+
+    @hybrid_property
+    def is_for_games(self) -> bool:
+        """A game can practise it. The others are a "do together" (CURR-8)."""
+        return self.practice == "game"

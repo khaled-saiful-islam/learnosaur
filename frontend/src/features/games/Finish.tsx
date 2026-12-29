@@ -21,10 +21,12 @@ type FinishProps = {
   note?: string | null;
   after?: ReactNode;
   onAgain: () => void;
+  /** They tapped it, and the questions aren't here yet. */ isWaiting: boolean;
   onLeave: () => void;
 };
 
-export function Finish({ heading, tries, stars, note, after, onAgain, onLeave }: FinishProps) {
+export function Finish({ heading, tries, stars, note, after, isWaiting, ...on }: FinishProps) {
+  const { onAgain, onLeave } = on;
   const { listen } = useGame();
   const lit = useLit();
   const title = useRef<HTMLHeadingElement>(null);
@@ -61,6 +63,7 @@ export function Finish({ heading, tries, stars, note, after, onAgain, onLeave }:
           <Button
             look="main"
             onClick={onAgain}
+            aria-disabled={isWaiting}
             className={`min-h-16 ${LIT}`}
             {...lit(PHRASES.playAgain)}
           >

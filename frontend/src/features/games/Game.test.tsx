@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { StrictMode, type ComponentProps } from "react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { pass } from "../../test/clock";
+import { waiting } from "../../test/changing";
 import { fakePhone } from "../../test/phone";
 import { asked, nest, question, sortRight } from "../../test/play";
 import { SAMPLES } from "../../test/samples";
@@ -147,6 +148,62 @@ test("playing again starts from nothing, and gives a new result", async () => {
   expect(Object.values(onFinish.mock.calls[1]?.[0] ?? {})).toEqual(Array(ALL).fill(1));
 });
 
+/** Two rounds of a longer game: each has some of its eggs, and all the nests. */
+const eggs = (from: number, to: number): SortContent => ({
+  ...YEAR_3,
+  items: YEAR_3.items.filter((_, i) => i % 6 >= from && i % 6 < to),
+});
+const [SOME, OTHERS] = [eggs(0, 2), eggs(2, 4)];
+const isAsleep = () => button("Play again").getAttribute("aria-disabled") === "true";
+
+test("a longer game has other questions the next time, once they're here", async () => {
+  const next = waiting<SortContent | null>();
+  const onAgain = vi.fn(next.reply);
+  const { user, onFinish } = await start({ content: SOME, onAgain });
+  await sortRight(user, SOME);
+  await screen.findByRole("button", { name: "Play again" });
+  expect(isAsleep()).toBe(false);
+  await user.click(button("Play again"));
+  expect(isAsleep()).toBe(true);
+  await user.click(button("Play again"));
+  expect(onAgain).toHaveBeenCalledTimes(1);
+  await next.answer(OTHERS);
+  expect(OTHERS.items.map(({ text }) => text)).toContain(question());
+  expect(progress()).toBe(`0 of ${String(OTHERS.items.length)} done`);
+  await sortRight(user, OTHERS);
+  await screen.findByRole("img", { name: "3 of 3 stars" });
+  const tries = onFinish.mock.calls[1]?.[0] ?? {};
+  expect(Object.keys(tries).toSorted()).toEqual(OTHERS.items.map(({ id }) => id).toSorted());
+});
+
+test.each(["never come", "aren't there"])(
+  "if other questions %s, it's the same ones again",
+  async (what) => {
+    const next = waiting<SortContent | null>();
+    const { user } = await start({ content: SOME, onAgain: next.reply });
+    await sortRight(user, SOME);
+    await user.click(await screen.findByRole("button", { name: "Play again" }));
+    if (what === "never come") await pass(3_100);
+    else await next.answer(null);
+    expect(progress()).toBe(`0 of ${String(SOME.items.length)} done`);
+    expect(SOME.items.map(({ text }) => text)).toContain(question());
+    // If they come after all, that's too late.
+    await next.answer(OTHERS);
+    expect(SOME.items.map(({ text }) => text)).toContain(question());
+  },
+);
+
+test("who leaves while other questions are on their way isn't called back", async () => {
+  const next = waiting<SortContent | null>();
+  const { user, phone, unmount } = await start({ content: SOME, onAgain: next.reply });
+  await sortRight(user, SOME);
+  await user.click(await screen.findByRole("button", { name: "Play again" }));
+  unmount();
+  const before = phone.heard.length;
+  await next.answer(OTHERS);
+  expect(phone.heard).toHaveLength(before);
+});
+
 test("the server's stars are the ones that count, when they come", async () => {
   const { user, show } = await start();
   await sortRight(user, YEAR_3);
@@ -176,6 +233,7 @@ test("leaving asks first, but only if something would be lost", async () => {
   expect(button("Back")).toHaveFocus();
 
   await user.click(button("Back"));
+  await user.click(document.body);
   await user.keyboard("{Escape}");
   expect(screen.queryByRole("alertdialog")).toBeNull();
   await user.click(button("Back"));

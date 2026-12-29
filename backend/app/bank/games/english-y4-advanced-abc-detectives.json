@@ -1,0 +1,159 @@
+{
+  "title": "ABC detectives",
+  "subject": "english",
+  "year": 4,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "order",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "Put these words in ABC order.",
+        "cards": [
+          "stable",
+          "stamp",
+          "star",
+          "start"
+        ],
+        "why": "Go letter by letter until one is different: stable, stamp, star, start.",
+        "goal": "4Rv.04"
+      },
+      {
+        "id": "q2",
+        "ask": "Put these words in ABC order.",
+        "cards": [
+          "brain",
+          "brave",
+          "bread",
+          "bright"
+        ],
+        "why": "Go letter by letter until one is different: brain, brave, bread, bright.",
+        "goal": "4Rv.04"
+      },
+      {
+        "id": "q3",
+        "ask": "Put these words in ABC order.",
+        "cards": [
+          "planet",
+          "plank",
+          "plant",
+          "plate"
+        ],
+        "why": "Go letter by letter until one is different: planet, plank, plant, plate.",
+        "goal": "4Rv.04"
+      },
+      {
+        "id": "q4",
+        "ask": "Put these words in ABC order.",
+        "cards": [
+          "cabin",
+          "cable",
+          "cactus",
+          "camel"
+        ],
+        "why": "Go letter by letter until one is different: cabin, cable, cactus, camel.",
+        "goal": "4Rv.04"
+      },
+      {
+        "id": "q5",
+        "ask": "Put these words in ABC order.",
+        "cards": [
+          "shark",
+          "sharp",
+          "shelf",
+          "shell"
+        ],
+        "why": "Go letter by letter until one is different: shark, sharp, shelf, shell.",
+        "goal": "4Rv.04"
+      },
+      {
+        "id": "q6",
+        "ask": "Put these words in ABC order.",
+        "cards": [
+          "triangle",
+          "tribe",
+          "trick",
+          "trip"
+        ],
+        "why": "Go letter by letter until one is different: triangle, tribe, trick, trip.",
+        "goal": "4Rv.04"
+      },
+      {
+        "id": "q7",
+        "ask": "Put these words in ABC order.",
+        "cards": [
+          "garage",
+          "garden",
+          "garlic",
+          "gate"
+        ],
+        "why": "Go letter by letter until one is different: garage, garden, garlic, gate.",
+        "goal": "4Rv.04"
+      },
+      {
+        "id": "q8",
+        "ask": "Put these words in ABC order.",
+        "cards": [
+          "monkey",
+          "monster",
+          "month",
+          "moon"
+        ],
+        "why": "Go letter by letter until one is different: monkey, monster, month, moon.",
+        "goal": "4Rv.04"
+      },
+      {
+        "id": "q9",
+        "ask": "Put these words in ABC order.",
+        "cards": [
+          "clean",
+          "clear",
+          "clever",
+          "cliff"
+        ],
+        "why": "Go letter by letter until one is different: clean, clear, clever, cliff.",
+        "goal": "4Rv.04"
+      },
+      {
+        "id": "q10",
+        "ask": "Put these words in ABC order.",
+        "cards": [
+          "paint",
+          "palace",
+          "pancake",
+          "panda"
+        ],
+        "why": "Go letter by letter until one is different: paint, palace, pancake, panda.",
+        "goal": "4Rv.04"
+      },
+      {
+        "id": "q11",
+        "ask": "Put these words in ABC order.",
+        "cards": [
+          "swallow",
+          "swamp",
+          "swan",
+          "swap"
+        ],
+        "why": "Go letter by letter until one is different: swallow, swamp, swan, swap.",
+        "goal": "4Rv.04"
+      },
+      {
+        "id": "q12",
+        "ask": "Put these words in ABC order.",
+        "cards": [
+          "thirsty",
+          "thirteen",
+          "thirty",
+          "thistle"
+        ],
+        "why": "Go letter by letter until one is different: thirsty, thirteen, thirty, thistle.",
+        "goal": "4Rv.04"
+      }
+    ]
+  }
+}

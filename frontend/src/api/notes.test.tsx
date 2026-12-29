@@ -74,6 +74,31 @@ test("a check that says no after they signed out doesn't bring their words back"
   expect(kept()).not.toContain("Aina");
 });
 
+test("an idea that comes after they signed out in another tab doesn't bring their words back", async () => {
+  window.history.pushState(null, "", `/make#${AINA.id}`);
+  const idea = waiting<{ body: unknown }>();
+  fakeServer({
+    "GET /api/me": me("parent"),
+    "GET /api/children": { body: [AINA] },
+    "GET /api/children/*": { body: { goals: [] } },
+    "GET /api/syllabus/maths?year=3": { body: madeUp(3) },
+    "GET /api/builds/left": { body: { left: 7, next_at: null } },
+    "POST /api/prompts": idea.reply,
+  });
+  render(<App />);
+  const user = userEvent.setup();
+  await user.type(await screen.findByLabelText("What should it be about?"), ABOUT_AINA);
+  await user.click(await screen.findByRole("button", { name: "Suggest an idea" }));
+  expect(kept()).toContain(ABOUT_AINA);
+  // Another tab leaves its mark, and the browser tells this one (`keepNotesFresh`).
+  localStorage.setItem("learnosaur-signed-out", "just-now");
+  dropOldNotes();
+  expect(kept()).not.toContain("Aina");
+  await idea.answer({ body: { prompt: "Rows of shells on a beach", goals: [] } });
+  await screen.findByDisplayValue("Rows of shells on a beach");
+  expect(kept()).not.toContain("Aina");
+});
+
 test("when the reply to Sign out gets lost, the words are gone all the same", async () => {
   write();
   fakeServer({

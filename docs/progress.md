@@ -14,20 +14,18 @@ Phases 4 and 5 are built, checked and in this repo: making games with AI ([plan]
 
 **The order, from the owner on 2026-12-29:** [feedback 1](plans/feedback-1-easier-and-fuller.md), then the [Games bank](plans/games-bank.md), then the rest of Phase 6, then tell the owner and **stop**. Phase 7 waits for their word.
 
-1. **Feedback 1** is built. The way in, moving pages and the eggs are in the owner's app. The rest is with `qa`.
-2. **The Games bank:** its server and 106 games are ready, all from our trials or written by hand. Its page is being tested.
+1. **Feedback 1** is finished and in this repo. The owner has to look at it.
+2. **The Games bank** is finished and in this repo: 106 games for Maths and English, all from our trials or written by hand. Science and Computing join when they're switched on.
 3. **Phase 6** ([plan](plans/phase-6-three-more-subjects.md)): the lists for Science (311) and Computing (215) are in, and **both are still switched off**. Of 20 Science wishes 18 became a game, and of 19 for Computing 14 did. The checks found every wrong question we planted (D-30). Humanities waits for its list.
 
-**Where the unfinished work is:** on the local branch `wip-feedback-1` (everything joined and tested so far) and on `wip-bank-page` (the page of the Games bank). They're updated often. The working copies are in a temporary folder, which a restart can clear.
-
-**What Phase 6 still needs,** about 500,000 tokens. The owner was asked on 2026-12-29 and hasn't answered yet, so don't use them:
+**What Phase 6 still needs.** The owner said yes to 500,000 more tokens on 2026-12-29: **Science first, Computing after it** with what's left:
 
 - a third game for Years 1 and 6 of Science, and for Years 2, 3, 4 and 6 of Computing
 - known wrong questions, five times each, for both subjects
 - `qa` makes games in both subjects in the app (CURR-1, 2, 4, 5 and 8). If they're good, switch the subjects on ([how](curriculum.md#loading-it-and-going-back))
 - samples for Maths and English, each fixed since `qa` found a fault: MAKE-4 (levels that clearly get harder, also in Year 1), MAKE-5 (nothing from a later year), MAKE-7 (30 ordinary wishes, none refused) and GAME-4 (no question with two right answers, in English)
 
-**ILMU tokens:** 8.5 million in all is the limit (D-29). About 8.25 million were used by 2026-12-29 at 18:40. Of the rest, 200,000 are for the owner's own games, so stop the trials. The trial is `python -m app.making.trial` in the `api` container. It prints what each game cost: add it up here.
+**ILMU tokens:** 9 million in all is the limit (D-29). About 8.25 million were used by 2026-12-29 at 21:30. Of the rest, 200,000 are for the owner's own games. The trial is `python -m app.making.trial` in the `api` container. It prints what each game cost: add it up here.
 
 **Can go when the owner doesn't need it:** the test account `games@demo.test` (48 AI games to look at), and the local branches `backup-phase-4` and `joined-phase-6`.
 
@@ -44,7 +42,9 @@ Phases 4 and 5 are built, checked and in this repo: making games with AI ([plan]
 - Known small things, left as they are after the review: a new PIN set during a pause doesn't stop the countdown on the child's tablet until they go back; if two families send the same new child ID at the same moment, one gets a server error; a child can sign the family's device out by creating an account of their own, which opens nothing. A parent who leaves during a slow sign-in has to sign in again, and a child who was inside retypes their PIN. The children's nests stay. With cookies blocked, signing in doesn't say why it can't work.
 - Two test steps are worded too strictly, and stay as they are: the owner didn't see the point of changing them. ACC-7 says 5 digits are refused; in fact the PIN box stops at 4. SAFE-1 leaves out the ID, the date added and the wrong-PIN count.
 - Known small things about making games: "Make it again" on an older game picks the child by year, because we don't store who a game was made for (that would be new data about a child: ask first). After a new edition, a suggestion may name a goal that already has a game. 'ai' and 'ay' sound the same when they're tapped.
+- Known small things on the newest pages: on the two smallest phones an 11-letter name breaks beside its stars. In "What they learn" the keyboard loses its place when the goal it's on leaves "Practise next". An egg that has left the bank stays on a shelf that's open already, and opening it says so.
 - A child finishes another round without internet, and the parent takes the game out before the result arrives: those stars are lost. When a parent takes a game out, its stars go from the total anyway.
+- **Our AI likes to put the right number in the middle.** In 11 of the 22 Maths games in the bank with numbers to choose from, always tapping the middle or the biggest one won. Those are rewritten by hand, and a test guards them. Games that parents make can still have it. To fix that, the writer has to be told and tried again, which costs tokens.
 - The three goals "places in a number, dividing and rounding" on one matching game are refused, with advice. That's right: nobody can keep them apart on one table.
 - Not tried yet: the voice on a real iPhone or iPad. They ask for a sound in parts, which the server now answers. Try it with a Year 1 game when one is at hand.
 - Commits use the owner's personal GitHub identity, set for this folder only.
@@ -90,3 +90,4 @@ Phases 4 and 5 are built, checked and in this repo: making games with AI ([plan]
 | 2026-12-29 | The lead made one English wish three times with the real AI, twice in the owner's app. Once it was refused, though nothing was wrong with it. Once the whole game was lost to a crash. Once it was made, with a false reason ("two 's's" in "occasion") and one line in bigger letters. The crash, the reason and the letters are fixed, each with a test. QA then found that the new check of letters called true explanations untrue, and that one invisible character could still lose a game. Both are fixed. |
 | 2026-12-29 | Owner tried the app and sent eleven points: the way in was confusing and showed children's names after signing out, games are too long, pages have gaps, and more ([the plan](plans/feedback-1-easier-and-fuller.md)). They also asked for a Games bank, after the feedback ([its plan](plans/games-bank.md)). The lead built the new way in (D-31), the golden egg, an egg for each subject and the movement between pages, while four engineers build the rest. The trials for Science and Computing wait, because games get fewer questions. |
 | 2026-12-29 | The first part of the owner's feedback is in: one door for parents and children, no child's name before a PIN or a password, nothing left after signing out (D-31), pages that move, a golden egg that glows when pointed at, and an egg for each subject. The rest of [the plan](plans/feedback-1-easier-and-fuller.md) is built in a copy and with `qa`. |
+| 2026-12-29 | The rest of the owner's feedback and the Games bank are in this repo. New since the morning: 12 questions in a game, any question can be deleted, ideas that AI writes anew each time, "What they learn" with one topic open and what to practise next, shelves with pages, eggs that can be dragged into a nest, and a valley for each child. QA read or solved every ready-made game and tested each part in the owner's Chrome. |

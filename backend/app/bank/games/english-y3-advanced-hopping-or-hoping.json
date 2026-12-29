@@ -1,0 +1,159 @@
+{
+  "title": "Hopping or hoping?",
+  "subject": "english",
+  "year": 3,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "hop + ing",
+        "choices": [
+          "hoping",
+          "hopeing",
+          "hopping"
+        ],
+        "why": "The vowel in 'hop' is short, so the last letter is doubled.",
+        "answer": 2,
+        "goal": "3Ww.02"
+      },
+      {
+        "id": "q2",
+        "ask": "hope + ing",
+        "choices": [
+          "hoping",
+          "hopping",
+          "hopeing"
+        ],
+        "why": "The vowel in 'hope' is long. The e goes, and nothing is doubled.",
+        "answer": 0,
+        "goal": "3Ww.02"
+      },
+      {
+        "id": "q3",
+        "ask": "ride + ing",
+        "choices": [
+          "rideing",
+          "ridding",
+          "riding"
+        ],
+        "why": "The vowel in 'ride' is long. The e goes, and nothing is doubled.",
+        "answer": 2,
+        "goal": "3Ww.02"
+      },
+      {
+        "id": "q4",
+        "ask": "swim + ing",
+        "choices": [
+          "swimeing",
+          "swiming",
+          "swimming"
+        ],
+        "why": "The vowel in 'swim' is short, so the last letter is doubled.",
+        "answer": 2,
+        "goal": "3Ww.02"
+      },
+      {
+        "id": "q5",
+        "ask": "stop + ed",
+        "choices": [
+          "stopped",
+          "stopd",
+          "stoped"
+        ],
+        "why": "The vowel in 'stop' is short, so the last letter is doubled.",
+        "answer": 0,
+        "goal": "3Ww.02"
+      },
+      {
+        "id": "q6",
+        "ask": "smile + ed",
+        "choices": [
+          "smilled",
+          "smileed",
+          "smiled"
+        ],
+        "why": "The vowel in 'smile' is long. The e goes, and nothing is doubled.",
+        "answer": 2,
+        "goal": "3Ww.02"
+      },
+      {
+        "id": "q7",
+        "ask": "bake + ing",
+        "choices": [
+          "baking",
+          "bakeing",
+          "bakking"
+        ],
+        "why": "The vowel in 'bake' is long. The e goes, and nothing is doubled.",
+        "answer": 0,
+        "goal": "3Ww.02"
+      },
+      {
+        "id": "q8",
+        "ask": "clap + ed",
+        "choices": [
+          "clapped",
+          "clapd",
+          "claped"
+        ],
+        "why": "The vowel in 'clap' is short, so the last letter is doubled.",
+        "answer": 0,
+        "goal": "3Ww.02"
+      },
+      {
+        "id": "q9",
+        "ask": "run + ing",
+        "choices": [
+          "runing",
+          "runeing",
+          "running"
+        ],
+        "why": "The vowel in 'run' is short, so the last letter is doubled.",
+        "answer": 2,
+        "goal": "3Ww.02"
+      },
+      {
+        "id": "q10",
+        "ask": "write + ing",
+        "choices": [
+          "writeing",
+          "writting",
+          "writing"
+        ],
+        "why": "The vowel in 'write' is long. The e goes, and nothing is doubled.",
+        "answer": 2,
+        "goal": "3Ww.02"
+      },
+      {
+        "id": "q11",
+        "ask": "tape + ed",
+        "choices": [
+          "taped",
+          "tapped",
+          "tapeed"
+        ],
+        "why": "The vowel in 'tape' is long. The e goes, and nothing is doubled.",
+        "answer": 0,
+        "goal": "3Ww.02"
+      },
+      {
+        "id": "q12",
+        "ask": "tap + ed",
+        "choices": [
+          "taped",
+          "tapd",
+          "tapped"
+        ],
+        "why": "The vowel in 'tap' is short, so the last letter is doubled.",
+        "answer": 2,
+        "goal": "3Ww.02"
+      }
+    ]
+  }
+}

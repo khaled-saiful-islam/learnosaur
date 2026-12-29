@@ -1,0 +1,171 @@
+{
+  "title": "Bigger, biggest",
+  "subject": "english",
+  "year": 2,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "spot",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "One sentence is wrong. Which one?",
+        "lines": [
+          "A bus is bigger than a car.",
+          "My bag is more big than yours.",
+          "An ant is smaller than a bee."
+        ],
+        "wrong": 1,
+        "fix": "My bag is bigger than yours.",
+        "why": "Comparing two things? Add -er to a short word: bigger.",
+        "goal": "2Wg.10"
+      },
+      {
+        "id": "q2",
+        "ask": "One sentence is wrong. Which one?",
+        "lines": [
+          "Ben is the most tall in our class.",
+          "Mia is taller than Sam.",
+          "This is the longest snake."
+        ],
+        "wrong": 0,
+        "fix": "Ben is the tallest in our class.",
+        "why": "The most of all? Add -est to a short word: tallest.",
+        "goal": "2Wg.10"
+      },
+      {
+        "id": "q3",
+        "ask": "One sentence is wrong. Which one?",
+        "lines": [
+          "Today is colder than yesterday.",
+          "Ice is colder than milk.",
+          "This is the most cold day."
+        ],
+        "wrong": 2,
+        "fix": "This is the coldest day.",
+        "why": "The most of all? Add -est to a short word: coldest.",
+        "goal": "2Wg.10"
+      },
+      {
+        "id": "q4",
+        "ask": "One sentence is wrong. Which one?",
+        "lines": [
+          "A cheetah is faster than a lion.",
+          "A snail is slowest than a cat.",
+          "I am the fastest in my team."
+        ],
+        "wrong": 1,
+        "fix": "A snail is slower than a cat.",
+        "why": "Comparing two things? Add -er to a short word: slower.",
+        "goal": "2Wg.10"
+      },
+      {
+        "id": "q5",
+        "ask": "One sentence is wrong. Which one?",
+        "lines": [
+          "My brother is older than me.",
+          "Grandpa is the older of us all.",
+          "The baby is the youngest."
+        ],
+        "wrong": 1,
+        "fix": "Grandpa is the oldest of us all.",
+        "why": "The most of all? Add -est to a short word: oldest.",
+        "goal": "2Wg.10"
+      },
+      {
+        "id": "q6",
+        "ask": "One sentence is wrong. Which one?",
+        "lines": [
+          "This box is more heavier than that one.",
+          "A brick is harder than a pillow.",
+          "Silk is softer than wool."
+        ],
+        "wrong": 0,
+        "fix": "This box is heavier than that one.",
+        "why": "'Heavier' says it already. It doesn't need 'more'.",
+        "goal": "2Wg.10"
+      },
+      {
+        "id": "q7",
+        "ask": "One sentence is wrong. Which one?",
+        "lines": [
+          "Summer is hotter than winter.",
+          "The sun is hoter than the moon.",
+          "It was the hottest day."
+        ],
+        "wrong": 1,
+        "fix": "The sun is hotter than the moon.",
+        "why": "In 'hotter' the t is doubled.",
+        "goal": "2Wg.10"
+      },
+      {
+        "id": "q8",
+        "ask": "One sentence is wrong. Which one?",
+        "lines": [
+          "The church is higher than the shop.",
+          "The hill is the highest place.",
+          "The bridge is highest than the bus."
+        ],
+        "wrong": 2,
+        "fix": "The bridge is higher than the bus.",
+        "why": "Comparing two things? Add -er to a short word: higher.",
+        "goal": "2Wg.10"
+      },
+      {
+        "id": "q9",
+        "ask": "One sentence is wrong. Which one?",
+        "lines": [
+          "My socks are the cleaner in the drawer.",
+          "Your hands are cleaner now.",
+          "This is the cleanest cup."
+        ],
+        "wrong": 0,
+        "fix": "My socks are the cleanest in the drawer.",
+        "why": "The most of all? Add -est to a short word: cleanest.",
+        "goal": "2Wg.10"
+      },
+      {
+        "id": "q10",
+        "ask": "One sentence is wrong. Which one?",
+        "lines": [
+          "I have the shortest pencil.",
+          "Her hair is shorter than mine.",
+          "This path is the most short."
+        ],
+        "wrong": 2,
+        "fix": "This path is the shortest.",
+        "why": "The most of all? Add -est to a short word: shortest.",
+        "goal": "2Wg.10"
+      },
+      {
+        "id": "q11",
+        "ask": "One sentence is wrong. Which one?",
+        "lines": [
+          "The kitten is happyer now.",
+          "The kitten is happier than the puppy.",
+          "It is the happiest kitten."
+        ],
+        "wrong": 0,
+        "fix": "The kitten is happier now.",
+        "why": "In 'happier' the y changes to an i.",
+        "goal": "2Wg.10"
+      },
+      {
+        "id": "q12",
+        "ask": "One sentence is wrong. Which one?",
+        "lines": [
+          "This is a good book.",
+          "That book is gooder.",
+          "It is the best book of all."
+        ],
+        "wrong": 1,
+        "fix": "That book is better.",
+        "why": "'Good' has words of its own: good, better, best.",
+        "goal": "2Wg.10"
+      }
+    ]
+  }
+}

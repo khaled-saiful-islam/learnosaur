@@ -1,0 +1,117 @@
+{
+  "title": "Number patterns",
+  "subject": "maths",
+  "year": 2,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Goes up by 2s"
+      },
+      {
+        "id": "g2",
+        "label": "Goes up by 5s"
+      },
+      {
+        "id": "g3",
+        "label": "Goes down by 2s"
+      },
+      {
+        "id": "g4",
+        "label": "Goes down by 5s"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "Each number is 2 more than the one before it.",
+        "goal": "2Nc.06",
+        "text": "2, 4, 6, 8",
+        "group": "g1"
+      },
+      {
+        "id": "q2",
+        "why": "Each number is 2 less than the one before it.",
+        "goal": "2Nc.06",
+        "text": "10, 8, 6, 4",
+        "group": "g3"
+      },
+      {
+        "id": "q3",
+        "why": "Each number is 2 more than the one before it.",
+        "goal": "2Nc.06",
+        "text": "30, 32, 34, 36",
+        "group": "g1"
+      },
+      {
+        "id": "q4",
+        "why": "Each number is 2 less than the one before it.",
+        "goal": "2Nc.06",
+        "text": "50, 48, 46, 44",
+        "group": "g3"
+      },
+      {
+        "id": "q5",
+        "why": "Each number is 5 less than the one before it.",
+        "goal": "2Nc.06",
+        "text": "60, 55, 50, 45",
+        "group": "g4"
+      },
+      {
+        "id": "q6",
+        "why": "Each number is 5 more than the one before it.",
+        "goal": "2Nc.06",
+        "text": "70, 75, 80, 85",
+        "group": "g2"
+      },
+      {
+        "id": "q7",
+        "why": "Each number is 5 less than the one before it.",
+        "goal": "2Nc.06",
+        "text": "95, 90, 85, 80",
+        "group": "g4"
+      },
+      {
+        "id": "q8",
+        "why": "Each number is 5 more than the one before it.",
+        "goal": "2Nc.06",
+        "text": "11, 16, 21, 26",
+        "group": "g2"
+      },
+      {
+        "id": "q9",
+        "why": "Each number is 5 less than the one before it.",
+        "goal": "2Nc.06",
+        "text": "100, 95, 90, 85",
+        "group": "g4"
+      },
+      {
+        "id": "q10",
+        "why": "Each number is 2 more than the one before it.",
+        "goal": "2Nc.06",
+        "text": "22, 24, 26, 28",
+        "group": "g1"
+      },
+      {
+        "id": "q11",
+        "why": "Each number is 5 more than the one before it.",
+        "goal": "2Nc.06",
+        "text": "42, 47, 52, 57",
+        "group": "g2"
+      },
+      {
+        "id": "q12",
+        "why": "Each number is 2 less than the one before it.",
+        "goal": "2Nc.06",
+        "text": "41, 39, 37, 35",
+        "group": "g3"
+      }
+    ]
+  }
+}

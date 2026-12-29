@@ -1,9 +1,8 @@
-import { goAcross, Link } from "../../ui/route";
 import type { FamilyChild } from "../children/useChildren";
 import type { Subject } from "../games/content";
 import { SUBJECTS } from "../games/games";
 import { syllabusOf } from "./address";
-import { VIEW } from "./Years";
+import { Strip, Way } from "./Strip";
 
 type SubjectsProps = {
   child: FamilyChild;
@@ -16,21 +15,16 @@ type SubjectsProps = {
 export function Subjects({ child, all, subject, year }: SubjectsProps) {
   if (all.every((each) => each === subject)) return null;
   return (
-    <nav aria-label="Subjects" className="gutter mt-4">
-      <ul className="flex flex-wrap items-center justify-center gap-2 max-sm:gap-1.5">
-        {all.map((each) => (
-          <li key={each}>
-            <Link
-              to={syllabusOf(child.id, each, year === child.year ? undefined : year)}
-              go={goAcross}
-              aria-current={each === subject ? "page" : undefined}
-              className={`${VIEW} px-4`}
-            >
-              {SUBJECTS[each]}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <Strip label="Subjects">
+      {all.map((each) => (
+        <Way
+          key={each}
+          to={syllabusOf(child.id, each, year === child.year ? undefined : year)}
+          isHere={each === subject}
+        >
+          <span className="px-2.5">{SUBJECTS[each]}</span>
+        </Way>
+      ))}
+    </Strip>
   );
 }

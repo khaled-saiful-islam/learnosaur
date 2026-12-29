@@ -27,7 +27,14 @@ export async function expectNothingCutOff(page: Page, widths = WIDTHS) {
       .poll(() => page.evaluate(findProblems), { ...settled, message: `at ${String(width)} px` })
       .toEqual([]);
   }
-  if (before) await page.setViewportSize(before);
+  await backTo(page, before);
+}
+
+/** The size it was before. What a page of that size shows, such as an arrow, is there again. */
+async function backTo(page: Page, size: ReturnType<Page["viewportSize"]>) {
+  if (!size) return;
+  await page.setViewportSize(size);
+  await page.evaluate(drawnAgain);
 }
 
 /** With text of the usual size, no word in there is broken, however long. Not even with a hyphen. */
@@ -44,7 +51,7 @@ export async function expectWholeWords(page: Page, widths: number[], where = "bo
       })
       .toEqual([]);
   }
-  if (before) await page.setViewportSize(before);
+  await backTo(page, before);
 }
 
 function findSplitWords(where: string): string[] {
@@ -110,7 +117,10 @@ function findProblems(): string[] {
   nests.forEach((nest) => (nest.style.cssText += "scale: none; transition: none"));
   const texts = [...document.querySelectorAll<HTMLElement>(TEXTS)]
     // Words only for screen readers are hidden on purpose.
-    .filter((element) => element.checkVisibility() && !element.matches(".sr-only"))
+    .filter(
+      (element) =>
+        element.checkVisibility({ visibilityProperty: true }) && !element.matches(".sr-only"),
+    )
     .map((element) => ({ element, box: boxOf(element) }));
   bars.forEach((bar) => (bar.style.position = ""));
   const name = (element: HTMLElement) =>
@@ -222,16 +232,16 @@ export async function expectDarkWordsInTheSky(
       expect.soft(await page.evaluate(findWordsOnDarkLand), where).toEqual([]);
     }
   await setTextSize(page, 100);
-  if (before) await page.setViewportSize(before);
+  await backTo(page, before);
 }
 
 function findWordsOnDarkLand(): string[] {
   const DARK = ["hill", "wine", "plum", "verm"].map((name) => `var(--color-${name})`);
   /** A sheet that covers the land, so what lies behind it doesn't matter */
   const isPaper = (it: Element) => it.matches(".on-paper");
-  const words = [...document.querySelectorAll("h1, h1 + p, h1 + div p, [data-in-the-sky]")].filter(
-    (element) => !element.matches(".cut"),
-  );
+  const words = [
+    ...document.querySelectorAll("h1, h1 + p, h1 + div p, [data-in-the-sky], [data-sky] p"),
+  ].filter((element) => !element.matches(".cut"));
   return words.flatMap((element) => {
     element.scrollIntoView({ block: "center" });
     const text = document.createRange();
@@ -251,7 +261,9 @@ function findWordsOnDarkLand(): string[] {
 }
 
 /** What a browser does when someone chooses a bigger text size. */
-export const setTextSize = (page: Page, percent: number) =>
-  page.evaluate((size) => {
+export async function setTextSize(page: Page, percent: number) {
+  await page.evaluate((size) => {
     document.documentElement.style.fontSize = `${String(size)}%`;
   }, percent);
+  await page.evaluate(drawnAgain);
+}

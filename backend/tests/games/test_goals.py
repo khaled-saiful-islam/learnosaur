@@ -8,8 +8,9 @@ from httpx import AsyncClient
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.games.content import check_content, least_questions, questions
+from app.games.content import check_content, questions, read_content
 from app.games.models import Game
+from app.games.pick import asked_in
 from app.games.samples import SAMPLES, NewGame
 from app.games.service import GoalError, add_game, add_sample
 from app.progress.models import GoalPlay
@@ -66,20 +67,23 @@ def test_a_goal_that_is_no_code(goal: Any) -> None:
         check_content({**raw, "items": [{**raw["items"][0], "goal": goal}, *raw["items"][1:]]})
 
 
-@pytest.mark.parametrize(
-    ("type_", "younger", "older"),
-    [("sort", 14, 18), ("match", 16, 18), ("quick", 20, 24), ("order", 10, 10), ("spot", 12, 12)],
-)
-def test_from_year_3_on_a_new_game_needs_more(type_: str, younger: int, older: int) -> None:
-    """GAME-6."""
-    assert [least_questions(type_, year) for year in range(1, 7)] == [younger] * 2 + [older] * 4
+@pytest.mark.parametrize(("year", "goal"), [(1, "1Np.03"), (3, "3Ni.07"), (6, "6Nc.02")])
+async def test_a_new_game_is_as_long_in_every_year(
+    db: AsyncSession, parent: Family, year: int, goal: str
+) -> None:
+    """GAME-6, D-32. Before, it needed up to 24 from Year 3 on."""
+    await load(db, DATA)
+    details: dict[str, Any] = {"title": "T", "subject": "maths", "year": year, "level": "easy"}
 
+    async def add(count: int) -> None:
+        content = with_goals(read_content(quick(count)), goal)
+        await add_game(db, parent.id, NewGame(**details, content=content))
 
-def test_enough_for_year_2_is_not_enough_for_year_3() -> None:
-    check_content(quick(20), 2)
-    with pytest.raises(ValueError, match="It needs 24 to 24 items, not 20"):
-        check_content(quick(20), 3)
-    check_content(quick(24), 6)
+    for count in (9, 13, 24):
+        with pytest.raises(ValueError, match=f"It needs 10 to 12 items, not {count}"):
+            await add(count)
+    for count in (10, 12):
+        await add(count)
 
 
 @pytest.mark.parametrize(
@@ -92,9 +96,10 @@ async def test_a_new_game_needs_a_listed_goal_for_every_question(
     await load(db, DATA)
     twins = sample("Times table twins")
     details = twins.model_dump(exclude={"content"})
+    content = asked_in(twins.content, uuid4())
     with pytest.raises(GoalError):
-        await add_game(db, parent.id, NewGame(**details, content=with_goals(twins.content, *codes)))
-    await add_game(db, parent.id, NewGame(**details, content=twins.content))
+        await add_game(db, parent.id, NewGame(**details, content=with_goals(content, *codes)))
+    await add_game(db, parent.id, NewGame(**details, content=content))
     assert len((await db.scalars(select(Game))).all()) == 1
 
 
@@ -130,7 +135,9 @@ async def test_a_childs_copy_says_nothing_about_goals(
     game = await new_game(parent, title)
     await share(parent_client, game, kid)
     copy = (await start(kids_client, game)).json()
-    assert set(copy) == {"id", "title", "type", "subject", "level", "listen", "content"}
+    assert set(copy) == {
+        *("id", "title", "type", "subject", "level", "listen", "content", "more"),
+    }
     assert not {"goal", "goals", "prompt"} & every_key(copy)
     assert not {"goal", "goals", "prompt"} & every_key(await my_games(kids_client))
     assert "3Ni.07" not in str(copy)

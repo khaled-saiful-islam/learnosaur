@@ -1,0 +1,159 @@
+{
+  "title": "What did they say?",
+  "subject": "english",
+  "year": 5,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "\"I am tired,\" said Mia. Which one reports it?",
+        "choices": [
+          "Mia said that she were tired.",
+          "Mia said that she was tired.",
+          "Mia said that I am tired."
+        ],
+        "why": "In reported speech the verb goes one step back: 'am' becomes 'was'.",
+        "answer": 1,
+        "goal": "5Rg.01"
+      },
+      {
+        "id": "q2",
+        "ask": "\"I like chess,\" said Omar. Which one reports it?",
+        "choices": [
+          "\"Omar said that he liked chess.\"",
+          "Omar said that I like chess.",
+          "Omar said that he liked chess."
+        ],
+        "why": "In reported speech the verb goes one step back: 'like' becomes 'liked'.",
+        "answer": 2,
+        "goal": "5Rg.01"
+      },
+      {
+        "id": "q3",
+        "ask": "\"We are lost,\" said the boys. Which one reports it?",
+        "choices": [
+          "The boys said that they was lost.",
+          "The boys said that we are lost.",
+          "The boys said that they were lost."
+        ],
+        "why": "In reported speech the verb goes one step back: 'are' becomes 'were'.",
+        "answer": 2,
+        "goal": "5Rg.01"
+      },
+      {
+        "id": "q4",
+        "ask": "\"I can swim,\" said Lena. Which one reports it?",
+        "choices": [
+          "Lena said that I can swim.",
+          "Lena said that she could swim.",
+          "Lena said that she can swam."
+        ],
+        "why": "In reported speech the verb goes one step back: 'can' becomes 'could'.",
+        "answer": 1,
+        "goal": "5Rg.01"
+      },
+      {
+        "id": "q5",
+        "ask": "Which one gives the exact words?",
+        "choices": [
+          "Raj said that he had a new kite.",
+          "\"I have a new kite,\" said Raj.",
+          "Raj told us about his new kite."
+        ],
+        "why": "Exact words stand between speech marks.",
+        "answer": 1,
+        "goal": "5Rg.01"
+      },
+      {
+        "id": "q6",
+        "ask": "\"It is raining,\" said Dad. Which one reports it?",
+        "choices": [
+          "Dad said that it raining.",
+          "Dad said that it was raining.",
+          "Dad said that \"it is raining\"."
+        ],
+        "why": "In reported speech the verb goes one step back: 'is' becomes 'was'.",
+        "answer": 1,
+        "goal": "5Rg.01"
+      },
+      {
+        "id": "q7",
+        "ask": "\"I will help,\" said Zoe. Which one reports it?",
+        "choices": [
+          "Zoe said that she would help.",
+          "Zoe said that I will help.",
+          "Zoe said that she help."
+        ],
+        "why": "In reported speech the verb goes one step back: 'will' becomes 'would'.",
+        "answer": 0,
+        "goal": "5Rg.01"
+      },
+      {
+        "id": "q8",
+        "ask": "Ivan said that he was hungry. What were his words?",
+        "choices": [
+          "\"He was hungry,\" said Ivan.",
+          "\"I am hungry,\" said Ivan.",
+          "\"I am hungry, said Ivan.\""
+        ],
+        "why": "Ivan speaks about himself, so he says 'I am'.",
+        "answer": 1,
+        "goal": "5Rg.01"
+      },
+      {
+        "id": "q9",
+        "ask": "Eva said that she had a cold. What were her words?",
+        "choices": [
+          "\"I have a cold,\" said Eva.",
+          "\"She had a cold,\" said Eva.",
+          "I have a cold, said Eva."
+        ],
+        "why": "Eva speaks about herself, so she says 'I have'.",
+        "answer": 0,
+        "goal": "5Rg.01"
+      },
+      {
+        "id": "q10",
+        "ask": "\"My bag is heavy,\" said Tess. Which one reports it?",
+        "choices": [
+          "Tess said that her bag was heavy.",
+          "Tess said that my bag was heavy.",
+          "Tess said that her bag were heavy."
+        ],
+        "why": "'My' becomes 'her', and 'is' becomes 'was'.",
+        "answer": 0,
+        "goal": "5Rg.01"
+      },
+      {
+        "id": "q11",
+        "ask": "\"Where is my hat?\" asked Jo. Which one reports it?",
+        "choices": [
+          "Jo asked where was her hat?",
+          "Jo asked where her hat was.",
+          "Jo asked where is my hat?"
+        ],
+        "why": "A reported question has no question mark, and the verb comes last.",
+        "answer": 1,
+        "goal": "5Rg.01"
+      },
+      {
+        "id": "q12",
+        "ask": "\"Sit down,\" said the coach. Which one reports it?",
+        "choices": [
+          "The coach told us sit down.",
+          "The coach told us to sit down.",
+          "The coach told us \"to sit down\"."
+        ],
+        "why": "A reported command uses 'to': told us to sit down.",
+        "answer": 1,
+        "goal": "5Rg.01"
+      }
+    ]
+  }
+}

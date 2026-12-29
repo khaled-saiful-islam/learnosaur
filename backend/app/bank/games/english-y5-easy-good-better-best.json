@@ -1,0 +1,159 @@
+{
+  "title": "Good, better, best",
+  "subject": "english",
+  "year": 5,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "thin, thinner, ___",
+        "choices": [
+          "thinest",
+          "thinnest",
+          "most thin"
+        ],
+        "why": "A short vowel: the n is doubled.",
+        "answer": 1,
+        "goal": "5Wg.07"
+      },
+      {
+        "id": "q2",
+        "ask": "good, ___, best",
+        "choices": [
+          "better",
+          "more good",
+          "gooder"
+        ],
+        "why": "'Good' has words of its own: good, better, best.",
+        "answer": 0,
+        "goal": "5Wg.07"
+      },
+      {
+        "id": "q3",
+        "ask": "bad, worse, ___",
+        "choices": [
+          "most bad",
+          "baddest",
+          "worst"
+        ],
+        "why": "'Bad' has words of its own: bad, worse, worst.",
+        "answer": 2,
+        "goal": "5Wg.07"
+      },
+      {
+        "id": "q4",
+        "ask": "many, ___, most",
+        "choices": [
+          "more",
+          "manier",
+          "most many"
+        ],
+        "why": "'Many' has words of its own: many, more, most.",
+        "answer": 0,
+        "goal": "5Wg.07"
+      },
+      {
+        "id": "q5",
+        "ask": "Gold is ___ than tin.",
+        "choices": [
+          "more expensive",
+          "expensiver",
+          "most expensive"
+        ],
+        "why": "A long word takes 'more' to compare two things.",
+        "answer": 0,
+        "goal": "5Wg.07"
+      },
+      {
+        "id": "q6",
+        "ask": "She runs ___ than me.",
+        "choices": [
+          "fastest",
+          "faster",
+          "more fast"
+        ],
+        "why": "'Fast' takes -er to compare two.",
+        "answer": 1,
+        "goal": "5Wg.07"
+      },
+      {
+        "id": "q7",
+        "ask": "This is the ___ film I have ever seen.",
+        "choices": [
+          "excitingest",
+          "most exciting",
+          "more exciting"
+        ],
+        "why": "A long word takes 'most' for the top of all.",
+        "answer": 1,
+        "goal": "5Wg.07"
+      },
+      {
+        "id": "q8",
+        "ask": "Tom sings ___ than his brother.",
+        "choices": [
+          "loudlier",
+          "more loudly",
+          "most loudly"
+        ],
+        "why": "Words that end in -ly take 'more' to compare two.",
+        "answer": 1,
+        "goal": "5Wg.07"
+      },
+      {
+        "id": "q9",
+        "ask": "heavy, heavier, ___",
+        "choices": [
+          "heavyest",
+          "most heavy",
+          "heaviest"
+        ],
+        "why": "The y changes to an i before -est.",
+        "answer": 2,
+        "goal": "5Wg.07"
+      },
+      {
+        "id": "q10",
+        "ask": "Of all of us, Ana works the ___.",
+        "choices": [
+          "most carefully",
+          "carefullest",
+          "more carefully"
+        ],
+        "why": "Words that end in -ly take 'most' for the top of all.",
+        "answer": 0,
+        "goal": "5Wg.07"
+      },
+      {
+        "id": "q11",
+        "ask": "far, further, ___",
+        "choices": [
+          "farest",
+          "furthest",
+          "most far"
+        ],
+        "why": "'Far' has words of its own: far, further, furthest.",
+        "answer": 1,
+        "goal": "5Wg.07"
+      },
+      {
+        "id": "q12",
+        "ask": "A mountain is ___ than a hill.",
+        "choices": [
+          "higher",
+          "highest",
+          "more high"
+        ],
+        "why": "A short word takes -er to compare two.",
+        "answer": 0,
+        "goal": "5Wg.07"
+      }
+    ]
+  }
+}

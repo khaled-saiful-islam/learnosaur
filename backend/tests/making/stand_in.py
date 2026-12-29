@@ -12,10 +12,11 @@ else, so a journey can choose how it goes:
 
 import asyncio
 import re
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Sequence
 from typing import Literal
 
 from app.games.content import (
+    MOST_QUESTIONS,
     GameContent,
     OrderItem,
     Pair,
@@ -24,16 +25,30 @@ from app.games.content import (
     SortItem,
     SpotItem,
     questions,
+    with_questions,
 )
 from app.games.samples import SAMPLES
 from app.making.kinds import KINDS
-from app.making.parts import Changed, Failed, Goal, Made, Refused, Understood, Used, Wish
+from app.making.parts import (
+    Changed,
+    Failed,
+    Goal,
+    IdeaWish,
+    Made,
+    Refused,
+    Thought,
+    Understood,
+    Used,
+    Wish,
+)
+from app.making.prompt import MOST_LETTERS
 from app.making.wiring import Parts
 from tests.sums import is_true, value
 
 SLOW_STEP_SECONDS = 3.0
 READING = Used(models=("stand-in-reader",), prompt_version="read-0", tokens=10)
 MAKING = Used(models=("stand-in-writer", "stand-in-checker"), prompt_version="make-0", tokens=300)
+THINKING = Used(models=("stand-in-writer",), prompt_version="think-0", tokens=90)
 REFUSED = "We only make games to practise school work, so we can't make this one."
 INSTEAD = "Practise counting on from any number."
 NOT_RIGHT = "That answer isn't right. Look at it once more."
@@ -71,7 +86,14 @@ async def check(changed: Changed) -> str | None:
     return None if right else NOT_RIGHT
 
 
-STAND_IN = Parts(read=read, make=make, check=check)
+async def think(wish: IdeaWish, nicknames: Sequence[str]) -> Thought:
+    """Another idea each time, because the spark is another one."""
+    spark, goals = wish.spark, "; ".join(it.words for it in wish.goals)
+    text = f"{spark.setting} {spark.twist} Practise this: {goals}. Start with the easiest ones."
+    return Thought(text[:MOST_LETTERS], THINKING)
+
+
+STAND_IN = Parts(read=read, make=make, check=check, think=think)
 
 
 def sample_for(wish: Wish) -> tuple[str, GameContent]:
@@ -79,15 +101,16 @@ def sample_for(wish: Wish) -> tuple[str, GameContent]:
     kinds, year = KINDS[wish.subject], 1 if wish.year < 3 else 3
     type_ = wish.type or ("match" if "match" in kinds else kinds[0])
     sample = next(it for it in SAMPLES if (it.content.type, it.year) == (type_, year))
-    return sample.title, with_goals(sample.content, *(goal.code for goal in wish.goals))
+    # Our samples are as long as games were before D-32. A new one is shorter.
+    short = with_questions(sample.content, questions(sample.content)[:MOST_QUESTIONS])
+    return sample.title, with_goals(short, *(goal.code for goal in wish.goals))
 
 
 def with_goals(content: GameContent, *codes: str | None) -> GameContent:
-    items = tuple(
-        it.model_copy(update={"goal": codes[number % len(codes)]})
-        for number, it in enumerate(questions(content))
+    asked = enumerate(questions(content))
+    return with_questions(
+        content, [it.model_copy(update={"goal": codes[n % len(codes)]}) for n, it in asked]
     )
-    return content.model_copy(update={"pairs" if content.type == "match" else "items": items})
 
 
 def _words(wish: Wish) -> set[str]:

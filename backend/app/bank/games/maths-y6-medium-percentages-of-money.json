@@ -1,0 +1,159 @@
+{
+  "title": "Percentages of money",
+  "subject": "maths",
+  "year": 6,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "why": "50% is the same as a half. To find a half, divide by 2. 150 ÷ 2 = 75.",
+        "goal": "6Nf.07",
+        "ask": "What is 50% of £150?",
+        "choices": [
+          "£50",
+          "£75",
+          "£100"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q2",
+        "why": "First find 10% by dividing by 10. 250 ÷ 10 = 25. Then double it to get 20%. 25 × 2 = 50.",
+        "goal": "6Nf.07",
+        "ask": "What is 20% of £250?",
+        "choices": [
+          "£20",
+          "£125",
+          "£50"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q3",
+        "why": "To find 1%, divide the number by 100. 500 ÷ 100 = 5.",
+        "goal": "6Nf.07",
+        "ask": "What is 1% of £500?",
+        "choices": [
+          "£50",
+          "£1",
+          "£5"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q4",
+        "why": "10% is £8, so 30% is £24. 5% is £4. £24 + £4 = £28.",
+        "goal": "6Nf.07",
+        "ask": "What is 35% of £80?",
+        "choices": [
+          "£28",
+          "£35",
+          "£40"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q5",
+        "why": "First find 10% by dividing by 10. 70 ÷ 10 = 7. Then multiply by 9 to get 90%. 7 × 9 = 63.",
+        "goal": "6Nf.07",
+        "ask": "What is 90% of £70?",
+        "choices": [
+          "£63",
+          "£90",
+          "£7"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q6",
+        "why": "10% is £15. 1% is £1.50, so 2% is £3. £15 + £3 = £18.",
+        "goal": "6Nf.07",
+        "ask": "What is 12% of £150?",
+        "choices": [
+          "£18",
+          "£12",
+          "£30"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q7",
+        "why": "10% is £12, so 5% is £6 and 15% is £18. £120 − £18 = £102.",
+        "goal": "6Nf.07",
+        "ask": "What is 85% of £120?",
+        "choices": [
+          "£85",
+          "£20",
+          "£102"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q8",
+        "why": "Find 50% (£90) and 5% (£9). Then add them together. £90 + £9 = £99.",
+        "goal": "6Nf.07",
+        "ask": "What is 55% of £180?",
+        "choices": [
+          "£55",
+          "£99",
+          "£90"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q9",
+        "why": "Find 50% (£70) and 10% (£14). Add them to get 60% (£84). Then add 5% (£7) to get 65% (£91).",
+        "goal": "6Nf.07",
+        "ask": "What is 65% of £140?",
+        "choices": [
+          "£65",
+          "£14",
+          "£91"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q10",
+        "why": "First find 10% by dividing by 10. 95 ÷ 10 = 9.5. Then multiply by 8 to get 80%. 9.5 × 8 = 76.",
+        "goal": "6Nf.07",
+        "ask": "What is 80% of £95?",
+        "choices": [
+          "£80",
+          "£19",
+          "£76"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q11",
+        "why": "25% is a quarter. 160 ÷ 4 = 40.",
+        "goal": "6Nf.07",
+        "ask": "What is 25% of £160?",
+        "choices": [
+          "£40",
+          "£25",
+          "£80"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q12",
+        "why": "Find 10% (£42). Half of that is 5%. Half of 42 is 21.",
+        "goal": "6Nf.07",
+        "ask": "What is 5% of £420?",
+        "choices": [
+          "£21",
+          "£42",
+          "£4.20"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "title": "Number detective",
+  "subject": "maths",
+  "year": 5,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "why": "A number is a multiple of 4 if its last two digits are. 28 ÷ 4 = 7.",
+        "goal": "5Ni.07",
+        "ask": "Which number is a multiple of 4?",
+        "choices": [
+          "322",
+          "326",
+          "328"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q2",
+        "why": "A prime number has only two factors: 1 and itself. 97 can only be divided by 1 and 97.",
+        "goal": "5Ni.06",
+        "ask": "Is 97 a prime number?",
+        "choices": [
+          "Yes",
+          "No"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q3",
+        "why": "A number is a multiple of 4 if its last two digits are. 76 ÷ 4 = 19.",
+        "goal": "5Ni.07",
+        "ask": "Which number is a multiple of 4?",
+        "choices": [
+          "982",
+          "976",
+          "978"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q4",
+        "why": "A composite number has more than two factors. 119 can be divided by 7 and 17.",
+        "goal": "5Ni.06",
+        "ask": "Which number is composite?",
+        "choices": [
+          "119",
+          "127",
+          "131"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q5",
+        "why": "A number is a multiple of 8 if its last three digits are. 712 ÷ 8 = 89.",
+        "goal": "5Ni.07",
+        "ask": "Which number is a multiple of 8?",
+        "choices": [
+          "706",
+          "712",
+          "708"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q6",
+        "why": "A prime number has only two factors. 87 has 1, 3, 29 and 87 as factors.",
+        "goal": "5Ni.06",
+        "ask": "Is 87 a prime number?",
+        "choices": [
+          "No",
+          "Yes"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q7",
+        "why": "A composite number has more than two factors. 161 can be divided by 7 and 23.",
+        "goal": "5Ni.06",
+        "ask": "Which number is composite?",
+        "choices": [
+          "157",
+          "161",
+          "163"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q8",
+        "why": "A number is a multiple of 4 if its last two digits are. 24 ÷ 4 = 6.",
+        "goal": "5Ni.07",
+        "ask": "Which number is a multiple of 4?",
+        "choices": [
+          "922",
+          "926",
+          "924"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q9",
+        "why": "A composite number has more than two factors. 187 can be divided by 11 and 17.",
+        "goal": "5Ni.06",
+        "ask": "Which number is composite?",
+        "choices": [
+          "187",
+          "191",
+          "193"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q10",
+        "why": "A prime number has only two factors: 1 and itself. 89 can only be divided by 1 and 89.",
+        "goal": "5Ni.06",
+        "ask": "Is 89 a prime number?",
+        "choices": [
+          "Yes",
+          "No"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q11",
+        "why": "A number is a multiple of 4 if its last two digits are. 60 ÷ 4 = 15.",
+        "goal": "5Ni.07",
+        "ask": "Which number is a multiple of 4?",
+        "choices": [
+          "660",
+          "658",
+          "654"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q12",
+        "why": "A composite number has more than two factors. 203 can be divided by 7 and 29.",
+        "goal": "5Ni.06",
+        "ask": "Which number is composite?",
+        "choices": [
+          "203",
+          "199",
+          "197"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

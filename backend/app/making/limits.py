@@ -1,4 +1,4 @@
-"""How many games a family can make or change, and how long that may take."""
+"""How many games and ideas a family can ask for, and how long each may take."""
 
 from datetime import timedelta
 
@@ -18,3 +18,9 @@ A_CHECK_TAKES_AT_MOST = timedelta(seconds=30)
 # Each check of a changed question can cost AI money.
 CHECKS_AT_ONCE = 60
 A_CHECK_COMES_BACK_AFTER = timedelta(hours=1)
+
+# An idea for a game. After these, code writes them, and a parent doesn't notice (D-33).
+IDEAS_AT_ONCE = 30
+AN_IDEA_COMES_BACK_AFTER = timedelta(hours=24)
+# Two tries together take 14 seconds at most. This is only for when they don't keep to that.
+AN_IDEA_TAKES_AT_MOST = timedelta(seconds=15)

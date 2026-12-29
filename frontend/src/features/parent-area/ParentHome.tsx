@@ -3,27 +3,31 @@ import { api } from "../../api/client";
 import { newId } from "../../api/newId";
 import { tellOtherTabs } from "../../api/otherTabs";
 import { useSave } from "../../api/useSave";
-import { GameEgg } from "../../ui/art/GameEgg";
+import { useBusy } from "../../ui/Busy";
 import { Button } from "../../ui/Button";
 import { Land } from "../../ui/Land";
 import { Logo } from "../../ui/Logo";
 import { Notice } from "../../ui/Notice";
 import { currentStep, goAcross, goTo, onMove } from "../../ui/route";
+import { StartWithReadyMade } from "../bank/BankSign";
 import { useChanges } from "../changing/Changes";
 import { AddChild, NestIsReady } from "../children/AddChild";
 import type { ChildAnswers } from "../children/ChildForm";
-import { ChildNest, Nickname } from "../children/ChildNest";
 import { ChildPanel } from "../children/ChildPanel";
 import { useChildren, type FamilyChild } from "../children/useChildren";
+import { FlyingEgg } from "../games/dragging/FlyingEgg";
+import { NestBar } from "../games/dragging/NestBar";
+import { WAITING } from "../games/dragging/places";
+import { useEggDrag } from "../games/dragging/useEggDrag";
 import { countGames, useGames, type ParentsGame } from "../games/games";
-import { Eggs } from "../games/EggLink";
+import { QuestionBelow } from "../games/Share";
 import { MakeEgg, MakeForThisChild } from "../making/MakeEgg";
+import { MOST_CHILDREN, Nests } from "./Nests";
 import { nestsWith } from "./nestsWith";
+import { NestShelf, WaitingShelf } from "./NestShelf";
 import { ParentSky } from "./ParentSky";
+import { useMoves } from "./useMoves";
 import { YourAccount } from "./YourAccount";
-
-const MOST_CHILDREN = 2;
-const NOBODY_YET = { nickname: "", avatar: null, year: null };
 
 /** The parent's first screen: a nest for each child, and below them whatever is open. */
 export function ParentHome() {
@@ -43,6 +47,7 @@ export function ParentHome() {
           }}
           reloadGames={() => games.reload({ quietly: true })}
           games={games.data}
+          onGames={games.replace}
           noGames={
             games.problem && (
               <NoGames problem={games.problem.message} tryAgain={() => void games.reload()} />
@@ -66,7 +71,8 @@ export function ParentHome() {
           )}
         </ParentSky>
       )}
-      <Land ground="soil" className="flex-1 pt-3 pb-14">
+      {/* On a small screen the news lies at the bottom. There's room for it below the last button. */}
+      <Land ground="soil" className="flex-1 pt-3 pb-14 max-lg:pb-40">
         {/* Not while the nests are on their way: they'd push these buttons from under a finger. */}
         {(isReady ?? problem) && <YourAccount />}
       </Land>
@@ -119,10 +125,12 @@ type FamilyProps = {
   reload: () => Promise<void>;
   reloadGames: () => Promise<void>;
   games: ParentsGame[] | null;
+  /** They've changed here. */ onGames: (games: ParentsGame[]) => void;
   /** What to show if they didn't come */ noGames: ReactNode;
 };
 
-function Family({ family, reload, reloadGames, games, noGames }: FamilyProps) {
+function Family(props: FamilyProps) {
+  const { family, reload, reloadGames, onGames, noGames } = props;
   const [view, setView] = useState(() => asTheyLeftIt(family));
   const first = family.length === 0;
   const { open, surprise } = findOpen(family, view);
@@ -140,9 +148,30 @@ function Family({ family, reload, reloadGames, games, noGames }: FamilyProps) {
   // Until they open another nest, or change something here.
   const isGone = deleted !== null && view.chosen === null;
 
+  const newest = useRef(props.games);
+  useEffect(() => {
+    newest.current = props.games;
+  }, [props.games]);
+  const moves = useMoves({
+    family,
+    games: props.games ?? [],
+    onSaved: ({ id, shared_with }) => {
+      const now = newest.current ?? [];
+      onGames(now.map((game) => (game.id === id ? { ...game, shared_with } : game)));
+    },
+  });
+  const { busy } = useBusy();
+  const { carried, flight, hold } = useEggDrag({
+    family,
+    isBusy: busy,
+    onLift: moves.forgetNews,
+    onDrop: moves.drop,
+  });
+  const { games } = moves;
   const gamesOf = ({ id }: FamilyChild) =>
-    (games ?? []).filter(({ shared_with }) => shared_with.includes(id));
-  const waiting = (games ?? []).filter(({ shared_with }) => shared_with.length === 0);
+    games.filter(({ shared_with }) => shared_with.includes(id));
+  const waiting = games.filter(({ shared_with }) => shared_with.length === 0);
+  const shelves = { family, carried, hold, moves };
 
   const preview = (answers: ChildAnswers) => {
     setView({ at: openAt, chosen: kind, draft: answers, message: null });
@@ -158,6 +187,7 @@ function Family({ family, reload, reloadGames, games, noGames }: FamilyProps) {
         title={first ? "Who's going to play?" : "What will they play next?"}
         tab="Home"
         sun={first}
+        isLow={!first}
         header={
           <>
             <Logo />
@@ -165,67 +195,36 @@ function Family({ family, reload, reloadGames, games, noGames }: FamilyProps) {
           </>
         }
       >
-        {/* The egg stands between the nests where there's room. In rem, so large text counts too. */}
-        <div className="@container">
-          <div
-            className={`mx-auto mt-4 grid max-w-[calc(var(--page)*0.875)] items-end justify-items-center gap-x-2.5 gap-y-3 px-4 ${first ? "" : "nests @[46rem]:grid-cols-[1fr_auto_1fr] @[46rem]:gap-x-5"}`}
-          >
-            {family[0] && (
-              <div className="col-span-full flex w-full justify-center @[46rem]:order-2 @[46rem]:col-span-1 @[46rem]:mb-[clamp(20px,5vw,72px)]">
-                <MakeEgg
-                  childId={(open ?? family[0]).id}
-                  family={family}
-                  onReady={() => void reloadGames()}
-                />
-              </div>
-            )}
-            {family.map((child, i) => (
-              <ChildNest
-                key={child.id}
-                className={i === 0 ? "@[46rem]:order-1" : "@[46rem]:order-3"}
-                {...child}
-                {...(child === open && draft)}
-                eggs={gamesOf(child).map((game) => (
-                  <GameEgg key={game.id} {...game} />
-                ))}
-                open={child === open}
-                onOpen={() => {
-                  if (child !== open || !arriving) setView(nestOf(child));
-                }}
-              />
-            ))}
-            {family.length < MOST_CHILDREN && (
-              <ChildNest
-                className="@[46rem]:order-3"
-                {...NOBODY_YET}
-                {...(!open && draft)}
-                open={!open}
-                onOpen={() => {
-                  if (open) setView(newNest());
-                  else if (!arriving) setView({ ...view, chosen: "new" });
-                }}
-              />
-            )}
-          </div>
-        </div>
+        <Nests
+          {...{ family, gamesOf, open, carried }}
+          draft={draft || null}
+          onOpen={(child) => {
+            if (child !== open || !arriving) setView(nestOf(child));
+          }}
+          onOpenEmpty={() => {
+            if (open) setView(newNest());
+            else if (!arriving) setView({ ...view, chosen: "new" });
+          }}
+          arrived={moves.arrived}
+          // Whatever happens to it is said on the first shelf: that one is right below.
+          hold={(game, nest) => hold(game, { shelf: WAITING, nest })}
+        >
+          {family[0] && (
+            <MakeEgg
+              childId={(open ?? family[0]).id}
+              family={family}
+              onReady={() => void reloadGames()}
+            />
+          )}
+        </Nests>
       </ParentSky>
       {noGames}
-      {waiting.length > 0 && (
-        <Land ground="hill" className="pt-3 pb-[clamp(64px,8vw,110px)]">
-          <section aria-labelledby="waiting">
-            <h2 id="waiting" className="text-[clamp(1.625rem,3vw,2.25rem)]">
-              Waiting for a nest
-            </h2>
-            <p className="mt-2">
-              Only you can see these. Tap an egg to play it, look inside, or put it in a nest.
-            </p>
-            <Eggs games={waiting} />
-          </section>
-        </Land>
-      )}
+      {games.length > 0 && <WaitingShelf {...shelves} games={waiting} childId={open?.id} />}
+      {props.games?.length === 0 && open && <StartWithReadyMade childId={open.id} />}
       <Land className="pt-3 pb-[clamp(64px,8vw,110px)]">
         <p
           role="status"
+          data-news
           ref={news}
           tabIndex={-1}
           className="cut w-fit scroll-mb-6 bg-mint font-bold text-ink outline-none wrap-anywhere not-empty:mb-5 not-empty:px-5 not-empty:py-3"
@@ -237,8 +236,10 @@ function Family({ family, reload, reloadGames, games, noGames }: FamilyProps) {
             key={open.id}
             child={open}
             makeGame={<MakeForThisChild child={open} family={family} />}
-            count={games && countGames(gamesOf(open).length)}
-            games={games && games.length > 0 && <InTheNest child={open} games={gamesOf(open)} />}
+            count={props.games && countGames(gamesOf(open).length)}
+            games={
+              games.length > 0 && <NestShelf {...shelves} child={open} games={gamesOf(open)} />
+            }
             arriving={arriving}
             onTurn={() => {
               setView(nestOf(open));
@@ -263,6 +264,19 @@ function Family({ family, reload, reloadGames, games, noGames }: FamilyProps) {
           />
         )}
       </Land>
+      {carried?.isHeld && carried.needsBar && (
+        <NestBar family={family} places={carried.places} over={carried.over} />
+      )}
+      {moves.asking && (
+        <QuestionBelow
+          asking={moves.asking}
+          problem={moves.problem}
+          family={family}
+          goAhead={moves.goAhead}
+          cancel={moves.cancel}
+        />
+      )}
+      {carried && <FlyingEgg {...carried} style={flight.style} />}
     </>
   );
 }
@@ -288,19 +302,6 @@ function useDeleted() {
   return { news, deleted };
 }
 
-const InTheNest = ({ child, games }: { child: FamilyChild; games: ParentsGame[] }) => (
-  <section aria-labelledby="in-the-nest" className="mt-9">
-    <h3 id="in-the-nest" className="font-display text-2xl leading-tight">
-      In <Nickname>{child.nickname}</Nickname>'s nest
-    </h3>
-    {games.length > 0 ? (
-      <Eggs games={games} />
-    ) : (
-      <p className="mt-2">No games in this nest yet. Tap an egg that's waiting to put it in.</p>
-    )}
-  </section>
-);
-
 /** The children can still be looked after. */
 const NoGames = ({ problem, tryAgain }: { problem: string; tryAgain: () => void }) => (
   <Land ground="hill" className="pt-3 pb-[clamp(64px,8vw,110px)]">
@@ -323,11 +324,16 @@ function ChildrensArea() {
   return (
     <>
       {problem && (
-        <div className="max-lg:order-last max-lg:basis-full">
+        <div className="max-lg:order-last max-lg:basis-full lg:col-span-full lg:row-start-2 lg:justify-self-end">
           <Notice>{problem.message}</Notice>
         </div>
       )}
-      <Button onClick={() => void handOver()}>Children's area</Button>
+      <Button
+        className="lg:col-start-3 lg:row-start-1 lg:justify-self-end"
+        onClick={() => void handOver()}
+      >
+        Children's area
+      </Button>
     </>
   );
 }

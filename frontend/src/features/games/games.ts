@@ -22,6 +22,19 @@ export type OpenGame = ParentsGame & {
   /** What its parent asked for. Our own games have none. */ prompt?: string | null;
 };
 
+/** The server picks them. A game from before D-32 can have up to 24. */
+export const A_ROUND_ASKS = 12;
+
+/**
+ * One round of a game: 12 of its questions at most. `more`: the game has others too, so the next
+ * round is worth asking for.
+ */
+export type GameToPlay = Pick<ParentsGame, "id" | "title" | "subject" | "level"> & {
+  listen: boolean;
+  content: GameContent;
+  more?: boolean;
+};
+
 export const useGames = () => useGuarded<ParentsGame[]>("/api/games");
 export const useGame = (id: string) => useGuarded<OpenGame>(`/api/games/${encodeURIComponent(id)}`);
 

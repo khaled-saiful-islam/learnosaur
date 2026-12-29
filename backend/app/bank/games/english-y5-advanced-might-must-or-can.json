@@ -1,0 +1,159 @@
+{
+  "title": "Might, must or can?",
+  "subject": "english",
+  "year": 5,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "why": "If something is possible, 'might' or 'could' can show it.",
+        "goal": "5Wg.05",
+        "ask": "It's possible that it will rain. It ___ rain.",
+        "choices": [
+          "must",
+          "can't",
+          "might"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q2",
+        "why": "For a rule that you must not break, use 'must not'.",
+        "goal": "5Wg.05",
+        "ask": "You are not allowed to run here. You ___ run here.",
+        "choices": [
+          "might not",
+          "could not",
+          "must not"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q3",
+        "why": "To show someone is able to do something, use 'can'.",
+        "goal": "5Wg.05",
+        "ask": "He is able to lift the heavy box. He ___ lift it.",
+        "choices": [
+          "must",
+          "might",
+          "can"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q4",
+        "why": "If you are not sure, 'may' or 'might' shows it is possible.",
+        "goal": "5Wg.05",
+        "ask": "I'm not sure if he will come. He ___ come.",
+        "choices": [
+          "may",
+          "must",
+          "will"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q5",
+        "why": "For a strong rule, 'mustn't' means you must not do it.",
+        "goal": "5Wg.05",
+        "ask": "The paint is wet, so keep your hands off. You ___ touch it.",
+        "choices": [
+          "mightn't",
+          "couldn't",
+          "mustn't"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q6",
+        "why": "If something is possible, 'may' or 'might' can show it.",
+        "goal": "5Wg.05",
+        "ask": "It's possible that the bus will be late. It ___ be late.",
+        "choices": [
+          "may",
+          "will",
+          "can't"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q7",
+        "why": "If you are sure, 'must' is the best word to use.",
+        "goal": "5Wg.05",
+        "ask": "I'm sure that this is the right way. It ___ be the right way.",
+        "choices": [
+          "might",
+          "must",
+          "could"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q8",
+        "why": "For good advice, 'should' is the best word to use.",
+        "goal": "5Wg.05",
+        "ask": "It's a good idea to rest. You ___ rest.",
+        "choices": [
+          "can't",
+          "should",
+          "must not"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q9",
+        "why": "To show someone is able to do something, use 'can'.",
+        "goal": "5Wg.05",
+        "ask": "He is able to swim very fast. He ___ swim very fast.",
+        "choices": [
+          "must",
+          "can",
+          "might"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q10",
+        "why": "If you are not sure, 'may' or 'might' shows it is possible.",
+        "goal": "5Wg.05",
+        "ask": "I'm not sure if she will call. She ___ call.",
+        "choices": [
+          "must",
+          "may",
+          "will"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q11",
+        "why": "If something is possible, 'could' or 'might' can show it.",
+        "goal": "5Wg.05",
+        "ask": "It's possible that we will go to the zoo. We ___ go to the zoo.",
+        "choices": [
+          "could",
+          "must",
+          "should"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q12",
+        "why": "For something you have to do, 'must' is the right word.",
+        "goal": "5Wg.05",
+        "ask": "Be quiet in the hall. It's the rule. You ___ be quiet.",
+        "choices": [
+          "could",
+          "must",
+          "might"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

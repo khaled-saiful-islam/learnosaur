@@ -49,6 +49,7 @@ beforeEach(() => {
     },
   );
   vi.stubGlobal("scrollTo", () => undefined);
+  document.elementFromPoint = () => null;
   // Testing Library only knows Jest's clock. This lets it move ours, so a test's clock never has to
   // run by itself: on a busy computer, "150 ms later" would be half a second later.
   vi.stubGlobal("jest", { advanceTimersByTime: (ms: number) => vi.advanceTimersByTime(ms) });

@@ -55,3 +55,21 @@ test("it's over when every item is done, and not before", () => {
   });
   expect(result.current.isOver()).toBe(false);
 });
+
+test("the next round can have other questions, and nothing of the last one is left", () => {
+  const { result } = renderHook(() => useRound(CONTENT));
+  act(() => {
+    result.current.record(FIRST, false);
+  });
+  const others = SAMPLES[1]?.content as typeof CONTENT;
+  act(() => {
+    result.current.again(others);
+  });
+  expect(result.current).toMatchObject({ content: others, tries: {}, done: [], why: null });
+  expect(result.current.total).toBe(itemsOf(others).length);
+  expect(result.current.order.toSorted()).toEqual(
+    itemsOf(others)
+      .map(({ id }) => id)
+      .toSorted(),
+  );
+});

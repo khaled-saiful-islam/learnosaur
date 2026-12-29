@@ -5,6 +5,7 @@ from typing import Literal, NamedTuple
 
 State = Literal["practising", "doing_well"]
 
+# The screens say "so far" and choose what's hard with the same numbers: `progress.ts`.
 FEWEST_PLAYS = 2
 FEWEST_ANSWERS = 10
 # Each play has at least one answer for its goal, so more than this never count.

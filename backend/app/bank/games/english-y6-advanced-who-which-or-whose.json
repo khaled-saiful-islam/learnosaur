@@ -1,0 +1,159 @@
+{
+  "title": "Who, which or whose?",
+  "subject": "english",
+  "year": 6,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "The girl ___ won the race is my cousin.",
+        "choices": [
+          "whose",
+          "who",
+          "which"
+        ],
+        "why": "'Who' stands for a person.",
+        "answer": 1,
+        "goal": "6Wg.07"
+      },
+      {
+        "id": "q2",
+        "ask": "The bridge, ___ is very old, was closed.",
+        "choices": [
+          "who",
+          "which",
+          "whose"
+        ],
+        "why": "'Which' stands for a thing.",
+        "answer": 1,
+        "goal": "6Wg.07"
+      },
+      {
+        "id": "q3",
+        "ask": "The man ___ car broke down walked home.",
+        "choices": [
+          "whose",
+          "who",
+          "which"
+        ],
+        "why": "It's his car. 'Whose' shows who owns it.",
+        "answer": 0,
+        "goal": "6Wg.07"
+      },
+      {
+        "id": "q4",
+        "ask": "This is the park ___ we first met.",
+        "choices": [
+          "who",
+          "which",
+          "where"
+        ],
+        "why": "'Where' stands for a place in which something happens.",
+        "answer": 2,
+        "goal": "6Wg.07"
+      },
+      {
+        "id": "q5",
+        "ask": "The dog, ___ tail was wagging, barked.",
+        "choices": [
+          "which",
+          "who's",
+          "whose"
+        ],
+        "why": "It's the dog's tail. 'Whose' shows what it belongs to.",
+        "answer": 2,
+        "goal": "6Wg.07"
+      },
+      {
+        "id": "q6",
+        "ask": "The letter ___ came today is for you.",
+        "choices": [
+          "that",
+          "who",
+          "whose"
+        ],
+        "why": "'That' can stand for a thing.",
+        "answer": 0,
+        "goal": "6Wg.07"
+      },
+      {
+        "id": "q7",
+        "ask": "My aunt, ___ lives in Rome, is visiting us.",
+        "choices": [
+          "which",
+          "whose",
+          "who"
+        ],
+        "why": "'Who' stands for a person.",
+        "answer": 2,
+        "goal": "6Wg.07"
+      },
+      {
+        "id": "q8",
+        "ask": "I remember the day ___ it snowed.",
+        "choices": [
+          "which",
+          "when",
+          "where"
+        ],
+        "why": "'When' stands for a time at which something happens.",
+        "answer": 1,
+        "goal": "6Wg.07"
+      },
+      {
+        "id": "q9",
+        "ask": "The writer ___ books I love is coming here.",
+        "choices": [
+          "whose",
+          "that",
+          "who"
+        ],
+        "why": "They're the writer's books. 'Whose' shows who they belong to.",
+        "answer": 0,
+        "goal": "6Wg.07"
+      },
+      {
+        "id": "q10",
+        "ask": "The film, ___ lasted three hours, was dull.",
+        "choices": [
+          "who",
+          "whose",
+          "which"
+        ],
+        "why": "'Which' stands for a thing.",
+        "answer": 2,
+        "goal": "6Wg.07"
+      },
+      {
+        "id": "q11",
+        "ask": "The nurse ___ helped me was very kind.",
+        "choices": [
+          "whose",
+          "which",
+          "who"
+        ],
+        "why": "'Who' stands for a person.",
+        "answer": 2,
+        "goal": "6Wg.07"
+      },
+      {
+        "id": "q12",
+        "ask": "The town ___ I was born is by the sea.",
+        "choices": [
+          "where",
+          "whose",
+          "which"
+        ],
+        "why": "'Where' stands for a place in which something happens.",
+        "answer": 0,
+        "goal": "6Wg.07"
+      }
+    ]
+  }
+}

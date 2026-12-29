@@ -1,6 +1,7 @@
 """Writing a game and checking it, with a stand-in for the AI (GAME-4)."""
 
 import json
+from collections import Counter
 from collections.abc import Callable
 from dataclasses import replace
 from random import Random
@@ -8,7 +9,7 @@ from typing import Any, Literal
 
 import pytest
 
-from app.games.content import MatchContent, questions
+from app.games.content import MatchContent, SortContent, questions
 from app.making.drafts import signs
 from app.making.ilmu import Answer, NoAnswerError
 from app.making.make import CHECKERS, WRITER, GameMaker
@@ -112,9 +113,9 @@ async def test_a_good_game_is_made_in_one_go() -> None:
     assert steps == ["writing", "checking"]
     assert result.title == "Run home"
     asked = questions(result.content)
-    assert len(asked) == 24
+    assert len(asked) == 12
     assert {it.goal for it in asked} == {"3Ni.07"}
-    assert len({it.id for it in asked}) == 24
+    assert len({it.id for it in asked}) == 12
     assert result.used.tokens == 300
     assert result.used.prompt_version
     assert result.used.models == (WRITER, *CHECKERS)
@@ -144,29 +145,28 @@ async def test_the_right_answer_is_in_different_places() -> None:
 )
 async def test_a_bad_question_never_comes_through(bad: Any) -> None:
     # It comes first, so it would be there if it were good.
-    result, steps = await make(FakeAi(a_quick([bad, *GOOD[:24]])))
+    result, steps = await make(FakeAi(a_quick([bad, *GOOD[:12]])))
     assert isinstance(result, Made)
     asked = [it.ask for it in questions(result.content)]  # type: ignore[union-attr]
-    assert sorted(asked) == sorted(it["ask"] for it in GOOD[:24])
+    assert sorted(asked) == sorted(it["ask"] for it in GOOD[:12])
     assert steps == ["writing", "checking"]
 
 
 async def test_what_is_missing_is_asked_for_once_more() -> None:
-    ai = FakeAi(a_quick(GOOD[:15]), a_quick([*GOOD[10:15], *GOOD[15:27]]))
+    ai = FakeAi(a_quick(GOOD[:8]), a_quick([*GOOD[4:8], *GOOD[8:17]]))
     result, steps = await make(ai)
     assert isinstance(result, Made)
     assert steps == ["writing", "checking", "writing", "checking"]
-    assert len(questions(result.content)) == 24
+    assert len(questions(result.content)) == 12
     second = ai.briefs[1]
     assert "6 × 2" in str(second["already_have"])
-    assert second["questions"] < ai.briefs[0]["questions"]
+    # Up to twelve, and five to spare
+    assert [it["questions"] for it in ai.briefs] == [17, 9]
 
 
 async def test_the_second_round_hears_what_was_wrong() -> None:
     wrong = [times(5, n, right="1") for n in range(2, 6)]
-    ai = FakeAi(
-        a_quick([*GOOD[:15], *wrong]), a_quick(GOOD[15:30]), faults=fault_in("1", fault="x")
-    )
+    ai = FakeAi(a_quick([*GOOD[:8], *wrong]), a_quick(GOOD[8:20]), faults=fault_in("1", fault="x"))
     await make(ai)
     mistakes = ai.briefs[1]["mistakes"]
     assert any("5 × 2" in it and "right" in it for it in mistakes)
@@ -215,8 +215,8 @@ async def test_the_writer_hears_that_nothing_could_be_used(said: dict[str, Any])
 
 
 async def test_after_three_rounds_it_stops() -> None:
-    # For "pairs that make 10" there aren't 16 different pairs, however often we ask.
-    few = [a_quick(GOOD[n : n + 5]) for n in (0, 5, 10)]
+    # For "pairs that make 10" there aren't ten different pairs, however often we ask.
+    few = [a_quick(GOOD[n : n + 3]) for n in (0, 3, 6)]
     result, steps = await make(FakeAi(*few, a_quick(GOOD[15:30])))
     assert isinstance(result, Refused)
     assert "another kind of game" in result.problem
@@ -225,14 +225,14 @@ async def test_after_three_rounds_it_stops() -> None:
 
 
 async def test_the_third_round_can_save_it() -> None:
-    result, _ = await make(FakeAi(a_quick(GOOD[:5]), a_quick(GOOD[5:10]), a_quick(GOOD[10:30])))
+    result, _ = await make(FakeAi(a_quick(GOOD[:3]), a_quick(GOOD[3:6]), a_quick(GOOD[6:20])))
     assert isinstance(result, Made)
 
 
 @pytest.mark.parametrize(("each", "rounds"), [(29.0, 3), (31.0, 2), (61.0, 2)])
 async def test_no_third_round_when_it_is_late(each: float, rounds: int) -> None:
     """A parent waits for this. The second one always comes."""
-    ai = FakeAi(*(a_quick(GOOD[n : n + 5]) for n in (0, 5, 10)))
+    ai = FakeAi(*(a_quick(GOOD[n : n + 3]) for n in (0, 3, 6)))
     steps: list[str] = []
 
     async def now(step: str) -> None:
@@ -244,7 +244,7 @@ async def test_no_third_round_when_it_is_late(each: float, rounds: int) -> None:
 
 
 async def test_if_we_chose_the_type_the_second_round_is_another_one() -> None:
-    pairs = [{"left": str(n), "right": str(10 - n), "why": "10."} for n in range(5)]
+    pairs = [{"left": str(n), "right": str(10 - n), "why": "10."} for n in range(4)]
     said = {"type": "match", "title": "Pairs", "questions": pairs}
     ai = FakeAi(said, a_quick(GOOD[:26]))
     result, _ = await make(ai, a_wish(None))
@@ -439,6 +439,17 @@ SORTED = [
 ]
 
 
+async def test_every_nest_has_eggs_though_there_were_too_many() -> None:
+    """Writers fill one nest after the other. So without the last eggs a whole nest would go."""
+    numbers = range(16, 33)
+    eggs = [it for it in SORTED if int(it["text"]) in numbers]
+    said = {"type": "sort", "title": "Nests", "groups": ["Rounds to 20", "Rounds to 30"]}
+    result, _ = await make(FakeAi(said | {"questions": eggs}), a_wish("sort", (ROUND,)))
+    assert isinstance(result, Made)
+    assert isinstance(result.content, SortContent)
+    assert sorted(Counter(it.group for it in result.content.items).values()) == [6, 6]
+
+
 async def test_sorting_with_a_number_in_the_wrong_nest() -> None:
     # The real mistake of a real model: halfway goes up.
     wrong = [it | {"group": "Rounds to 20"} if it["text"] == "25" else it for it in SORTED]
@@ -446,7 +457,7 @@ async def test_sorting_with_a_number_in_the_wrong_nest() -> None:
         "type": "sort",
         "title": "Nests",
         "groups": ["Rounds to 20", "Rounds to 30", "Rounds to 40"],
-        "questions": wrong[:24],
+        "questions": wrong[:13],
     }
     result, _ = await make(FakeAi(said), a_wish("sort", (ROUND,)))
     assert isinstance(result, Made)
@@ -473,23 +484,23 @@ HUNDRED = [(str(n), str(100 - n)) for n in range(1, 25)]
 
 
 async def test_all_pairs_are_on_one_table_if_none_is_in_the_way() -> None:
-    result, _ = await make(FakeAi(a_match(HUNDRED[:20])), a_wish("match"))
-    assert {n: len(it) for n, it in tables(result).items()} == {1: 20}
+    result, _ = await make(FakeAi(a_match(HUNDRED[:12])), a_wish("match"))
+    assert {n: len(it) for n, it in tables(result).items()} == {1: 12}
 
 
 async def test_what_fits_two_pairs_is_never_on_one_table() -> None:
     # 3 goes with 97 and with ninety-seven. A child who's right must never be told they're wrong.
     words = [("one", "ninety-nine"), ("two", "ninety-eight"), ("three", "ninety-seven")]
-    result, _ = await make(FakeAi(a_match([*HUNDRED[:20], *words])), a_wish("match"))
+    result, _ = await make(FakeAi(a_match([*HUNDRED[:9], *words])), a_wish("match"))
     found = tables(result)
     # Three are too few for a table, so another pair came along.
-    assert {n: len(it) for n, it in found.items()} == {1: 19, 2: 4}
+    assert {n: len(it) for n, it in found.items()} == {1: 8, 2: 4}
     assert set(words) < set(found[2])
     assert not {("1", "99"), ("2", "98"), ("3", "97")} & set(found[2])
 
 
 async def test_pairs_that_fit_nowhere_are_left_out() -> None:
-    double = [(f"{n} × 2", str(n * 2)) for n in range(6, 24)]
+    double = [(f"{n} × 2", str(n * 2)) for n in range(6, 14)]
     same = [(f"{n} + {10 - n}", "10") for n in range(1, 9)]
     ai = FakeAi(a_match([*double, *same]), a_match([]))
     result, _ = await make(ai, a_wish("match"))
@@ -497,7 +508,7 @@ async def test_pairs_that_fit_nowhere_are_left_out() -> None:
     assert all(len(it) >= 4 for it in found.values())
     # Each table has only one "10", and the last ones found no others to lie with.
     assert [sum(right == "10" for _, right in it) for it in found.values()] == [1] * len(found)
-    assert sum(len(it) for it in found.values()) == 18 + len(found)
+    assert sum(len(it) for it in found.values()) == 8 + len(found)
 
 
 async def test_a_number_that_two_names_are_true_of_is_not_on_a_table_with_both() -> None:
@@ -535,10 +546,10 @@ async def test_a_number_that_two_names_are_true_of_is_not_on_a_table_with_both()
                 assert not [it for it in others if int(it) % by == 0]
 
 
-async def test_no_more_than_24_pairs_and_no_table_with_a_few() -> None:
-    more = [(f"{n}.0", f"{100 - n}.0") for n in range(1, 11)]
-    result, _ = await make(FakeAi(a_match([*HUNDRED[:20], *more])), a_wish("match"))
-    assert {n: len(it) for n, it in tables(result).items()} == {1: 14, 2: 10}
+async def test_no_more_than_12_pairs_and_no_table_with_a_few() -> None:
+    more = [(f"{n}.0", f"{100 - n}.0") for n in range(1, 6)]
+    result, _ = await make(FakeAi(a_match([*HUNDRED[:12], *more])), a_wish("match"))
+    assert {n: len(it) for n, it in tables(result).items()} == {1: 7, 2: 5}
 
 
 async def test_the_title_says_what_the_pairs_make() -> None:
@@ -554,7 +565,7 @@ async def test_pairs_that_need_the_title_go_with_it() -> None:
     """If the title can't be used, the game gets another one, and nothing says 100 any more."""
     sums = [(f"{n} + {n}", str(2 * n)) for n in range(30, 50)]
     ai = FakeAi(
-        a_match(HUNDRED[:10]), a_match(sums), faults=lambda sent: {"faults": {"title": "a brand"}}
+        a_match(HUNDRED[:9]), a_match(sums), faults=lambda sent: {"faults": {"title": "a brand"}}
     )
     result, _ = await make(ai, a_wish("match"))
     assert isinstance(result, Made)
@@ -564,7 +575,7 @@ async def test_pairs_that_need_the_title_go_with_it() -> None:
 
 
 async def test_later_pairs_have_to_fit_the_first_title() -> None:
-    sums = [(f"{n} + {n}", str(2 * n)) for n in range(30, 40)]
+    sums = [(f"{n} + {n}", str(2 * n)) for n in range(30, 35)]
     more = [(f"{n} + {n}", str(2 * n)) for n in range(40, 50)]
     ai = FakeAi(a_match(sums), a_match(HUNDRED[:10]), a_match(more))
     result, _ = await make(ai, a_wish("match"))
@@ -575,10 +586,10 @@ async def test_later_pairs_have_to_fit_the_first_title() -> None:
 
 async def test_a_gap_that_could_be_anything_is_dropped() -> None:
     sums = [(f"{n} + {n}", str(2 * n)) for n in range(30, 50)]
-    ai = FakeAi(a_match([*sums[:18], ("4 + ?", "6"), ("5", "5"), ("4 + ? = 11", "7")]))
+    ai = FakeAi(a_match([*sums[:11], ("4 + ?", "6"), ("5", "5"), ("4 + ? = 11", "7")]))
     result, _ = await make(ai, a_wish("match"))
     found = {pair for it in tables(result).values() for pair in it}
-    assert found == {*sums[:18], ("4 + ? = 11", "7")}
+    assert found == {*sums[:11], ("4 + ? = 11", "7")}
 
 
 async def test_a_question_with_such_a_gap_is_dropped_too() -> None:
@@ -595,7 +606,7 @@ async def test_a_question_with_such_a_gap_is_dropped_too() -> None:
 
 
 async def test_the_blind_solver_says_what_else_fits() -> None:
-    shapes = [(f"shape {n}", f"{n} sides") for n in range(1, 21)]
+    shapes = [(f"shape {n}", f"{n} sides") for n in range(1, 11)]
     twins = [("shape 3", "three sides"), ("shape 4", "four sides")]
 
     def solve(sent: dict[str, Any]) -> Reply:
@@ -612,7 +623,7 @@ async def test_the_blind_solver_says_what_else_fits() -> None:
     ai = FakeAi(a_match([*shapes, *twins]), solve=solve)
     result, _ = await make(ai, a_wish("match"))
     found = tables(result)
-    assert sorted(len(it) for it in found.values()) == [4, 18]
+    assert sorted(len(it) for it in found.values()) == [4, 8]
     for table in found.values():
         assert not {("shape 3", "3 sides"), ("shape 3", "three sides")} <= set(table)
         assert not {("shape 4", "4 sides"), ("shape 4", "four sides")} <= set(table)
@@ -635,9 +646,9 @@ async def test_a_game_is_never_mostly_yes_or_no() -> None:
 
 
 async def test_a_few_yes_or_no_questions_are_fine() -> None:
-    result, _ = await make(FakeAi(a_quick([yes_or_no(31), yes_or_no(35), *GOOD[:22]])))
+    result, _ = await make(FakeAi(a_quick([yes_or_no(31), yes_or_no(35), *GOOD[:10]])))
     assert isinstance(result, Made)
-    assert len(questions(result.content)) == 24
+    assert len(questions(result.content)) == 12
 
 
 async def test_large_numbers_are_written_in_one_way() -> None:
@@ -660,7 +671,7 @@ async def test_large_numbers_are_written_in_one_way() -> None:
 async def test_a_question_that_says_its_answer_is_left_out() -> None:
     ask = "The clock shows 3 o'clock. What time is it?"
     given = times(3, 1, ask=ask, right="3 o'clock", wrong=["2 o'clock", "4 o'clock"])
-    ai = FakeAi(a_quick([given, *GOOD[:22]]), a_quick(GOOD[22:28]))
+    ai = FakeAi(a_quick([given, *GOOD[:9]]), a_quick(GOOD[9:15]))
     result, _ = await make(ai)
     assert isinstance(result, Made)
     assert "o'clock" not in result.content.model_dump_json()
@@ -702,29 +713,29 @@ async def test_the_solver_never_gets_the_order_of_the_writer() -> None:
 
 
 async def test_the_second_round_gets_tables_of_its_own() -> None:
-    ai = FakeAi(a_match(HUNDRED[:10]), a_match([*HUNDRED[8:10], *HUNDRED[10:22]]))
+    ai = FakeAi(a_match(HUNDRED[:6]), a_match([*HUNDRED[4:6], *HUNDRED[6:12]]))
     result, _ = await make(ai, a_wish("match"))
-    assert {n: len(it) for n, it in tables(result).items()} == {1: 10, 2: 12}
+    assert {n: len(it) for n, it in tables(result).items()} == {1: 6, 2: 6}
 
 
 async def test_what_is_there_already_is_not_checked_again() -> None:
-    ai = FakeAi(a_quick(GOOD[:15]), a_quick(GOOD[15:30]))
+    ai = FakeAi(a_quick(GOOD[:8]), a_quick(GOOD[8:17]))
     result, _ = await make(ai)
     assert isinstance(result, Made)
-    assert sum(len(it["questions"]) for it in ai.checked) == 30
+    assert sum(len(it["questions"]) for it in ai.checked) == 17
 
 
 async def test_a_game_is_read_in_parts_so_it_goes_faster() -> None:
-    ai = FakeAi(a_quick(GOOD[:26]), faults=fault_in("3", "20"))
+    ai = FakeAi(a_quick(GOOD[:17]), faults=fault_in("3", "12"))
     result, _ = await make(ai)
     assert isinstance(result, Made)
     assert [list(it["questions"]) for it in ai.checked] == [
-        [str(n) for n in range(1, 14)],
-        [str(n) for n in range(14, 27)],
+        [str(n) for n in range(1, 10)],
+        [str(n) for n in range(10, 18)],
     ]
     asked = [it.ask for it in questions(result.content)]  # type: ignore[union-attr]
-    assert len(asked) == 24
-    assert not {GOOD[2]["ask"], GOOD[19]["ask"]} & set(asked)
+    assert len(asked) == 12
+    assert not {GOOD[2]["ask"], GOOD[11]["ask"]} & set(asked)
 
 
 async def test_if_the_best_checker_is_silent_another_one_checks() -> None:
@@ -783,6 +794,8 @@ async def test_an_egg_with_the_name_of_its_nest_on_it() -> None:
 
     ai = FakeAi(said | {"questions": clock}, solve=solve)
     await make(ai, a_wish("sort", (ROUND,)))
+    # Twelve are left, but all for one nest. So that's not a game yet.
+    assert len(ai.briefs[1]["already_have"]) == 12
     assert any("quarter past 1" in it and "gives" in it for it in ai.briefs[1]["mistakes"])
 
 

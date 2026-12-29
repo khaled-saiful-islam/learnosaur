@@ -1,10 +1,11 @@
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, expect, test, vi } from "vitest";
+import { beforeEach, expect, test } from "vitest";
 import { App } from "../../App";
 import { AINA, DANISH } from "../../test/family";
 import { fakeServer, me } from "../../test/server";
 import { madeUp } from "../../test/syllabus";
+import { screenIs } from "../../test/topics";
 
 const PROGRESS = `GET /api/children/${AINA.id}/progress?subject=maths`;
 const DOWN = { status: 500, body: { detail: "Something went wrong." } };
@@ -25,17 +26,13 @@ function open(routes: Parameters<typeof fakeServer>[0]) {
 }
 
 beforeEach(() => {
-  vi.stubGlobal("matchMedia", () => ({
-    matches: false,
-    addEventListener: () => undefined,
-    removeEventListener: () => undefined,
-  }));
+  screenIs("wide");
 });
 
 test("if progress can't be loaded, the list opens, says so, and can try again", async () => {
   const user = open({ [PROGRESS]: [DOWN, DOWN, { body: { goals: [] } }] });
   expect(await screen.findByText(MISSING)).toBeVisible();
-  expect(screen.getByText(CODE)).toBeVisible();
+  expect(await screen.findByText(CODE)).toBeVisible();
   expect(screen.queryByText(/practised yet/i)).toBeNull();
   const again = screen.getByRole("button", { name: "Try again" });
   await user.click(again);
@@ -43,7 +40,9 @@ test("if progress can't be loaded, the list opens, says so, and can try again", 
   expect(await screen.findByRole("button", { name: "Try again" })).toHaveFocus();
   expect(screen.getByText(MISSING)).toBeVisible();
   await user.click(again);
-  expect(await screen.findByRole("navigation", { name: /Tap a flower/ })).toHaveFocus();
+  // The button is gone, and they go on from what stands in its place.
+  const answer = await screen.findByText(/hasn't practised any of this yet/);
+  expect(answer.closest("[tabindex]")).toHaveFocus();
   expect(screen.queryByText(MISSING)).toBeNull();
 });
 

@@ -1,0 +1,107 @@
+{
+  "title": "Halves and quarters",
+  "subject": "maths",
+  "year": 2,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "match",
+    "pairs": [
+      {
+        "id": "q1",
+        "why": "40 split into 4 equal parts is 10.",
+        "goal": "2Nf.04",
+        "left": "A quarter of 40",
+        "right": "10"
+      },
+      {
+        "id": "q2",
+        "why": "18 split into 2 equal parts is 9.",
+        "goal": "2Nf.04",
+        "left": "Half of 18",
+        "right": "9"
+      },
+      {
+        "id": "q3",
+        "why": "A quarter of 16 is 4. Three of these is 12.",
+        "goal": "2Nf.04",
+        "left": "Three-quarters of 16",
+        "right": "12"
+      },
+      {
+        "id": "q4",
+        "why": "26 split into 2 equal parts is 13.",
+        "goal": "2Nf.04",
+        "left": "Half of 26",
+        "right": "13"
+      },
+      {
+        "id": "q5",
+        "why": "A quarter of 8 is 2. Three of these is 6.",
+        "goal": "2Nf.04",
+        "left": "Three-quarters of 8",
+        "right": "6",
+        "table": 2
+      },
+      {
+        "id": "q6",
+        "why": "A quarter of 12 is 3. Three of these is 9.",
+        "goal": "2Nf.04",
+        "left": "Three-quarters of 12",
+        "right": "9",
+        "table": 2
+      },
+      {
+        "id": "q7",
+        "why": "A quarter of 20 is 5. Three of these is 15.",
+        "goal": "2Nf.04",
+        "left": "Three-quarters of 20",
+        "right": "15",
+        "table": 2
+      },
+      {
+        "id": "q8",
+        "why": "32 split into 4 equal parts is 8.",
+        "goal": "2Nf.04",
+        "left": "A quarter of 32",
+        "right": "8",
+        "table": 2
+      },
+      {
+        "id": "q9",
+        "why": "24 split into 4 equal parts is 6.",
+        "goal": "2Nf.04",
+        "left": "A quarter of 24",
+        "right": "6",
+        "table": 3
+      },
+      {
+        "id": "q10",
+        "why": "36 split into 4 equal parts is 9.",
+        "goal": "2Nf.04",
+        "left": "A quarter of 36",
+        "right": "9",
+        "table": 3
+      },
+      {
+        "id": "q11",
+        "why": "A quarter of 28 is 7. Three of these is 21.",
+        "goal": "2Nf.04",
+        "left": "Three-quarters of 28",
+        "right": "21",
+        "table": 3
+      },
+      {
+        "id": "q12",
+        "why": "38 split into 2 equal parts is 19.",
+        "goal": "2Nf.04",
+        "left": "Half of 38",
+        "right": "19",
+        "table": 3
+      }
+    ]
+  }
+}

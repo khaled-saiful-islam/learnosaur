@@ -1,0 +1,136 @@
+{
+  "title": "Decimals, fractions, percentages in order",
+  "subject": "maths",
+  "year": 5,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "order",
+    "items": [
+      {
+        "id": "q1",
+        "why": "Look at the first digit after the point. 2 is smaller than 4, and 4 is smaller than 9.",
+        "goal": "5Nf.08",
+        "ask": "Smallest first",
+        "cards": [
+          "0.2",
+          "0.4",
+          "0.9"
+        ]
+      },
+      {
+        "id": "q2",
+        "why": "Look at the first digit after the point. 8 is the biggest, then 5, then 1.",
+        "goal": "5Nf.08",
+        "ask": "Largest first",
+        "cards": [
+          "0.8",
+          "0.5",
+          "0.1"
+        ]
+      },
+      {
+        "id": "q3",
+        "why": "The bottom numbers are the same. Compare the top numbers: 1 is smaller than 2, and 2 is smaller than 3.",
+        "goal": "5Nf.08",
+        "ask": "Smallest first",
+        "cards": [
+          "1/4",
+          "2/4",
+          "3/4"
+        ]
+      },
+      {
+        "id": "q4",
+        "why": "The bottom numbers are the same. Compare the top numbers: 3 is the biggest, then 2, then 1.",
+        "goal": "5Nf.08",
+        "ask": "Largest first",
+        "cards": [
+          "3/4",
+          "2/4",
+          "1/4"
+        ]
+      },
+      {
+        "id": "q5",
+        "why": "Change the fraction to a decimal: 1/4 is 0.25. Now compare 0.25, 0.3 and 0.5.",
+        "goal": "5Nf.08",
+        "ask": "Smallest first",
+        "cards": [
+          "1/4",
+          "0.3",
+          "0.5"
+        ]
+      },
+      {
+        "id": "q6",
+        "why": "Change the fraction to a decimal: 3/4 is 0.75. Now compare 0.9, 0.75 and 0.6.",
+        "goal": "5Nf.08",
+        "ask": "Largest first",
+        "cards": [
+          "0.9",
+          "3/4",
+          "0.6"
+        ]
+      },
+      {
+        "id": "q7",
+        "why": "Change them all to decimals: 10% is 0.1, 0.2 is 0.2, and 1/4 is 0.25.",
+        "goal": "5Nf.08",
+        "ask": "Smallest first",
+        "cards": [
+          "10%",
+          "0.2",
+          "1/4"
+        ]
+      },
+      {
+        "id": "q8",
+        "why": "Change them all to decimals: 0.7 is 0.7, 60% is 0.6, and 1/2 is 0.5.",
+        "goal": "5Nf.08",
+        "ask": "Largest first",
+        "cards": [
+          "0.7",
+          "60%",
+          "1/2"
+        ]
+      },
+      {
+        "id": "q9",
+        "why": "Look at the first digit after the point. 3 is smaller than 6, and 6 is smaller than 7.",
+        "goal": "5Nf.08",
+        "ask": "Smallest first",
+        "cards": [
+          "0.3",
+          "0.6",
+          "0.7"
+        ]
+      },
+      {
+        "id": "q10",
+        "why": "Look at the first digit after the point. 9 is the biggest, then 8, then 4.",
+        "goal": "5Nf.08",
+        "ask": "Largest first",
+        "cards": [
+          "0.9",
+          "0.8",
+          "0.4"
+        ]
+      },
+      {
+        "id": "q11",
+        "why": "Change them all to decimals: 1/5 is 0.2, 0.3 is 0.3, and 25% is 0.25.",
+        "goal": "5Nf.08",
+        "ask": "Smallest first",
+        "cards": [
+          "1/5",
+          "25%",
+          "0.3"
+        ]
+      }
+    ]
+  }
+}

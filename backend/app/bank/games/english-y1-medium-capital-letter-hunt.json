@@ -1,0 +1,171 @@
+{
+  "title": "Capital letter hunt",
+  "subject": "english",
+  "year": 1,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "spot",
+    "items": [
+      {
+        "id": "q1",
+        "why": "A sentence must start with a capital letter.",
+        "goal": "1Wg.01",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "the dog is big.",
+          "The cat sat on the mat.",
+          "I like to play with my toys."
+        ],
+        "wrong": 0,
+        "fix": "The dog is big."
+      },
+      {
+        "id": "q2",
+        "why": "The word 'I' is a special word and is always a capital letter.",
+        "goal": "1Wg.03",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "My name is Sam.",
+          "I live in London.",
+          "i am happy."
+        ],
+        "wrong": 2,
+        "fix": "I am happy."
+      },
+      {
+        "id": "q3",
+        "why": "A person's name needs a capital letter.",
+        "goal": "1Wg.03",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "A bird can fly.",
+          "My friend is called tom.",
+          "The sun is hot."
+        ],
+        "wrong": 1,
+        "fix": "My friend is called Tom."
+      },
+      {
+        "id": "q4",
+        "why": "A sentence must start with a capital letter.",
+        "goal": "1Wg.01",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "The fish swims in the pond.",
+          "my dad is tall.",
+          "I see a big tree."
+        ],
+        "wrong": 1,
+        "fix": "My dad is tall."
+      },
+      {
+        "id": "q5",
+        "why": "A sentence must start with a capital letter.",
+        "goal": "1Wg.01",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "the bird can sing.",
+          "I can see the moon.",
+          "The car is blue."
+        ],
+        "wrong": 0,
+        "fix": "The bird can sing."
+      },
+      {
+        "id": "q6",
+        "why": "The word 'I' is a special word and is always a capital letter.",
+        "goal": "1Wg.03",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "My name is Lucy.",
+          "I live in England.",
+          "i like apples."
+        ],
+        "wrong": 2,
+        "fix": "I like apples."
+      },
+      {
+        "id": "q7",
+        "why": "A sentence starts with a capital letter, and so does a name.",
+        "goal": "1Wg.03",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "The cat is sleeping.",
+          "I have a pen.",
+          "my friend is maya."
+        ],
+        "wrong": 2,
+        "fix": "My friend is Maya."
+      },
+      {
+        "id": "q8",
+        "why": "A sentence must start with a capital letter.",
+        "goal": "1Wg.01",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "I can hop.",
+          "we went to the zoo.",
+          "The sun is bright."
+        ],
+        "wrong": 1,
+        "fix": "We went to the zoo."
+      },
+      {
+        "id": "q9",
+        "why": "A person's name needs a capital letter.",
+        "goal": "1Wg.03",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "My brother is jack.",
+          "The dog barked.",
+          "I like to read."
+        ],
+        "wrong": 0,
+        "fix": "My brother is Jack."
+      },
+      {
+        "id": "q10",
+        "why": "A sentence must start with a capital letter.",
+        "goal": "1Wg.01",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "the flower is pretty.",
+          "I see a star.",
+          "The frog is green."
+        ],
+        "wrong": 0,
+        "fix": "The flower is pretty."
+      },
+      {
+        "id": "q11",
+        "why": "A sentence must start with a capital letter.",
+        "goal": "1Wg.01",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "My name is Ben.",
+          "I can write my name.",
+          "she has a sister."
+        ],
+        "wrong": 2,
+        "fix": "She has a sister."
+      },
+      {
+        "id": "q12",
+        "why": "A sentence must start with a capital letter.",
+        "goal": "1Wg.01",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "I can jump high.",
+          "my mum is nice.",
+          "The pig is muddy."
+        ],
+        "wrong": 1,
+        "fix": "My mum is nice."
+      }
+    ]
+  }
+}

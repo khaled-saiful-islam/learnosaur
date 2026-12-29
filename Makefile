@@ -24,7 +24,7 @@ logs: ## Follow what the app is doing
 	$(COMPOSE) logs --follow --tail 50
 
 demo: .env ## Add the demo family, or put it back to how it started
-	$(RUN) api sh -c "alembic upgrade head && python -m app.syllabus.load && python -m app.tools.demo"
+	$(RUN) api sh -c "alembic upgrade head && python -m app.syllabus.load && python -m app.bank.load && python -m app.tools.demo"
 
 test: .env ## Run the server and screen tests
 	@python3 scripts/wait_turn.py $(MAKE) test-now

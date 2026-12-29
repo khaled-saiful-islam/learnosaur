@@ -13,6 +13,7 @@ KINDS: dict[Subject, tuple[GameType, ...]] = {
     "english": ("sort", "match", "order", "spot", "quick"),
     # Nearly every "wrong" fact has an exception, so our checkers refuse nearly every slip.
     "science": ("sort", "match", "order", "quick"),
-    "computing": ("sort", "match", "order", "spot", "quick"),
+    # A step whose IF never comes true is useless, not wrong. A child would learn that it's wrong.
+    "computing": ("sort", "match", "order", "quick"),
     "humanities": ("sort", "match", "order", "quick"),
 }

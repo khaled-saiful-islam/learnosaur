@@ -38,7 +38,7 @@ async def goals_for_games(db: AsyncSession, subject: Subject, year: int) -> dict
             SyllabusEdition.subject == subject,
             SyllabusEdition.offered,
             Objective.years.contains([year]),
-            Objective.practice == "game",
+            Objective.is_for_games,
         )
         .order_by(Objective.position)
     )

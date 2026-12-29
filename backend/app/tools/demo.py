@@ -10,6 +10,7 @@ from uuid import UUID
 from sqlalchemy import delete
 from sqlalchemy.ext.asyncio import AsyncSession
 
+import app.models  # noqa: F401  (Tables link to each other, also to those not used here.)
 from app.access.models import SignInFailure
 from app.accounts.models import Parent
 from app.accounts.service import create_parent

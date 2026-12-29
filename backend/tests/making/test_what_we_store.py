@@ -8,7 +8,7 @@ from httpx import AsyncClient
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.games.content import questions
+from app.games.content import questions, with_questions
 from app.games.models import Game, GameGoal
 from app.making.models import Build
 from app.making.parts import Goal, Made, Used, Wish
@@ -23,7 +23,7 @@ _, SORTING = actor.sample_for(Wish(1, "maths", "easy", "sort", (GOAL,), ""))
 
 
 def shorter(made: Made) -> Made:
-    items = questions(made.content)[:19]
+    items = questions(made.content)[:9]
     return Made(made.title, made.content.model_copy(update={"items": items}), made.used)
 
 
@@ -74,15 +74,20 @@ async def test_a_game_that_does_not_fit_never_reaches_a_parent(
     assert await db.scalar(select(Build.tokens)) == 310
 
 
-async def test_older_children_need_more_questions(
-    parent_client: AsyncClient, stand_in: UseParts
+@pytest.mark.parametrize(("count", "step"), [(9, "failed"), (10, "ready"), (13, "failed")])
+async def test_ten_to_twelve_questions_in_every_year(
+    parent_client: AsyncClient, stand_in: UseParts, count: int, step: str
 ) -> None:
-    """GAME-6. Twenty quick ones are enough in Year 1, and not in Year 3."""
+    """GAME-6. Until D-32 there were more, and older children needed more than younger ones."""
 
     async def make(wish: Wish, now: Now) -> Made:
         _, content = actor.sample_for(Wish(1, "maths", "easy", "quick", wish.goals, ""))
-        return Made("Hop", content, Used())
+        items = [
+            questions(content)[0].model_copy(update={"id": f"i{n}", "ask": f"{n} + 1"})
+            for n in range(count)
+        ]
+        return Made("Hop", with_questions(content, items), Used())
 
     stand_in(make=make)
-    assert (await outcome(parent_client))["step"] == "ready"
-    assert (await outcome(parent_client, year=3, goals=[ROAR]))["step"] == "failed"
+    assert (await outcome(parent_client))["step"] == step
+    assert (await outcome(parent_client, year=3, goals=[ROAR]))["step"] == step

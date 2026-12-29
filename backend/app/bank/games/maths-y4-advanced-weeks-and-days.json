@@ -1,0 +1,159 @@
+{
+  "title": "Weeks and days",
+  "subject": "maths",
+  "year": 4,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "why": "99 ÷ 7 = 14 with 1 left over. So it's 14 weeks and 1 day.",
+        "goal": "4Gt.04",
+        "ask": "How many weeks and days in 99 days?",
+        "choices": [
+          "14 weeks 2 days",
+          "14 weeks 0 days",
+          "14 weeks 1 day"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q2",
+        "why": "75 ÷ 7 = 10 with 5 left over. So it's 10 weeks and 5 days.",
+        "goal": "4Gt.04",
+        "ask": "How many weeks and days in 75 days?",
+        "choices": [
+          "10 weeks 5 days",
+          "10 weeks 6 days",
+          "10 weeks 4 days"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q3",
+        "why": "123 ÷ 7 = 17 with 4 left over. So it's 17 weeks and 4 days.",
+        "goal": "4Gt.04",
+        "ask": "How many weeks and days in 123 days?",
+        "choices": [
+          "17 weeks 4 days",
+          "17 weeks 5 days",
+          "17 weeks 3 days"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q4",
+        "why": "81 ÷ 7 = 11 with 4 left over. So it's 11 weeks and 4 days.",
+        "goal": "4Gt.04",
+        "ask": "How many weeks and days in 81 days?",
+        "choices": [
+          "11 weeks 5 days",
+          "11 weeks 3 days",
+          "11 weeks 4 days"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q5",
+        "why": "115 ÷ 7 = 16 with 3 left over. So it's 16 weeks and 3 days.",
+        "goal": "4Gt.04",
+        "ask": "How many weeks and days in 115 days?",
+        "choices": [
+          "16 weeks 4 days",
+          "16 weeks 2 days",
+          "16 weeks 3 days"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q6",
+        "why": "69 ÷ 7 = 9 with 6 left over. So it's 9 weeks and 6 days.",
+        "goal": "4Gt.04",
+        "ask": "How many weeks and days in 69 days?",
+        "choices": [
+          "9 weeks 7 days",
+          "9 weeks 6 days",
+          "9 weeks 5 days"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q7",
+        "why": "108 ÷ 7 = 15 with 3 left over. So it's 15 weeks and 3 days.",
+        "goal": "4Gt.04",
+        "ask": "How many weeks and days in 108 days?",
+        "choices": [
+          "15 weeks 4 days",
+          "15 weeks 2 days",
+          "15 weeks 3 days"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q8",
+        "why": "78 ÷ 7 = 11 with 1 left over. So it's 11 weeks and 1 day.",
+        "goal": "4Gt.04",
+        "ask": "How many weeks and days in 78 days?",
+        "choices": [
+          "11 weeks 2 days",
+          "11 weeks 0 days",
+          "11 weeks 1 day"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q9",
+        "why": "110 ÷ 7 = 15 with 5 left over. So it's 15 weeks and 5 days.",
+        "goal": "4Gt.04",
+        "ask": "How many weeks and days in 110 days?",
+        "choices": [
+          "15 weeks 6 days",
+          "15 weeks 5 days",
+          "15 weeks 4 days"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q10",
+        "why": "86 ÷ 7 = 12 with 2 left over. So it's 12 weeks and 2 days.",
+        "goal": "4Gt.04",
+        "ask": "How many weeks and days in 86 days?",
+        "choices": [
+          "12 weeks 2 days",
+          "12 weeks 3 days",
+          "12 weeks 1 day"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q11",
+        "why": "124 ÷ 7 = 17 with 5 left over. So it's 17 weeks and 5 days.",
+        "goal": "4Gt.04",
+        "ask": "How many weeks and days in 124 days?",
+        "choices": [
+          "17 weeks 6 days",
+          "17 weeks 4 days",
+          "17 weeks 5 days"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q12",
+        "why": "73 ÷ 7 = 10 with 3 left over. So it's 10 weeks and 3 days.",
+        "goal": "4Gt.04",
+        "ask": "How many weeks and days in 73 days?",
+        "choices": [
+          "10 weeks 4 days",
+          "10 weeks 2 days",
+          "10 weeks 3 days"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "title": "Times tables, all mixed up",
+  "subject": "maths",
+  "year": 4,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "why": "2 × 6 = 12, and 6 more makes 18.",
+        "goal": "4Ni.04",
+        "ask": "3 × 6",
+        "choices": [
+          "18",
+          "9",
+          "15"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q2",
+        "why": "7 × 2 = 14. Double it: 28.",
+        "goal": "4Ni.04",
+        "ask": "7 × 4",
+        "choices": [
+          "21",
+          "28",
+          "32"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q3",
+        "why": "10 × 5 = 50. Take away one 5: 45.",
+        "goal": "4Ni.04",
+        "ask": "9 × 5",
+        "choices": [
+          "50",
+          "45",
+          "54"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q4",
+        "why": "8 × 2 = 16, and 8 more makes 24.",
+        "goal": "4Ni.04",
+        "ask": "8 × 3",
+        "choices": [
+          "27",
+          "32",
+          "24"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q5",
+        "why": "6 × 6 = 36, and 6 more makes 42.",
+        "goal": "4Ni.04",
+        "ask": "6 × 7",
+        "choices": [
+          "35",
+          "42",
+          "49"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q6",
+        "why": "2 × 4 = 8. Double it: 16.",
+        "goal": "4Ni.04",
+        "ask": "4 × 4",
+        "choices": [
+          "8",
+          "12",
+          "16"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q7",
+        "why": "8 tens make 80.",
+        "goal": "4Ni.04",
+        "ask": "10 × 8",
+        "choices": [
+          "80",
+          "18",
+          "70"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q8",
+        "why": "5 × 7 = 35 and 2 × 7 = 14. 35 + 14 = 49.",
+        "goal": "4Ni.04",
+        "ask": "7 × 7",
+        "choices": [
+          "49",
+          "56",
+          "54"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q9",
+        "why": "10 × 2 = 20. Take away one 2: 18.",
+        "goal": "4Ni.04",
+        "ask": "9 × 2",
+        "choices": [
+          "11",
+          "18",
+          "20"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q10",
+        "why": "3 × 8 = 24. Double it: 48.",
+        "goal": "4Ni.04",
+        "ask": "6 × 8",
+        "choices": [
+          "40",
+          "54",
+          "48"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q11",
+        "why": "10 × 7 = 70. Half of it is 35.",
+        "goal": "4Ni.04",
+        "ask": "5 × 7",
+        "choices": [
+          "40",
+          "42",
+          "35"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q12",
+        "why": "10 × 9 = 90. Take away one 9: 81.",
+        "goal": "4Ni.04",
+        "ask": "9 × 9",
+        "choices": [
+          "72",
+          "81",
+          "64"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

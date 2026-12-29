@@ -5,6 +5,7 @@ each with a mix of its own, and a question is only right if both of them say wha
 """
 
 import asyncio
+from collections import Counter
 from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass, field
 from itertools import batched
@@ -13,7 +14,15 @@ from random import Random
 from string import ascii_uppercase
 from typing import Any
 
-from app.games.content import OrderItem, Pair, Question, QuickItem, SortItem, SpotItem
+from app.games.content import (
+    FEWEST_ON_A_TABLE,
+    OrderItem,
+    Pair,
+    Question,
+    QuickItem,
+    SortItem,
+    SpotItem,
+)
 from app.making.answers import Fits
 from app.making.by_code import ByCode
 from app.making.checkers import Checkers, code_knows
@@ -25,6 +34,11 @@ from app.making.prompts import Asker, prompts_for
 _MOST_AT_ONCE = 13
 # Outside Maths each part has to come back from two models. Smaller ones are faster.
 _MOST_IF_TWO_SOLVE = 9
+# In matching every question has all the right sides to choose from. With a whole game of them, a
+# model thought about each until it was too late. So it's asked about a few pairs at a time, and
+# those can lie on one table. With five or more, it's still full when one of them goes.
+_MOST_PAIRS = 7
+_FEWEST_PAIRS = FEWEST_ON_A_TABLE + 1
 # One hard question can keep a model thinking until it's too late, and the next time again. In such
 # small parts it only takes two others with it.
 _MOST_IN_A_SECOND_TRY = 3
@@ -52,11 +66,18 @@ def to_solve(draft: Draft, code: ByCode) -> tuple[Question, ...]:
     return code.unsure if code_knows(draft.subject) else draft.questions
 
 
-async def solve(draft: Draft, unsure: Sequence[Question], by: Checkers, rng: Random) -> Solved:
-    """Raises NoAnswerError if one of them gives no answer."""
+async def solve(
+    draft: Draft, unsure: Sequence[Question], by: Checkers, rng: Random, *, is_new: bool = False
+) -> Solved:
+    """Raises NoAnswerError if one of them gives no answer.
+
+    `is_new`: nobody has laid its pairs on tables yet, so those of one part can have their own.
+    """
     if len(by.solve) == 1:
         return await _by_one(draft, unsure, by.solve[0], by, rng)
-    each = await by.at_once(*(_by_one(draft, unsure, ask, by, rng) for ask in by.solve))
+    # The same few pairs for both, or nobody has seen both of them side by side.
+    few = _few_pairs([it for it in unsure if isinstance(it, Pair)], rng) if is_new else []
+    each = await by.at_once(*(_by_one(draft, unsure, ask, by, rng, few) for ask in by.solve))
     fits = _joined([it.fits for it in each])
     return Solved(
         _all_that_differ(each),
@@ -90,7 +111,12 @@ def _all_that_differ(found: Sequence[Solved]) -> dict[Question, str]:
 
 
 async def _by_one(
-    draft: Draft, unsure: Sequence[Question], ask: Asker, by: Checkers, rng: Random
+    draft: Draft,
+    unsure: Sequence[Question],
+    ask: Asker,
+    by: Checkers,
+    rng: Random,
+    few: Sequence[Sequence[Pair]] = (),
 ) -> Solved:
     # In the writer's order, the answers could be guessed: first all of one nest, then the other.
     mixed = rng.sample(list(unsure), len(unsure))
@@ -98,7 +124,12 @@ async def _by_one(
     if code_knows(draft.subject):
         parts = await by.at_once(*(_part(draft, it, ask, rng) for it in in_parts(mixed, most)))
     else:
-        tried = await by.at_once(*(_twice(draft, it, ask, rng) for it in in_parts(mixed, most)))
+        parted = (
+            [(draft.only(it), rng.sample(it, len(it))) for it in few]
+            if few
+            else [(draft, it) for it in in_parts(mixed, most)]
+        )
+        tried = await by.at_once(*(_twice(from_, it, ask, rng) for from_, it in parted))
         parts = [part for both in tried for part in both]
         if parts and all(it.silent for it in parts):
             raise NoAnswerError(parts[0].silent)
@@ -106,6 +137,26 @@ async def _by_one(
         _all_that_differ(parts),
         _joined([it.fits for it in parts]),
     )
+
+
+def _few_pairs(pairs: Sequence[Pair], rng: Random) -> list[list[Pair]]:
+    """In groups that can each be a table: the same side is seldom in one of them twice."""
+    if not pairs:
+        return []
+    count = max(1, min(ceil(len(pairs) / _MOST_PAIRS), len(pairs) // _FEWEST_PAIRS))
+    most = ceil(len(pairs) / count)
+    groups: list[list[Pair]] = [[] for _ in range(count)]
+    often = Counter(side for it in pairs for side in (it.left, it.right))
+
+    def clashes(pair: Pair, group: Sequence[Pair]) -> int:
+        return sum(bool({pair.left, pair.right} & {it.left, it.right}) for it in group)
+
+    # Those with a side that's there most often are the hardest to place, so they go first.
+    mixed = rng.sample(list(pairs), len(pairs))
+    for pair in sorted(mixed, key=lambda it: -max(often[it.left], often[it.right])):
+        with_room = [it for it in groups if len(it) < most]
+        min(with_room, key=lambda it: (clashes(pair, it), len(it))).append(pair)
+    return groups
 
 
 async def _twice(draft: Draft, unsure: Sequence[Question], ask: Asker, rng: Random) -> list[Solved]:

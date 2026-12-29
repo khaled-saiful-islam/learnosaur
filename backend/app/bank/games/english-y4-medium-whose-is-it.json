@@ -1,0 +1,159 @@
+{
+  "title": "Whose is it?",
+  "subject": "english",
+  "year": 4,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "the tail of one dog",
+        "choices": [
+          "the dogs tail",
+          "the dogs' tail",
+          "the dog's tail"
+        ],
+        "why": "One dog: the apostrophe comes before the s.",
+        "answer": 2,
+        "goal": "4Wg.03"
+      },
+      {
+        "id": "q2",
+        "ask": "the tails of two dogs",
+        "choices": [
+          "the dog's tails",
+          "the dogs' tails",
+          "the dogs tails"
+        ],
+        "why": "More than one dog: the apostrophe comes after the s.",
+        "answer": 1,
+        "goal": "4Wg.03"
+      },
+      {
+        "id": "q3",
+        "ask": "the bike of my brother",
+        "choices": [
+          "my brothers' bike",
+          "my brother's bike",
+          "my brothers bike"
+        ],
+        "why": "One brother: the apostrophe comes before the s.",
+        "answer": 1,
+        "goal": "4Wg.03"
+      },
+      {
+        "id": "q4",
+        "ask": "the room of my two sisters",
+        "choices": [
+          "my sister's room",
+          "my sisters room",
+          "my sisters' room"
+        ],
+        "why": "More than one sister: the apostrophe comes after the s.",
+        "answer": 2,
+        "goal": "4Wg.03"
+      },
+      {
+        "id": "q5",
+        "ask": "the hat of the king",
+        "choices": [
+          "the kings hat",
+          "the king's hat",
+          "the kings' hat"
+        ],
+        "why": "One king: the apostrophe comes before the s.",
+        "answer": 1,
+        "goal": "4Wg.03"
+      },
+      {
+        "id": "q6",
+        "ask": "the nest of many birds",
+        "choices": [
+          "the bird's nest",
+          "the birds' nest",
+          "the birds nest"
+        ],
+        "why": "More than one bird: the apostrophe comes after the s.",
+        "answer": 1,
+        "goal": "4Wg.03"
+      },
+      {
+        "id": "q7",
+        "ask": "the engine of the car",
+        "choices": [
+          "the car's engine",
+          "the cars' engine",
+          "the cars engine"
+        ],
+        "why": "One car: the apostrophe comes before the s.",
+        "answer": 0,
+        "goal": "4Wg.03"
+      },
+      {
+        "id": "q8",
+        "ask": "the coats of all the girls",
+        "choices": [
+          "the girls coats",
+          "the girls' coats",
+          "the girl's coats"
+        ],
+        "why": "More than one girl: the apostrophe comes after the s.",
+        "answer": 1,
+        "goal": "4Wg.03"
+      },
+      {
+        "id": "q9",
+        "ask": "the web of a spider",
+        "choices": [
+          "the spiders' web",
+          "the spider's web",
+          "the spiders web"
+        ],
+        "why": "One spider: the apostrophe comes before the s.",
+        "answer": 1,
+        "goal": "4Wg.03"
+      },
+      {
+        "id": "q10",
+        "ask": "the farm of my grandparents",
+        "choices": [
+          "my grandparents farm",
+          "my grandparents' farm",
+          "my grandparent's farm"
+        ],
+        "why": "More than one grandparent: the apostrophe comes after the s.",
+        "answer": 1,
+        "goal": "4Wg.03"
+      },
+      {
+        "id": "q11",
+        "ask": "the toys of the children",
+        "choices": [
+          "the childrens' toys",
+          "the children's toys",
+          "the childrens toys"
+        ],
+        "why": "'Children' has no s of its own, so we add 's.",
+        "answer": 1,
+        "goal": "4Wg.03"
+      },
+      {
+        "id": "q12",
+        "ask": "the shoes of the men",
+        "choices": [
+          "the men's shoes",
+          "the mens' shoes",
+          "the mens shoes"
+        ],
+        "why": "'Men' has no s of its own, so we add 's.",
+        "answer": 0,
+        "goal": "4Wg.03"
+      }
+    ]
+  }
+}

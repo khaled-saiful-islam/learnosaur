@@ -110,7 +110,7 @@ def test_only_the_goal_of_the_question_counts() -> None:
 async def test_the_maker_leaves_it_out_and_the_writer_hears_why() -> None:
     """In Maths. A real one: 806 + 195 = 1001 in Year 3."""
     big = [times(1, 1, ask=f"{n} + 501", right=str(n + 501), wrong=["1", "2"]) for n in (499, 500)]
-    ai = FakeAi(a_quick([*big, *GOOD[:22]]), a_quick(GOOD[22:28]))
+    ai = FakeAi(a_quick([*big, *GOOD[:8]]), a_quick(GOOD[8:16]))
     result, _ = await make(ai)
     assert isinstance(result, Made)
     assert "501" in result.content.model_dump_json()

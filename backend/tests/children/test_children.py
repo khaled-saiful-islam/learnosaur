@@ -1,6 +1,7 @@
 import asyncio
 import re
 from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 from unittest.mock import AsyncMock
 from uuid import uuid4
@@ -19,6 +20,7 @@ from app.children.schemas import NewChild
 from app.children.service import FamilyGoneError
 from app.children.service import add_child as add_child_to_family
 from app.db import Base, SessionFactory
+from tests.bank.games import bank_id, load_bank, quick, take
 from tests.helpers import (
     PASSWORD,
     Family,
@@ -37,7 +39,7 @@ from tests.making.builds import UseParts, made_game
 
 LONGEST = "Muhammad Danish Hakimi bin Azl"
 # The same for every family, with nothing about any of them. Every other table must be emptied.
-FOR_EVERYONE = {"syllabus_editions", "objectives"}
+FOR_EVERYONE = {"syllabus_editions", "objectives", "bank_games", "bank_game_goals"}
 
 
 async def count_children(db: AsyncSession) -> int:
@@ -300,9 +302,12 @@ async def test_deleting_the_account_removes_everything(
     shared_game: str,
     db: AsyncSession,
     dinosaur_list: None,
+    tmp_path: Path,
     stand_in: UseParts,
 ) -> None:
     await play(kids_client, shared_game)
+    await load_bank(tmp_path / "bank", {"stomps": quick("Stomps")})
+    assert (await take(parent_client, await bank_id("stomps"), kid.id)).status_code == 201
     made = await made_game(parent_client)
     await share(parent_client, made, kid)
     # Only a game with goals leaves something for the progress.

@@ -44,6 +44,8 @@
 :root {
   --big: 1;
   --page: 1280px;
+  /* One of the numbers for a PIN. How tall every paper on the front door is follows from it. */
+  --key: clamp(56px, 7.6vh, calc(68px * var(--big)));
 }
 @media (min-width: 1800px) {
   :root {
@@ -102,6 +104,11 @@
   .on-dark :focus-visible {
     outline-color: var(--color-yolk);
   }
+  /* Someone carries an egg: every part of the page shows the same closed hand. */
+  html[data-dragging] * {
+    cursor: grabbing !important;
+    user-select: none;
+  }
   /* Headings only take focus so a screen reader starts at the new page. */
   h1:focus {
     outline: none;
@@ -119,11 +126,20 @@
 /* Something to fill in: a pale piece on dark land. Lying on paper, it needs a line around it. */
 @utility fill-in {
   background-color: var(--color-shell);
+  box-shadow: var(--line, 0 0 transparent);
   .on-paper & {
-    box-shadow: inset 0 0 0 2px var(--color-hill);
+    --line: inset 0 0 0 2px var(--color-hill);
   }
   &[aria-invalid="true"] {
-    box-shadow: 0 0 0 4px var(--color-verm);
+    --line: 0 0 0 4px var(--color-verm);
+  }
+  /* A browser that knows the password fills it in a moment after the page is there, and paints the
+   * box blue. Only paint inside the box can cover that, so the page doesn't flash. */
+  &:autofill {
+    box-shadow:
+      var(--line, 0 0 transparent),
+      inset 0 0 0 100vmax var(--color-shell);
+    -webkit-text-fill-color: var(--color-ink);
   }
 }
 @utility gutter {
@@ -260,6 +276,22 @@
   animation: step 0.24s ease-in-out infinite alternate;
   transform-box: fill-box;
   transform-origin: 50% 0;
+}
+/*
+ * A shelf: the eggs of another page roll in, from the side the arrow points to. Not `both`: a menu
+ * that's fixed to the screen would be fixed to its egg for as long as this lasts.
+ */
+@utility animate-roll-in {
+  animation: roll-in 0.42s calc(var(--i) * 45ms) cubic-bezier(0.2, 0.9, 0.35, 1) backwards;
+}
+/* A game's egg comes out of the air into a nest. `animate-drop` is for one that nobody carried. */
+@utility animate-land {
+  animation: land 0.45s ease-out both;
+  transform-origin: 50% 100%;
+}
+/* The nests come up to the egg that's carried, and a menu to the thumb. */
+@utility animate-from-below {
+  animation: from-below 0.25s cubic-bezier(0.2, 0.9, 0.35, 1) both;
 }
 @keyframes ripple {
   45% {
@@ -609,6 +641,89 @@ html[data-way="out"]::view-transition-old(root) {
   animation-duration: 0.52s;
   animation-timing-function: cubic-bezier(0.3, 0.2, 0.2, 1);
 }
+/*
+ * In a low window "Create your account" is the only one of these pages that has to scroll. Where a
+ * scrollbar takes room, it would push the whole picture aside. So there it's on all of them.
+ */
+@media (max-height: 860px),
+  (min-width: 1800px) and (max-height: 960px),
+  (min-width: 2400px) and (max-height: 1060px) {
+  html:has([data-door="tabs"]) {
+    overflow-y: scroll;
+  }
+}
+
+/*
+ * From one tab of the front door to the other. The page is there at once, and all that's on both
+ * tabs looks the same, so it stands perfectly still. Only the old words are a picture that fades
+ * (`ui/move.ts`). A picture of anything that stays would lie a part of a pixel beside it, and the
+ * owner saw that as flicker. The new words come from their side, and the dark mark slides along.
+ */
+html:is([data-way="left"], [data-way="right"]) {
+  &::view-transition-old(root) {
+    display: none;
+  }
+  &::view-transition-new(root) {
+    animation: none;
+  }
+  /* Nothing to see: it only lasts until the new words have arrived. */
+  &::view-transition-group(root) {
+    animation-duration: 0.38s;
+  }
+  &::view-transition-old(door-words),
+  &::view-transition-old(door-job) {
+    animation: fade-away 0.12s linear both;
+  }
+}
+/* Only on the new page: the browser draws the old one once more before it goes. */
+html[data-there]:is([data-way="left"], [data-way="right"]) {
+  [data-door="words"],
+  [data-door="job"] {
+    animation: from-the-side 0.24s 0.1s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+  [data-door="mark"] {
+    animation: to-the-side 0.28s cubic-bezier(0.3, 0.2, 0.2, 1) both;
+  }
+  [aria-current] > [data-door="name"] {
+    animation: was-dark 0.28s linear both;
+  }
+  :not([aria-current]) > [data-door="name"] {
+    animation: was-pale 0.28s linear both;
+  }
+}
+html[data-way="left"] {
+  --side: -1;
+}
+html[data-way="right"] {
+  --side: 1;
+}
+@keyframes fade-away {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes from-the-side {
+  from {
+    opacity: 0;
+    translate: calc(var(--side) * 20px) 0;
+  }
+}
+/* From the other tab: its own width, and the space between the two */
+@keyframes to-the-side {
+  from {
+    translate: calc(var(--side) * (-100% - 0.375rem)) 0;
+  }
+}
+@keyframes was-dark {
+  from {
+    color: var(--color-ink);
+  }
+}
+@keyframes was-pale {
+  from {
+    color: var(--color-shell);
+  }
+}
 @keyframes hill-rise {
   from {
     clip-path: ellipse(90% 0% at 50% 100%);
@@ -622,7 +737,27 @@ html[data-way="out"]::view-transition-old(root) {
     translate: 0 -4%;
   }
 }
-
+@keyframes land {
+  from {
+    scale: 1.2 0.78;
+  }
+  45% {
+    scale: 0.93 1.09;
+  }
+}
+@keyframes from-below {
+  from {
+    translate: 0 60%;
+    opacity: 0;
+  }
+}
+@keyframes roll-in {
+  from {
+    translate: calc(var(--way) * 90px) 0;
+    rotate: calc(var(--way) * 24deg);
+    opacity: 0;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

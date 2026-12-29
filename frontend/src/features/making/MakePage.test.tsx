@@ -1,16 +1,8 @@
 import { screen, within } from "@testing-library/react";
 import { beforeEach, afterEach, expect, test, vi } from "vitest";
 import { AINA, DANISH } from "../../test/family";
-import {
-  address,
-  button,
-  heading,
-  later,
-  openMaking,
-  promptBox,
-  TO_PICK,
-  TOGETHER,
-} from "../../test/making";
+import { address, button, heading, later, openMaking, promptBox, TO_PICK } from "../../test/making";
+import { topicButton, topicList, topicsIn } from "../../test/topics";
 import { lookAgain } from "../../test/lookAgain";
 import { me, OFFERED, offering } from "../../test/server";
 import { madeUp } from "../../test/syllabus";
@@ -30,7 +22,7 @@ const sentence = async () => (await heading(SENTENCE)).textContent.replaceAll("\
 const word = async (name: string) => within(await heading(SENTENCE)).getByRole("button", { name });
 const choices = (name: string) => within(screen.getByRole("group", { name }));
 const goalBox = (code = "") =>
-  screen.findByRole("checkbox", { name: (words) => words.endsWith(code) });
+  screen.findByRole("checkbox", { name: (words) => words.includes(code) });
 const [FIRST, SECOND, THIRD, FOURTH] = TO_PICK;
 if (!FIRST || !SECOND || !THIRD || !FOURTH) throw new Error("Too few goals");
 
@@ -154,7 +146,7 @@ test("nothing to make yet: the page says what to do, and asks for nothing", asyn
 test("a prompt that's too long says by how much, and isn't sent", async () => {
   const { user, asks } = openMaking(HERE);
   await user.click(await promptBox());
-  await user.paste("e".repeat(280));
+  await user.paste("e".repeat(580));
   expect(screen.getByText("20 letters left")).toBeVisible();
   await user.paste("🥚".repeat(21));
   expect(screen.getByText("That's 1 letter too long.")).toBeVisible();
@@ -162,7 +154,7 @@ test("a prompt that's too long says by how much, and isn't sent", async () => {
   expect(asks()).toEqual([]);
   expect(await promptBox()).toHaveFocus();
   // Nothing they wrote was cut off.
-  expect(await promptBox()).toHaveValue("e".repeat(280) + "🥚".repeat(21));
+  expect(await promptBox()).toHaveValue("e".repeat(580) + "🥚".repeat(21));
 });
 
 test("a parent picks up to three goals, from the same list as before", async () => {
@@ -170,18 +162,17 @@ test("a parent picks up to three goals, from the same list as before", async () 
   await user.click(await button(/^Pick what to practise/));
   expect(await heading("What should it practise?")).toHaveFocus();
   expect(address()).toBe(`${HERE}/goals`);
-  expect(
-    await screen.findByRole("heading", { name: "Tap a flower to find a topic" }),
-  ).toBeVisible();
+  expect(await topicList()).toBeVisible();
   expect(screen.getByText("0 of 3 picked")).toBeVisible();
+  await user.click(await topicButton(topicsIn(madeUp(3))[0]?.name ?? ""));
   for (const { code } of [FIRST, SECOND, THIRD]) await user.click(await goalBox(code));
   expect(screen.getByText("3 of 3 picked")).toBeVisible();
   const [picked, free] = [await goalBox(FIRST.code), await goalBox(FOURTH.code)];
   expect(picked).not.toHaveAttribute("aria-disabled", "true");
   expect(free).toHaveAttribute("aria-disabled", "true");
   // The box itself can't be seen, so the drawn one has to show it.
-  expect(picked.closest("label")?.querySelector("svg")).toBeInTheDocument();
-  expect(free.closest("label")?.querySelector("svg")).toBeNull();
+  expect(picked.closest("label")?.querySelector("[data-tick]")).toBeInTheDocument();
+  expect(free.closest("label")?.querySelector("[data-tick]")).toBeNull();
 
   await user.click(await goalBox(FOURTH.code));
   expect(await goalBox(FOURTH.code)).not.toBeChecked();
@@ -201,13 +192,36 @@ test("a parent picks up to three goals, from the same list as before", async () 
 });
 
 test("a goal for doing together can't be picked, and says why", async () => {
-  openMaking(`${HERE}/goals`);
+  const { user } = openMaking(`${HERE}/goals`);
   await goalBox(FIRST.code);
-  expect(screen.getAllByRole("checkbox")).toHaveLength(TO_PICK.length);
-  const [together] = TOGETHER;
-  const line = screen.getByText(together?.words ?? "").closest("li");
-  expect(line).toHaveTextContent("Do this one together");
-  expect(line).toHaveTextContent("A game can't practise it, so you can't pick it.");
+  let boxes = 0;
+  for (const { name, objectives } of topicsIn(madeUp(3))) {
+    await user.click(await topicButton(name));
+    boxes += screen.queryAllByRole("checkbox").length;
+    const apart = objectives.filter(({ practice }) => practice === "together");
+    expect(screen.queryAllByText(/no game can help/i)).toHaveLength(apart.length > 0 ? 1 : 0);
+    for (const { code } of apart) {
+      const line = screen.getByText(code).closest("li");
+      expect(line?.querySelector("input")).toBeNull();
+    }
+  }
+  expect(boxes).toBe(TO_PICK.length);
+});
+
+test("each topic says how many of its goals are picked", async () => {
+  const { user } = openMaking(`${HERE}/goals`);
+  const [first, second] = topicsIn(madeUp(3));
+  const [other] = second?.objectives ?? [];
+  await user.click(await goalBox(FIRST.code));
+  await user.click(await goalBox(SECOND.code));
+  expect(await topicButton(first?.name ?? "")).toHaveTextContent("2 picked");
+  expect(await topicButton(second?.name ?? "")).not.toHaveTextContent(/picked/);
+  await user.click(await topicButton(second?.name ?? ""));
+  await user.click(await goalBox(other?.code));
+  expect(await topicButton(second?.name ?? "")).toHaveTextContent("1 picked");
+  // What was picked elsewhere is still picked when they come back to it.
+  await user.click(await topicButton(first?.name ?? ""));
+  expect(await goalBox(SECOND.code)).toBeChecked();
 });
 
 test("a double tap on a goal picks it, and doesn't take it off again", async () => {
@@ -229,9 +243,9 @@ const SUGGESTED = {
   body: { prompt: "A long-neck counts its eggs in tens.", goals: [SECOND.code] },
 };
 
-test("Suggest a prompt fills in words to change, and builds nothing", async () => {
+test("Suggest an idea fills in words to change, and builds nothing", async () => {
   const { user, sent, asks } = openMaking(HERE, undefined, { "POST /api/prompts": SUGGESTED });
-  await user.click(await button("Suggest a prompt"));
+  await user.click(await button("Suggest an idea"));
   expect(await screen.findByDisplayValue(SUGGESTED.body.prompt)).toBe(await promptBox());
   expect(sent.find(({ route }) => route === "POST /api/prompts")?.body).toEqual({
     year: 3,
@@ -254,7 +268,7 @@ test("Suggest a prompt fills in words to change, and builds nothing", async () =
 test("a suggestion never costs someone their own words", async () => {
   const { user } = openMaking(HERE, undefined, { "POST /api/prompts": SUGGESTED });
   await user.type(await promptBox(), "My own eggs");
-  await user.click(await button("Suggest a prompt"));
+  await user.click(await button("Suggest an idea"));
   await user.click(await button("Put my own words back"));
   expect(await promptBox()).toHaveValue("My own eggs");
   expect(await promptBox()).toHaveFocus();
@@ -265,12 +279,12 @@ test("a suggestion that doesn't come leaves everything as it was", async () => {
     "POST /api/prompts": { status: 503, body: { detail: "We can't think of one now." } },
   });
   await user.type(await promptBox(), "My own eggs");
-  await user.click(await button("Suggest a prompt"));
+  await user.click(await button("Suggest an idea"));
   expect(await screen.findByRole("alert")).toHaveTextContent("We can't think of one now.");
   expect(await promptBox()).toHaveValue("My own eggs");
 });
 
-test("nothing can change while a suggestion is on its way", async () => {
+test("while a suggestion is on its way, everything but the box can change, and then it's dropped", async () => {
   const { user } = openMaking(HERE, undefined, {
     "POST /api/prompts": () =>
       new Promise((reply) =>
@@ -279,16 +293,16 @@ test("nothing can change while a suggestion is on its way", async () => {
         }, 20_000),
       ),
   });
-  await user.click(await button("Suggest a prompt"));
-  expect(await button("Thinking…")).toBeVisible();
+  await user.click(await button("Suggest an idea"));
+  expect(screen.getByText("Thinking of a game…")).toBeVisible();
   await user.type(await promptBox(), "Too early");
-  await user.click(await word("Medium"));
-  await user.click(await button(/^Pick what to practise/));
-  expect(address()).toBe(HERE);
-  expect(screen.queryByRole("group", { name: "Level" })).toBeNull();
   expect(await promptBox()).toHaveValue("");
+  await user.click(await word("Medium"));
+  await user.click(choices("Level").getByRole("button", { name: "Easy" }));
+  expect(screen.queryByText("Thinking of a game…")).toBeNull();
+  await user.type(await promptBox(), "My own eggs");
   await later(20_000);
-  expect(await promptBox()).toHaveValue(SUGGESTED.body.prompt);
+  expect(await promptBox()).toHaveValue("My own eggs");
 });
 
 test("what they wrote is still there after loading the page again", async () => {

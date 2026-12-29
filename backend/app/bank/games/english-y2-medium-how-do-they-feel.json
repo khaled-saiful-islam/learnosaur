@@ -1,0 +1,117 @@
+{
+  "title": "How do they feel?",
+  "subject": "english",
+  "year": 2,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Happy"
+      },
+      {
+        "id": "g2",
+        "label": "Sad"
+      },
+      {
+        "id": "g3",
+        "label": "Angry"
+      },
+      {
+        "id": "g4",
+        "label": "Scared"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "Smiling shows that someone is happy.",
+        "goal": "2Ri.12",
+        "text": "The boy smiled as he opened his present.",
+        "group": "g1"
+      },
+      {
+        "id": "q2",
+        "why": "Crying shows that someone is sad.",
+        "goal": "2Ri.12",
+        "text": "The girl cried when her toy broke.",
+        "group": "g2"
+      },
+      {
+        "id": "q3",
+        "why": "Shouting shows that someone is angry.",
+        "goal": "2Ri.12",
+        "text": "The man shouted and stamped his foot.",
+        "group": "g3"
+      },
+      {
+        "id": "q4",
+        "why": "Laughing shows that someone is happy.",
+        "goal": "2Ri.12",
+        "text": "She laughed at the funny joke.",
+        "group": "g1"
+      },
+      {
+        "id": "q5",
+        "why": "A tear shows that someone is sad.",
+        "goal": "2Ri.12",
+        "text": "He wiped a tear from his eye.",
+        "group": "g2"
+      },
+      {
+        "id": "q6",
+        "why": "Hiding from a loud noise shows that someone is scared.",
+        "goal": "2Ri.12",
+        "text": "The kitten hid from the loud thunder.",
+        "group": "g4"
+      },
+      {
+        "id": "q7",
+        "why": "Frowning shows that someone is angry.",
+        "goal": "2Ri.12",
+        "text": "His face went red and he frowned.",
+        "group": "g3"
+      },
+      {
+        "id": "q8",
+        "why": "Cheering shows that someone is happy.",
+        "goal": "2Ri.12",
+        "text": "The team cheered when they won the game.",
+        "group": "g1"
+      },
+      {
+        "id": "q9",
+        "why": "Sobbing shows that someone is sad.",
+        "goal": "2Ri.12",
+        "text": "The baby sobbed in its cot.",
+        "group": "g2"
+      },
+      {
+        "id": "q10",
+        "why": "Jumping back shows that someone is scared.",
+        "goal": "2Ri.12",
+        "text": "He jumped back from the big spider.",
+        "group": "g4"
+      },
+      {
+        "id": "q11",
+        "why": "Scowling and slamming a door show that someone is angry.",
+        "goal": "2Ri.12",
+        "text": "She scowled and slammed the door.",
+        "group": "g3"
+      },
+      {
+        "id": "q12",
+        "why": "Trembling shows that someone is scared.",
+        "goal": "2Ri.12",
+        "text": "The mouse trembled in the corner.",
+        "group": "g4"
+      }
+    ]
+  }
+}

@@ -77,8 +77,8 @@ It starts after the owner has tested Maths and the checking for English games wo
 
 - [ ] Write 20 known wrong questions for each subject first, such as "All birds can fly". The checkers have to catch every one, five times out of five.
 - [x] Ask the owner for a token limit before the first trial. The Maths trial used almost 4 million.
-- [ ] Run a trial of 20 games for each subject, at least 3 for each year. Read every question of 6 of them by hand. **So far 12 for Science and 8 for Computing; the tokens for the rest need the owner's yes** (D-30).
-- [ ] Which of the five kinds of game suit the subject? Leave out what doesn't. Working things out in order suits Computing, for example.
+- [ ] Run a trial of 20 games for each subject, at least 3 for each year. Read every question of 6 of them by hand. **So far 20 for Science (18 made) and 19 for Computing (14 made), two to four for each year; the tokens for the rest need the owner's yes** (D-30).
+- [x] Which of the five kinds of game suit the subject? Leave out what doesn't. Working things out in order suits Computing, for example. **"Find the slip" is left out of both** (D-30). In the trials each of the other four made at least one game in each subject.
 - [x] The voice says the new words well: "photosynthesis", "algorithm". Listen as in Phase 4, Task 7.
 
 ### Task 4: Finish (lead, `qa`)

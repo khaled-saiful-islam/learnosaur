@@ -1,6 +1,6 @@
 import type { Petal } from "../../ui/art/Bloom";
 import type { Mark, Progress } from "./marks";
-import type { Objective } from "../syllabus/syllabus";
+import type { Objective, Topic } from "../syllabus/syllabus";
 
 export type Marks = ReadonlyMap<string, Mark>;
 
@@ -30,26 +30,92 @@ export function countOf(goals: Objective[], marks: Marks): Count {
   };
 }
 
-/** A few words below the flower of a topic. A line may only break between the parts. */
+/** A few words beside the flower of a topic. A line may only break between the parts. */
 export function topicWords({ well, practising, not }: Count): string[] {
   const all = well + practising + not;
   if (all === 0) return ["Do together"];
   if (not === all) return [STATE_WORDS.not];
   if (well === all) return [all === 1 ? STATE_WORDS.well : "All doing well"];
   if (practising === all) return [all === 1 ? STATE_WORDS.practising : "Practising all"];
-  if (practising === 0) return [`${String(well)} doing well`];
-  if (well === 0) return [`${String(practising)} practising`];
-  return [`${String(well)} doing well,`, `${String(practising)} practising`];
+  const parts = [
+    ...(well ? [`${String(well)} doing well`] : []),
+    ...(practising ? [`${String(practising)} practising`] : []),
+    ...(not ? [`${String(not)} not yet`] : []),
+  ];
+  return parts.map((part, i) => (i < parts.length - 1 ? `${part},` : part));
 }
 
-/** With fewer answers than this it's too early for "Doing well" (CURR-11). */
+/** The same above the goals of the open topic, in full. Nothing if there's nothing to count. */
+export function allWords(count: Count): string {
+  const { well, practising, not } = count;
+  const parts = [
+    ...(well ? [`${String(well)} doing well`] : []),
+    ...(practising ? [`${String(practising)} practising`] : []),
+    ...(not ? [`${String(not)} not practised yet`] : []),
+  ];
+  if (parts.length === 0) return "";
+  return parts.length === 1 ? topicWords(count).join(" ") : parts.join(", ");
+}
+
+/** Which topic had the latest play of any of its goals. Null if none of them was ever played. */
+export function lastPractised(topics: Topic[], marks: Marks): number | null {
+  const latest = topics.map(({ objectives }) =>
+    objectives
+      .filter(({ practice }) => practice === "game")
+      .map(({ code }) => marks.get(code)?.last_played ?? "")
+      .reduce((a, b) => (b > a ? b : a), ""),
+  );
+  const last = latest.reduce((a, b) => (b > a ? b : a), "");
+  return last ? latest.indexOf(last) : null;
+}
+
+/** As many as one game can practise */
+export const MOST_NEXT = 3;
+/**
+ * With this part right it isn't hard: it needs more plays, or it's going well (CURR-11). The server
+ * decides what "Doing well" is, in `progress/states.py`. If that changes, this changes too.
+ */
+const MOSTLY_RIGHT = 0.8;
+/** One wrong answer can be a slip. */
+const FEWEST_WRONG = 2;
+
+const withTopics = (topics: Topic[]): Objective[] =>
+  topics.flatMap(({ name, objectives }) => objectives.map((goal) => ({ ...goal, from: name })));
+
+/**
+ * What needs practice most, the smallest part right first. With the same part right, more answers
+ * say more. Each goal knows its topic.
+ */
+export function hardest(topics: Topic[], marks: Marks): Objective[] {
+  return withTopics(topics)
+    .flatMap((goal) => {
+      const mark = goal.practice === "game" ? marks.get(goal.code) : undefined;
+      if (!mark || stateOf(mark) === "well") return [];
+      const { right, asked } = mark;
+      const part = right / asked;
+      const isHard = part < MOSTLY_RIGHT && asked - right >= FEWEST_WRONG;
+      return isHard ? [{ goal, part, asked }] : [];
+    })
+    .toSorted((a, b) => a.part - b.part || b.asked - a.asked)
+    .slice(0, MOST_NEXT)
+    .map(({ goal }) => goal);
+}
+
+/**
+ * What a game can practise and they never did, at most so many. They're in the order of the list:
+ * from this topic to the end, and then around from the start.
+ */
+export function newToTry(topics: Topic[], marks: Marks, most: number, start: number): Objective[] {
+  return withTopics([...topics.slice(start), ...topics.slice(0, start)])
+    .filter(({ code, practice }) => practice === "game" && !marks.has(code))
+    .slice(0, most);
+}
+
+/** With fewer answers than this it's too early for "Doing well": `FEWEST_ANSWERS` on the server. */
 const ENOUGH_ANSWERS = 10;
 
-export function howManyRight({ right, asked, plays }: Mark) {
-  const counted = `${String(right)} of ${String(asked)} right`;
-  if (asked < ENOUGH_ANSWERS) return `${counted} so far`;
-  return `${counted} in ${plays === 1 ? "one play" : `the last ${String(plays)} plays`}`;
-}
+export const howManyRight = ({ right, asked }: Mark) =>
+  `${String(right)} of ${String(asked)} right${asked < ENOUGH_ANSWERS ? " so far" : ""}`;
 
 /** With fewer petals than this it looks like a bud. */
 const LEAST_PETALS = 4;

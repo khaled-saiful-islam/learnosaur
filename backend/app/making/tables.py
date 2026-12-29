@@ -7,7 +7,7 @@ be right and be told they're wrong. A writer can't keep such pairs apart, so we 
 from collections import Counter
 from collections.abc import Sequence
 
-from app.games.content import FEWEST_ON_A_TABLE, Pair, Question
+from app.games.content import FEWEST_ON_A_TABLE, Pair, Question, in_a_row
 from app.making.answers import Fits
 
 
@@ -36,6 +36,7 @@ def lay(pairs: Sequence[Pair], fits: Fits) -> tuple[list[Pair], list[Pair]]:
         else:
             table.append(pair)
     for few in tables:
+        moved: list[tuple[list[Pair], Pair]] = []
         while len(few) < FEWEST_ON_A_TABLE:
             from_, moves = next(
                 (
@@ -47,9 +48,14 @@ def lay(pairs: Sequence[Pair], fits: Fits) -> tuple[list[Pair], list[Pair]]:
                 (None, None),
             )
             if from_ is None or moves is None:
+                # It doesn't work out, so the others get theirs back. A game has none to spare.
+                for lender, pair in reversed(moved):
+                    few.remove(pair)
+                    lender.append(pair)
                 break
             from_.remove(moves)
             few.append(moves)
+            moved.append((from_, moves))
     good = [it for it in tables if len(it) >= FEWEST_ON_A_TABLE]
     laid = [
         pair.model_copy(update={"table": number})
@@ -99,9 +105,3 @@ def _what_goes(pairs: Sequence[Pair], fewest: int) -> Sequence[Pair]:
         has_enough = len(table) > FEWEST_ON_A_TABLE
         can_go += [[it] for it in reversed(table)] if has_enough else [table]
     return min(can_go, key=loss)
-
-
-def in_a_row(pairs: Sequence[Pair]) -> tuple[Pair, ...]:
-    """Tables 1, 2 and 3, also if one between them has gone. A game has no more than nine."""
-    numbers = {table: n for n, table in enumerate(dict.fromkeys(it.table for it in pairs), 1)}
-    return tuple(it.model_copy(update={"table": numbers[it.table]}) for it in pairs)

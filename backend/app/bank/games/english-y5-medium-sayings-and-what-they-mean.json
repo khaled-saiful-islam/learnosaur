@@ -1,0 +1,107 @@
+{
+  "title": "Sayings and what they mean",
+  "subject": "english",
+  "year": 5,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "match",
+    "pairs": [
+      {
+        "id": "q1",
+        "why": "This saying means you are joyful.",
+        "goal": "5Rv.02",
+        "left": "over the moon",
+        "right": "very happy"
+      },
+      {
+        "id": "q2",
+        "why": "This means you think the same as someone.",
+        "goal": "5Rv.02",
+        "left": "see eye to eye",
+        "right": "agree"
+      },
+      {
+        "id": "q3",
+        "why": "This means you let a secret out.",
+        "goal": "5Rv.02",
+        "left": "spill the beans",
+        "right": "tell a secret"
+      },
+      {
+        "id": "q4",
+        "why": "This means you are not well.",
+        "goal": "5Rv.02",
+        "left": "feeling under the weather",
+        "right": "feeling ill"
+      },
+      {
+        "id": "q5",
+        "why": "This is a way to tell someone to slow down and wait.",
+        "goal": "5Rv.02",
+        "left": "hold your horses",
+        "right": "wait a moment",
+        "table": 2
+      },
+      {
+        "id": "q6",
+        "why": "This is the last thing you can take.",
+        "goal": "5Rv.02",
+        "left": "the last straw",
+        "right": "the final problem",
+        "table": 2
+      },
+      {
+        "id": "q7",
+        "why": "This means you are paying attention.",
+        "goal": "5Rv.02",
+        "left": "on the ball",
+        "right": "alert and quick to understand",
+        "table": 2
+      },
+      {
+        "id": "q8",
+        "why": "This means it is raining a lot.",
+        "goal": "5Rv.02",
+        "left": "rain cats and dogs",
+        "right": "rain very heavily",
+        "table": 2
+      },
+      {
+        "id": "q9",
+        "why": "This means you feel full of joy.",
+        "goal": "5Rv.02",
+        "left": "on cloud nine",
+        "right": "very happy",
+        "table": 3
+      },
+      {
+        "id": "q10",
+        "why": "This means you share a secret by mistake.",
+        "goal": "5Rv.02",
+        "left": "let the cat out of the bag",
+        "right": "tell a secret",
+        "table": 3
+      },
+      {
+        "id": "q11",
+        "why": "This means you stay up late to work.",
+        "goal": "5Rv.02",
+        "left": "burn the midnight oil",
+        "right": "work late into the night",
+        "table": 3
+      },
+      {
+        "id": "q12",
+        "why": "This means you make an argument bigger.",
+        "goal": "5Rv.02",
+        "left": "add fuel to the fire",
+        "right": "make a bad situation worse",
+        "table": 3
+      }
+    ]
+  }
+}

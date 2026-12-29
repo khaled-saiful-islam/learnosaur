@@ -1,0 +1,159 @@
+{
+  "title": "Advice or advise?",
+  "subject": "english",
+  "year": 6,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "My coach gave me good ___.",
+        "choices": [
+          "advises",
+          "advice",
+          "advise"
+        ],
+        "why": "'Advice' with c is the thing (a noun): good advice.",
+        "answer": 1,
+        "goal": "6Ww.04"
+      },
+      {
+        "id": "q2",
+        "ask": "I ___ you to take a coat.",
+        "choices": [
+          "advise",
+          "advice",
+          "adviced"
+        ],
+        "why": "'Advise' with s is what you do (a verb): I advise you.",
+        "answer": 0,
+        "goal": "6Ww.04"
+      },
+      {
+        "id": "q3",
+        "ask": "Dogs are not ___ in the shop.",
+        "choices": [
+          "aloud",
+          "alowed",
+          "allowed"
+        ],
+        "why": "If you may do it, it's 'allowed'. 'Aloud' means so that others can hear.",
+        "answer": 2,
+        "goal": "6Ww.04"
+      },
+      {
+        "id": "q4",
+        "ask": "She read the poem ___ to the class.",
+        "choices": [
+          "alowed",
+          "aloud",
+          "allowed"
+        ],
+        "why": "'Aloud' means so that others can hear. If you may do it, it's 'allowed'.",
+        "answer": 1,
+        "goal": "6Ww.04"
+      },
+      {
+        "id": "q5",
+        "ask": "I ___ the piano every evening.",
+        "choices": [
+          "practises",
+          "practice",
+          "practise"
+        ],
+        "why": "'Practise' with s is what you do (a verb): I practise.",
+        "answer": 2,
+        "goal": "6Ww.04"
+      },
+      {
+        "id": "q6",
+        "ask": "Football ___ starts at four o'clock.",
+        "choices": [
+          "practice",
+          "practises",
+          "practise"
+        ],
+        "why": "'Practice' with c is the thing (a noun): football practice.",
+        "answer": 0,
+        "goal": "6Ww.04"
+      },
+      {
+        "id": "q7",
+        "ask": "Too little sleep can ___ your health.",
+        "choices": [
+          "effect",
+          "effects",
+          "affect"
+        ],
+        "why": "'Affect' is what something does: it changes your health.",
+        "answer": 2,
+        "goal": "6Ww.04"
+      },
+      {
+        "id": "q8",
+        "ask": "The medicine had a quick ___.",
+        "choices": [
+          "affected",
+          "affect",
+          "effect"
+        ],
+        "why": "An 'effect' is a result. 'Affect' is what something does.",
+        "answer": 2,
+        "goal": "6Ww.04"
+      },
+      {
+        "id": "q9",
+        "ask": "We couldn't decide ___ to stay or go.",
+        "choices": [
+          "whether",
+          "wether",
+          "weather"
+        ],
+        "why": "'Whether' is like 'if'. The 'weather' is rain or sunshine.",
+        "answer": 0,
+        "goal": "6Ww.04"
+      },
+      {
+        "id": "q10",
+        "ask": "They walked ___ the tunnel.",
+        "choices": [
+          "though",
+          "threw",
+          "through"
+        ],
+        "why": "'Through' is from one end to the other. 'Threw' is what you did with a ball.",
+        "answer": 2,
+        "goal": "6Ww.04"
+      },
+      {
+        "id": "q11",
+        "ask": "She ___ the ball over the fence.",
+        "choices": [
+          "threw",
+          "thorough",
+          "through"
+        ],
+        "why": "'Threw' is the past tense of 'throw'.",
+        "answer": 0,
+        "goal": "6Ww.04"
+      },
+      {
+        "id": "q12",
+        "ask": "We had ice cream for ___.",
+        "choices": [
+          "desert",
+          "dessart",
+          "dessert"
+        ],
+        "why": "A 'dessert' is something sweet after a meal. A 'desert' is dry land.",
+        "answer": 2,
+        "goal": "6Ww.04"
+      }
+    ]
+  }
+}

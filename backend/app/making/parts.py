@@ -3,7 +3,7 @@
 The server (`service.py`) asks for these two, in this order. It never talks to an AI model itself.
 """
 
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass, field
 from typing import Literal, Protocol
 
@@ -94,6 +94,50 @@ class Changed:
     content: GameContent
     question: str
     """The ID of the one to check"""
+
+
+@dataclass(frozen=True)
+class Spark:
+    """What makes an idea for a game another one each time. Our own code picks it (D-33)."""
+
+    setting: str
+    """Where it is, who's there, and what they do: one sentence"""
+    helper: str
+    """The only one in the story with a name"""
+    twist: str
+    """What happens to the helper: one sentence"""
+
+
+@dataclass(frozen=True)
+class IdeaWish:
+    """What an idea has to be about. Nothing in it says who the child is (SAFE-4)."""
+
+    year: int
+    subject: Subject
+    level: Level
+    goals: tuple[Goal, ...]
+    kinds: tuple[GameType, ...]
+    """The games that this subject offers"""
+    spark: Spark
+
+
+@dataclass(frozen=True)
+class Thought:
+    """What became of asking AI for an idea."""
+
+    idea: str | None
+    """None when it's silent, or when nothing it said was good enough"""
+    used: Used = field(default_factory=Used)
+    refused: tuple[tuple[str, str], ...] = ()
+    """Why each one wasn't good enough, and the idea itself. Only a trial looks at it."""
+
+
+class Thinker(Protocol):
+    """Has an idea for a game (MAKE-3)."""
+
+    async def __call__(self, wish: IdeaWish, nicknames: Sequence[str]) -> Thought:
+        """The nicknames are only for looking whether one is in the idea. AI never gets them."""
+        ...
 
 
 class Checker(Protocol):

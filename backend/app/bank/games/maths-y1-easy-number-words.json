@@ -1,0 +1,107 @@
+{
+  "title": "Number words",
+  "subject": "maths",
+  "year": 1,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "match",
+    "pairs": [
+      {
+        "id": "q1",
+        "why": "The number 2 is written as the word two.",
+        "goal": "1Ni.01",
+        "left": "2",
+        "right": "two"
+      },
+      {
+        "id": "q2",
+        "why": "The number 3 is written as the word three.",
+        "goal": "1Ni.01",
+        "left": "3",
+        "right": "three"
+      },
+      {
+        "id": "q3",
+        "why": "The number 4 is written as the word four.",
+        "goal": "1Ni.01",
+        "left": "4",
+        "right": "four"
+      },
+      {
+        "id": "q4",
+        "why": "The number 7 is written as the word seven.",
+        "goal": "1Ni.01",
+        "left": "7",
+        "right": "seven"
+      },
+      {
+        "id": "q5",
+        "why": "The number 8 is written as the word eight.",
+        "goal": "1Ni.01",
+        "left": "8",
+        "right": "eight",
+        "table": 2
+      },
+      {
+        "id": "q6",
+        "why": "The number 9 is written as the word nine.",
+        "goal": "1Ni.01",
+        "left": "9",
+        "right": "nine",
+        "table": 2
+      },
+      {
+        "id": "q7",
+        "why": "The number 10 is written as the word ten.",
+        "goal": "1Ni.01",
+        "left": "10",
+        "right": "ten",
+        "table": 2
+      },
+      {
+        "id": "q8",
+        "why": "The number 12 is written as the word twelve.",
+        "goal": "1Ni.01",
+        "left": "12",
+        "right": "twelve",
+        "table": 2
+      },
+      {
+        "id": "q9",
+        "why": "The number 13 is written as the word thirteen.",
+        "goal": "1Ni.01",
+        "left": "13",
+        "right": "thirteen",
+        "table": 3
+      },
+      {
+        "id": "q10",
+        "why": "The number 14 is written as the word fourteen.",
+        "goal": "1Ni.01",
+        "left": "14",
+        "right": "fourteen",
+        "table": 3
+      },
+      {
+        "id": "q11",
+        "why": "The number 17 is written as the word seventeen.",
+        "goal": "1Ni.01",
+        "left": "17",
+        "right": "seventeen",
+        "table": 3
+      },
+      {
+        "id": "q12",
+        "why": "The number 19 is written as the word nineteen.",
+        "goal": "1Ni.01",
+        "left": "19",
+        "right": "nineteen",
+        "table": 3
+      }
+    ]
+  }
+}

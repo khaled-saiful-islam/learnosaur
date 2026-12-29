@@ -8,6 +8,9 @@ const Line = ({ y, c }: { y: number; c: string }) => (
   <path d={`M0 ${String(y)}H100`} stroke={c} strokeWidth="1.6" />
 );
 
+/** From one side of the shell to the other. A crack that stops halfway looks unfinished. */
+const ALL_ROUND = "M-6 45L8 39L20 48L33 39L46 49L59 40L72 49L85 40L106 47";
+
 const Label = ({ children }: { children: string }) => (
   <>
     <rect x="4" y="46" width="92" height="46" fill={C.shell} />
@@ -62,7 +65,7 @@ export function GameEgg({ subject, level = "medium", state = "whole", label }: G
       <path d="M72 -4C104 44 96 104 40 126L112 126V-4Z" fill={C.plum} opacity=".13" />
       {state === "cracked" && (
         <path
-          d="M100 42L80 50L70 40L57 54L47 44L36 56"
+          d={ALL_ROUND}
           fill="none"
           stroke={C.plum}
           strokeWidth="3"

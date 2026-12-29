@@ -1,0 +1,107 @@
+{
+  "title": "Rounding pairs",
+  "subject": "maths",
+  "year": 4,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "match",
+    "pairs": [
+      {
+        "id": "q1",
+        "why": "Look at the ones digit. 5 is 5 or more, so round up to 50.",
+        "goal": "4Np.05",
+        "left": "Round 45 to the nearest 10",
+        "right": "50"
+      },
+      {
+        "id": "q2",
+        "why": "Look at the tens digit. 1 is less than 5, so round down to 900.",
+        "goal": "4Np.05",
+        "left": "Round 912 to the nearest 100",
+        "right": "900"
+      },
+      {
+        "id": "q3",
+        "why": "Look at the ones digit. 4 is less than 5, so round down to 40.",
+        "goal": "4Np.05",
+        "left": "Round 44 to the nearest 10",
+        "right": "40"
+      },
+      {
+        "id": "q4",
+        "why": "Look at the hundreds digit. 2 is less than 5, so round down to 1000.",
+        "goal": "4Np.05",
+        "left": "Round 1299 to the nearest 1000",
+        "right": "1000"
+      },
+      {
+        "id": "q5",
+        "why": "Look at the ones digit. 1 is less than 5, so round down to 80.",
+        "goal": "4Np.05",
+        "left": "Round 81 to the nearest 10",
+        "right": "80",
+        "table": 2
+      },
+      {
+        "id": "q6",
+        "why": "Look at the tens digit. 4 is less than 5, so round down to 400.",
+        "goal": "4Np.05",
+        "left": "Round 449 to the nearest 100",
+        "right": "400",
+        "table": 2
+      },
+      {
+        "id": "q7",
+        "why": "Look at the ones digit. 9 is 5 or more, so round up to 30.",
+        "goal": "4Np.05",
+        "left": "Round 29 to the nearest 10",
+        "right": "30",
+        "table": 2
+      },
+      {
+        "id": "q8",
+        "why": "Look at the tens digit. 7 is 5 or more, so round up to 500.",
+        "goal": "4Np.05",
+        "left": "Round 475 to the nearest 100",
+        "right": "500",
+        "table": 2
+      },
+      {
+        "id": "q9",
+        "why": "Look at the ones digit. 5 is 5 or more, so round up to 40.",
+        "goal": "4Np.05",
+        "left": "Round 35 to the nearest 10",
+        "right": "40",
+        "table": 3
+      },
+      {
+        "id": "q10",
+        "why": "Look at the tens digit. 5 is 5 or more, so round up to 900.",
+        "goal": "4Np.05",
+        "left": "Round 852 to the nearest 100",
+        "right": "900",
+        "table": 3
+      },
+      {
+        "id": "q11",
+        "why": "Look at the tens digit. 5 is 5 or more, so round up to 200.",
+        "goal": "4Np.05",
+        "left": "Round 150 to the nearest 100",
+        "right": "200",
+        "table": 3
+      },
+      {
+        "id": "q12",
+        "why": "Look at the ones digit. 2 is less than 5, so round down to 50.",
+        "goal": "4Np.05",
+        "left": "Round 52 to the nearest 10",
+        "right": "50",
+        "table": 3
+      }
+    ]
+  }
+}

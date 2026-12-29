@@ -1,0 +1,171 @@
+{
+  "title": "Where is the slip?",
+  "subject": "maths",
+  "year": 3,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "spot",
+    "items": [
+      {
+        "id": "q1",
+        "why": "Add the ones: 5 + 8 = 13. Write 3 and carry 1. Add the tens: 4 + 8 + 1 = 13. Write 3 and carry 1. Add the hundreds: 6 + 2 + 1 = 9.",
+        "goal": "3Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "524 + 319 = 843",
+          "433 + 278 = 711",
+          "645 + 288 = 823"
+        ],
+        "wrong": 2,
+        "fix": "645 + 288 = 933"
+      },
+      {
+        "id": "q2",
+        "why": "Add the ones: 1 + 9 = 10. Write 0 and carry 1. Add the tens: 5 + 7 + 1 = 13. Write 3 and carry 1. Add the hundreds: 3 + 4 + 1 = 8.",
+        "goal": "3Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "351 + 479 = 720",
+          "812 + 159 = 971",
+          "726 + 187 = 913"
+        ],
+        "wrong": 0,
+        "fix": "351 + 479 = 830"
+      },
+      {
+        "id": "q3",
+        "why": "Add the ones: 3 + 9 = 12. Write 2 and carry 1. Add the tens: 8 + 4 + 1 = 13. Write 3 and carry 1. Add the hundreds: 6 + 2 + 1 = 9.",
+        "goal": "3Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "418 + 293 = 711",
+          "576 + 325 = 901",
+          "683 + 249 = 822"
+        ],
+        "wrong": 2,
+        "fix": "683 + 249 = 932"
+      },
+      {
+        "id": "q4",
+        "why": "Add the ones: 1 + 8 = 9. Add the tens: 5 + 8 = 13. Write 3 and carry 1. Add the hundreds: 7 + 1 + 1 = 9.",
+        "goal": "3Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "751 + 188 = 839",
+          "239 + 584 = 823",
+          "417 + 356 = 773"
+        ],
+        "wrong": 0,
+        "fix": "751 + 188 = 939"
+      },
+      {
+        "id": "q5",
+        "why": "Add the ones: 9 + 4 = 13. Write 3 and carry 1. Add the tens: 1 + 7 + 1 = 9. Add the hundreds: 8 + 1 = 9.",
+        "goal": "3Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "364 + 478 = 842",
+          "819 + 174 = 983",
+          "525 + 269 = 794"
+        ],
+        "wrong": 1,
+        "fix": "819 + 174 = 993"
+      },
+      {
+        "id": "q6",
+        "why": "Add the ones: 8 + 6 = 14. Write 4 and carry 1. Add the tens: 5 + 7 + 1 = 13. Write 3 and carry 1. Add the hundreds: 4 + 3 + 1 = 8.",
+        "goal": "3Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "627 + 285 = 912",
+          "743 + 159 = 902",
+          "458 + 376 = 724"
+        ],
+        "wrong": 2,
+        "fix": "458 + 376 = 834"
+      },
+      {
+        "id": "q7",
+        "why": "Add the ones: 2 + 9 = 11. Write 1 and carry 1. Add the tens: 7 + 4 + 1 = 12. Write 2 and carry 1. Add the hundreds: 3 + 5 + 1 = 9.",
+        "goal": "3Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "913 + 84 = 997",
+          "254 + 638 = 892",
+          "372 + 549 = 811"
+        ],
+        "wrong": 2,
+        "fix": "372 + 549 = 921"
+      },
+      {
+        "id": "q8",
+        "why": "Add the ones: 8 + 4 = 12. Write 2 and carry 1. Add the tens: 2 + 9 + 1 = 12. Write 2 and carry 1. Add the hundreds: 4 + 3 + 1 = 8.",
+        "goal": "3Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "782 + 119 = 901",
+          "356 + 544 = 900",
+          "428 + 394 = 712"
+        ],
+        "wrong": 2,
+        "fix": "428 + 394 = 822"
+      },
+      {
+        "id": "q9",
+        "why": "Add the ones: 5 + 8 = 13. Write 3 and carry 1. Add the tens: 9 + 0 + 1 = 10. Write 0 and carry 1. Add the hundreds: 6 + 2 + 1 = 9.",
+        "goal": "3Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "513 + 487 = 1000",
+          "695 + 208 = 803",
+          "267 + 533 = 800"
+        ],
+        "wrong": 1,
+        "fix": "695 + 208 = 903"
+      },
+      {
+        "id": "q10",
+        "why": "Add the ones: 4 + 9 = 13. Write 3 and carry 1. Add the tens: 7 + 2 + 1 = 10. Write 0 and carry 1. Add the hundreds: 5 + 3 + 1 = 9.",
+        "goal": "3Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "847 + 126 = 973",
+          "574 + 329 = 803",
+          "391 + 509 = 900"
+        ],
+        "wrong": 1,
+        "fix": "574 + 329 = 903"
+      },
+      {
+        "id": "q11",
+        "why": "Add the ones: 5 + 7 = 12. Write 2 and carry 1. Add the tens: 8 + 1 + 1 = 10. Write 0 and carry 1. Add the hundreds: 2 + 6 + 1 = 9.",
+        "goal": "3Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "918 + 75 = 993",
+          "452 + 348 = 800",
+          "285 + 617 = 802"
+        ],
+        "wrong": 2,
+        "fix": "285 + 617 = 902"
+      },
+      {
+        "id": "q12",
+        "why": "Add the ones: 9 + 4 = 13. Write 3 and carry 1. Add the tens: 1 + 6 + 1 = 8. Add the hundreds: 8 + 1 = 9.",
+        "goal": "3Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "819 + 164 = 873",
+          "563 + 329 = 892",
+          "704 + 196 = 900"
+        ],
+        "wrong": 0,
+        "fix": "819 + 164 = 983"
+      }
+    ]
+  }
+}

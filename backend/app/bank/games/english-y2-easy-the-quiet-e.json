@@ -1,0 +1,159 @@
+{
+  "title": "The quiet e",
+  "subject": "english",
+  "year": 2,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "You ride it. It has two wheels.",
+        "choices": [
+          "bik",
+          "biek",
+          "bike"
+        ],
+        "why": "The e at the end is quiet, and it makes the i say its own name.",
+        "answer": 2,
+        "goal": "2Ww.02"
+      },
+      {
+        "id": "q2",
+        "ask": "You eat it on your birthday.",
+        "choices": [
+          "cak",
+          "cake",
+          "caek"
+        ],
+        "why": "The e at the end is quiet, and it makes the a say its own name.",
+        "answer": 1,
+        "goal": "2Ww.02"
+      },
+      {
+        "id": "q3",
+        "ask": "You smell with it.",
+        "choices": [
+          "nos",
+          "noes",
+          "nose"
+        ],
+        "why": "The e at the end is quiet, and it makes the o say its own name.",
+        "answer": 2,
+        "goal": "2Ww.02"
+      },
+      {
+        "id": "q4",
+        "ask": "Turn it on to get water.",
+        "choices": [
+          "tape",
+          "tap",
+          "taep"
+        ],
+        "why": "There's no e at the end, so the a is short: 'tap'. With an e it's 'tape'.",
+        "answer": 1,
+        "goal": "2Ww.02"
+      },
+      {
+        "id": "q5",
+        "ask": "A dog likes to chew it.",
+        "choices": [
+          "bone",
+          "bon",
+          "boen"
+        ],
+        "why": "The e at the end is quiet, and it makes the o say its own name.",
+        "answer": 0,
+        "goal": "2Ww.02"
+      },
+      {
+        "id": "q6",
+        "ask": "Fly it on a windy day.",
+        "choices": [
+          "kit",
+          "kiet",
+          "kite"
+        ],
+        "why": "The e at the end is quiet, and it makes the i say its own name.",
+        "answer": 2,
+        "goal": "2Ww.02"
+      },
+      {
+        "id": "q7",
+        "ask": "You play it with your friends.",
+        "choices": [
+          "gaem",
+          "gam",
+          "game"
+        ],
+        "why": "The e at the end is quiet, and it makes the a say its own name.",
+        "answer": 2,
+        "goal": "2Ww.02"
+      },
+      {
+        "id": "q8",
+        "ask": "It is thin and sharp, and holds cloth together.",
+        "choices": [
+          "pin",
+          "pine",
+          "pien"
+        ],
+        "why": "There's no e at the end, so the i is short: 'pin'. With an e it's 'pine'.",
+        "answer": 0,
+        "goal": "2Ww.02"
+      },
+      {
+        "id": "q9",
+        "ask": "The place where you live.",
+        "choices": [
+          "hom",
+          "hoem",
+          "home"
+        ],
+        "why": "The e at the end is quiet, and it makes the o say its own name.",
+        "answer": 2,
+        "goal": "2Ww.02"
+      },
+      {
+        "id": "q10",
+        "ask": "A baby bear.",
+        "choices": [
+          "cueb",
+          "cub",
+          "cube"
+        ],
+        "why": "There's no e at the end, so the u is short: 'cub'. With an e it's 'cube'.",
+        "answer": 1,
+        "goal": "2Ww.02"
+      },
+      {
+        "id": "q11",
+        "ask": "You can tie things up with it.",
+        "choices": [
+          "rop",
+          "roep",
+          "rope"
+        ],
+        "why": "The e at the end is quiet, and it makes the o say its own name.",
+        "answer": 2,
+        "goal": "2Ww.02"
+      },
+      {
+        "id": "q12",
+        "ask": "A dice has this shape.",
+        "choices": [
+          "cube",
+          "cueb",
+          "cub"
+        ],
+        "why": "The e at the end is quiet, and it makes the u say its own name.",
+        "answer": 0,
+        "goal": "2Ww.02"
+      }
+    ]
+  }
+}

@@ -39,6 +39,7 @@ function open(address: string, games: ReturnType<typeof sample>[], routes: Route
     "GET /api/children": { body: [AINA, DANISH] },
     "GET /api/games": { body: games.map(listed) },
     ...Object.fromEntries(games.map((game) => [`GET /api/games/${game.id}`, { body: game }])),
+    ...Object.fromEntries(games.map((game) => [`GET /api/games/${game.id}/round`, { body: game }])),
     ...routes,
   });
   render(<App />);
@@ -78,6 +79,36 @@ test("the other child's games come with their nest", async () => {
   await user.click(await button(/Danish/));
   expect(screen.queryByText("Rounding nests")).not.toBeInTheDocument();
   expect(screen.getByText(/No games in this nest yet/)).toBeVisible();
+});
+
+test("a child's games come before what a parent rarely needs", async () => {
+  open("/parent", [sample("Rounding nests", [AINA.id])]);
+  const nest = await region(/In Aina's nest/);
+  for (const name of ["Change details", "New PIN", "Delete"]) {
+    const after = nest.compareDocumentPosition(await button(name));
+    expect(after).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  }
+});
+
+test("many games are on pages, and Back from a game opens the page it was on", async () => {
+  const many = SAMPLES.map(({ title }) => sample(title));
+  const { user } = open("/parent", many);
+  const titles = async () => {
+    const list = await screen.findByRole("list", { name: "Waiting for a nest" });
+    return within(list)
+      .getAllByRole("link")
+      .map(({ textContent }) => many.findIndex(({ title }) => textContent.startsWith(title)));
+  };
+  // This shelf has no width at all, so there's room for two: one above the other.
+  expect(await titles()).toEqual([0, 1]);
+  await user.click(await button("Older"));
+  await user.click(await button("Older"));
+  expect(await titles()).toEqual([4, 5]);
+  expect(screen.getByText(/^5 to 6 of/)).toHaveTextContent("5 to 6 of 10");
+
+  await user.click(await screen.findByRole("link", { name: new RegExp(many[4]?.title ?? "") }));
+  await user.click(await button("Back to nests"));
+  expect(await titles()).toEqual([4, 5]);
 });
 
 test("a family without games isn't shown empty lists", async () => {
@@ -295,6 +326,29 @@ test("a parent can play a game to the end, and it isn't counted", async () => {
   expect(sent.every(({ route }) => route.startsWith("GET"))).toBe(true);
   await user.click(await button("Done"));
   expect(await button("Put in Aina's nest")).toBeVisible();
+});
+
+test("a parent gets the questions of one round, and other ones the next time", async () => {
+  fakePhone();
+  const game = sample("Rounding nests");
+  const all = game.content as SortContent;
+  const [first, second] = [0, 2].map((from) => {
+    const items = all.items.filter((_, i) => i % 6 >= from && i % 6 < from + 2);
+    return { ...game, content: { ...all, items }, more: true };
+  });
+  const { sent, user } = open(`/game/play#${game.id}`, [game], {
+    [`GET /api/games/${game.id}/round`]: [{ body: first }, { body: second }, { status: 500 }],
+  });
+  await user.click(await button("Play"));
+  for (const round of [first, second, second]) {
+    const words = (await screen.findByRole("heading", { level: 2 })).textContent;
+    expect(round?.content.items.map(({ text }) => text)).toContain(words);
+    await sortRight(user, all);
+    // The last time there's no answer, so it's the same ones.
+    await user.click(await button("Play again"));
+    await screen.findByRole("list", { name: "Nests" });
+  }
+  expect(sent.every(({ route }) => route.startsWith("GET"))).toBe(true);
 });
 
 test("a parent tries a Year 1 game as a child hears it", async () => {

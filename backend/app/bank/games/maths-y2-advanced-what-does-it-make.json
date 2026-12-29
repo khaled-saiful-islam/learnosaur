@@ -1,0 +1,117 @@
+{
+  "title": "What does it make?",
+  "subject": "maths",
+  "year": 2,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Makes 100"
+      },
+      {
+        "id": "g2",
+        "label": "Makes 50"
+      },
+      {
+        "id": "g3",
+        "label": "Makes 20"
+      },
+      {
+        "id": "g4",
+        "label": "Makes 10"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "7 + 3 = 10. So 10 − 7 = 3.",
+        "goal": "2Ni.02",
+        "text": "7 + 3",
+        "group": "g4"
+      },
+      {
+        "id": "q2",
+        "why": "8 + 2 = 10. So 10 − 8 = 2.",
+        "goal": "2Ni.02",
+        "text": "8 + 2",
+        "group": "g4"
+      },
+      {
+        "id": "q3",
+        "why": "9 + 1 = 10. So 10 − 9 = 1.",
+        "goal": "2Ni.02",
+        "text": "9 + 1",
+        "group": "g4"
+      },
+      {
+        "id": "q4",
+        "why": "12 + 8 = 20. So 20 − 12 = 8.",
+        "goal": "2Ni.02",
+        "text": "12 + 8",
+        "group": "g3"
+      },
+      {
+        "id": "q5",
+        "why": "11 + 9 = 20. So 20 − 11 = 9.",
+        "goal": "2Ni.02",
+        "text": "11 + 9",
+        "group": "g3"
+      },
+      {
+        "id": "q6",
+        "why": "13 + 7 = 20. So 20 − 13 = 7.",
+        "goal": "2Ni.02",
+        "text": "13 + 7",
+        "group": "g3"
+      },
+      {
+        "id": "q7",
+        "why": "31 + 19 = 50. So 50 − 31 = 19.",
+        "goal": "2Ni.02",
+        "text": "31 + 19",
+        "group": "g2"
+      },
+      {
+        "id": "q8",
+        "why": "42 + 8 = 50. So 50 − 42 = 8.",
+        "goal": "2Ni.02",
+        "text": "42 + 8",
+        "group": "g2"
+      },
+      {
+        "id": "q9",
+        "why": "36 + 14 = 50. So 50 − 36 = 14.",
+        "goal": "2Ni.02",
+        "text": "36 + 14",
+        "group": "g2"
+      },
+      {
+        "id": "q10",
+        "why": "61 + 39 = 100. So 100 − 61 = 39.",
+        "goal": "2Ni.02",
+        "text": "61 + 39",
+        "group": "g1"
+      },
+      {
+        "id": "q11",
+        "why": "77 + 23 = 100. So 100 − 77 = 23.",
+        "goal": "2Ni.02",
+        "text": "77 + 23",
+        "group": "g1"
+      },
+      {
+        "id": "q12",
+        "why": "84 + 16 = 100. So 100 − 84 = 16.",
+        "goal": "2Ni.02",
+        "text": "84 + 16",
+        "group": "g1"
+      }
+    ]
+  }
+}

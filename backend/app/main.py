@@ -13,6 +13,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.access.routes import router as access
 from app.accounts.routes import router as accounts
+from app.bank.routes import router as bank
 from app.child_area.routes import router as child_area
 from app.children.routes import router as children
 from app.db import Database
@@ -57,6 +58,7 @@ app.include_router(access)
 app.include_router(children)
 app.include_router(games)
 app.include_router(making)
+app.include_router(bank)
 app.include_router(child_area)
 app.include_router(voice)
 app.include_router(syllabus)

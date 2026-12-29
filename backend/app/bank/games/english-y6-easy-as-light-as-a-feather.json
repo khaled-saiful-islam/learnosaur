@@ -1,0 +1,107 @@
+{
+  "title": "As light as a feather",
+  "subject": "english",
+  "year": 6,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "match",
+    "pairs": [
+      {
+        "id": "q1",
+        "left": "as light as",
+        "right": "a feather",
+        "why": "We say 'as light as a feather'.",
+        "goal": "6Rv.05"
+      },
+      {
+        "id": "q2",
+        "left": "as brave as",
+        "right": "a lion",
+        "why": "We say 'as brave as a lion'.",
+        "goal": "6Rv.05"
+      },
+      {
+        "id": "q3",
+        "left": "as cold as",
+        "right": "ice",
+        "why": "We say 'as cold as ice'.",
+        "goal": "6Rv.05"
+      },
+      {
+        "id": "q4",
+        "left": "as busy as",
+        "right": "a bee",
+        "why": "We say 'as busy as a bee'.",
+        "goal": "6Rv.05"
+      },
+      {
+        "id": "q5",
+        "left": "as quiet as",
+        "right": "a mouse",
+        "why": "We say 'as quiet as a mouse'.",
+        "table": 2,
+        "goal": "6Rv.05"
+      },
+      {
+        "id": "q6",
+        "left": "as strong as",
+        "right": "an ox",
+        "why": "We say 'as strong as an ox'.",
+        "table": 2,
+        "goal": "6Rv.05"
+      },
+      {
+        "id": "q7",
+        "left": "as white as",
+        "right": "snow",
+        "why": "We say 'as white as snow'.",
+        "table": 2,
+        "goal": "6Rv.05"
+      },
+      {
+        "id": "q8",
+        "left": "as sly as",
+        "right": "a fox",
+        "why": "We say 'as sly as a fox'.",
+        "table": 2,
+        "goal": "6Rv.05"
+      },
+      {
+        "id": "q9",
+        "left": "as cool as",
+        "right": "a cucumber",
+        "why": "We say 'as cool as a cucumber'.",
+        "table": 3,
+        "goal": "6Rv.05"
+      },
+      {
+        "id": "q10",
+        "left": "as stubborn as",
+        "right": "a mule",
+        "why": "We say 'as stubborn as a mule'.",
+        "table": 3,
+        "goal": "6Rv.05"
+      },
+      {
+        "id": "q11",
+        "left": "as flat as",
+        "right": "a pancake",
+        "why": "We say 'as flat as a pancake'.",
+        "table": 3,
+        "goal": "6Rv.05"
+      },
+      {
+        "id": "q12",
+        "left": "as old as",
+        "right": "the hills",
+        "why": "We say 'as old as the hills'.",
+        "table": 3,
+        "goal": "6Rv.05"
+      }
+    ]
+  }
+}

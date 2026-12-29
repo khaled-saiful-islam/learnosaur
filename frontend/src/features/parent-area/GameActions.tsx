@@ -38,7 +38,7 @@ export function GameActions({ game, family, madeFor }: GameActionsProps) {
     return (
       <section className="mt-9">
         <LandHeading arriving>
-          <span className="wrap-anywhere">Delete {game.title}?</span>
+          <span className="wrap-anywhere">Delete “{game.title}”?</span>
         </LandHeading>
         <DeleteGame
           game={game}

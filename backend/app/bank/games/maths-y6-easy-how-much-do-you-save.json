@@ -1,0 +1,159 @@
+{
+  "title": "How much do you save?",
+  "subject": "maths",
+  "year": 6,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "why": "10% is the same as one tenth. One tenth of 50 is 5.",
+        "goal": "6Nf.07",
+        "ask": "A £50 toy is 10% off. How much do you save?",
+        "choices": [
+          "£5",
+          "£10",
+          "£50"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q2",
+        "why": "50% is the same as a half. Half of 20 is 10.",
+        "goal": "6Nf.07",
+        "ask": "A £20 game is 50% off. How much do you save?",
+        "choices": [
+          "£5",
+          "£20",
+          "£10"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q3",
+        "why": "50% is the same as a half. Half of 100 is 50.",
+        "goal": "6Nf.07",
+        "ask": "A £100 coat is 50% off. How much do you save?",
+        "choices": [
+          "£5",
+          "£50",
+          "£100"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q4",
+        "why": "25% is the same as a quarter. A quarter of 20 is 5.",
+        "goal": "6Nf.07",
+        "ask": "A £20 hat is 25% off. How much do you save?",
+        "choices": [
+          "£5",
+          "£2",
+          "£20"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q5",
+        "why": "10% is the same as one tenth. One tenth of 10 is 1.",
+        "goal": "6Nf.07",
+        "ask": "A £10 sticker pack is 10% off. How much do you save?",
+        "choices": [
+          "£10",
+          "£1",
+          "£11"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q6",
+        "why": "50% is the same as a half. Half of 30 is 15.",
+        "goal": "6Nf.07",
+        "ask": "A £30 puzzle is 50% off. How much do you save?",
+        "choices": [
+          "£15",
+          "£3",
+          "£30"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q7",
+        "why": "25% is the same as a quarter. A quarter of 60 is 15.",
+        "goal": "6Nf.07",
+        "ask": "A £60 art set is 25% off. How much do you save?",
+        "choices": [
+          "£6",
+          "£15",
+          "£60"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q8",
+        "why": "10% is the same as one tenth. One tenth of 70 is 7.",
+        "goal": "6Nf.07",
+        "ask": "A £70 football is 10% off. How much do you save?",
+        "choices": [
+          "£7",
+          "£70",
+          "£17"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q9",
+        "why": "50% is the same as a half. Half of 80 is 40.",
+        "goal": "6Nf.07",
+        "ask": "An £80 skateboard is 50% off. How much do you save?",
+        "choices": [
+          "£8",
+          "£80",
+          "£40"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q10",
+        "why": "25% is the same as a quarter. A quarter of 40 is 10.",
+        "goal": "6Nf.07",
+        "ask": "A £40 lamp is 25% off. How much do you save?",
+        "choices": [
+          "£10",
+          "£4",
+          "£40"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q11",
+        "why": "10% is the same as one tenth. One tenth of 20 is 2.",
+        "goal": "6Nf.07",
+        "ask": "A £20 bag is 10% off. How much do you save?",
+        "choices": [
+          "£20",
+          "£2",
+          "£12"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q12",
+        "why": "50% is the same as a half. Half of 50 is 25.",
+        "goal": "6Nf.07",
+        "ask": "A £50 desk is 50% off. How much do you save?",
+        "choices": [
+          "£5",
+          "£25",
+          "£50"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

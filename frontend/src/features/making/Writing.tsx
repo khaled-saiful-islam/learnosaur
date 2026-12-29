@@ -10,7 +10,7 @@ import { useIsOpen } from "../games/useIsOpen";
 import { BackToNests } from "../parent-area/BackToNests";
 import { useSyllabus } from "../syllabus/syllabus";
 import { useSubjects } from "../syllabus/useSubjects";
-import { isOver, LONGEST_PROMPT, type Build, type Suggestion } from "./builds";
+import { isOver, LONGEST_PROMPT, type Build } from "./builds";
 import { Dock } from "./Dock";
 import type { MakingWork } from "./draft";
 import { findGoals } from "./goals";
@@ -18,12 +18,10 @@ import { Picked } from "./Picked";
 import { PromptBox } from "./PromptBox";
 import { Sentence } from "./Sentence";
 import { Trouble } from "./Trouble";
+import { useIdea } from "./useIdea";
 import { useLeft } from "./useLeft";
 import { inWords } from "./when";
 import { EXAMPLES } from "./words";
-
-/** Someone else has to think of a prompt first, and that takes longer than our own server does. */
-const THINKING_MS = 45_000;
 
 /** A build that didn't become a game */
 export type Miss = { id: string; problem: string; instead: string | null };
@@ -52,7 +50,7 @@ const isAboutPrompt = (problem: ApiError | null) =>
 
 /** The page Make a game, until something is being made (MAKE-1 to MAKE-4, MAKE-7, MAKE-8). */
 export function Writing({ child, family, work, miss, onStart }: WritingProps) {
-  const { draft, change, again, before } = work;
+  const { draft, change, again } = work;
   const { subject, year, level, type, goals: codes, prompt } = draft;
   const { subjects, kinds } = useSubjects();
   const ways = kinds?.[subject] ?? null;
@@ -67,11 +65,14 @@ export function Writing({ child, family, work, miss, onStart }: WritingProps) {
   const picked = list.data ? goals.map(({ code }) => code) : codes;
   const left = useLeft();
   const starting = useSave();
-  const suggesting = useSave();
+  const idea = useIdea(work);
   const [nothingYet, setNothingYet] = useState(false);
   // Not if they've read it and changed something since: then it's about another game.
   const isOld = work.sent?.id === miss?.id && work.sent?.isTold && draft.id !== miss?.id;
   const [missed, setMissed] = useState(isOld ? null : miss);
+  // Meanwhile they may have begun the next game. Then its words are in the box, or none yet.
+  const [isNext] = useState(draft.id !== miss?.id);
+  const whose = work.isBeingMade ? "the game that's being made" : "your next game";
   const box = useRef<HTMLTextAreaElement>(null);
   const wrongId = useId();
   /** They may have left with Back. Then nothing may open, and the game will be on their home page. */
@@ -83,7 +84,7 @@ export function Writing({ child, family, work, miss, onStart }: WritingProps) {
   /** One message at a time, about the last thing they did. */
   function forgetTroubles() {
     starting.forget();
-    suggesting.forget();
+    idea.forget();
     setNothingYet(false);
     setMissed(null);
   }
@@ -95,6 +96,7 @@ export function Writing({ child, family, work, miss, onStart }: WritingProps) {
       setNothingYet(true);
       return;
     }
+    idea.stop(); // They don't want to wait for it.
     if (lengthOf(prompt) > LONGEST_PROMPT) {
       box.current?.focus();
       return;
@@ -135,18 +137,10 @@ export function Writing({ child, family, work, miss, onStart }: WritingProps) {
 
   function suggest() {
     forgetTroubles();
-    void suggesting.save(async () => {
-      const json = { year, subject, level, goals: picked };
-      const found = await api<Suggestion>("/api/prompts", {
-        method: "POST",
-        json,
-        patience: THINKING_MS,
-      });
-      work.suggest({ prompt: found.prompt, goals: found.goals });
-    });
+    void idea.ask(picked);
   }
 
-  const problem = starting.problem ?? suggesting.problem;
+  const problem = starting.problem ?? idea.problem;
   const wrong = isAboutPrompt(starting.problem) ? wrongId : null;
   // Once for each answer: they go on where something has to change.
   useEffect(() => {
@@ -201,7 +195,11 @@ export function Writing({ child, family, work, miss, onStart }: WritingProps) {
                     </Button>
                   </div>
                 )}
-                <p>What you wrote is still here. Change it if you like, and try again.</p>
+                <p>
+                  {isNext && prompt.trim() !== "" && `These are the words for ${whose}. `}
+                  {!isNext && "What you wrote is still here. Change it if you like, and try again."}
+                  {isNext && work.before && "What you wrote before can come back."}
+                </p>
               </Trouble>
             )}
             {nothingYet && isEmpty && (
@@ -215,19 +213,17 @@ export function Writing({ child, family, work, miss, onStart }: WritingProps) {
             <PromptBox
               ref={box}
               example={EXAMPLES[subject]}
-              prompt={prompt}
+              work={work}
               optional={picked.length > 0}
-              suggesting={suggesting.saving}
+              thinking={idea.thinking}
               suggest={suggest}
-              before={before}
               wrong={wrong}
               onChange={(words) => {
                 if (wrong) starting.forget();
                 change({ prompt: words });
                 setNothingYet(false);
               }}
-              putBack={() => {
-                work.putBack();
+              onBack={() => {
                 box.current?.focus();
               }}
             />

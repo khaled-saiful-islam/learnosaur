@@ -22,6 +22,7 @@ export const C = {
   ray: "var(--color-ray)",
   mark: "var(--color-mark)",
   grass: "var(--color-grass)",
+  land: "var(--color-land)",
 };
 
 export const range = (count: number) => Array.from({ length: count }, (_, i) => i);
@@ -30,8 +31,10 @@ export const range = (count: number) => Array.from({ length: count }, (_, i) => 
 export const across = (step: number) =>
   range(Math.ceil(104 / step)).map((i) => i * step + step / 2 - 2);
 
-type DotProps = { x: number; y: number; r: number; c: string };
-export const Dot = ({ x, y, r, c }: DotProps) => <circle cx={x} cy={y} r={r} fill={c} />;
+type DotProps = { x: number; y: number; r: number; c: string; className?: string };
+export const Dot = ({ x, y, r, c, className }: DotProps) => (
+  <circle cx={x} cy={y} r={r} fill={c} className={className} />
+);
 
 type LeafProps = { x: number; y: number; turn?: number; size: number; c: string };
 export const Leaf = ({ x, y, turn = 0, size, c }: LeafProps) => (
@@ -75,11 +78,12 @@ export const Rosette = ({ x, y, r, count, petal, heart, seed }: RosetteProps) =>
   </>
 );
 
+/** Where it can look around, that page's own styles move the pupil and the light in it. */
 export const Eye = ({ x, y, r }: { x: number; y: number; r: number }) => (
   <>
     <Dot x={x} y={y} r={r} c={C.shell} />
-    <Dot x={x + r * 0.15} y={y} r={r * 0.55} c={C.plum} />
-    <Dot x={x + r * 0.35} y={y - r * 0.25} r={r * 0.17} c={C.shell} />
+    <Dot x={x + r * 0.15} y={y} r={r * 0.55} c={C.plum} className="pupil" />
+    <Dot x={x + r * 0.35} y={y - r * 0.25} r={r * 0.17} c={C.shell} className="pupil-light" />
   </>
 );
 

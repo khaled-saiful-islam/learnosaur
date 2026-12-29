@@ -1,0 +1,159 @@
+{
+  "title": "The big sale",
+  "subject": "maths",
+  "year": 6,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "why": "Find 20% by finding 10% (£3.60) and doubling it. Take £7.20 from £36.",
+        "goal": "6Nf.07",
+        "ask": "A game is £36. 20% off. New price?",
+        "choices": [
+          "£28.00",
+          "£28.80",
+          "£29.00"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q2",
+        "why": "Find 10% (£1.20) and halve it for 5% (60p). Take 60p from £12.",
+        "goal": "6Nf.07",
+        "ask": "A hat is £12. 5% off. New price?",
+        "choices": [
+          "£11.60",
+          "£11.50",
+          "£11.40"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q3",
+        "why": "Find 10% (£7) and 5% (£3.50). Take £10.50 from £70.",
+        "goal": "6Nf.07",
+        "ask": "A bag is £70. 15% off. New price?",
+        "choices": [
+          "£55.00",
+          "£56.00",
+          "£59.50"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q4",
+        "why": "Find 20% by finding 10% (£9.50) and doubling it. Take £19 from £95.",
+        "goal": "6Nf.07",
+        "ask": "A watch is £95. 20% off. New price?",
+        "choices": [
+          "£75.00",
+          "£76.00",
+          "£77.50"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q5",
+        "why": "75% off means you pay 25%. Find 25% by halving twice. 28 ÷ 2 = 14. 14 ÷ 2 = 7.",
+        "goal": "6Nf.07",
+        "ask": "A scarf is £28. 75% off. New price?",
+        "choices": [
+          "£21.00",
+          "£14.00",
+          "£7.00"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q6",
+        "why": "Find 10% (£1.90) and halve it for 5% (95p). Take 95p from £19.",
+        "goal": "6Nf.07",
+        "ask": "A poster is £19. 5% off. New price?",
+        "choices": [
+          "£14.00",
+          "£17.10",
+          "£18.05"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q7",
+        "why": "50% is £21 and 5% is £2.10, so 45% is £18.90. Take £18.90 from £42.",
+        "goal": "6Nf.07",
+        "ask": "A ball is £42. 45% off. New price?",
+        "choices": [
+          "£23.10",
+          "£21.00",
+          "£22.50"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q8",
+        "why": "Find 10% (£2.60) and 5% (£1.30). Take £3.90 from £26.",
+        "goal": "6Nf.07",
+        "ask": "A kite is £26. 15% off. New price?",
+        "choices": [
+          "£11.00",
+          "£22.10",
+          "£23.40"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q9",
+        "why": "Find 10% (£12) and 5% (£6). 35% is 3 × 10% + 1 × 5%. Take £42 from £120.",
+        "goal": "6Nf.07",
+        "ask": "A clock is £120. 35% off. New price?",
+        "choices": [
+          "£78.00",
+          "£85.00",
+          "£84.00"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q10",
+        "why": "75% off means you pay 25%. Find 25% by halving twice. 48 ÷ 2 = 24. 24 ÷ 2 = 12.",
+        "goal": "6Nf.07",
+        "ask": "A doll is £48. 75% off. New price?",
+        "choices": [
+          "£12.00",
+          "£36.00",
+          "£24.00"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q11",
+        "why": "10% is 20p, so 30% is 60p, and 5% is 10p. Take 70p from £2.",
+        "goal": "6Nf.07",
+        "ask": "A ruler is £2. 35% off. New price?",
+        "choices": [
+          "£1.65",
+          "£1.50",
+          "£1.30"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q12",
+        "why": "Find 25% by halving twice. 64 ÷ 2 = 32. 32 ÷ 2 = 16. Take £16 from £64.",
+        "goal": "6Nf.07",
+        "ask": "A tea set is £64. 25% off. New price?",
+        "choices": [
+          "£16.00",
+          "£48.00",
+          "£39.00"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "title": "Nearest whole number",
+  "subject": "maths",
+  "year": 5,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "Round 3.7 to the nearest whole number.",
+        "choices": [
+          "4",
+          "3",
+          "5"
+        ],
+        "why": "3.7 is nearer to 4 than to 3.",
+        "answer": 0,
+        "goal": "5Np.05"
+      },
+      {
+        "id": "q2",
+        "ask": "Round 5.2 to the nearest whole number.",
+        "choices": [
+          "6",
+          "5",
+          "7"
+        ],
+        "why": "5.2 is nearer to 5 than to 6.",
+        "answer": 1,
+        "goal": "5Np.05"
+      },
+      {
+        "id": "q3",
+        "ask": "Round 8.9 to the nearest whole number.",
+        "choices": [
+          "9",
+          "8",
+          "7"
+        ],
+        "why": "8.9 is nearer to 9 than to 8.",
+        "answer": 0,
+        "goal": "5Np.05"
+      },
+      {
+        "id": "q4",
+        "ask": "Round 1.4 to the nearest whole number.",
+        "choices": [
+          "1",
+          "2",
+          "4"
+        ],
+        "why": "1.4 is nearer to 1 than to 2.",
+        "answer": 0,
+        "goal": "5Np.05"
+      },
+      {
+        "id": "q5",
+        "ask": "Round 6.5 to the nearest whole number.",
+        "choices": [
+          "7",
+          "6",
+          "5"
+        ],
+        "why": "6.5 is exactly halfway, so we round up to 7.",
+        "answer": 0,
+        "goal": "5Np.05"
+      },
+      {
+        "id": "q6",
+        "ask": "Round 12.1 to the nearest whole number.",
+        "choices": [
+          "13",
+          "12",
+          "11"
+        ],
+        "why": "12.1 is nearer to 12 than to 13.",
+        "answer": 1,
+        "goal": "5Np.05"
+      },
+      {
+        "id": "q7",
+        "ask": "Round 9.8 to the nearest whole number.",
+        "choices": [
+          "9",
+          "8",
+          "10"
+        ],
+        "why": "9.8 is nearer to 10 than to 9.",
+        "answer": 2,
+        "goal": "5Np.05"
+      },
+      {
+        "id": "q8",
+        "ask": "Round 4.3 to the nearest whole number.",
+        "choices": [
+          "4",
+          "5",
+          "6"
+        ],
+        "why": "4.3 is nearer to 4 than to 5.",
+        "answer": 0,
+        "goal": "5Np.05"
+      },
+      {
+        "id": "q9",
+        "ask": "Round 10.6 to the nearest whole number.",
+        "choices": [
+          "12",
+          "11",
+          "10"
+        ],
+        "why": "10.6 is nearer to 11 than to 10.",
+        "answer": 1,
+        "goal": "5Np.05"
+      },
+      {
+        "id": "q10",
+        "ask": "Round 7.5 to the nearest whole number.",
+        "choices": [
+          "8",
+          "6",
+          "7"
+        ],
+        "why": "7.5 is exactly halfway, so we round up to 8.",
+        "answer": 0,
+        "goal": "5Np.05"
+      },
+      {
+        "id": "q11",
+        "ask": "Round 15.2 to the nearest whole number.",
+        "choices": [
+          "20",
+          "15",
+          "16"
+        ],
+        "why": "15.2 is nearer to 15 than to 16.",
+        "answer": 1,
+        "goal": "5Np.05"
+      },
+      {
+        "id": "q12",
+        "ask": "Round 19.9 to the nearest whole number.",
+        "choices": [
+          "21",
+          "19",
+          "20"
+        ],
+        "why": "19.9 is nearer to 20 than to 19.",
+        "answer": 2,
+        "goal": "5Np.05"
+      }
+    ]
+  }
+}

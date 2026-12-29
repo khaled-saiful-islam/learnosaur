@@ -1,0 +1,171 @@
+{
+  "title": "Speech mark slip",
+  "subject": "english",
+  "year": 5,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "spot",
+    "items": [
+      {
+        "id": "q1",
+        "why": "You need a closing speech mark at the end.",
+        "goal": "5Wg.03",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "She whispered, \"I am scared.",
+          "\"It's a lovely day,\" said Tom.",
+          "The teacher said, \"Please line up.\""
+        ],
+        "wrong": 0,
+        "fix": "She whispered, \"I am scared.\""
+      },
+      {
+        "id": "q2",
+        "why": "A comma is needed before the reporting clause.",
+        "goal": "5Wg.03",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "\"Look at the moon!\" shouted Lily.",
+          "\"It is my birthday,\" he announced.",
+          "\"Let's go to the park\" she suggested."
+        ],
+        "wrong": 2,
+        "fix": "\"Let's go to the park,\" she suggested."
+      },
+      {
+        "id": "q3",
+        "why": "There must be a mark before the last speech mark. An exclamation mark fits here.",
+        "goal": "5Wg.03",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "\"I love this game,\" said Sam.",
+          "\"Don't touch that\" he shouted.",
+          "Mum said, \"Dinner is ready.\""
+        ],
+        "wrong": 1,
+        "fix": "\"Don't touch that!\" he shouted."
+      },
+      {
+        "id": "q4",
+        "why": "A comma is needed before the reporting clause.",
+        "goal": "5Wg.03",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "\"I am so tired,\" she yawned.",
+          "\"Hello\" she said.",
+          "\"The bus is late,\" he grumbled."
+        ],
+        "wrong": 1,
+        "fix": "\"Hello,\" she said."
+      },
+      {
+        "id": "q5",
+        "why": "You need a closing speech mark at the end.",
+        "goal": "5Wg.03",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "He whispered, \"I can't hear you.",
+          "\"This is my favourite song,\" she sang.",
+          "\"Who is at the door?\" he called."
+        ],
+        "wrong": 0,
+        "fix": "He whispered, \"I can't hear you.\""
+      },
+      {
+        "id": "q6",
+        "why": "A comma is needed before the reporting clause.",
+        "goal": "5Wg.03",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "\"I will be there soon,\" he promised.",
+          "\"Please be quiet,\" the librarian said.",
+          "\"Thank you for the gift\" she wrote."
+        ],
+        "wrong": 2,
+        "fix": "\"Thank you for the gift,\" she wrote."
+      },
+      {
+        "id": "q7",
+        "why": "The question mark goes inside the speech marks.",
+        "goal": "5Wg.03",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "\"I am feeling much better,\" she smiled.",
+          "\"The match starts at three,\" he said.",
+          "\"Can I have a drink\" he asked."
+        ],
+        "wrong": 2,
+        "fix": "\"Can I have a drink?\" he asked."
+      },
+      {
+        "id": "q8",
+        "why": "The question mark goes inside the speech marks.",
+        "goal": "5Wg.03",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "\"I am sorry I am late,\" he said.",
+          "\"What is for dinner\" she asked.",
+          "\"The film was amazing,\" she said."
+        ],
+        "wrong": 1,
+        "fix": "\"What is for dinner?\" she asked."
+      },
+      {
+        "id": "q9",
+        "why": "A comma is needed before the reporting clause.",
+        "goal": "5Wg.03",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "\"Please pass the salt\" he said.",
+          "\"I am so proud of you,\" she said.",
+          "\"I have a new puppy,\" he said."
+        ],
+        "wrong": 0,
+        "fix": "\"Please pass the salt,\" he said."
+      },
+      {
+        "id": "q10",
+        "why": "He asks something, so a question mark goes inside the speech marks.",
+        "goal": "5Wg.03",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "\"Where are my shoes,\" asked Ben.",
+          "\"We won the cup!\" cheered the team.",
+          "\"It is snowing,\" said Nan."
+        ],
+        "wrong": 0,
+        "fix": "\"Where are my shoes?\" asked Ben."
+      },
+      {
+        "id": "q11",
+        "why": "A comma is needed after the reporting clause.",
+        "goal": "5Wg.03",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "\"I can swim,\" said Mia.",
+          "\"Are we there yet?\" asked Leo.",
+          "Dad said \"Time for bed.\""
+        ],
+        "wrong": 2,
+        "fix": "Dad said, \"Time for bed.\""
+      },
+      {
+        "id": "q12",
+        "why": "The full stop goes inside the speech marks.",
+        "goal": "5Wg.03",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "\"Help!\" shouted the boy.",
+          "The cook said, \"Lunch is ready\".",
+          "\"I lost my key,\" said Omar."
+        ],
+        "wrong": 1,
+        "fix": "The cook said, \"Lunch is ready.\""
+      }
+    ]
+  }
+}

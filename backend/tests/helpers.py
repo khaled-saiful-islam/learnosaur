@@ -10,7 +10,7 @@ from httpx import AsyncClient, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db import SessionFactory
-from app.games.content import questions
+from app.games.content import questions, read_content
 from app.games.samples import SAMPLES, Sample
 from app.games.service import add_sample
 from app.syllabus.load import DATA, load
@@ -125,18 +125,23 @@ async def finish(client: AsyncClient, round_id: str, tries: Any) -> Response:
 
 
 def tries_for(title: str, wrong: int = 0) -> dict[str, int]:
-    """A whole game played, with this many items not right first time."""
+    """Every question of a game, with this many not right first time.
+
+    A round asks 12 of them (D-32), so for a longer game it's a result from before.
+    """
     content = sample(title).content
     return {it.id: 2 if number < wrong else 1 for number, it in enumerate(questions(content))}
 
 
-async def play(
-    client: AsyncClient, game_id: str, title: str = "Rounding nests", wrong: int = 0
-) -> Response:
-    """A whole round, from start to finish."""
+async def play(client: AsyncClient, game_id: str, wrong: int = 0) -> Response:
+    """A whole round, from start to finish. Of what it asks, so many aren't right first time."""
     round_id = str(uuid4())
-    await start(client, game_id, round_id)
-    return await finish(client, round_id, tries_for(title, wrong))
+    started = await start(client, game_id, round_id)
+    if started.status_code != 201:
+        return started
+    asked = questions(read_content(started.json()["content"]))
+    tries = {it.id: 2 if number < wrong else 1 for number, it in enumerate(asked)}
+    return await finish(client, round_id, tries)
 
 
 async def my_games(client: AsyncClient) -> list[dict[str, Any]]:

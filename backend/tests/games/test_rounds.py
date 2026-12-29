@@ -8,8 +8,9 @@ from httpx import AsyncClient
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.games.content import check_content
+from app.games.content import check_content, questions
 from app.games.models import Round
+from app.games.pick import asked_in
 from tests.helpers import (
     Family,
     Kid,
@@ -67,7 +68,7 @@ async def test_new_games_come_first_then_the_latest_shared(
     for title in ("Meadow sprint", "Rounding nests", "Number line-up", "Times table twins"):
         await share(parent_client, games[title], kid)
     for title in ("Times table twins", "Rounding nests"):
-        await play(kids_client, games[title], title)
+        await play(kids_client, games[title])
     assert [(it["title"], it["is_new"]) for it in await my_games(kids_client)] == [
         ("Number line-up", True),
         ("Meadow sprint", True),
@@ -106,10 +107,14 @@ async def test_a_brothers_result_is_his_own(
 
 
 async def test_starting_a_round(kids_client: AsyncClient, shared_game: str) -> None:
-    reply = await start(kids_client, shared_game)
+    """GAME-6. The game has 18 questions, and a round asks 12 of them."""
+    round_id = uuid4()
+    reply = await start(kids_client, shared_game, str(round_id))
     assert reply.status_code == 201
     started = reply.json()
-    assert check_content(started.pop("content")) == sample("Rounding nests").content
+    asked = check_content(started.pop("content"))
+    assert asked == asked_in(sample("Rounding nests").content, round_id)
+    assert len(questions(asked)) == 12
     assert started == {
         "id": shared_game,
         "title": "Rounding nests",
@@ -117,6 +122,8 @@ async def test_starting_a_round(kids_client: AsyncClient, shared_game: str) -> N
         "subject": "maths",
         "level": "medium",
         "listen": False,
+        # Another round has other ones.
+        "more": True,
     }
 
 
@@ -255,10 +262,10 @@ async def test_stars_come_from_the_tries(
 ) -> None:
     game = await new_game(parent, title)
     await share(parent_client, game, kid)
-    reply = await play(kids_client, game, title, wrong)
+    reply = await play(kids_client, game, wrong)
     assert (reply.status_code, reply.json()) == (200, {"stars": stars, "best_stars": stars})
     played = (await db.scalars(select(Round))).one()
-    items = len(tries_for(title))
+    items = 12
     assert (played.first_time_right, played.items, played.stars) == (items - wrong, items, stars)
     assert played.finished_at is not None
     assert played.finished_at >= played.started_at
@@ -299,7 +306,7 @@ async def test_another_games_result_does_not_count_here(
 ) -> None:
     other = await new_game(parent, "Times table twins")
     await share(parent_client, other, kid)
-    await play(kids_client, other, "Times table twins")
+    await play(kids_client, other)
     assert (await play(kids_client, shared_game, wrong=9)).json() == {"stars": 1, "best_stars": 1}
 
 
@@ -312,9 +319,12 @@ FIRST, *REST = ALL_RIGHT
         {},
         None,
         list(ALL_RIGHT),
-        dict.fromkeys(REST, 1),
-        {**ALL_RIGHT, "i99": 1},
-        {**dict.fromkeys(REST, 1), "i99": 1},
+        # Fewer than were asked
+        dict.fromkeys(REST[:11], 1),
+        # None of them is in this game
+        {f"x{number}": 1 for number in range(12)},
+        # More than any game ever had
+        {**ALL_RIGHT, **{f"x{number}": 1 for number in range(12)}},
         {**dict.fromkeys(REST, 1), FIRST.upper(): 1},
         *({**ALL_RIGHT, FIRST: number} for number in (0, -1, 100, 1.0, 1.5, "1", True, None, [1])),
     ],

@@ -1,0 +1,159 @@
+{
+  "title": "Three-quarters",
+  "subject": "maths",
+  "year": 2,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "why": "Find 1/4 of 8, which is 2. Then multiply 2 by 3.",
+        "goal": "2Nf.04",
+        "ask": "What is 3/4 of 8?",
+        "choices": [
+          "2",
+          "6",
+          "4"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q2",
+        "why": "Find 1/4 of 12, which is 3. Then multiply 3 by 3.",
+        "goal": "2Nf.04",
+        "ask": "What is 3/4 of 12?",
+        "choices": [
+          "3",
+          "9",
+          "12"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q3",
+        "why": "Find 1/4 of 16, which is 4. Then multiply 4 by 3.",
+        "goal": "2Nf.04",
+        "ask": "What is 3/4 of 16?",
+        "choices": [
+          "12",
+          "13",
+          "8"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q4",
+        "why": "Find 1/4 of 20, which is 5. Then multiply 5 by 3.",
+        "goal": "2Nf.04",
+        "ask": "What is 3/4 of 20?",
+        "choices": [
+          "15",
+          "17",
+          "20"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q5",
+        "why": "Find 1/4 of 24, which is 6. Then multiply 6 by 3.",
+        "goal": "2Nf.04",
+        "ask": "What is 3/4 of 24?",
+        "choices": [
+          "6",
+          "12",
+          "18"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q6",
+        "why": "Find 1/4 of 28, which is 7. Then multiply 7 by 3.",
+        "goal": "2Nf.04",
+        "ask": "What is 3/4 of 28?",
+        "choices": [
+          "21",
+          "25",
+          "14"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q7",
+        "why": "Find 1/4 of 32, which is 8. Then multiply 8 by 3.",
+        "goal": "2Nf.04",
+        "ask": "What is 3/4 of 32?",
+        "choices": [
+          "24",
+          "29",
+          "28"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q8",
+        "why": "Find 1/4 of 36, which is 9. Then multiply 9 by 3.",
+        "goal": "2Nf.04",
+        "ask": "What is 3/4 of 36?",
+        "choices": [
+          "9",
+          "18",
+          "27"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q9",
+        "why": "Find 1/4 of 40, which is 10. Then multiply 10 by 3.",
+        "goal": "2Nf.04",
+        "ask": "What is 3/4 of 40?",
+        "choices": [
+          "30",
+          "37",
+          "36"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q10",
+        "why": "Find 1/4 of 60, which is 15. Then multiply 15 by 3.",
+        "goal": "2Nf.04",
+        "ask": "What is 3/4 of 60?",
+        "choices": [
+          "15",
+          "50",
+          "45"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q11",
+        "why": "Find 1/4 of 80, which is 20. Then multiply 20 by 3.",
+        "goal": "2Nf.04",
+        "ask": "What is 3/4 of 80?",
+        "choices": [
+          "20",
+          "40",
+          "60"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q12",
+        "why": "Find 1/4 of 100, which is 25. Then multiply 25 by 3.",
+        "goal": "2Nf.04",
+        "ask": "What is 3/4 of 100?",
+        "choices": [
+          "75",
+          "97",
+          "80"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "title": "Mean, mode, median, range",
+  "subject": "maths",
+  "year": 6,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "why": "Add the numbers: 4 + 8 + 12 + 16 = 40. Divide by 4 to get 10.",
+        "goal": "6Ss.03",
+        "ask": "Find the mean of 4, 8, 12, 16.",
+        "choices": [
+          "10",
+          "8",
+          "12"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q2",
+        "why": "Add the numbers: 5 + 10 + 15 = 30. Divide by 3 to get 10.",
+        "goal": "6Ss.03",
+        "ask": "Find the mean of 5, 10, 15.",
+        "choices": [
+          "10",
+          "5",
+          "15"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q3",
+        "why": "Add the numbers: 10 + 20 + 30 + 40 = 100. Divide by 4 to get 25.",
+        "goal": "6Ss.03",
+        "ask": "Find the mean of 10, 20, 30, 40.",
+        "choices": [
+          "20",
+          "30",
+          "25"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q4",
+        "why": "The middle two numbers are 18 and 21. (18 + 21) ÷ 2 = 19.5.",
+        "goal": "6Ss.03",
+        "ask": "Find the median of 12, 18, 21, 25.",
+        "choices": [
+          "18",
+          "21",
+          "19.5"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q5",
+        "why": "2 appears twice, more than any other number.",
+        "goal": "6Ss.03",
+        "ask": "Find the mode of 1, 2, 5, 2, 4.",
+        "choices": [
+          "5",
+          "2",
+          "4"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q6",
+        "why": "The biggest number is 100 and the smallest is 78. 100 − 78 = 22.",
+        "goal": "6Ss.03",
+        "ask": "Find the range of 100, 85, 92, 78, 95.",
+        "choices": [
+          "17",
+          "20",
+          "22"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q7",
+        "why": "Both 11 and 13 appear twice, more than any other number.",
+        "goal": "6Ss.03",
+        "ask": "Find the mode of 11, 13, 11, 15, 13, 17.",
+        "choices": [
+          "13",
+          "11",
+          "11 and 13"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q8",
+        "why": "The middle two numbers are 12 and 16. (12 + 16) ÷ 2 = 14.",
+        "goal": "6Ss.03",
+        "ask": "Find the median of 5, 9, 12, 16, 20, 24.",
+        "choices": [
+          "14",
+          "12",
+          "16"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q9",
+        "why": "The biggest number is 110 and the smallest is 98. 110 − 98 = 12.",
+        "goal": "6Ss.03",
+        "ask": "Find the range of 101, 98, 105, 99, 110.",
+        "choices": [
+          "12",
+          "7",
+          "10"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q10",
+        "why": "Add the numbers: 8 + 16 + 24 + 32 + 40 + 48 = 168. Divide by 6 to get 28.",
+        "goal": "6Ss.03",
+        "ask": "Find the mean of 8, 16, 24, 32, 40, 48.",
+        "choices": [
+          "24",
+          "28",
+          "32"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q11",
+        "why": "24 appears twice, more than any other number.",
+        "goal": "6Ss.03",
+        "ask": "Find the mode of 24, 20, 26, 24, 28.",
+        "choices": [
+          "24",
+          "26",
+          "28"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q12",
+        "why": "The biggest number is 180 and the smallest is 125. 180 − 125 = 55.",
+        "goal": "6Ss.03",
+        "ask": "Find the range of 150, 125, 180, 160, 140.",
+        "choices": [
+          "35",
+          "40",
+          "55"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

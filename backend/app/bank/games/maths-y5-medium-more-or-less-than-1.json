@@ -1,0 +1,109 @@
+{
+  "title": "More or less than 1?",
+  "subject": "maths",
+  "year": 5,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Less than 1"
+      },
+      {
+        "id": "g2",
+        "label": "More than 1"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "Add the top numbers: 2 + 1 = 3. The answer is 3/5.",
+        "goal": "5Nf.05",
+        "text": "2/5 + 1/5",
+        "group": "g1"
+      },
+      {
+        "id": "q2",
+        "why": "Change 1/2 to quarters: 2/4. Now add 2/4 + 3/4 = 5/4.",
+        "goal": "5Nf.05",
+        "text": "1/2 + 3/4",
+        "group": "g2"
+      },
+      {
+        "id": "q3",
+        "why": "Add the top numbers: 2 + 2 = 4. The answer is 4/3.",
+        "goal": "5Nf.05",
+        "text": "2/3 + 2/3",
+        "group": "g2"
+      },
+      {
+        "id": "q4",
+        "why": "Add the top numbers: 3 + 3 = 6. The answer is 6/4.",
+        "goal": "5Nf.05",
+        "text": "3/4 + 3/4",
+        "group": "g2"
+      },
+      {
+        "id": "q5",
+        "why": "Change 1/2 to quarters: 2/4. Now add 1/4 + 2/4 = 3/4.",
+        "goal": "5Nf.05",
+        "text": "1/4 + 1/2",
+        "group": "g1"
+      },
+      {
+        "id": "q6",
+        "why": "Change 1/3 to ninths: 3/9. Now add 3/9 + 2/9 = 5/9.",
+        "goal": "5Nf.05",
+        "text": "1/3 + 2/9",
+        "group": "g1"
+      },
+      {
+        "id": "q7",
+        "why": "Change 1/3 to sixths: 2/6. Now add 2/6 + 5/6 = 7/6.",
+        "goal": "5Nf.05",
+        "text": "1/3 + 5/6",
+        "group": "g2"
+      },
+      {
+        "id": "q8",
+        "why": "Change 1/4 to eighths: 2/8. Now add 2/8 + 1/8 = 3/8.",
+        "goal": "5Nf.05",
+        "text": "1/4 + 1/8",
+        "group": "g1"
+      },
+      {
+        "id": "q9",
+        "why": "Change 3/5 to tenths: 6/10. Now add 6/10 + 1/10 = 7/10.",
+        "goal": "5Nf.05",
+        "text": "3/5 + 1/10",
+        "group": "g1"
+      },
+      {
+        "id": "q10",
+        "why": "Change 2/3 to sixths: 4/6. Now add 4/6 + 5/6 = 9/6.",
+        "goal": "5Nf.05",
+        "text": "2/3 + 5/6",
+        "group": "g2"
+      },
+      {
+        "id": "q11",
+        "why": "Change 1/3 to sixths: 2/6. Now add 2/6 + 1/6 = 3/6.",
+        "goal": "5Nf.05",
+        "text": "1/3 + 1/6",
+        "group": "g1"
+      },
+      {
+        "id": "q12",
+        "why": "Change 1/5 to tenths: 2/10. Now add 2/10 + 3/10 = 5/10.",
+        "goal": "5Nf.05",
+        "text": "1/5 + 3/10",
+        "group": "g1"
+      }
+    ]
+  }
+}

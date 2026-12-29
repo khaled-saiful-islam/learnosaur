@@ -1,0 +1,113 @@
+{
+  "title": "Number sorting fun",
+  "subject": "maths",
+  "year": 3,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Divisible by 2"
+      },
+      {
+        "id": "g2",
+        "label": "Divisible by 5"
+      },
+      {
+        "id": "g4",
+        "label": "Not divisible by 2, 5 or 10"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "It ends in a 5, so 5 goes into it.",
+        "goal": "3Ni.10",
+        "text": "15",
+        "group": "g2"
+      },
+      {
+        "id": "q2",
+        "why": "It is an even number, so 2 goes into it.",
+        "goal": "3Ni.10",
+        "text": "12",
+        "group": "g1"
+      },
+      {
+        "id": "q3",
+        "why": "2, 5 or 10 do not go into it exactly.",
+        "goal": "3Ni.10",
+        "text": "21",
+        "group": "g4"
+      },
+      {
+        "id": "q4",
+        "why": "2, 5 or 10 do not go into it exactly.",
+        "goal": "3Ni.10",
+        "text": "33",
+        "group": "g4"
+      },
+      {
+        "id": "q5",
+        "why": "It is an even number, so 2 goes into it.",
+        "goal": "3Ni.10",
+        "text": "64",
+        "group": "g1"
+      },
+      {
+        "id": "q6",
+        "why": "It ends in a 5, so 5 goes into it.",
+        "goal": "3Ni.10",
+        "text": "85",
+        "group": "g2"
+      },
+      {
+        "id": "q7",
+        "why": "2, 5 or 10 do not go into it exactly.",
+        "goal": "3Ni.10",
+        "text": "51",
+        "group": "g4"
+      },
+      {
+        "id": "q8",
+        "why": "It is an even number, so 2 goes into it.",
+        "goal": "3Ni.10",
+        "text": "148",
+        "group": "g1"
+      },
+      {
+        "id": "q9",
+        "why": "2, 5 or 10 do not go into it exactly.",
+        "goal": "3Ni.10",
+        "text": "63",
+        "group": "g4"
+      },
+      {
+        "id": "q10",
+        "why": "It is an even number, so 2 goes into it.",
+        "goal": "3Ni.10",
+        "text": "316",
+        "group": "g1"
+      },
+      {
+        "id": "q11",
+        "why": "It ends in a 5, so 5 goes into it exactly.",
+        "goal": "3Ni.10",
+        "text": "25",
+        "group": "g2"
+      },
+      {
+        "id": "q12",
+        "why": "It ends in a 5, so 5 goes into it exactly.",
+        "goal": "3Ni.10",
+        "text": "415",
+        "group": "g2"
+      }
+    ]
+  }
+}

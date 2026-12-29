@@ -1,0 +1,159 @@
+{
+  "title": "Times tables: 6, 8 and 9",
+  "subject": "maths",
+  "year": 3,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "why": "6 × 6 = 36, and 6 more makes 42.",
+        "goal": "3Ni.07",
+        "ask": "6 × 7",
+        "choices": [
+          "36",
+          "42",
+          "48"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q2",
+        "why": "8 × 2 = 16. Double it: 32.",
+        "goal": "3Ni.07",
+        "ask": "8 × 4",
+        "choices": [
+          "24",
+          "28",
+          "32"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q3",
+        "why": "10 × 3 = 30. Take away one 3: 27.",
+        "goal": "3Ni.07",
+        "ask": "9 × 3",
+        "choices": [
+          "27",
+          "36",
+          "30"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q4",
+        "why": "8 × 10 = 80. Take away one 8: 72.",
+        "goal": "3Ni.07",
+        "ask": "8 × 9",
+        "choices": [
+          "72",
+          "64",
+          "63"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q5",
+        "why": "6 × 10 = 60. Half of it is 30.",
+        "goal": "3Ni.07",
+        "ask": "6 × 5",
+        "choices": [
+          "35",
+          "36",
+          "30"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q6",
+        "why": "8 × 5 = 40, and 8 more makes 48.",
+        "goal": "3Ni.07",
+        "ask": "8 × 6",
+        "choices": [
+          "54",
+          "48",
+          "56"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q7",
+        "why": "10 × 8 = 80. Take away one 8: 72.",
+        "goal": "3Ni.07",
+        "ask": "9 × 8",
+        "choices": [
+          "64",
+          "72",
+          "81"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q8",
+        "why": "6 × 2 = 12. Double it: 24.",
+        "goal": "3Ni.07",
+        "ask": "6 × 4",
+        "choices": [
+          "24",
+          "18",
+          "20"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q9",
+        "why": "10 × 5 = 50. Take away one 5: 45.",
+        "goal": "3Ni.07",
+        "ask": "9 × 5",
+        "choices": [
+          "45",
+          "36",
+          "54"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q10",
+        "why": "Double 6 is 12.",
+        "goal": "3Ni.07",
+        "ask": "6 × 2",
+        "choices": [
+          "8",
+          "12",
+          "10"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q11",
+        "why": "Double 8 is 16.",
+        "goal": "3Ni.07",
+        "ask": "8 × 2",
+        "choices": [
+          "18",
+          "16",
+          "24"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q12",
+        "why": "10 × 4 = 40. Take away one 4: 36.",
+        "goal": "3Ni.07",
+        "ask": "9 × 4",
+        "choices": [
+          "27",
+          "36",
+          "45"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

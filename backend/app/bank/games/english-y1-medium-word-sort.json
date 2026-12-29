@@ -1,0 +1,109 @@
+{
+  "title": "Word sort",
+  "subject": "english",
+  "year": 1,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Naming word (noun)"
+      },
+      {
+        "id": "g2",
+        "label": "Doing word (verb)"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "A naming word tells you the name of a thing. 'Cat' is the name of an animal.",
+        "goal": "1Rg.06",
+        "text": "The 'cat' sleeps.",
+        "group": "g1"
+      },
+      {
+        "id": "q2",
+        "why": "A doing word tells you what something does. 'Barks' is what the dog does.",
+        "goal": "1Rg.06",
+        "text": "The dog 'barks'.",
+        "group": "g2"
+      },
+      {
+        "id": "q3",
+        "why": "A naming word tells you the name of a thing. 'Bird' is the name of an animal.",
+        "goal": "1Rg.06",
+        "text": "A 'bird' can fly.",
+        "group": "g1"
+      },
+      {
+        "id": "q4",
+        "why": "A doing word tells you what someone does. 'Runs' is what she does.",
+        "goal": "1Rg.06",
+        "text": "She 'runs' fast.",
+        "group": "g2"
+      },
+      {
+        "id": "q5",
+        "why": "A naming word tells you the name of a thing. 'Sun' is the name of a thing in the sky.",
+        "goal": "1Rg.06",
+        "text": "The 'sun' is hot.",
+        "group": "g1"
+      },
+      {
+        "id": "q6",
+        "why": "A doing word tells you what someone does. 'Read' is what we do with books.",
+        "goal": "1Rg.06",
+        "text": "We 'read' books.",
+        "group": "g2"
+      },
+      {
+        "id": "q7",
+        "why": "A doing word tells you what someone does. 'Jumps' is what the boy does.",
+        "goal": "1Rg.06",
+        "text": "The boy 'jumps'.",
+        "group": "g2"
+      },
+      {
+        "id": "q8",
+        "why": "A naming word tells you the name of a thing. 'Boat' is the name of a thing that sails on water.",
+        "goal": "1Rg.06",
+        "text": "I see a 'boat'.",
+        "group": "g1"
+      },
+      {
+        "id": "q9",
+        "why": "A naming word tells you the name of a thing. 'Tree' is the name of a plant with a trunk.",
+        "goal": "1Rg.06",
+        "text": "The 'tree' is tall.",
+        "group": "g1"
+      },
+      {
+        "id": "q10",
+        "why": "A doing word tells you what someone does. 'Sings' is what he does with a song.",
+        "goal": "1Rg.06",
+        "text": "He 'sings' a song.",
+        "group": "g2"
+      },
+      {
+        "id": "q11",
+        "why": "A doing word tells you what something does. 'Eats' is what the horse does with hay.",
+        "goal": "1Rg.06",
+        "text": "The horse 'eats' hay.",
+        "group": "g2"
+      },
+      {
+        "id": "q12",
+        "why": "A naming word tells you the name of a thing. 'Pig' is the name of a farm animal.",
+        "goal": "1Rg.06",
+        "text": "A 'pig' lives on a farm.",
+        "group": "g1"
+      }
+    ]
+  }
+}

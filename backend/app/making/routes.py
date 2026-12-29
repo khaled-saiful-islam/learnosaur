@@ -79,12 +79,18 @@ async def how_it_goes(build_id: UUID, parent: SignedInParent, db: Database) -> B
 
 @router.post("/prompts")
 async def suggest_prompt(
-    asked: AskForPrompt, parent: SignedInParent, db: Database
+    asked: AskForPrompt,
+    parent: SignedInParent,
+    db: Database,
+    parts: Annotated[Parts, Depends(get_parts)],
 ) -> SuggestedPrompt:
+    """Another idea each time. It takes 15 seconds at most, because AI may have to think twice."""
     try:
-        return await suggest.suggest_prompt(db, parent.parent_id, asked)
+        return await suggest.suggest_prompt(db, parent.parent_id, asked, parts.think)
     except service.UnknownGoalsError as error:
         raise wrong("goals") from error
+    except FamilyGoneError as error:
+        raise sign_in_first() from error
 
 
 @router.put("/games/{game_id}/items/{item_id}")

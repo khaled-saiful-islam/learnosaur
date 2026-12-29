@@ -1,0 +1,171 @@
+{
+  "title": "Temperature order",
+  "subject": "maths",
+  "year": 4,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "order",
+    "items": [
+      {
+        "id": "q1",
+        "why": "On a number line, numbers to the right are larger. 15 is the furthest right.",
+        "goal": "4Np.04",
+        "ask": "Warmest first",
+        "cards": [
+          "15",
+          "5",
+          "−1",
+          "−10",
+          "−20"
+        ]
+      },
+      {
+        "id": "q2",
+        "why": "On a number line, numbers to the left are smaller. −50 is the furthest left.",
+        "goal": "4Np.04",
+        "ask": "Coldest first",
+        "cards": [
+          "−50",
+          "−25",
+          "0",
+          "25",
+          "50"
+        ]
+      },
+      {
+        "id": "q3",
+        "why": "On a number line, numbers to the right are larger. 30 is the furthest right.",
+        "goal": "4Np.04",
+        "ask": "Warmest first",
+        "cards": [
+          "30",
+          "15",
+          "0",
+          "−15",
+          "−30"
+        ]
+      },
+      {
+        "id": "q4",
+        "why": "On a number line, numbers to the left are smaller. −8 is the furthest left.",
+        "goal": "4Np.04",
+        "ask": "Coldest first",
+        "cards": [
+          "−8",
+          "−3",
+          "0",
+          "4",
+          "9"
+        ]
+      },
+      {
+        "id": "q5",
+        "why": "On a number line, numbers to the left are smaller. −35 is the furthest left.",
+        "goal": "4Np.04",
+        "ask": "Coldest first",
+        "cards": [
+          "−35",
+          "−12",
+          "0",
+          "11",
+          "28"
+        ]
+      },
+      {
+        "id": "q6",
+        "why": "On a number line, numbers to the right are larger. 60 is the furthest right.",
+        "goal": "4Np.04",
+        "ask": "Warmest first",
+        "cards": [
+          "60",
+          "30",
+          "0",
+          "−30",
+          "−60"
+        ]
+      },
+      {
+        "id": "q7",
+        "why": "On a number line, numbers to the left are smaller. −9 is the furthest left.",
+        "goal": "4Np.04",
+        "ask": "Coldest first",
+        "cards": [
+          "−9",
+          "−4",
+          "0",
+          "5",
+          "10"
+        ]
+      },
+      {
+        "id": "q8",
+        "why": "On a number line, numbers to the right are larger. 18 is the furthest right.",
+        "goal": "4Np.04",
+        "ask": "Warmest first",
+        "cards": [
+          "18",
+          "8",
+          "−1",
+          "−9",
+          "−18"
+        ]
+      },
+      {
+        "id": "q9",
+        "why": "On a number line, numbers to the right are larger. 33 is the furthest right.",
+        "goal": "4Np.04",
+        "ask": "Warmest first",
+        "cards": [
+          "33",
+          "22",
+          "0",
+          "−22",
+          "−33"
+        ]
+      },
+      {
+        "id": "q10",
+        "why": "On a number line, numbers to the left are smaller. −6 is the furthest left.",
+        "goal": "4Np.04",
+        "ask": "Coldest first",
+        "cards": [
+          "−6",
+          "−2",
+          "0",
+          "3",
+          "7"
+        ]
+      },
+      {
+        "id": "q11",
+        "why": "On a number line, numbers to the right are larger. 14 is the furthest right.",
+        "goal": "4Np.04",
+        "ask": "Warmest first",
+        "cards": [
+          "14",
+          "7",
+          "0",
+          "−7",
+          "−14"
+        ]
+      },
+      {
+        "id": "q12",
+        "why": "On a number line, numbers to the left are smaller. −40 is the furthest left.",
+        "goal": "4Np.04",
+        "ask": "Coldest first",
+        "cards": [
+          "−40",
+          "−20",
+          "0",
+          "20",
+          "40"
+        ]
+      }
+    ]
+  }
+}

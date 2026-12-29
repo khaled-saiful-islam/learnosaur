@@ -1,0 +1,107 @@
+{
+  "title": "Word families",
+  "subject": "english",
+  "year": 4,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "match",
+    "pairs": [
+      {
+        "id": "q1",
+        "why": "The word 'action' is the noun for the verb 'act'.",
+        "goal": "4Ww.04",
+        "left": "act",
+        "right": "action"
+      },
+      {
+        "id": "q2",
+        "why": "A 'teacher' is a person who does the verb 'teach'.",
+        "goal": "4Ww.04",
+        "left": "teach",
+        "right": "teacher"
+      },
+      {
+        "id": "q3",
+        "why": "A 'director' is a person who does the verb 'direct'.",
+        "goal": "4Ww.04",
+        "left": "direct",
+        "right": "director"
+      },
+      {
+        "id": "q5",
+        "why": "A 'governor' is a person who does the verb 'govern'.",
+        "goal": "4Ww.04",
+        "left": "govern",
+        "right": "governor"
+      },
+      {
+        "id": "q4",
+        "why": "A 'visitor' is a person who does the verb 'visit'.",
+        "goal": "4Ww.04",
+        "left": "visit",
+        "right": "visitor",
+        "table": 2
+      },
+      {
+        "id": "q6",
+        "why": "A 'writer' is a person who does the verb 'write'.",
+        "goal": "4Ww.04",
+        "left": "write",
+        "right": "writer",
+        "table": 2
+      },
+      {
+        "id": "q7",
+        "why": "The word 'decision' is the noun for the verb 'decide'.",
+        "goal": "4Ww.04",
+        "left": "decide",
+        "right": "decision",
+        "table": 2
+      },
+      {
+        "id": "q8",
+        "why": "The word 'teaching' is the noun for the verb 'teach'.",
+        "goal": "4Ww.04",
+        "left": "teach",
+        "right": "teaching",
+        "table": 2
+      },
+      {
+        "id": "q9",
+        "why": "The word 'direction' is the noun for the verb 'direct'.",
+        "goal": "4Ww.04",
+        "left": "direct",
+        "right": "direction",
+        "table": 3
+      },
+      {
+        "id": "q10",
+        "why": "The word 'invitation' is the noun for the verb 'invite'.",
+        "goal": "4Ww.04",
+        "left": "invite",
+        "right": "invitation",
+        "table": 3
+      },
+      {
+        "id": "q11",
+        "why": "The word 'government' is the noun for the verb 'govern'.",
+        "goal": "4Ww.04",
+        "left": "govern",
+        "right": "government",
+        "table": 3
+      },
+      {
+        "id": "q12",
+        "why": "The word 'driving' is the noun for the verb 'drive'.",
+        "goal": "4Ww.04",
+        "left": "drive",
+        "right": "driving",
+        "table": 3
+      }
+    ]
+  }
+}

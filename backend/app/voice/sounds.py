@@ -39,11 +39,17 @@ LOOK_AGAIN_AFTER = timedelta(minutes=5)
 # A database that's too slow or can't be reached gives an OSError: TimeoutError is one too.
 _DATABASE_PROBLEMS = (SQLAlchemyError, OSError)
 
-# Every piece of every game, at any depth, that is one of these texts.
+# Every piece of every game, at any depth, that is one of these texts. Also of those in the Games
+# bank: any parent may play them, so their sounds are kept for the next one.
 _FOUND = text(
     """
     select distinct part #>> '{}'
-    from games cross join lateral jsonb_path_query(content, '$.**') as part
+    from (
+        select content from games
+        union all
+        select content from bank_games where not retired
+    ) as every_game
+    cross join lateral jsonb_path_query(content, '$.**') as part
     where part #>> '{}' = any(:texts)
     """
 ).bindparams(bindparam("texts", type_=ARRAY(Text)))

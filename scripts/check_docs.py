@@ -14,12 +14,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SKIP_DIRS = {".git", "node_modules", ".venv", "dist", "build"}
 MAX_AGENTS_LINES = 100
-STATUSES = {"Confirmed", "Proposed"}
+STATUSES = {"Confirmed", "Decided by lead", "Proposed"}
 PROGRESS_HEADINGS = ("Now", "Waiting for the owner", "Good to know")
 FEATURES_FILE = "docs/features.json"
 FEATURE_KEYS = {"id", "phase", "steps", "passes"}
 
-ID = r"(?:ACC|MAKE|SHARE|CHILD|GAME|CURR|QUAL|SAFE|COST)-\d+"
+ID = r"(?:ACC|MAKE|SHARE|CHILD|GAME|CURR|QUAL|SAFE|COST|BANK)-\d+"
 ID_PATTERN = re.compile(rf"\b{ID}\b")
 REQUIREMENT_ROW = re.compile(rf"^\|\s*({ID})\s*\|.*\|\s*([^|]*?)\s*\|\s*$", re.MULTILINE)
 DECISION_ROW = re.compile(r"^\|\s*(D-\d+)\s*\|", re.MULTILINE)
@@ -95,7 +95,7 @@ def check_plan_coverage(docs: dict[Path, str]) -> list[str]:
         f"docs/build-plan.md: {req_id} is on {counts[req_id]} 'Covers' lines. "
         "Put it on exactly one: the phase that finishes it."
         for req_id, status in rows
-        if status == "Confirmed" and counts[req_id] != 1
+        if status != "Proposed" and counts[req_id] != 1
     ]
 
 

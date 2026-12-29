@@ -13,7 +13,13 @@ from app import clock
 from app.access.service import Actor
 from app.children.models import Child
 from app.children.service import ChildNotFoundError, lock_family
-from app.games.content import GameContent, check_content, questions, read_content
+from app.games.content import (
+    GameContent,
+    check_changed,
+    check_content,
+    questions,
+    read_content,
+)
 from app.games.models import Game, GameGoal, Round, Share
 from app.games.samples import NewGame, Sample
 from app.games.schemas import GoalOut, OpenGame, ParentsGame
@@ -73,18 +79,22 @@ async def add_game(db: AsyncSession, parent_id: UUID, details: NewGame) -> Game:
     """Add a game without committing. Each question needs a goal of its year and subject."""
     if not all(it.goal for it in questions(details.content)):
         raise GoalError
+    check_content(details.content.model_dump(mode="json"))
     return await _store(db, parent_id, details)
 
 
 async def add_sample(db: AsyncSession, parent_id: UUID, sample: Sample) -> Game:
-    """Add one of our own games without committing. Some of its questions may have no goal."""
+    """Add one of our own games without committing. Some of its questions may have no goal.
+
+    It may be as long as games were before D-32.
+    """
     return await _store(db, parent_id, sample)
 
 
 async def _store(db: AsyncSession, parent_id: UUID, details: NewGame) -> Game:
     content = details.content.model_dump(mode="json")
-    # A new game must be right, and what we store must be readable.
-    codes = {it.goal for it in questions(check_content(content, details.year)) if it.goal}
+    # It must be right, and what we store must be readable.
+    codes = {it.goal for it in questions(check_changed(content)) if it.goal}
     offered = await goals_for_games(db, details.subject, details.year) if codes else {}
     if not codes <= offered.keys():
         raise GoalError
@@ -153,26 +163,43 @@ async def share_game(
     """
     await lock_family(db, parent_id)
     has_it = set((await find_game(db, parent_id, game_id)).shared_with)
-    # Lock the children too, so none can be deleted before we've finished.
-    ours = select(Child.id).where(Child.parent_id == parent_id)
-    family = (await db.scalars(ours.with_for_update(read=True, key_share=True))).all()
-    if not child_ids <= set(family):
-        raise ChildNotFoundError
+    await _hold(db, parent_id, child_ids)
     # Asking for what's already so is fine: the reply to the first time may have been lost.
     if has_it not in (instead_of, child_ids):
         raise SharingChangedError
     await db.execute(
         delete(Share).where(Share.game_id == game_id, Share.child_id.not_in(child_ids))
     )
+    await _give(db, game_id, child_ids)
+    game = await find_game(db, parent_id, game_id)
+    await db.commit()
+    return game
+
+
+async def share_too(db: AsyncSession, parent_id: UUID, game_id: UUID, child_ids: Set[UUID]) -> None:
+    """Share a family's game with these children too, and take it from nobody.
+
+    Lock the family first, and commit afterwards.
+    """
+    await _hold(db, parent_id, child_ids)
+    await _give(db, game_id, child_ids)
+
+
+async def _hold(db: AsyncSession, parent_id: UUID, child_ids: Set[UUID]) -> None:
+    """Lock the family's children, so none can be deleted before we've finished."""
+    ours = select(Child.id).where(Child.parent_id == parent_id)
+    family = (await db.scalars(ours.with_for_update(read=True, key_share=True))).all()
+    if not child_ids <= set(family):
+        raise ChildNotFoundError
+
+
+async def _give(db: AsyncSession, game_id: UUID, child_ids: Set[UUID]) -> None:
     if child_ids:
         shares = [
             {"game_id": game_id, "child_id": it, "shared_at": clock.now()} for it in child_ids
         ]
         # Whoever has it already keeps the date they got it.
         await db.execute(insert(Share).values(shares).on_conflict_do_nothing())
-    game = await find_game(db, parent_id, game_id)
-    await db.commit()
-    return game
 
 
 async def content_for_player(db: AsyncSession, player: Actor, game_id: UUID) -> GameContent:

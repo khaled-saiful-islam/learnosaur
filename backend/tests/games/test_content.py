@@ -24,9 +24,8 @@ from tests.sums import is_true, value
 Raw = dict[str, Any]
 
 
-# At a child's pace, fewer than this are over in less than 5 minutes (GAME-6).
-LEAST = {"sort": 14, "match": 16, "order": 10, "spot": 12, "quick": 20}
-MOST = 24
+# Of every kind and for every year: about 5 minutes at a child's pace (GAME-6, D-32).
+FEWEST, MOST = 10, 12
 
 
 def some(item: Callable[[int], Raw], count: int) -> list[Raw]:
@@ -36,30 +35,30 @@ def some(item: Callable[[int], Raw], count: int) -> list[Raw]:
 GROUPS = [{"id": "a", "label": "Even"}, {"id": "b", "label": "Odd"}]
 
 
-def sort(count: int = LEAST["sort"], **changes: Any) -> Raw:
+def sort(count: int = FEWEST, **changes: Any) -> Raw:
     items = some(lambda n: {"text": str(n), "group": "ab"[n % 2]}, count)
     return {"type": "sort", "groups": GROUPS, "items": items, **changes}
 
 
-def match(count: int = LEAST["match"]) -> Raw:
+def match(count: int = FEWEST) -> Raw:
     return {
         "type": "match",
         "pairs": some(lambda n: {"left": f"{n} + 1", "right": str(n + 1)}, count),
     }
 
 
-def order(count: int = LEAST["order"]) -> Raw:
+def order(count: int = FEWEST) -> Raw:
     items = some(lambda n: {"ask": "Smallest first", "cards": ["1", "2", str(n + 3)]}, count)
     return {"type": "order", "items": items}
 
 
-def spot(count: int = LEAST["spot"]) -> Raw:
+def spot(count: int = FEWEST) -> Raw:
     lines = ["1 + 1 = 2", "1 + 2 = 4"]
     items = some(lambda _: {"ask": "Which?", "lines": lines, "wrong": 1, "fix": "1 + 2 = 3"}, count)
     return {"type": "spot", "items": items}
 
 
-def quick(count: int = LEAST["quick"]) -> Raw:
+def quick(count: int = FEWEST) -> Raw:
     items = some(lambda n: {"ask": f"{n} + 0", "choices": ["no", str(n)], "answer": 1}, count)
     return {"type": "quick", "items": items}
 
@@ -83,8 +82,8 @@ def test_a_game_that_fits(shape: Callable[..., Raw], count: int | None) -> None:
 
 @pytest.mark.parametrize("shape", SHAPES)
 def test_too_few_or_too_many_items(shape: Callable[..., Raw]) -> None:
-    for count in (0, LEAST[shape.__name__] - 1, MOST + 1):
-        with pytest.raises(ValidationError, match=r"at least|It needs \d+ to 24 items"):
+    for count in (0, FEWEST - 1, MOST + 1):
+        with pytest.raises(ValidationError, match=r"at least|It needs 10 to 12 items"):
             check_content(shape(count))
 
 
@@ -215,7 +214,9 @@ def test_one_sample_of_each_type_for_two_years() -> None:
     assert len({it.title for it in SAMPLES}) == len(SAMPLES) == 10
     assert {it.subject for it in SAMPLES} == {"maths"}
     for it in SAMPLES:
-        check_content(it.content.model_dump(mode="json"))
+        # They're as long as games were before D-32, so a round asks only some of them.
+        check_changed(it.content.model_dump(mode="json"))
+        assert FEWEST <= len(questions(it.content)) <= 24
 
 
 def test_the_rounding_game() -> None:
@@ -341,12 +342,12 @@ def test_counting_in_a_reason_goes_in_even_steps(sample: Sample) -> None:
 
 
 def test_what_is_equal_can_lie_on_two_tables() -> None:
-    raw = match(16)
+    raw = match(12)
     pairs = [
-        pair | {"right": str(n % 8), "table": 1 + n // 8} for n, pair in enumerate(raw["pairs"])
+        pair | {"right": str(n % 6), "table": 1 + n // 6} for n, pair in enumerate(raw["pairs"])
     ]
     content = check_content(raw | {"pairs": pairs})
-    assert [it.table for it in questions(content)] == [1] * 8 + [2] * 8  # type: ignore[union-attr]
+    assert [it.table for it in questions(content)] == [1] * 6 + [2] * 6  # type: ignore[union-attr]
     assert {it.table for it in questions(check_content(match()))} == {1}  # type: ignore[union-attr]
 
 

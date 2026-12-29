@@ -2,60 +2,79 @@ import type { ReactNode } from "react";
 import type { Count, State } from "./progress";
 import { Sign } from "./Sign";
 
-/** Only the first number says what is counted. */
-const things = (count: number) => `${String(count)} ${count === 1 ? "thing" : "things"}`;
-
 /** If all of it is in one state, there's nothing to count. */
 const ALL: Record<State, string> = {
-  well: "is doing well at all of this",
-  practising: "is practising all of this",
-  not: "hasn't practised any of this yet",
+  well: "is doing well at all of this.",
+  practising: "is practising all of this.",
+  not: "hasn't practised any of this yet.",
 };
-
-/** As wide as each drawing is, so the words are equally far from all three. */
+const COUNTED: Record<State, string> = {
+  well: "doing well",
+  practising: "practising",
+  not: "not practised yet",
+};
+/** As wide as each drawing is, so all three are equally high. */
 const WIDTHS: Record<State, string> = {
-  well: "w-[44px] sm:w-[56px]",
-  practising: "w-[27px] sm:w-[33px]",
-  not: "w-[31px] sm:w-[38px]",
+  well: "w-[calc(34px*var(--big))]",
+  practising: "w-[calc(21px*var(--big))]",
+  not: "w-[calc(27px*var(--big))]",
 };
+/** The colours of the three drawings */
+const PARTS: Record<State, string> = {
+  well: "bg-verm",
+  practising: "bg-yolk",
+  not: "bg-shell",
+};
+const STATES = ["well", "practising", "not"] as const;
 
 /**
- * How it's going, in one sentence. Each part of it stands beside its own plant, and the list below
- * has the same plants. So nobody needs an explanation.
+ * How it's going with a whole year, on one line. The bar is one strip of paper, painted as far as
+ * they've come, and each number stands beside the plant that the goals below have too.
  */
 export function HowItGoes({ name, count }: { name: ReactNode; count: Count }) {
-  const { well, practising, not } = count;
-  const parts: { state: State; words: ReactNode }[] = [
-    { state: "well" as const, count: well, words: <>is doing well at {things(well)}</> },
-    {
-      state: "practising" as const,
-      count: practising,
-      words: <>is practising {well ? practising : things(practising)}</>,
-    },
-    {
-      state: "not" as const,
-      count: not,
-      words: <>hasn't practised {not} yet</>,
-    },
-  ].filter((part) => part.count > 0);
+  const parts = STATES.filter((state) => count[state] > 0);
+  const [only] = parts;
+  if (!only) return null;
   return (
-    <p className="gutter mx-auto flex w-fit max-w-full flex-col items-start gap-x-9 gap-y-1.5 font-display text-[min(1.25rem,5.6vw)] sm:text-2xl leading-tight sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
-      {parts.map(({ state, words }, i) => (
-        <span key={state} className="flex min-w-0 items-center gap-2.5">
-          {/* On a phone they're below each other, and so are the words. */}
-          <span className="grid w-[44px] flex-none justify-items-center sm:w-auto">
-            <span className={WIDTHS[state]}>
-              <Sign state={state} kind={i === 0 ? 2 : 0} close />
+    <div className="flex flex-wrap items-center gap-x-7 gap-y-2.5">
+      <div
+        aria-hidden="true"
+        className="cut cast flex h-[calc(18px*var(--big))] w-full gap-[3px] overflow-hidden bg-far sm:w-[min(24rem,100%)]"
+      >
+        {parts.map((state) => (
+          <span key={state} className={PARTS[state]} style={{ flexGrow: count[state] }} />
+        ))}
+      </div>
+      <p className="flex min-w-0 flex-wrap items-center gap-x-6 gap-y-1.5">
+        {parts.length === 1 ? (
+          <span className="flex items-center gap-2.5">
+            <Plant state={only} />
+            <span>
+              {name} {ALL[only]}
             </span>
           </span>
-          <span className="min-w-0 text-left text-balance">
-            {i === 0 && <>{name} </>}
-            {i > 0 && i === parts.length - 1 && "and "}
-            {parts.length === 1 ? ALL[state] : words}
-            {i < parts.length - 1 ? ", " : "."}
-          </span>
-        </span>
-      ))}
-    </p>
+        ) : (
+          <>
+            <span className="sr-only">{name}: </span>
+            {parts.map((state, i) => (
+              <span key={state} className="flex items-center gap-2">
+                <Plant state={state} />
+                <span>
+                  <b className="font-display text-[1.3125rem] font-normal">{count[state]}</b>{" "}
+                  {COUNTED[state]}
+                  {i < parts.length - 1 && <span className="sr-only">, </span>}
+                </span>
+              </span>
+            ))}
+          </>
+        )}
+      </p>
+    </div>
   );
 }
+
+const Plant = ({ state }: { state: State }) => (
+  <span className={`flex-none ${WIDTHS[state]}`}>
+    <Sign state={state} kind={state === "well" ? 2 : 0} close />
+  </span>
+);

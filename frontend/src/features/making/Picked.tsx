@@ -5,6 +5,7 @@ import { goTo } from "../../ui/route";
 import { makeFor, GOALS } from "./address";
 import { MOST_GOALS } from "./builds";
 import type { PickedGoal } from "./goals";
+import { GoalWords } from "../syllabus/GoalWords";
 
 type PickedProps = {
   childId: string;
@@ -29,8 +30,8 @@ export function Picked({ childId, list, goals, count, takeOff }: PickedProps) {
               <span className="w-10 shrink-0">
                 <Bloom kind={kind} petals={petals} />
               </span>
-              <span className="hyphenate min-w-0 flex-[1_1_min(100%,8rem)] leading-snug font-bold">
-                {words}
+              <span className="min-w-0 flex-[1_1_min(100%,8rem)] leading-snug font-bold">
+                <GoalWords>{words}</GoalWords>
               </span>
               <button
                 type="button"

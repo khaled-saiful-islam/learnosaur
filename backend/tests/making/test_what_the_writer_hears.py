@@ -34,7 +34,7 @@ async def heard(ai: TwoModels, **more: Any) -> list[str]:
 
 @pytest.mark.parametrize("subject", ["english", "maths"])
 async def test_what_somebody_else_found_right(subject: Subject) -> None:
-    ai = TwoModels(written=[with_questions(*QUESTIONS[:12]), with_questions(*QUESTIONS[12:])])
+    ai = TwoModels(written=[with_questions(*QUESTIONS[:9]), with_questions(*QUESTIONS[9:])])
     ai.changes[FIRST] = says("one cat?", ["catz", "cats"])
     (said,) = await heard(ai, subject=subject)
     assert "What is more than one cat?" in said
@@ -43,7 +43,7 @@ async def test_what_somebody_else_found_right(subject: Subject) -> None:
 
 
 async def test_nothing_right_is_worth_saying_too() -> None:
-    ai = TwoModels(written=[with_questions(*QUESTIONS[:12]), with_questions(*QUESTIONS[12:])])
+    ai = TwoModels(written=[with_questions(*QUESTIONS[:9]), with_questions(*QUESTIONS[9:])])
     ai.changes[SECOND] = says("one cat?", [])
     (said,) = await heard(ai)
     assert said.endswith("without knowing your answer, somebody found none of them right")
@@ -93,8 +93,8 @@ async def test_a_question_we_could_not_read() -> None:
         "not a question",
     ]
     ai = TwoModels(
-        written=[{**with_questions(*QUESTIONS[2:14]), "questions": [*broken, *QUESTIONS[2:14]]},
-                 with_questions(*QUESTIONS[14:])]
+        written=[{**with_questions(*QUESTIONS[2:10]), "questions": [*broken, *QUESTIONS[2:10]]},
+                 with_questions(*QUESTIONS[10:])]
     )  # fmt: skip
     long_said, double_said, missing, shape = await heard(ai)
     assert "What is more than one cat?" in long_said
@@ -108,8 +108,8 @@ async def test_a_question_we_could_not_read() -> None:
 
 async def test_one_of_each_kind_comes_first() -> None:
     """There's room for ten. Ten times the same would hide the others."""
-    written = [with_a_double(it) for it in QUESTIONS[:13]]
-    ai = TwoModels(written=[with_questions(*written, *QUESTIONS[13:]), with_questions(*QUESTIONS)])
+    written = [with_a_double(it) for it in QUESTIONS[:-9]]
+    ai = TwoModels(written=[with_questions(*written, *QUESTIONS[-9:]), with_questions(*QUESTIONS)])
     ai.changes[FIRST] = says("one key?", ["keyz"])
     mistakes = await heard(ai)
     assert len(mistakes) == 10

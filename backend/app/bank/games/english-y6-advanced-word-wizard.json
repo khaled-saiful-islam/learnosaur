@@ -1,0 +1,159 @@
+{
+  "title": "Word wizard",
+  "subject": "english",
+  "year": 6,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "why": "'Advice' is a thing you can have. 'Advise' is what you do.",
+        "goal": "6Ww.04",
+        "ask": "I need some ___ on my homework.",
+        "choices": [
+          "advise",
+          "practise",
+          "advice"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q2",
+        "why": "This is a noun, a thing you do, so it is 'practice'.",
+        "goal": "6Ww.04",
+        "ask": "We have football ___ after school.",
+        "choices": [
+          "practise",
+          "advice",
+          "practice"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q3",
+        "why": "This is a noun, a thing she gave, so it is 'advice'.",
+        "goal": "6Ww.04",
+        "ask": "Her ___ was to study more.",
+        "choices": [
+          "advise",
+          "advice",
+          "practise"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q4",
+        "why": "The runner did the action of going by the line, so use 'passed'.",
+        "goal": "6Ww.04",
+        "ask": "The runner ___ the finish line.",
+        "choices": [
+          "passed",
+          "past",
+          "advice"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q5",
+        "why": "You are asking someone to do the action of helping, so use 'advise'.",
+        "goal": "6Ww.04",
+        "ask": "Could you ___ me on this problem?",
+        "choices": [
+          "advice",
+          "advise",
+          "practice"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q6",
+        "why": "The car did the action of going by us, so use the verb 'passed'.",
+        "goal": "6Ww.04",
+        "ask": "The car ___ us on the motorway.",
+        "choices": [
+          "passed",
+          "past",
+          "advice"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q7",
+        "why": "This is a noun, meaning a time before now, so it is 'past'.",
+        "goal": "6Ww.04",
+        "ask": "Let's not talk about the ___.",
+        "choices": [
+          "past",
+          "passed",
+          "advise"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q8",
+        "why": "She did the action of succeeding in the exams, so use 'passed'.",
+        "goal": "6Ww.04",
+        "ask": "She ___ her exams with flying colours.",
+        "choices": [
+          "past",
+          "advice",
+          "passed"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q9",
+        "why": "You are doing the action of telling someone, so use the verb 'advise'.",
+        "goal": "6Ww.04",
+        "ask": "I will ___ you to be careful.",
+        "choices": [
+          "advice",
+          "advise",
+          "practise"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q10",
+        "why": "This is a noun, a thing you need, so it is 'practice'.",
+        "goal": "6Ww.04",
+        "ask": "The secret to baking is ___.",
+        "choices": [
+          "practice",
+          "practise",
+          "advise"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q11",
+        "why": "The years did the action of going by, so use the verb 'passed'.",
+        "goal": "6Ww.04",
+        "ask": "The years have ___, but we are still friends.",
+        "choices": [
+          "past",
+          "advise",
+          "passed"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q12",
+        "why": "This is a noun, a time before now, so it is 'past'.",
+        "goal": "6Ww.04",
+        "ask": "The story is set in the distant ___.",
+        "choices": [
+          "past",
+          "passed",
+          "advise"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

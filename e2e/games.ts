@@ -42,11 +42,30 @@ export const share = async (page: Page, { id }: Game, childIds: string[]) => {
   expect(reply.status()).toBe(200);
 };
 
+/** A game's egg on the parent's home. The shelves have pages, so look through them. */
+export async function eggOf(page: Page, title: string) {
+  const egg = page.getByRole("link", { name: new RegExp(`^${title}`) }).first();
+  await expect(page.getByRole("heading", { level: 2 }).first()).toBeVisible();
+  await expect(async () => {
+    if (await egg.isVisible()) return;
+    await page.getByRole("button", { name: "Older" }).first().click({ timeout: 500 });
+    await expect(egg).toBeVisible({ timeout: 100 });
+  }).toPass({ intervals: [50] });
+  return egg;
+}
+
 const question = (page: Page) => page.getByRole("heading", { level: 2 });
 const finished = (page: Page) => page.getByRole("button", { name: "Play again" });
 
 /* Match, and put in order. */
 const progress = (page: Page) => page.getByRole("img", { name: / done$/ });
+/** How many questions this round asks: 12 of an older game that has more (GAME-6) */
+export async function howManyAsked(page: Page) {
+  const words = (await progress(page).getAttribute("aria-label")) ?? "";
+  const [, asked] = /^0 of (\d+) done$/.exec(words) ?? [];
+  if (!asked) throw new Error(`No new round: ${words}`);
+  return Number(asked);
+}
 /** The words on the halves or the plates that lie there now, without the speakers beside them */
 export const wordsIn = (page: Page, list: "Top halves" | "Bottom halves" | "Plates") =>
   page.getByRole("list", { name: list }).locator("[data-half], [data-card]").allTextContents();
@@ -116,12 +135,14 @@ export async function flowersNow(page: Page, items: Extract<Content, { type: "qu
 
 /** Play a game from its start to its finish, with a few wrong moves. Works for a parent too. */
 export async function playThrough(page: Page, { content }: Game, mistakes = 0) {
+  await pause(page); // Play can lie where the egg was that led here.
   await page.getByRole("button", { name: "Play", exact: true }).click();
   await pause(page);
+  const asks = await howManyAsked(page);
   let wrongLeft = mistakes;
   switch (content.type) {
     case "sort":
-      for (let i = 0; i < content.items.length; i++) {
+      for (let i = 0; i < asks; i++) {
         const asked = await question(page).textContent();
         const item = content.items.find(({ text }) => text === asked);
         const [right] = content.groups.filter(({ id }) => id === item?.group);
@@ -139,7 +160,7 @@ export async function playThrough(page: Page, { content }: Game, mistakes = 0) {
       }
       break;
     case "match":
-      for (let left = content.pairs.length; left > 0; left--) {
+      for (let left = asks; left > 0; left--) {
         const [tops, bottoms] = [
           await wordsIn(page, "Top halves"),
           await wordsIn(page, "Bottom halves"),
@@ -159,7 +180,7 @@ export async function playThrough(page: Page, { content }: Game, mistakes = 0) {
       }
       break;
     case "order":
-      for (let done = 0; done < content.items.length; done++) {
+      for (let done = 0; done < asks; done++) {
         await expect(progress(page)).toHaveAccessibleName(new RegExp(`^${String(done)} of`));
         await expect(plates(page).first()).toBeVisible();
         const [asked, lying] = [await question(page).textContent(), await wordsIn(page, "Plates")];
@@ -177,7 +198,7 @@ export async function playThrough(page: Page, { content }: Game, mistakes = 0) {
       }
       break;
     case "spot":
-      for (let i = 0; i < content.items.length; i++) {
+      for (let i = 0; i < asks; i++) {
         const { mistake, fine, fix } = await stonesNow(page, content.items);
         await pause(page); // A tap in the same place right after the last one is a double tap.
         if (wrongLeft-- > 0) {
@@ -188,12 +209,12 @@ export async function playThrough(page: Page, { content }: Game, mistakes = 0) {
         await expect(stone(page, fix)).toBeVisible();
         // The right line stays until it's read. Someone who reads fast taps to go on.
         await page.waitForTimeout(700);
-        if (i < content.items.length - 1) await pick(page, fix);
+        if (i < asks - 1) await pick(page, fix);
         await expect(stone(page, fix)).toHaveCount(0);
       }
       break;
     case "quick":
-      for (let i = 0; i < content.items.length; i++) {
+      for (let i = 0; i < asks; i++) {
         const { ask, right, wrong } = await flowersNow(page, content.items);
         await pause(page);
         if (wrongLeft-- > 0) {

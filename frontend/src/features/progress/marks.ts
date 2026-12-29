@@ -1,4 +1,4 @@
-import { createContext, use, useState } from "react";
+import { createContext, use, useMemo, useState } from "react";
 import { useGuarded } from "../../api/useGuarded";
 import type { Subject } from "../games/content";
 import type { Marks } from "./progress";
@@ -33,8 +33,10 @@ export function useProgress(childId: string, subject: Subject): Progress {
   const { data, problem, reload } = useGuarded<{ goals: Mark[] }>(path);
   const [isTrying, setIsTrying] = useState(false);
   const [wasAsked, setWasAsked] = useState(false);
+  // Others only have to look again when there's a new answer.
+  const marks = useMemo(() => data && new Map(data.goals.map((mark) => [mark.code, mark])), [data]);
   return {
-    marks: data && new Map(data.goals.map((mark) => [mark.code, mark])),
+    marks,
     isMissing: problem !== null,
     isTrying,
     wasAsked,

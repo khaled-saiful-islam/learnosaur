@@ -179,7 +179,7 @@ BOTH_KEYS = dict(KEY) | {
     " ".join(sorted([*it["true"], it["slip"], it["fix"]])): [it["slip"]]
     for it in SLIPS["questions"]
 }
-FEW = QUICK | {"questions": QUESTIONS[:5]}
+FEW = QUICK | {"questions": QUESTIONS[:4]}
 
 
 class Models(TwoModels):
@@ -216,17 +216,18 @@ def about(subject: Subject, *kinds: GameType) -> str:
 
 @pytest.mark.parametrize("subject", SUBJECTS)
 async def test_with_all_five_the_writer_is_sent_what_it_always_was(subject: Subject) -> None:
-    """To the letter. Every number of our Maths and English trials belongs to it."""
+    """To the letter. Every number of our Maths and English trials belongs to it, but for how many
+    questions it's asked for: twelve, and five to spare (D-32)."""
     one, two = Models(), Models()
     await make(one, subject)
     await make(two, subject, None, OTHER)
     assert one.told[0] == two.told[0] == about(subject, *ALL)
     assert list(one.briefs[0]["questions"].items()) == [
-        ("sort", 23),
-        ("match", 23),
-        ("order", 15),
+        ("sort", 17),
+        ("match", 17),
+        ("order", 17),
         ("spot", 17),
-        ("quick", 29),
+        ("quick", 17),
     ]
     assert one.briefs[0]["choose"] == "the game that suits the goals best"
     assert two.briefs[0]["choose"] == (
@@ -342,5 +343,5 @@ async def test_a_game_from_before_still_does_everything(
 
     assert (await share(parent_client, game, kid)).status_code == 200
     assert [it["id"] for it in await my_games(kids_client)] == [game]
-    reply = await play(kids_client, game, "Silly sums")
+    reply = await play(kids_client, game)
     assert (reply.status_code, reply.json()["stars"]) == (200, 3)

@@ -1,0 +1,113 @@
+{
+  "title": "Space word sort",
+  "subject": "english",
+  "year": 3,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Noun"
+      },
+      {
+        "id": "g2",
+        "label": "Verb"
+      },
+      {
+        "id": "g3",
+        "label": "Adjective"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "'Planet' is the name of a thing, so it is a noun.",
+        "goal": "3Rg.08",
+        "text": "The 'planet' spins.",
+        "group": "g1"
+      },
+      {
+        "id": "q2",
+        "why": "'Star' is the name of a thing, so it is a noun.",
+        "goal": "3Rg.08",
+        "text": "The 'star' twinkles.",
+        "group": "g1"
+      },
+      {
+        "id": "q3",
+        "why": "'Galaxy' is the name of a thing, so it is a noun.",
+        "goal": "3Rg.08",
+        "text": "The 'galaxy' turns.",
+        "group": "g1"
+      },
+      {
+        "id": "q4",
+        "why": "'Satellite' is the name of a thing, so it is a noun.",
+        "goal": "3Rg.08",
+        "text": "The 'satellite' orbits.",
+        "group": "g1"
+      },
+      {
+        "id": "q5",
+        "why": "'Meteor' is the name of a thing, so it is a noun.",
+        "goal": "3Rg.08",
+        "text": "The 'meteor' falls.",
+        "group": "g1"
+      },
+      {
+        "id": "q6",
+        "why": "'Flies' is an action word, so it is a verb.",
+        "goal": "3Rg.08",
+        "text": "The rocket 'flies' high.",
+        "group": "g2"
+      },
+      {
+        "id": "q7",
+        "why": "'Waves' is an action word, so it is a verb.",
+        "goal": "3Rg.08",
+        "text": "The astronaut 'waves' hello.",
+        "group": "g2"
+      },
+      {
+        "id": "q8",
+        "why": "'Twinkles' is an action word, so it is a verb.",
+        "goal": "3Rg.08",
+        "text": "The star 'twinkles' at night.",
+        "group": "g2"
+      },
+      {
+        "id": "q9",
+        "why": "'Lands' is an action word, so it is a verb.",
+        "goal": "3Rg.08",
+        "text": "The spaceship 'lands' well.",
+        "group": "g2"
+      },
+      {
+        "id": "q10",
+        "why": "'Dark' describes the sky, so it is an adjective.",
+        "goal": "3Rg.08",
+        "text": "The 'dark' sky is huge.",
+        "group": "g3"
+      },
+      {
+        "id": "q11",
+        "why": "'Bright' describes the star, so it is an adjective.",
+        "goal": "3Rg.08",
+        "text": "The 'bright' star is hot.",
+        "group": "g3"
+      },
+      {
+        "id": "q12",
+        "why": "'Huge' describes the planet, so it is an adjective.",
+        "goal": "3Rg.08",
+        "text": "The 'huge' planet is far.",
+        "group": "g3"
+      }
+    ]
+  }
+}

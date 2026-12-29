@@ -1,8 +1,46 @@
 import { flushSync } from "react-dom";
 import { prefersStillness } from "./stillness";
 
-/** Further in, such as from the nests to a game, or back out again */
-export type Way = "in" | "out";
+/** To the tab beside this one, on a page where only the words under the tabs are different */
+export type Side = "left" | "right";
+/** Further in, such as from the nests to a game, or back out again. Or to the side. */
+export type Way = "in" | "out" | Side;
+
+const isAside = (way: Way) => way === "left" || way === "right";
+/** What the front door has on each of its tabs (`FrontDoor.tsx`). */
+const onTheDoor = (part: string) => document.querySelector<HTMLElement>(`[data-door="${part}"]`);
+
+/** To the side only where both pages have the tabs. A child who's in finds their valley there. */
+const onlyWithTabs = (way: Way): Way => {
+  if (!isAside(way) || onTheDoor("tabs")) return way;
+  return way === "right" ? "in" : "out";
+};
+
+/** The old words fade. All the rest is on both tabs, so it just stays (`index.css`). */
+function letFade() {
+  for (const part of ["words", "job"])
+    onTheDoor(part)?.style.setProperty("view-transition-name", `door-${part}`);
+}
+
+/** Where the nest, the hills and the tabs stand follows from how tall these are. */
+const ROOMS = ["sky", "paper"];
+const howTall = () => ROOMS.map((part) => onTheDoor(part)?.getBoundingClientRect().height ?? 0);
+
+/**
+ * A tab with more on it needs a taller paper, and with it everything stands somewhere else. So the
+ * paper grows or shrinks to its new size, and all the rest glides along. It would jump otherwise.
+ */
+function glideFrom(before: number[]) {
+  howTall().forEach((now, i) => {
+    const old = before[i] ?? now;
+    const room = onTheDoor(ROOMS[i] ?? "");
+    if (!room || !("animate" in room) || Math.abs(now - old) < 0.5) return;
+    room.animate([{ height: `${String(old)}px` }, { height: `${String(now)}px` }], {
+      duration: 320,
+      easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+    });
+  });
+}
 
 /** Long enough for our server to send what a page needs, so people don't see it empty first. */
 const MOST_WAIT_MS = 350;
@@ -45,8 +83,9 @@ let isChanging = false;
 
 /**
  * Change the page with a movement that says where someone goes: the next page rises like a hill,
- * and sinks again on the way back (`index.css`). Without it for someone who asked for less movement,
- * and in a browser that can't. The page changes just the same.
+ * and sinks again on the way back (`index.css`). From one tab to the other the page stands still,
+ * and only the words change. Without all this for someone who asked for less movement, and in a
+ * browser that can't. The page changes just the same.
  */
 export function move(way: Way | null, change: () => void, egg?: string) {
   // One page may send people straight on to another. That's one movement.
@@ -56,7 +95,10 @@ export function move(way: Way | null, change: () => void, egg?: string) {
   }
   isChanging = true;
   const page = document.documentElement;
-  page.dataset.way = way;
+  page.dataset.way = onlyWithTabs(way);
+  delete page.dataset.there;
+  const tall = howTall();
+  if (isAside(onlyWithTabs(way))) letFade();
   const putDown = carry(egg);
   let putDownAgain: () => void = () => undefined;
   const moving = document.startViewTransition(async () => {
@@ -64,6 +106,9 @@ export function move(way: Way | null, change: () => void, egg?: string) {
       putDown();
       flushSync(change);
       await pageIsThere();
+      page.dataset.way = onlyWithTabs(way);
+      page.dataset.there = "";
+      if (isAside(onlyWithTabs(way))) glideFrom(tall);
       putDownAgain = carry(egg);
     } finally {
       isChanging = false;
@@ -72,7 +117,9 @@ export function move(way: Way | null, change: () => void, egg?: string) {
   const end = () => {
     putDownAgain();
     // Another one may have begun meanwhile.
-    if (!isChanging) delete page.dataset.way;
+    if (isChanging) return;
+    delete page.dataset.way;
+    delete page.dataset.there;
   };
   // Skipped, because another one began or the tab was hidden: the page has changed anyway.
   moving.ready.catch(() => undefined);

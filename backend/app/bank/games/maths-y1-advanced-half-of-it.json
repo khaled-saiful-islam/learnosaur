@@ -1,0 +1,135 @@
+{
+  "title": "Half of it",
+  "subject": "maths",
+  "year": 1,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "why": "Share 4 into 2 equal groups. Each group has 2.",
+        "goal": "1Nf.03",
+        "ask": "Half of 4",
+        "choices": [
+          "4",
+          "2",
+          "8"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q2",
+        "why": "Share 6 into 2 equal groups. Each group has 3.",
+        "goal": "1Nf.03",
+        "ask": "Half of 6",
+        "choices": [
+          "2",
+          "3",
+          "6"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q3",
+        "why": "Share 8 into 2 equal groups. Each group has 4.",
+        "goal": "1Nf.03",
+        "ask": "Half of 8",
+        "choices": [
+          "6",
+          "4",
+          "8"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q4",
+        "why": "Share 10 into 2 equal groups. Each group has 5.",
+        "goal": "1Nf.03",
+        "ask": "Half of 10",
+        "choices": [
+          "3",
+          "4",
+          "5"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q5",
+        "why": "Share 12 into 2 equal groups. Each group has 6.",
+        "goal": "1Nf.03",
+        "ask": "Half of 12",
+        "choices": [
+          "6",
+          "4",
+          "5"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q6",
+        "why": "Share 14 into 2 equal groups. Each group has 7.",
+        "goal": "1Nf.03",
+        "ask": "Half of 14",
+        "choices": [
+          "6",
+          "8",
+          "7"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q7",
+        "why": "Share 16 into 2 equal groups. Each group has 8.",
+        "goal": "1Nf.03",
+        "ask": "Half of 16",
+        "choices": [
+          "8",
+          "9",
+          "10"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q8",
+        "why": "Share 18 into 2 equal groups. Each group has 9.",
+        "goal": "1Nf.03",
+        "ask": "Half of 18",
+        "choices": [
+          "9",
+          "8",
+          "7"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q9",
+        "why": "Share 20 into 2 equal groups. Each group has 10.",
+        "goal": "1Nf.03",
+        "ask": "Half of 20",
+        "choices": [
+          "5",
+          "10",
+          "20"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q10",
+        "why": "Share 2 into 2 equal groups. Each group has 1.",
+        "goal": "1Nf.03",
+        "ask": "Half of 2",
+        "choices": [
+          "0",
+          "1",
+          "2"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

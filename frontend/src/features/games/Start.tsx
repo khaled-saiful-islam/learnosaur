@@ -5,17 +5,19 @@ import { Paper } from "./Paper";
 
 /** A phone only makes sounds after a tap, so a game always begins with one. */
 export const Start = ({
+  id,
   title,
   egg,
   onPlay,
 }: {
+  id: string;
   title: string;
   egg: EggLook;
   onPlay: () => void;
 }) => (
   <Paper>
     <div className="grid justify-items-center gap-3 pb-1">
-      <div className="-mt-9 w-[76px]">
+      <div data-egg={id} className="-mt-9 w-[76px]">
         <div className="animate-rock">
           <GameEgg {...egg} />
         </div>

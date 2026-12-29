@@ -1,0 +1,107 @@
+{
+  "title": "Rhyming words",
+  "subject": "english",
+  "year": 1,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "match",
+    "pairs": [
+      {
+        "id": "q1",
+        "why": "Both words end with '-ight' and rhyme.",
+        "goal": "1Ww.03",
+        "left": "night",
+        "right": "light"
+      },
+      {
+        "id": "q2",
+        "why": "Both words end with '-ee' and rhyme.",
+        "goal": "1Ww.03",
+        "left": "see",
+        "right": "bee"
+      },
+      {
+        "id": "q3",
+        "why": "Both words end with '-un' and rhyme.",
+        "goal": "1Ww.03",
+        "left": "sun",
+        "right": "run"
+      },
+      {
+        "id": "q4",
+        "why": "Both words end with '-at' and rhyme.",
+        "goal": "1Ww.03",
+        "left": "cat",
+        "right": "hat"
+      },
+      {
+        "id": "q5",
+        "why": "Both words end with '-ing' and rhyme.",
+        "goal": "1Ww.03",
+        "left": "ring",
+        "right": "king",
+        "table": 2
+      },
+      {
+        "id": "q6",
+        "why": "Both words end with '-en' and rhyme.",
+        "goal": "1Ww.03",
+        "left": "pen",
+        "right": "hen",
+        "table": 2
+      },
+      {
+        "id": "q7",
+        "why": "Both words end with '-all' and rhyme.",
+        "goal": "1Ww.03",
+        "left": "ball",
+        "right": "tall",
+        "table": 2
+      },
+      {
+        "id": "q8",
+        "why": "Both words end with '-ook' and rhyme.",
+        "goal": "1Ww.03",
+        "left": "book",
+        "right": "look",
+        "table": 2
+      },
+      {
+        "id": "q9",
+        "why": "Both words end with '-ish' and rhyme.",
+        "goal": "1Ww.03",
+        "left": "fish",
+        "right": "dish",
+        "table": 3
+      },
+      {
+        "id": "q10",
+        "why": "Both words end with '-oon' and rhyme.",
+        "goal": "1Ww.03",
+        "left": "moon",
+        "right": "spoon",
+        "table": 3
+      },
+      {
+        "id": "q11",
+        "why": "Both words end with '-og' and rhyme.",
+        "goal": "1Ww.03",
+        "left": "log",
+        "right": "frog",
+        "table": 3
+      },
+      {
+        "id": "q12",
+        "why": "Both words end with '-ake' and rhyme.",
+        "goal": "1Ww.03",
+        "left": "cake",
+        "right": "snake",
+        "table": 3
+      }
+    ]
+  }
+}

@@ -4,7 +4,7 @@ The writer and the reader get told too, and still let 806 + 195 = 1001 through i
 """
 
 import re
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterable, Iterator, Mapping
 
 from app.games.content import Question, texts_of
 from app.making.amounts import read, unit, whole_numbers_in
@@ -25,13 +25,17 @@ def goes_above(question: Question, year: int, goals: Mapping[str, str]) -> int |
 
     `goals` are the words of each goal of the game, by its code.
     """
-    most = _UP_TO.get(year)
+    its_own = goals.get(question.goal or "")
+    most = goes_up_to(year, [its_own] if its_own else goals.values())
     if most is None:
         return None
-    its_own = goals.get(question.goal or "")
-    if any(_needs_larger(it, most) for it in ([its_own] if its_own else goals.values())):
-        return None
     return most if any(it > most for text in texts_of(question) for it in _numbers(text)) else None
+
+
+def goes_up_to(year: int, goals: Iterable[str]) -> int | None:
+    """The largest whole number for these goals, in their own words. None if there's no such end."""
+    most = _UP_TO.get(year)
+    return None if most is None or any(_needs_larger(it, most) for it in goals) else most
 
 
 def _needs_larger(goal: str, most: int) -> bool:

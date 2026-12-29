@@ -1,0 +1,147 @@
+{
+  "title": "Decimal order",
+  "subject": "maths",
+  "year": 6,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "order",
+    "items": [
+      {
+        "id": "q1",
+        "why": "Look at the tenths. 9 is more than 5, and 5 is more than 1.",
+        "goal": "6Nf.08",
+        "ask": "Largest first",
+        "cards": [
+          "0.99",
+          "0.55",
+          "0.11"
+        ]
+      },
+      {
+        "id": "q2",
+        "why": "0.2 is the same as 0.20. 20 is less than 25, and 25 is less than 30.",
+        "goal": "6Nf.08",
+        "ask": "Smallest first",
+        "cards": [
+          "0.2",
+          "0.25",
+          "0.3"
+        ]
+      },
+      {
+        "id": "q3",
+        "why": "0.8 is the same as 0.80. 80 is more than 75, and 75 is more than 70.",
+        "goal": "6Nf.08",
+        "ask": "Largest first",
+        "cards": [
+          "0.8",
+          "0.75",
+          "0.7"
+        ]
+      },
+      {
+        "id": "q4",
+        "why": "0.01 is one hundredth. 0.1 is one tenth, which is ten hundredths.",
+        "goal": "6Nf.08",
+        "ask": "Smallest first",
+        "cards": [
+          "0.01",
+          "0.1",
+          "0.11"
+        ]
+      },
+      {
+        "id": "q5",
+        "why": "0.99 is ninety-nine hundredths. 0.9 is ninety hundredths. 0.09 is nine hundredths.",
+        "goal": "6Nf.08",
+        "ask": "Largest first",
+        "cards": [
+          "0.99",
+          "0.9",
+          "0.09"
+        ]
+      },
+      {
+        "id": "q6",
+        "why": "0.33 is less than 0.40. 0.40 is less than 0.41.",
+        "goal": "6Nf.08",
+        "ask": "Smallest first",
+        "cards": [
+          "0.33",
+          "0.4",
+          "0.41"
+        ]
+      },
+      {
+        "id": "q7",
+        "why": "0.6 is the same as 0.60. 60 is more than 59, and 59 is more than 50.",
+        "goal": "6Nf.08",
+        "ask": "Largest first",
+        "cards": [
+          "0.6",
+          "0.59",
+          "0.5"
+        ]
+      },
+      {
+        "id": "q8",
+        "why": "0.12 is twelve hundredths. 0.2 is twenty hundredths. 0.21 is twenty-one hundredths.",
+        "goal": "6Nf.08",
+        "ask": "Smallest first",
+        "cards": [
+          "0.12",
+          "0.2",
+          "0.21"
+        ]
+      },
+      {
+        "id": "q9",
+        "why": "0.77 is seventy-seven hundredths. 0.7 is seventy hundredths. 0.07 is seven hundredths.",
+        "goal": "6Nf.08",
+        "ask": "Largest first",
+        "cards": [
+          "0.77",
+          "0.7",
+          "0.07"
+        ]
+      },
+      {
+        "id": "q10",
+        "why": "0.05 is five hundredths. 0.5 is fifty hundredths. 0.55 is fifty-five hundredths.",
+        "goal": "6Nf.08",
+        "ask": "Smallest first",
+        "cards": [
+          "0.05",
+          "0.5",
+          "0.55"
+        ]
+      },
+      {
+        "id": "q11",
+        "why": "0.19 is nineteen hundredths. 0.2 is twenty hundredths. 0.21 is twenty-one hundredths.",
+        "goal": "6Nf.08",
+        "ask": "Smallest first",
+        "cards": [
+          "0.19",
+          "0.2",
+          "0.21"
+        ]
+      },
+      {
+        "id": "q12",
+        "why": "0.62 is sixty-two hundredths. 0.6 is sixty hundredths. 0.26 is twenty-six hundredths.",
+        "goal": "6Nf.08",
+        "ask": "Largest first",
+        "cards": [
+          "0.62",
+          "0.6",
+          "0.26"
+        ]
+      }
+    ]
+  }
+}

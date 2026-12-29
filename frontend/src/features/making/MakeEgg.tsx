@@ -8,7 +8,7 @@ import type { FamilyChild } from "../children/useChildren";
 import type { Subject } from "../games/content";
 import { makeFor } from "./address";
 import { isGoing, isOver, type Build } from "./builds";
-import { onTheirWay } from "./draft";
+import { onTheirWay } from "./kept";
 import { useBuild } from "./useBuild";
 
 type MakeEggProps = {

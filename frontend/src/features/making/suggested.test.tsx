@@ -36,10 +36,10 @@ const putBack = () => screen.queryByRole("button", { name: PUT_BACK });
 const word = async (name: string) =>
   within(await heading(/game for .+ at .+ level/)).getByRole("button", { name });
 
-/** They wrote something, or nothing, and asked us for a prompt. */
+/** They wrote something, or nothing, and asked us for an idea. */
 async function suggest({ user }: Page, own = OWN) {
   if (own) await user.type(await promptBox(), own);
-  await user.click(await button("Suggest a prompt"));
+  await user.click(await button("Suggest an idea"));
   await screen.findByDisplayValue(OURS);
 }
 async function changeChild({ user }: Page, from: string, to: string) {
@@ -114,7 +114,7 @@ test("a second suggestion doesn't take the place of their own words", async () =
   });
   await suggest(page);
   await later(600); // Sooner, it would be a double tap.
-  await page.user.click(await button("Suggest a prompt"));
+  await page.user.click(await button("Another idea"));
   await screen.findByDisplayValue("Nests");
   await page.user.click(await button(PUT_BACK));
   expect(await promptBox()).toHaveValue(OWN);
@@ -124,14 +124,14 @@ const TWO_PROMPTS: Routes = {
   "POST /api/prompts": [ROUTES["POST /api/prompts"], { body: { prompt: "Nests", goals: [] } }],
 };
 test.each([
-  ["a space", " "],
-  ["a few words", " And nests."],
-])("nor does it after they added %s to the first one", async (_, added) => {
+  ["a space", " ", "Another idea"],
+  ["a few words", " And nests.", "Suggest an idea"],
+])("nor does it after they added %s to the first one", async (_, added, ask) => {
   const page = open(HERE, [{}], TWO_PROMPTS);
   await suggest(page);
   await page.user.type(await promptBox(), added);
   await later(600);
-  await page.user.click(await button("Suggest a prompt"));
+  await page.user.click(await button(ask));
   await screen.findByDisplayValue("Nests");
   await page.user.click(await button(PUT_BACK));
   expect(await promptBox()).toHaveValue(OWN);
@@ -143,10 +143,91 @@ test("new words of their own take the place of the older ones", async () => {
   await page.user.clear(await promptBox());
   await page.user.type(await promptBox(), "Something else of mine");
   await later(600);
-  await page.user.click(await button("Suggest a prompt"));
+  await page.user.click(await button("Suggest an idea"));
   await screen.findByDisplayValue("Nests");
   await page.user.click(await button(PUT_BACK));
   expect(await promptBox()).toHaveValue("Something else of mine");
+});
+
+test("and the older ones aren't lost either: they come back after those", async () => {
+  const page = open(HERE, [{}], TWO_PROMPTS);
+  await suggest(page);
+  await page.user.clear(await promptBox());
+  await page.user.type(await promptBox(), "Something else of mine");
+  // They're in the way of nothing: what's in the box now can be put back again too.
+  await page.user.click(await button(PUT_BACK));
+  expect(await promptBox()).toHaveValue(OWN);
+  await page.user.click(await button(PUT_BACK));
+  expect(await promptBox()).toHaveValue("Something else of mine");
+
+  await later(600);
+  await page.user.click(await button("Suggest an idea"));
+  await screen.findByDisplayValue("Nests");
+  page.unmount();
+  const again = open(HERE, [{}], TWO_PROMPTS);
+  await again.user.click(await button(PUT_BACK));
+  expect(await promptBox()).toHaveValue("Something else of mine");
+  await again.user.click(await button(PUT_BACK));
+  expect(await promptBox()).toHaveValue(OWN);
+});
+
+test("what they add to our idea isn't lost when they put their own words back", async () => {
+  const page = open();
+  await suggest(page);
+  await page.user.type(await promptBox(), " Only numbers under 50, please.");
+  await page.user.click(await button(PUT_BACK));
+  expect(await promptBox()).toHaveValue(OWN);
+  await page.user.click(await button(PUT_BACK));
+  expect(await promptBox()).toHaveValue(`${OURS} Only numbers under 50, please.`);
+});
+
+const ADDED = " And a crab helps.";
+/** They added a sentence to our idea. */
+async function addToIdea(page: Page) {
+  await suggest(page);
+  await page.user.type(await promptBox(), ADDED);
+  await later(600);
+}
+/** Both come back: first what's all theirs, then our idea with their sentence. */
+async function expectBothBack({ user }: Page) {
+  await user.click(await button(PUT_BACK));
+  expect(await promptBox()).toHaveValue(OWN);
+  await user.click(await button(PUT_BACK));
+  expect(await promptBox()).toHaveValue(`${OURS}${ADDED}`);
+}
+
+test("nor when other ideas come, however many", async () => {
+  const third = { body: { prompt: "Shells", goals: [] } };
+  const ideas = [ROUTES["POST /api/prompts"], { body: { prompt: "Nests", goals: [] } }, third];
+  const page = open(HERE, [{}], { "POST /api/prompts": ideas });
+  await addToIdea(page);
+  await page.user.click(await button("Suggest an idea"));
+  await screen.findByDisplayValue("Nests");
+  await later(600);
+  await page.user.click(await button("Another idea"));
+  await screen.findByDisplayValue("Shells");
+  await expectBothBack(page);
+});
+
+test("nor when the page is filled for a goal", async () => {
+  const first = open();
+  await addToIdea(first);
+  first.unmount();
+  await expectBothBack(open(makeWith(AINA.id, "maths", OTHER.code)));
+});
+
+test("a goal tapped on the map loses neither what's in the box nor what was there before", async () => {
+  const page = open(HERE, [{}], TWO_PROMPTS);
+  await suggest(page);
+  await page.user.clear(await promptBox());
+  await page.user.type(await promptBox(), "Something else of mine");
+  page.unmount();
+  const other = open(makeWith(AINA.id, "maths", OTHER.code));
+  await button(`Take off: ${OTHER.words}`);
+  await other.user.click(await button(PUT_BACK));
+  expect(await promptBox()).toHaveValue("Something else of mine");
+  await other.user.click(await button(PUT_BACK));
+  expect(await promptBox()).toHaveValue(OWN);
 });
 
 test("without words of their own, the suggestion they changed is what they get back", async () => {
@@ -154,7 +235,7 @@ test("without words of their own, the suggestion they changed is what they get b
   await suggest(page, "");
   await page.user.type(await promptBox(), " And nests.");
   await later(600);
-  await page.user.click(await button("Suggest a prompt"));
+  await page.user.click(await button("Suggest an idea"));
   await screen.findByDisplayValue("Nests");
   await page.user.click(await button(PUT_BACK));
   expect(await promptBox()).toHaveValue(`${OURS} And nests.`);
@@ -171,7 +252,7 @@ test("a goal tapped on the map, after a suggestion, keeps their own words too", 
   expect(await promptBox()).toHaveValue(OWN);
 });
 
-test("words for a refused game can be put back too, until a game is made", async () => {
+test("words for a refused game can be put back too, also after a game from ours is made", async () => {
   // Back from the goals, the page asks about the refused one again.
   const page = open(HERE, [REFUSED, REFUSED, READY]);
   await page.user.type(await promptBox(), OWN);
@@ -185,7 +266,9 @@ test("words for a refused game can be put back too, until a game is made", async
   await page.user.click(await button("Make this game"));
   await page.user.click(await button("Make another game"));
   expect(await promptBox()).toHaveValue("");
-  expect(putBack()).toBeNull();
+  // No game was made from what they wrote, so it isn't lost.
+  await page.user.click(await button(PUT_BACK));
+  expect(await promptBox()).toHaveValue(OWN);
 });
 
 test("work that this tab kept before we noted what we suggested still opens", async () => {

@@ -1,0 +1,159 @@
+{
+  "title": "Which is closest?",
+  "subject": "maths",
+  "year": 3,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "why": "90 ÷ 3 is 30, so 87 ÷ 3 is just under 30.",
+        "goal": "3Ni.09",
+        "ask": "Which is closest to 87 ÷ 3?",
+        "choices": [
+          "25",
+          "35",
+          "30"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q2",
+        "why": "70 ÷ 5 is 14, so 72 ÷ 5 is a bit more than 14.",
+        "goal": "3Ni.09",
+        "ask": "Which is closest to 72 ÷ 5?",
+        "choices": [
+          "10",
+          "20",
+          "15"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q3",
+        "why": "90 ÷ 2 is 45, so 91 ÷ 2 is just over 45.",
+        "goal": "3Ni.09",
+        "ask": "Which is closest to 91 ÷ 2?",
+        "choices": [
+          "40",
+          "45",
+          "50"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q4",
+        "why": "95 ÷ 5 is 19, so 94 ÷ 5 is just under 19.",
+        "goal": "3Ni.09",
+        "ask": "Which is closest to 94 ÷ 5?",
+        "choices": [
+          "17",
+          "19",
+          "21"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q5",
+        "why": "70 ÷ 2 is 35, so 73 ÷ 2 is a bit more than 35.",
+        "goal": "3Ni.09",
+        "ask": "Which is closest to 73 ÷ 2?",
+        "choices": [
+          "41",
+          "37",
+          "45"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q6",
+        "why": "81 ÷ 3 is 27, so 82 ÷ 3 is just over 27.",
+        "goal": "3Ni.09",
+        "ask": "Which is closest to 82 ÷ 3?",
+        "choices": [
+          "24",
+          "31",
+          "27"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q7",
+        "why": "80 ÷ 2 is 40, so 85 ÷ 2 is a bit more than 40.",
+        "goal": "3Ni.09",
+        "ask": "Which is closest to 85 ÷ 2?",
+        "choices": [
+          "39",
+          "43",
+          "47"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q8",
+        "why": "69 ÷ 3 is 23, so 67 ÷ 3 is a bit less than 23.",
+        "goal": "3Ni.09",
+        "ask": "Which is closest to 67 ÷ 3?",
+        "choices": [
+          "22",
+          "16",
+          "19"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q9",
+        "why": "80 ÷ 4 is 20, so 78 ÷ 4 is just under 20.",
+        "goal": "3Ni.09",
+        "ask": "Which is closest to 78 ÷ 4?",
+        "choices": [
+          "15",
+          "20",
+          "25"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q10",
+        "why": "90 ÷ 5 is 18, so 89 ÷ 5 is just under 18.",
+        "goal": "3Ni.09",
+        "ask": "Which is closest to 89 ÷ 5?",
+        "choices": [
+          "14",
+          "22",
+          "18"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q11",
+        "why": "96 ÷ 3 is 32, so 95 ÷ 3 is just under 32.",
+        "goal": "3Ni.09",
+        "ask": "Which is closest to 95 ÷ 3?",
+        "choices": [
+          "22",
+          "27",
+          "32"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q12",
+        "why": "95 ÷ 5 is 19, so 93 ÷ 5 is a bit less than 19.",
+        "goal": "3Ni.09",
+        "ask": "Which is closest to 93 ÷ 5?",
+        "choices": [
+          "24",
+          "19",
+          "29"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

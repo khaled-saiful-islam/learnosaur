@@ -1,147 +1,55 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { newId } from "../../api/newId";
+import { onNotesForgotten } from "../../api/notes";
 import type { FamilyChild } from "../children/useChildren";
-import type { Subject } from "../games/content";
+import type { Level, Subject } from "../games/content";
 import { FIRST_SUBJECT, type OpenGame } from "../games/games";
 import type { GoalInAddress } from "./address";
-import type { Ask } from "./builds";
-
-/** What the parent has chosen and written so far. */
-export type Draft = Ask;
+import { MOST_GOALS } from "./builds";
+import { keepArrival, keepFor, readFor } from "./kept";
+import {
+  allSent,
+  areGoalsOurs,
+  isOurs,
+  isSent,
+  newDraft,
+  NOTHING_BEFORE,
+  NOTHING_SENT,
+  START,
+  theirsIn,
+  withArrival,
+  withGoal,
+  withMissed,
+  without,
+  withOther,
+  withOurs,
+  withOwnBack,
+  withOwnKept,
+  withReady,
+  withSubject,
+  type Draft,
+  type Sent,
+  type Work,
+} from "./work";
 
 export type MakingWork = ReturnType<typeof useDraft>;
 
-/** The game that this one started from (MAKE-13) */
-export type Again = {
-  title: string;
-  year: number;
-};
-
-/** A build that was asked for */
-export type Sent = {
-  id: string;
-  /** Who it's for */ childId: string;
-  /** The server has it. Until we know that, its reply may have been lost. */ hasArrived: boolean;
-  /** They know how it ended. */ isTold: boolean;
-  /** For its egg. Work that a tab kept earlier doesn't have this. */ subject?: Subject;
-};
-
-type Work = {
-  draft: Draft;
-  again: Again | null;
-  /** Their own words, from before something else took their place in the box */
-  before: string | null;
-  /** The words we put there last. Work that a tab kept earlier doesn't have this. */
-  suggested?: string | null;
-  /** The last one, until its game is ready */ sent: Sent | null;
-  /** Asked for before that one, while nobody knows yet how they ended */ earlier: Sent[];
-};
 /**
- * What was written for one child. Each has their own, and a page only ever reads the one of the
- * child it's for: what a parent writes for one must never turn up for the other.
+ * Fill the page anew. What they had written there can come back, but not the words that are there
+ * now. Other games may be on their way.
  */
-type Kept = { childId: string; work: Work };
-
-const KEY = "learnosaur-making-4";
-
-const START = {
-  subject: FIRST_SUBJECT,
-  level: "medium",
-  type: null,
-  goals: [],
-  prompt: "",
-} as const;
-const newDraft = ({ year }: FamilyChild): Draft => ({
-  ...START,
-  goals: [],
-  year,
-  id: newId(),
-});
-
-const NOTHING_BEFORE = { again: null, before: null, suggested: null } as const;
-const NOTHING_SENT = { sent: null, earlier: [] };
-
-const isSent = ({ draft, sent }: Work) => sent?.id === draft.id;
-/** Words that nobody has made a game from. They mustn't get lost. */
-const unsentWords = (work: Work) => (isSent(work) ? "" : work.draft.prompt.trim());
-/** We suggested what's in the box, and they haven't changed it. A space more is no change. */
-const isOurs = ({ draft, suggested }: Work) =>
-  suggested != null && draft.prompt.trim() === suggested.trim();
-const wordsIn = (text: string) => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
-/** We suggested it, and most of our words are still in it. */
-function isMostlyOurs({ draft, suggested }: Work) {
-  const ours = wordsIn(suggested ?? "");
-  const now = new Set(wordsIn(draft.prompt));
-  return ours.length > 0 && 2 * ours.filter((word) => now.has(word)).length >= ours.length;
-}
-/**
- * What they'd want back if something else is put in the box: what they wrote themselves. A
- * suggestion they changed is theirs too, but only if there's nothing that's all their own.
- */
-function ownWords(work: Work) {
-  if (isOurs(work) || (work.before && isMostlyOurs(work))) return work.before || null;
-  return unsentWords(work) || work.before || null;
-}
-
-/**
- * One for each child, the page that was open last first. Only this tab has them, and only until
- * it's closed. A browser may refuse to keep anything.
- */
-function readKept(): Kept[] {
-  try {
-    return JSON.parse(sessionStorage.getItem(KEY) ?? "[]") as Kept[];
-  } catch {
-    return [];
-  }
-}
-function keepAll(all: Kept[]) {
-  try {
-    sessionStorage.setItem(KEY, JSON.stringify(all));
-  } catch {
-    // Then a reload starts with an empty page, and everything else works.
-  }
-}
-
-/** Another family may have used this tab before. */
-const readOurs = (family: FamilyChild[]) =>
-  readKept().filter(({ childId }) => family.some(({ id }) => id === childId));
-const readFor = (child: FamilyChild) =>
-  readKept().find(({ childId }) => childId === child.id)?.work ?? null;
-function keepFor(child: FamilyChild, work: Work, family: FamilyChild[]) {
-  const others = readOurs(family).filter(({ childId }) => childId !== child.id);
-  keepAll([{ childId: child.id, work }, ...others]);
-}
-
-const allSent = ({ sent, earlier }: Work) => (sent ? [sent, ...earlier] : earlier);
-
-/**
- * What was asked for in this tab, if nobody knows yet how it ended. It starts with the child whose
- * page was open last, and for each child the newest comes first.
- */
-export const onTheirWay = (family: FamilyChild[]): Sent[] =>
-  readOurs(family)
-    .flatMap(({ work }) => allSent(work))
-    .filter(({ isTold }) => !isTold);
-
-/** The server has this one, also if the parent has left the page where they asked for it. */
-function keepArrival(id: string) {
-  keepAll(readKept().map((kept) => ({ ...kept, work: withArrival(kept.work, id) })));
-}
-function withArrival(work: Work, id: string): Work {
-  if (!allSent(work).some((each) => each.id === id && !each.hasArrived)) return work;
-  const arrive = (each: Sent) => (each.id === id ? { ...each, hasArrived: true } : each);
-  return { ...work, sent: work.sent && arrive(work.sent), earlier: work.earlier.map(arrive) };
-}
-
-const without = (id: string, some: Sent[]) => some.filter((each) => each.id !== id);
-
-/** They know how this one ended. */
-function withTold(work: Work, id: string): Work {
-  if (work.sent?.id === id)
-    return work.sent.isTold ? work : { ...work, sent: { ...work.sent, isTold: true } };
-  return work.earlier.some((each) => each.id === id)
-    ? { ...work, earlier: without(id, work.earlier) }
-    : work;
+function openWith(
+  { draft, again }: Pick<Work, "draft" | "again">,
+  child: FamilyChild,
+  family: FamilyChild[],
+) {
+  const theirs = readFor(child);
+  const { before: own, older = [] } = theirs ? withOwnKept(theirs) : { before: null };
+  const [before = null, ...rest] = [own, ...older].filter(
+    (it): it is string => it !== null && it !== draft.prompt,
+  );
+  const { sent, earlier } = theirs ?? NOTHING_SENT;
+  keepFor(child, { ...NOTHING_BEFORE, draft, again, before, older: rest, sent, earlier }, family);
 }
 
 /**
@@ -150,67 +58,29 @@ function withTold(work: Work, id: string): Work {
  */
 export function startFrom(game: OpenGame, child: FamilyChild, family: FamilyChild[]) {
   const { title, year, subject, level, type, goals = [], prompt } = game;
-  const theirs = readFor(child);
-  const own = theirs && ownWords(theirs);
   const draft = {
     ...newDraft(child),
     subject,
     level,
     type,
-    goals: child.year === year ? goals.map(({ code }) => code) : [],
+    // A game of our own can have more.
+    goals: child.year === year ? goals.slice(0, MOST_GOALS).map(({ code }) => code) : [],
     prompt: prompt ?? "",
   };
-  const before = own === prompt ? null : own;
-  // Other games may be on their way.
-  const { sent, earlier } = theirs ?? NOTHING_SENT;
-  keepFor(child, { draft, again: { title, year }, before, sent, earlier }, family);
+  openWith({ draft, again: { title, year } }, child, family);
 }
 
-/**
- * Fill the page with this one goal. If it's there already, they go on with what they were writing
- * for it. That also makes it safe to do twice.
- */
-function withGoal(old: Work, child: FamilyChild, { subject, code }: GoalInAddress): Work {
-  const [first, ...more] = old.draft.goals;
-  const isThere = first === code && more.length === 0 && old.draft.subject === subject;
-  if (isThere && !isSent(old)) return old;
-  return {
-    ...old,
-    draft: { ...newDraft(child), subject, goals: [code] },
-    again: null,
-    before: ownWords(old),
-    suggested: null,
-  };
-}
+type About = { words: string; subject: Subject | null; level: Level | null };
 
-/** Put words of ours in the box. If theirs were there, they can have them back. */
-function withOurs(old: Work, ours: { prompt: string; goals?: string[] }): Work {
-  const { draft, before } = old;
-  const isTheirs = draft.prompt.trim() !== "" && !isOurs(old) && !(before && isMostlyOurs(old));
-  return {
-    ...old,
-    draft: { ...draft, ...ours, id: newId() },
-    before: isTheirs ? draft.prompt : (before ?? ""),
-    suggested: ours.prompt,
+/** Looked for in the Games bank and not found, so they'd like to make a game about it. */
+export function startAbout(about: About, child: FamilyChild, family: FamilyChild[]) {
+  const draft = {
+    ...newDraft(child),
+    subject: about.subject ?? readFor(child)?.draft.subject ?? FIRST_SUBJECT,
+    level: about.level ?? START.level,
+    prompt: about.words,
   };
-}
-
-const withOwnBack = (old: Work): Work => ({
-  ...old,
-  draft: { ...old.draft, prompt: old.before ?? "", id: newId() },
-  before: null,
-  suggested: null,
-});
-
-/** Goals belong to a subject, and so do words of ours. What they wrote or changed stays. */
-function withSubject(old: Work, subject: Subject): Work {
-  if (subject === old.draft.subject) return old;
-  const next = isOurs(old) ? withOwnBack(old) : old;
-  return {
-    ...next,
-    draft: { ...next.draft, subject, goals: [], id: newId() },
-    suggested: null,
-  };
+  openWith({ draft, again: null }, child, family);
 }
 
 /**
@@ -230,8 +100,17 @@ export function useDraft(child: FamilyChild, family: FamilyChild[]) {
     setWork({ ...work, draft: { ...draft, year: child.year, goals: [], id: newId() } });
   }
 
+  /** Someone signed out, in this tab or another. Nothing on this page is kept from then on (D-31). */
+  const isForgotten = useRef(false);
+  useEffect(
+    () =>
+      onNotesForgotten(() => {
+        isForgotten.current = true;
+      }),
+    [],
+  );
   useEffect(() => {
-    keepFor(child, work, family);
+    if (!isForgotten.current) keepFor(child, work, family);
   }, [child, work, family]);
 
   return {
@@ -239,6 +118,14 @@ export function useDraft(child: FamilyChild, family: FamilyChild[]) {
     sent,
     again,
     before,
+    /** The words in the box are those of a game that's on its way. */
+    isBeingMade: isSent(work),
+    /** An idea of ours is in the box, and they haven't changed it. */ isIdea: isOurs(work),
+    areGoalsOurs: areGoalsOurs(work),
+    /** Our idea is in the box, but they've chosen another level since. */
+    ideaIsFor: isOurs(work) && work.level !== draft.level ? (work.level ?? null) : null,
+    /** Where the other idea is that they can go to */
+    otherIdea: work.other ? (work.other.isNewer ? "newer" : "before") : null,
     startWith: useCallback(
       (goal: GoalInAddress) => {
         setWork((old) => withGoal(old, child, goal));
@@ -257,6 +144,9 @@ export function useDraft(child: FamilyChild, family: FamilyChild[]) {
     putBack: () => {
       setWork(withOwnBack);
     },
+    showOther: () => {
+      setWork(withOther);
+    },
     /** The same words, for another try after one that didn't work. Says the new ID. */
     renew: () => {
       const renewed = { ...draft, id: newId() };
@@ -267,7 +157,7 @@ export function useDraft(child: FamilyChild, family: FamilyChild[]) {
     addSent: useCallback((next: Sent) => {
       setWork((old) => ({
         ...old,
-        sent: next,
+        sent: { ...next, words: theirsIn(old) },
         earlier: without(next.id, allSent(old)).filter(({ isTold }) => !isTold),
       }));
     }, []),
@@ -283,17 +173,12 @@ export function useDraft(child: FamilyChild, family: FamilyChild[]) {
       keepArrival(id);
       setWork((old) => withArrival(old, id));
     }, []),
-    setTold: useCallback((id: string) => {
-      setWork((old) => withTold(old, id));
+    setMissed: useCallback((id: string) => {
+      setWork((old) => withMissed(old, id));
     }, []),
-    /** This game is ready. The next one starts empty, unless they've written it already. */
     setReady: useCallback(
       (id: string) => {
-        setWork((old) => {
-          if (old.sent?.id !== id) return withTold(old, id);
-          const next = isSent(old) ? { draft: newDraft(child), ...NOTHING_BEFORE } : {};
-          return { ...old, ...next, sent: null };
-        });
+        setWork((old) => withReady(old, id, child));
       },
       [child],
     ),

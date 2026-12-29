@@ -1,0 +1,90 @@
+{
+  "title": "Pairs that make 20",
+  "subject": "maths",
+  "year": 2,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "match",
+    "pairs": [
+      {
+        "id": "q1",
+        "why": "3 and 17 are a pair that makes 20.",
+        "goal": "2Ni.03",
+        "left": "3",
+        "right": "17"
+      },
+      {
+        "id": "q2",
+        "why": "6 and 14 are a pair that makes 20.",
+        "goal": "2Ni.03",
+        "left": "6",
+        "right": "14"
+      },
+      {
+        "id": "q3",
+        "why": "9 and 11 are a pair that makes 20.",
+        "goal": "2Ni.03",
+        "left": "9",
+        "right": "11"
+      },
+      {
+        "id": "q4",
+        "why": "12 and 8 are a pair that makes 20.",
+        "goal": "2Ni.03",
+        "left": "12",
+        "right": "8"
+      },
+      {
+        "id": "q5",
+        "why": "15 and 5 are a pair that makes 20.",
+        "goal": "2Ni.03",
+        "left": "15",
+        "right": "5"
+      },
+      {
+        "id": "q6",
+        "why": "18 and 2 are a pair that makes 20.",
+        "goal": "2Ni.03",
+        "left": "18",
+        "right": "2",
+        "table": 2
+      },
+      {
+        "id": "q7",
+        "why": "1 and 19 are a pair that makes 20.",
+        "goal": "2Ni.03",
+        "left": "1",
+        "right": "19",
+        "table": 2
+      },
+      {
+        "id": "q8",
+        "why": "4 and 16 are a pair that makes 20.",
+        "goal": "2Ni.03",
+        "left": "4",
+        "right": "16",
+        "table": 2
+      },
+      {
+        "id": "q9",
+        "why": "7 and 13 are a pair that makes 20.",
+        "goal": "2Ni.03",
+        "left": "7",
+        "right": "13",
+        "table": 2
+      },
+      {
+        "id": "q10",
+        "why": "10 and 10 are a pair that makes 20.",
+        "goal": "2Ni.03",
+        "left": "10",
+        "right": "10",
+        "table": 2
+      }
+    ]
+  }
+}

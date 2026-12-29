@@ -54,8 +54,14 @@ export async function openChildrensArea(page: Page, children = [AINA, DANISH]) {
 /** Where children come in. It says nothing about who lives here. */
 export const typeYourPin = (page: Page) => page.getByRole("heading", { name: "Type your PIN" });
 
-/** Tap a child's PIN. That says who they are. */
-export const enterAs = (page: Page, { pin }: Child) => tap(page, pin);
+/**
+ * Tap a child's PIN. That says who they are. An egg can lie where the last key of the PIN was, and
+ * too soon it would be a double tap.
+ */
+export async function enterAs(page: Page, { pin }: Child) {
+  await tap(page, pin);
+  await pause(page);
+}
 
 export async function tap(page: Page, pin: string) {
   for (const digit of pin) await page.getByRole("button", { name: digit, exact: true }).click();

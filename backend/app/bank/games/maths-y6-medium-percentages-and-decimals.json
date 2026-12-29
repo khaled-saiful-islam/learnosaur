@@ -1,0 +1,107 @@
+{
+  "title": "Percentages and decimals",
+  "subject": "maths",
+  "year": 6,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "match",
+    "pairs": [
+      {
+        "id": "q1",
+        "why": "25% means 25 out of 100, which is 0.25.",
+        "goal": "6Nf.04",
+        "left": "25%",
+        "right": "0.25"
+      },
+      {
+        "id": "q2",
+        "why": "75% means 75 out of 100, which is 0.75.",
+        "goal": "6Nf.04",
+        "left": "75%",
+        "right": "0.75"
+      },
+      {
+        "id": "q3",
+        "why": "33% means 33 out of 100, which is 0.33.",
+        "goal": "6Nf.04",
+        "left": "33%",
+        "right": "0.33"
+      },
+      {
+        "id": "q4",
+        "why": "99% means 99 out of 100, which is 0.99.",
+        "goal": "6Nf.04",
+        "left": "99%",
+        "right": "0.99"
+      },
+      {
+        "id": "q5",
+        "why": "45% means 45 out of 100, which is 0.45.",
+        "goal": "6Nf.04",
+        "left": "45%",
+        "right": "0.45",
+        "table": 2
+      },
+      {
+        "id": "q6",
+        "why": "8% means 8 out of 100, which is 0.08.",
+        "goal": "6Nf.04",
+        "left": "8%",
+        "right": "0.08",
+        "table": 2
+      },
+      {
+        "id": "q7",
+        "why": "5% means 5 out of 100, which is 0.05.",
+        "goal": "6Nf.04",
+        "left": "5%",
+        "right": "0.05",
+        "table": 2
+      },
+      {
+        "id": "q8",
+        "why": "88% means 88 out of 100, which is 0.88.",
+        "goal": "6Nf.04",
+        "left": "88%",
+        "right": "0.88",
+        "table": 2
+      },
+      {
+        "id": "q9",
+        "why": "94% means 94 out of 100, which is 0.94.",
+        "goal": "6Nf.04",
+        "left": "94%",
+        "right": "0.94",
+        "table": 3
+      },
+      {
+        "id": "q10",
+        "why": "7% means 7 out of 100, which is 0.07.",
+        "goal": "6Nf.04",
+        "left": "7%",
+        "right": "0.07",
+        "table": 3
+      },
+      {
+        "id": "q11",
+        "why": "62% means 62 out of 100, which is 0.62.",
+        "goal": "6Nf.04",
+        "left": "62%",
+        "right": "0.62",
+        "table": 3
+      },
+      {
+        "id": "q12",
+        "why": "38% means 38 out of 100, which is 0.38.",
+        "goal": "6Nf.04",
+        "left": "38%",
+        "right": "0.38",
+        "table": 3
+      }
+    ]
+  }
+}

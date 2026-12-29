@@ -2,7 +2,7 @@ import { onLeaving } from "./route";
 
 const LONG = 60_000;
 
-/** With the step too: at the sign-in page, going back leads from the parent's form to the nests. */
+/** With what comes after the #, because that can be another child or another game. */
 const here = () => window.location.pathname + window.location.hash;
 
 /**

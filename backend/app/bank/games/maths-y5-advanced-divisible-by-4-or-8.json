@@ -1,0 +1,113 @@
+{
+  "title": "Divisible by 4 or 8?",
+  "subject": "maths",
+  "year": 5,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Divisible by 8"
+      },
+      {
+        "id": "g2",
+        "label": "Divisible by 4 but not 8"
+      },
+      {
+        "id": "g3",
+        "label": "Not divisible by 4"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "72 ÷ 8 = 9, so 8 goes into it exactly.",
+        "goal": "5Ni.07",
+        "text": "72",
+        "group": "g1"
+      },
+      {
+        "id": "q2",
+        "why": "104 ÷ 8 = 13, so 8 goes into it exactly.",
+        "goal": "5Ni.07",
+        "text": "104",
+        "group": "g1"
+      },
+      {
+        "id": "q3",
+        "why": "248 ÷ 8 = 31, so 8 goes into it exactly.",
+        "goal": "5Ni.07",
+        "text": "248",
+        "group": "g1"
+      },
+      {
+        "id": "q4",
+        "why": "368 ÷ 8 = 46, so 8 goes into it exactly.",
+        "goal": "5Ni.07",
+        "text": "368",
+        "group": "g1"
+      },
+      {
+        "id": "q5",
+        "why": "68 ÷ 4 = 17, but 68 ÷ 8 is not a whole number.",
+        "goal": "5Ni.07",
+        "text": "68",
+        "group": "g2"
+      },
+      {
+        "id": "q6",
+        "why": "92 ÷ 4 = 23, but 92 ÷ 8 is not a whole number.",
+        "goal": "5Ni.07",
+        "text": "92",
+        "group": "g2"
+      },
+      {
+        "id": "q7",
+        "why": "236 ÷ 4 = 59, but 236 ÷ 8 is not a whole number.",
+        "goal": "5Ni.07",
+        "text": "236",
+        "group": "g2"
+      },
+      {
+        "id": "q8",
+        "why": "324 ÷ 4 = 81, but 324 ÷ 8 is not a whole number.",
+        "goal": "5Ni.07",
+        "text": "324",
+        "group": "g2"
+      },
+      {
+        "id": "q9",
+        "why": "98 ÷ 4 is not a whole number, so 4 does not go into it.",
+        "goal": "5Ni.07",
+        "text": "98",
+        "group": "g3"
+      },
+      {
+        "id": "q10",
+        "why": "155 ÷ 4 is not a whole number, so 4 does not go into it.",
+        "goal": "5Ni.07",
+        "text": "155",
+        "group": "g3"
+      },
+      {
+        "id": "q11",
+        "why": "202 ÷ 4 is not a whole number, so 4 does not go into it.",
+        "goal": "5Ni.07",
+        "text": "202",
+        "group": "g3"
+      },
+      {
+        "id": "q12",
+        "why": "319 ÷ 4 is not a whole number, so 4 does not go into it.",
+        "goal": "5Ni.07",
+        "text": "319",
+        "group": "g3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "title": "What kind of word?",
+  "subject": "english",
+  "year": 6,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Noun"
+      },
+      {
+        "id": "g2",
+        "label": "Verb"
+      },
+      {
+        "id": "g3",
+        "label": "Adjective"
+      },
+      {
+        "id": "g4",
+        "label": "Adverb"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "text": "The 'river' was frozen.",
+        "group": "g1",
+        "why": "'River' names a thing, so it's a noun.",
+        "goal": "6Rg.05"
+      },
+      {
+        "id": "q2",
+        "text": "They 'climbed' the wall.",
+        "group": "g2",
+        "why": "'Climbed' says what they did, so it's a verb.",
+        "goal": "6Rg.05"
+      },
+      {
+        "id": "q3",
+        "text": "It was a 'narrow' path.",
+        "group": "g3",
+        "why": "'Narrow' describes the path, a noun, so it's an adjective.",
+        "goal": "6Rg.05"
+      },
+      {
+        "id": "q4",
+        "text": "She answered 'politely'.",
+        "group": "g4",
+        "why": "'Politely' says how she answered, so it's an adverb.",
+        "goal": "6Rg.05"
+      },
+      {
+        "id": "q5",
+        "text": "His 'courage' surprised us.",
+        "group": "g1",
+        "why": "'Courage' names something you can't touch. It's still a noun.",
+        "goal": "6Rg.05"
+      },
+      {
+        "id": "q6",
+        "text": "The wolf 'howled' at night.",
+        "group": "g2",
+        "why": "'Howled' says what the wolf did, so it's a verb.",
+        "goal": "6Rg.05"
+      },
+      {
+        "id": "q7",
+        "text": "The 'ancient' tower fell.",
+        "group": "g3",
+        "why": "'Ancient' describes the tower, a noun, so it's an adjective.",
+        "goal": "6Rg.05"
+      },
+      {
+        "id": "q8",
+        "text": "We 'often' visit her.",
+        "group": "g4",
+        "why": "'Often' says how many times we visit, so it's an adverb.",
+        "goal": "6Rg.05"
+      },
+      {
+        "id": "q9",
+        "text": "The 'audience' clapped.",
+        "group": "g1",
+        "why": "'Audience' names a group of people, so it's a noun.",
+        "goal": "6Rg.05"
+      },
+      {
+        "id": "q10",
+        "text": "He 'whispered' the answer.",
+        "group": "g2",
+        "why": "'Whispered' says what he did, so it's a verb.",
+        "goal": "6Rg.05"
+      },
+      {
+        "id": "q11",
+        "text": "A 'curious' cat came in.",
+        "group": "g3",
+        "why": "'Curious' describes the cat, a noun, so it's an adjective.",
+        "goal": "6Rg.05"
+      },
+      {
+        "id": "q12",
+        "text": "The snow fell 'silently'.",
+        "group": "g4",
+        "why": "'Silently' says how the snow fell, so it's an adverb.",
+        "goal": "6Rg.05"
+      }
+    ]
+  }
+}

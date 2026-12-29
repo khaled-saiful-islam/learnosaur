@@ -1,0 +1,166 @@
+{
+  "title": "Build the sentence",
+  "subject": "english",
+  "year": 1,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "order",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "Put the words in order.",
+        "cards": [
+          "The",
+          "dog",
+          "sat",
+          "down."
+        ],
+        "why": "It starts with a capital letter and ends with a full stop: The dog sat down.",
+        "goal": "1Rg.05"
+      },
+      {
+        "id": "q2",
+        "ask": "Put the words in order.",
+        "cards": [
+          "I",
+          "like",
+          "my",
+          "hat."
+        ],
+        "why": "It starts with a capital letter and ends with a full stop: I like my hat.",
+        "goal": "1Rg.05"
+      },
+      {
+        "id": "q3",
+        "ask": "Put the words in order.",
+        "cards": [
+          "The",
+          "big",
+          "bus",
+          "stops."
+        ],
+        "why": "It starts with a capital letter and ends with a full stop: The big bus stops.",
+        "goal": "1Rg.05"
+      },
+      {
+        "id": "q4",
+        "ask": "Put the words in order.",
+        "cards": [
+          "We",
+          "can",
+          "see",
+          "ducks."
+        ],
+        "why": "It starts with a capital letter and ends with a full stop: We can see ducks.",
+        "goal": "1Rg.05"
+      },
+      {
+        "id": "q5",
+        "ask": "Put the words in order.",
+        "cards": [
+          "My",
+          "sister",
+          "sings",
+          "well."
+        ],
+        "why": "It starts with a capital letter and ends with a full stop: My sister sings well.",
+        "goal": "1Rg.05"
+      },
+      {
+        "id": "q6",
+        "ask": "Put the words in order.",
+        "cards": [
+          "She",
+          "has",
+          "a",
+          "red",
+          "pen."
+        ],
+        "why": "It starts with a capital letter and ends with a full stop: She has a red pen.",
+        "goal": "1Rg.05"
+      },
+      {
+        "id": "q7",
+        "ask": "Put the words in order.",
+        "cards": [
+          "The",
+          "cat",
+          "is",
+          "very",
+          "wet."
+        ],
+        "why": "It starts with a capital letter and ends with a full stop: The cat is very wet.",
+        "goal": "1Rg.05"
+      },
+      {
+        "id": "q8",
+        "ask": "Put the words in order.",
+        "cards": [
+          "He",
+          "hid",
+          "in",
+          "the",
+          "tent."
+        ],
+        "why": "It starts with a capital letter and ends with a full stop: He hid in the tent.",
+        "goal": "1Rg.05"
+      },
+      {
+        "id": "q9",
+        "ask": "Put the words in order.",
+        "cards": [
+          "They",
+          "run",
+          "to",
+          "the",
+          "shop."
+        ],
+        "why": "It starts with a capital letter and ends with a full stop: They run to the shop.",
+        "goal": "1Rg.05"
+      },
+      {
+        "id": "q10",
+        "ask": "Put the words in order.",
+        "cards": [
+          "I",
+          "fed",
+          "the",
+          "little",
+          "fish."
+        ],
+        "why": "It starts with a capital letter and ends with a full stop: I fed the little fish.",
+        "goal": "1Rg.05"
+      },
+      {
+        "id": "q11",
+        "ask": "Put the words in order.",
+        "cards": [
+          "Dad",
+          "cut",
+          "the",
+          "green",
+          "grass."
+        ],
+        "why": "It starts with a capital letter and ends with a full stop: Dad cut the green grass.",
+        "goal": "1Rg.05"
+      },
+      {
+        "id": "q12",
+        "ask": "Put the words in order.",
+        "cards": [
+          "Mum",
+          "is",
+          "in",
+          "the",
+          "garden."
+        ],
+        "why": "It starts with a capital letter and ends with a full stop: Mum is in the garden.",
+        "goal": "1Rg.05"
+      }
+    ]
+  }
+}

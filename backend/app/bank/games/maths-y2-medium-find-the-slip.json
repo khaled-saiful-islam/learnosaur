@@ -1,0 +1,171 @@
+{
+  "title": "Find the slip",
+  "subject": "maths",
+  "year": 2,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "spot",
+    "items": [
+      {
+        "id": "q1",
+        "why": "Add the 3 and 4 to get 7. Add the 3 and 2 to get 5.",
+        "goal": "2Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "41 + 12 = 53",
+          "33 + 24 = 58",
+          "22 + 35 = 57"
+        ],
+        "wrong": 1,
+        "fix": "33 + 24 = 57"
+      },
+      {
+        "id": "q2",
+        "why": "Add the 2 and 3 to get 5. Add the 4 and 1 to get 5.",
+        "goal": "2Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "42 + 13 = 56",
+          "13 + 25 = 38",
+          "51 + 22 = 73"
+        ],
+        "wrong": 0,
+        "fix": "42 + 13 = 55"
+      },
+      {
+        "id": "q3",
+        "why": "Add the 3 and 1 to get 4. Add the 3 and 2 to get 5.",
+        "goal": "2Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "21 + 34 = 55",
+          "33 + 21 = 55",
+          "12 + 43 = 55"
+        ],
+        "wrong": 1,
+        "fix": "33 + 21 = 54"
+      },
+      {
+        "id": "q4",
+        "why": "Add the 4 and 2 to get 6. Add the 3 and 1 to get 4.",
+        "goal": "2Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "41 + 13 = 54",
+          "22 + 31 = 53",
+          "34 + 12 = 47"
+        ],
+        "wrong": 2,
+        "fix": "34 + 12 = 46"
+      },
+      {
+        "id": "q5",
+        "why": "Add the 3 and 4 to get 7. Add the 2 and 1 to get 3.",
+        "goal": "2Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "15 + 22 = 37",
+          "23 + 14 = 38",
+          "43 + 11 = 54"
+        ],
+        "wrong": 1,
+        "fix": "23 + 14 = 37"
+      },
+      {
+        "id": "q6",
+        "why": "Add the 1 and 3 to get 4. Add the 2 and 3 to get 5.",
+        "goal": "2Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "31 + 24 = 55",
+          "21 + 33 = 55",
+          "12 + 35 = 47"
+        ],
+        "wrong": 1,
+        "fix": "21 + 33 = 54"
+      },
+      {
+        "id": "q7",
+        "why": "Add the 4 and 1 to get 5. Add the 2 and 3 to get 5.",
+        "goal": "2Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "42 + 15 = 57",
+          "24 + 31 = 56",
+          "13 + 42 = 55"
+        ],
+        "wrong": 1,
+        "fix": "24 + 31 = 55"
+      },
+      {
+        "id": "q8",
+        "why": "Add the 3 and 2 to get 5. Add the 3 and 2 to get 5.",
+        "goal": "2Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "33 + 22 = 56",
+          "23 + 32 = 55",
+          "14 + 41 = 55"
+        ],
+        "wrong": 0,
+        "fix": "33 + 22 = 55"
+      },
+      {
+        "id": "q9",
+        "why": "Add the 1 and 4 to get 5. Add the 3 and 2 to get 5.",
+        "goal": "2Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "31 + 24 = 56",
+          "12 + 44 = 56",
+          "21 + 33 = 54"
+        ],
+        "wrong": 0,
+        "fix": "31 + 24 = 55"
+      },
+      {
+        "id": "q10",
+        "why": "Add the 3 and 3 to get 6. Add the 1 and 4 to get 5.",
+        "goal": "2Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "13 + 43 = 57",
+          "41 + 14 = 55",
+          "22 + 32 = 54"
+        ],
+        "wrong": 0,
+        "fix": "13 + 43 = 56"
+      },
+      {
+        "id": "q11",
+        "why": "Add the 2 and 2 to get 4. Add the 4 and 1 to get 5.",
+        "goal": "2Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "42 + 12 = 55",
+          "24 + 22 = 46",
+          "33 + 13 = 46"
+        ],
+        "wrong": 0,
+        "fix": "42 + 12 = 54"
+      },
+      {
+        "id": "q12",
+        "why": "Add the 4 and 1 to get 5. Add the 3 and 1 to get 4.",
+        "goal": "2Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "21 + 25 = 46",
+          "13 + 33 = 46",
+          "34 + 11 = 46"
+        ],
+        "wrong": 2,
+        "fix": "34 + 11 = 45"
+      }
+    ]
+  }
+}

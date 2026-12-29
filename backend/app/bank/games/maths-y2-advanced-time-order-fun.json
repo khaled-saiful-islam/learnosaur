@@ -1,0 +1,136 @@
+{
+  "title": "Time order fun",
+  "subject": "maths",
+  "year": 2,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "order",
+    "items": [
+      {
+        "id": "q1",
+        "why": "There are 60 minutes in an hour. There are 24 hours in a day.",
+        "goal": "2Gt.01",
+        "ask": "Shortest time first",
+        "cards": [
+          "1 minute",
+          "1 hour",
+          "1 day"
+        ]
+      },
+      {
+        "id": "q2",
+        "why": "A year has 12 months. A month has about 4 weeks.",
+        "goal": "2Gt.01",
+        "ask": "Longest time first",
+        "cards": [
+          "1 year",
+          "1 month",
+          "1 week"
+        ]
+      },
+      {
+        "id": "q3",
+        "why": "There are 60 seconds in a minute. There are 60 minutes in an hour.",
+        "goal": "2Gt.01",
+        "ask": "Shortest time first",
+        "cards": [
+          "1 second",
+          "1 minute",
+          "1 hour"
+        ]
+      },
+      {
+        "id": "q4",
+        "why": "A day has 24 hours. An hour has 60 minutes.",
+        "goal": "2Gt.01",
+        "ask": "Longest time first",
+        "cards": [
+          "1 day",
+          "1 hour",
+          "1 minute"
+        ]
+      },
+      {
+        "id": "q5",
+        "why": "An hour is 60 minutes. A minute is 60 seconds.",
+        "goal": "2Gt.01",
+        "ask": "Longest time first",
+        "cards": [
+          "1 hour",
+          "1 minute",
+          "1 second"
+        ]
+      },
+      {
+        "id": "q6",
+        "why": "A week has 7 days. A month has about 4 weeks.",
+        "goal": "2Gt.01",
+        "ask": "Shortest time first",
+        "cards": [
+          "1 day",
+          "1 week",
+          "1 month"
+        ]
+      },
+      {
+        "id": "q7",
+        "why": "An hour is part of a day. A day has 24 hours. A week has 7 days.",
+        "goal": "2Gt.01",
+        "ask": "Shortest time first",
+        "cards": [
+          "1 hour",
+          "1 day",
+          "1 week"
+        ]
+      },
+      {
+        "id": "q8",
+        "why": "A month has many days. A minute has 60 seconds.",
+        "goal": "2Gt.01",
+        "ask": "Longest time first",
+        "cards": [
+          "1 month",
+          "1 minute",
+          "1 second"
+        ]
+      },
+      {
+        "id": "q9",
+        "why": "A second is very short. An hour is 60 minutes. A day is 24 hours.",
+        "goal": "2Gt.01",
+        "ask": "Shortest time first",
+        "cards": [
+          "1 second",
+          "1 hour",
+          "1 day"
+        ]
+      },
+      {
+        "id": "q10",
+        "why": "A minute is 60 seconds. An hour is 60 minutes. A week is 7 days.",
+        "goal": "2Gt.01",
+        "ask": "Shortest time first",
+        "cards": [
+          "1 minute",
+          "1 hour",
+          "1 week"
+        ]
+      },
+      {
+        "id": "q11",
+        "why": "A day is 24 hours. A minute is 60 seconds.",
+        "goal": "2Gt.01",
+        "ask": "Longest time first",
+        "cards": [
+          "1 day",
+          "1 minute",
+          "1 second"
+        ]
+      }
+    ]
+  }
+}

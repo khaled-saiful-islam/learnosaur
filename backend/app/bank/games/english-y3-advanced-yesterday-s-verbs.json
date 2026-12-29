@@ -1,0 +1,159 @@
+{
+  "title": "Yesterday's verbs",
+  "subject": "english",
+  "year": 3,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "Last week, she ___ the train on time.",
+        "choices": [
+          "catched",
+          "caught",
+          "cort"
+        ],
+        "why": "The past of 'catch' is 'caught'.",
+        "answer": 1,
+        "goal": "3Wg.07"
+      },
+      {
+        "id": "q2",
+        "ask": "Yesterday we ___ our books to the lesson.",
+        "choices": [
+          "brang",
+          "bringed",
+          "brought"
+        ],
+        "why": "The past of 'bring' is 'brought'.",
+        "answer": 2,
+        "goal": "3Wg.07"
+      },
+      {
+        "id": "q3",
+        "ask": "I ___ about the puzzle all day yesterday.",
+        "choices": [
+          "thought",
+          "thunk",
+          "thinked"
+        ],
+        "why": "The past of 'think' is 'thought'.",
+        "answer": 0,
+        "goal": "3Wg.07"
+      },
+      {
+        "id": "q4",
+        "ask": "Last year Mr Lee ___ us how to swim.",
+        "choices": [
+          "tort",
+          "taught",
+          "teached"
+        ],
+        "why": "The past of 'teach' is 'taught'.",
+        "answer": 1,
+        "goal": "3Wg.07"
+      },
+      {
+        "id": "q5",
+        "ask": "Dad ___ six eggs at the shop this morning.",
+        "choices": [
+          "buyed",
+          "brought",
+          "bought"
+        ],
+        "why": "The past of 'buy' is 'bought'. 'Brought' comes from 'bring'.",
+        "answer": 2,
+        "goal": "3Wg.07"
+      },
+      {
+        "id": "q6",
+        "ask": "The bird ___ away when it saw the cat.",
+        "choices": [
+          "flown",
+          "flew",
+          "flied"
+        ],
+        "why": "The past of 'fly' is 'flew'.",
+        "answer": 1,
+        "goal": "3Wg.07"
+      },
+      {
+        "id": "q7",
+        "ask": "The children ___ behind the big tree.",
+        "choices": [
+          "hided",
+          "hidded",
+          "hid"
+        ],
+        "why": "The past of 'hide' is 'hid'.",
+        "answer": 2,
+        "goal": "3Wg.07"
+      },
+      {
+        "id": "q8",
+        "ask": "Oh no! I ___ my lunch box at home.",
+        "choices": [
+          "left",
+          "leaved",
+          "lefted"
+        ],
+        "why": "The past of 'leave' is 'left'.",
+        "answer": 0,
+        "goal": "3Wg.07"
+      },
+      {
+        "id": "q9",
+        "ask": "Last night the baby ___ for ten hours.",
+        "choices": [
+          "slept",
+          "sleeped",
+          "slepted"
+        ],
+        "why": "The past of 'sleep' is 'slept'.",
+        "answer": 0,
+        "goal": "3Wg.07"
+      },
+      {
+        "id": "q10",
+        "ask": "Grandma ___ me a long letter last month.",
+        "choices": [
+          "writed",
+          "wroted",
+          "wrote"
+        ],
+        "why": "The past of 'write' is 'wrote'.",
+        "answer": 2,
+        "goal": "3Wg.07"
+      },
+      {
+        "id": "q11",
+        "ask": "The plant ___ very tall last summer.",
+        "choices": [
+          "grewed",
+          "grew",
+          "growed"
+        ],
+        "why": "The past of 'grow' is 'grew'.",
+        "answer": 1,
+        "goal": "3Wg.07"
+      },
+      {
+        "id": "q12",
+        "ask": "The cup fell and ___ into three pieces.",
+        "choices": [
+          "broked",
+          "broke",
+          "breaked"
+        ],
+        "why": "The past of 'break' is 'broke'.",
+        "answer": 1,
+        "goal": "3Wg.07"
+      }
+    ]
+  }
+}

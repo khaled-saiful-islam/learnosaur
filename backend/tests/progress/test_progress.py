@@ -111,26 +111,26 @@ async def test_what_a_parent_sees(
 ) -> None:
     clock.time = clock.time.replace(microsecond=0)
     assert await progress(parent_client, kid) == NOTHING
-    await play(kids_client, twins, TWINS, wrong=1)
+    await play(kids_client, twins, wrong=1)
     assert await progress(parent_client, kid) == {
         "goals": [
             {
                 "code": TIMES_TABLES,
                 "state": "practising",
-                "right": 17,
-                "asked": 18,
+                "right": 11,
+                "asked": 12,
                 "plays": 1,
                 "last_played": f"{clock.time:%Y-%m-%dT%H:%M:%SZ}",
             }
         ]
     }
     clock.move(minutes=10)
-    await play(kids_client, twins, TWINS, wrong=2)
+    await play(kids_client, twins, wrong=2)
     assert await one_goal(parent_client, kid) == {
         "code": TIMES_TABLES,
         "state": "doing_well",
-        "right": 33,
-        "asked": 36,
+        "right": 21,
+        "asked": 24,
         "plays": 2,
         "last_played": f"{clock.time:%Y-%m-%dT%H:%M:%SZ}",
     }
@@ -140,9 +140,9 @@ async def test_well_then_badly_and_well_again(
     parent_client: AsyncClient, kids_client: AsyncClient, kid: Kid, twins: str, clock: Clock
 ) -> None:
     states = []
-    for wrong in (0, 0, 18, 0, 0):
+    for wrong in (0, 0, 12, 0, 0):
         clock.move(minutes=5)
-        await play(kids_client, twins, TWINS, wrong=wrong)
+        await play(kids_client, twins, wrong=wrong)
         states.append((await one_goal(parent_client, kid))["state"])
     assert states == ["practising", "doing_well", "practising", "practising", "doing_well"]
 
@@ -157,11 +157,11 @@ async def test_a_result_that_arrives_late_is_still_the_older_play(
     await start(kids_client, twins, late)
     for _ in range(2):
         clock.move(minutes=10)
-        await play(kids_client, twins, TWINS)
+        await play(kids_client, twins)
     clock.move(minutes=10)
     assert (await finish(kids_client, late, tries_for(TWINS, wrong=18))).status_code == 200
     goal = await one_goal(parent_client, kid)
-    assert (goal["state"], goal["right"], goal["plays"]) == ("doing_well", 36, 2)
+    assert (goal["state"], goal["right"], goal["plays"]) == ("doing_well", 24, 2)
     assert goal["last_played"] == f"{began + timedelta(minutes=20):%Y-%m-%dT%H:%M:%SZ}"
 
 
@@ -170,7 +170,7 @@ async def test_goals_are_in_the_order_of_the_list(
 ) -> None:
     game = await new_game(parent, SPRINT)
     await share(parent_client, game, kid)
-    await play(kids_client, game, SPRINT)
+    await play(kids_client, game)
     codes = [it["code"] for it in (await progress(parent_client, kid))["goals"]]
     listed = await db.scalars(
         select(Objective.code).where(Objective.code.in_(codes)).order_by(Objective.position)
@@ -196,7 +196,7 @@ async def test_what_does_not_count(
     await start(kids_client, twins)
     await play(kids_client, shared_game)
     assert await progress(parent_client, kid) == NOTHING
-    await play(kids_client, twins, TWINS)
+    await play(kids_client, twins)
     assert await progress(parent_client, kid, "english") == NOTHING
     assert await progress(parent_client, brother) == NOTHING
 
@@ -205,7 +205,7 @@ async def test_a_goal_to_do_together_never_has_a_state(
     parent_client: AsyncClient, kids_client: AsyncClient, kid: Kid, twins: str, db: AsyncSession
 ) -> None:
     """CURR-8. It may have been one for games when it was played."""
-    await play(kids_client, twins, TWINS)
+    await play(kids_client, twins)
     await db.execute(
         update(Objective).where(Objective.code == TIMES_TABLES).values(practice="together")
     )
@@ -216,13 +216,13 @@ async def test_a_goal_to_do_together_never_has_a_state(
 async def test_it_stays_whatever_happens_to_the_game(
     parent_client: AsyncClient, kids_client: AsyncClient, kid: Kid, twins: str
 ) -> None:
-    await play(kids_client, twins, TWINS, wrong=3)
+    await play(kids_client, twins, wrong=3)
     before = await progress(parent_client, kid)
     await share(parent_client, twins)
     assert await progress(parent_client, kid) == before
     assert (await parent_client.delete(f"/api/games/{twins}")).status_code == 204
     assert await progress(parent_client, kid) == before
-    assert before["goals"][0]["right"] == 15
+    assert before["goals"][0]["right"] == 9
 
 
 async def test_it_goes_with_the_child(
@@ -236,8 +236,8 @@ async def test_it_goes_with_the_child(
 ) -> None:
     """SAFE-3, and also when the game went first."""
     await share(parent_client, twins, kid, brother)
-    await play(kids_client, twins, TWINS)
-    await play(brothers_client, twins, TWINS)
+    await play(kids_client, twins)
+    await play(brothers_client, twins)
     await parent_client.delete(f"/api/games/{twins}")
     assert await rows(db) == 2
     assert (await parent_client.delete(f"/api/children/{kid.id}")).status_code == 204

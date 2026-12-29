@@ -1,0 +1,171 @@
+{
+  "title": "How long did it take?",
+  "subject": "maths",
+  "year": 5,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "spot",
+    "items": [
+      {
+        "id": "q1",
+        "why": "Go from 1:50 to 2:00 (10 mins), then to 2:20 (20 mins). 10 + 20 = 30 mins.",
+        "goal": "5Gt.03",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "From 3:45 to 4:15 is 30 mins",
+          "From 1:50 to 2:20 is 20 mins",
+          "From 5:20 to 6:05 is 45 mins"
+        ],
+        "wrong": 1,
+        "fix": "From 1:50 to 2:20 is 30 mins"
+      },
+      {
+        "id": "q2",
+        "why": "Go from 6:30 to 7:30 (1 hour), then to 7:50 (20 mins). The time is 1 hour 20 mins.",
+        "goal": "5Gt.03",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "From 6:30 to 7:50 is 1 hour 30 mins",
+          "From 4:25 to 5:50 is 85 mins",
+          "From 11:10 to 12:40 is 90 mins"
+        ],
+        "wrong": 0,
+        "fix": "From 6:30 to 7:50 is 1 hour 20 mins"
+      },
+      {
+        "id": "q3",
+        "why": "Go from 5:40 to 6:00 (20 mins), then to 6:10 (10 mins). 20 + 10 = 30 mins.",
+        "goal": "5Gt.03",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "From 5:40 to 6:10 is 25 mins",
+          "From 8:15 to 9:00 is 45 mins",
+          "From 1:05 to 2:00 is 55 mins"
+        ],
+        "wrong": 0,
+        "fix": "From 5:40 to 6:10 is 30 mins"
+      },
+      {
+        "id": "q4",
+        "why": "Go from 7:55 to 8:00 (5 mins), then to 8:20 (20 mins). 5 + 20 = 25 mins.",
+        "goal": "5Gt.03",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "From 10:20 to 11:45 is 85 mins",
+          "From 3:35 to 4:05 is 30 mins",
+          "From 7:55 to 8:20 is 35 mins"
+        ],
+        "wrong": 2,
+        "fix": "From 7:55 to 8:20 is 25 mins"
+      },
+      {
+        "id": "q5",
+        "why": "Go from 4:45 to 5:00 (15 mins), then to 5:15 (15 mins). 15 + 15 = 30 mins.",
+        "goal": "5Gt.03",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "From 4:45 to 5:15 is 25 mins",
+          "From 2:10 to 3:50 is 100 mins",
+          "From 9:05 to 10:50 is 105 mins"
+        ],
+        "wrong": 0,
+        "fix": "From 4:45 to 5:15 is 30 mins"
+      },
+      {
+        "id": "q6",
+        "why": "Go from 8:50 to 9:00 (10 mins), then to 9:15 (15 mins). 10 + 15 = 25 mins.",
+        "goal": "5Gt.03",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "From 1:40 to 2:10 is 30 mins",
+          "From 5:25 to 6:00 is 35 mins",
+          "From 8:50 to 9:15 is 35 mins"
+        ],
+        "wrong": 2,
+        "fix": "From 8:50 to 9:15 is 25 mins"
+      },
+      {
+        "id": "q7",
+        "why": "Go from 1:25 to 2:00 (35 mins). The time is 35 mins.",
+        "goal": "5Gt.03",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "From 4:10 to 5:55 is 105 mins",
+          "From 1:25 to 2:00 is 25 mins",
+          "From 9:50 to 10:25 is 35 mins"
+        ],
+        "wrong": 1,
+        "fix": "From 1:25 to 2:00 is 35 mins"
+      },
+      {
+        "id": "q8",
+        "why": "Go from 6:50 to 7:00 (10 mins), then to 7:15 (15 mins). 10 + 15 = 25 mins.",
+        "goal": "5Gt.03",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "From 6:50 to 7:15 is 35 mins",
+          "From 11:15 to 12:00 is 45 mins",
+          "From 3:30 to 4:05 is 35 mins"
+        ],
+        "wrong": 0,
+        "fix": "From 6:50 to 7:15 is 25 mins"
+      },
+      {
+        "id": "q9",
+        "why": "Go from 5:15 to 6:00 (45 mins). The time is 45 mins.",
+        "goal": "5Gt.03",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "From 5:15 to 6:00 is 35 mins",
+          "From 9:35 to 10:20 is 45 mins",
+          "From 2:40 to 3:15 is 35 mins"
+        ],
+        "wrong": 0,
+        "fix": "From 5:15 to 6:00 is 45 mins"
+      },
+      {
+        "id": "q10",
+        "why": "Go from 2:05 to 2:40 (35 mins). The time is 35 mins.",
+        "goal": "5Gt.03",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "From 11:40 to 12:25 is 45 mins",
+          "From 2:05 to 2:40 is 45 mins",
+          "From 7:55 to 8:30 is 35 mins"
+        ],
+        "wrong": 1,
+        "fix": "From 2:05 to 2:40 is 35 mins"
+      },
+      {
+        "id": "q11",
+        "why": "Count 30 mins to 6:00 and 55 mins to 6:55. 30 + 55 = 85 mins.",
+        "goal": "5Gt.03",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "From 5:30 to 6:55 is 115 mins",
+          "From 2:45 to 4:05 is 80 mins",
+          "From 7:20 to 8:50 is 90 mins"
+        ],
+        "wrong": 0,
+        "fix": "From 5:30 to 6:55 is 85 mins"
+      },
+      {
+        "id": "q12",
+        "why": "Count 10 mins to 5:00 and 75 mins to 6:15. 10 + 75 = 85 mins.",
+        "goal": "5Gt.03",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "From 1:15 to 2:45 is 90 mins",
+          "From 4:50 to 6:15 is 65 mins",
+          "From 9:40 to 11:10 is 90 mins"
+        ],
+        "wrong": 1,
+        "fix": "From 4:50 to 6:15 is 85 mins"
+      }
+    ]
+  }
+}

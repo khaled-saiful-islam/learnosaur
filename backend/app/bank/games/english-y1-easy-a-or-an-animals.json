@@ -1,0 +1,159 @@
+{
+  "title": "A or an? Animals",
+  "subject": "english",
+  "year": 1,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "why": "'cat' starts with a 'c' sound, so we use 'a'.",
+        "goal": "1Wg.06",
+        "ask": "Which is right?",
+        "choices": [
+          "an cat",
+          "a cats",
+          "a cat"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q2",
+        "why": "'dog' starts with a 'd' sound, so we use 'a'.",
+        "goal": "1Wg.06",
+        "ask": "Which is right?",
+        "choices": [
+          "a dogs",
+          "a dog",
+          "an dog"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q3",
+        "why": "'pig' starts with a 'p' sound, so we use 'a'.",
+        "goal": "1Wg.06",
+        "ask": "Which is right?",
+        "choices": [
+          "a pig",
+          "an pig",
+          "a pigs"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q4",
+        "why": "'owl' starts with a vowel sound, so we use 'an'.",
+        "goal": "1Wg.06",
+        "ask": "Which is right?",
+        "choices": [
+          "an owl",
+          "an owls",
+          "a owl"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q5",
+        "why": "'fox' starts with an 'f' sound, so we use 'a'.",
+        "goal": "1Wg.06",
+        "ask": "Which is right?",
+        "choices": [
+          "a foxes",
+          "a fox",
+          "an fox"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q6",
+        "why": "'eagle' starts with a vowel sound, so we use 'an'.",
+        "goal": "1Wg.06",
+        "ask": "Which is right?",
+        "choices": [
+          "a eagle",
+          "an eagle",
+          "an eagles"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q7",
+        "why": "'zebra' starts with a 'z' sound, so we use 'a'.",
+        "goal": "1Wg.06",
+        "ask": "Which is right?",
+        "choices": [
+          "an zebra",
+          "a zebras",
+          "a zebra"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q8",
+        "why": "'ant' starts with a vowel sound, so we use 'an'.",
+        "goal": "1Wg.06",
+        "ask": "Which is right?",
+        "choices": [
+          "an ants",
+          "a ant",
+          "an ant"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q9",
+        "why": "'elephant' starts with a vowel sound, so we use 'an'.",
+        "goal": "1Wg.06",
+        "ask": "Which is right?",
+        "choices": [
+          "a elephant",
+          "an elephant",
+          "an elephants"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q10",
+        "why": "'giraffe' starts with a 'g' sound, so we use 'a'.",
+        "goal": "1Wg.06",
+        "ask": "Which is right?",
+        "choices": [
+          "an giraffe",
+          "a giraffes",
+          "a giraffe"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q11",
+        "why": "'octopus' starts with a vowel sound, so we use 'an'.",
+        "goal": "1Wg.06",
+        "ask": "Which is right?",
+        "choices": [
+          "an octopuses",
+          "a octopus",
+          "an octopus"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q12",
+        "why": "'rabbit' starts with an 'r' sound, so we use 'a'.",
+        "goal": "1Wg.06",
+        "ask": "Which is right?",
+        "choices": [
+          "a rabbit",
+          "an rabbit",
+          "a rabbits"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

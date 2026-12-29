@@ -294,7 +294,7 @@ def test_nothing_of_a_made_game_is_left_to_guess(written: str) -> None:
 def test_the_words_of_a_game() -> None:
     pairs = [
         {"id": f"i{n}", "left": f"{n} + 1", "right": str(n + 1), "why": f"Why {n}"}
-        for n in range(16)
+        for n in range(12)
     ]
     content = check_content({"type": "match", "pairs": [{**pairs[0], "say": "Hello"}, *pairs[1:]]})
     assert isinstance(content, MatchContent)

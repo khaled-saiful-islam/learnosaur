@@ -14,7 +14,7 @@ from app.children.service import list_children, lock_family
 from app.games.service import find_game
 from app.making import limits
 from app.making.kinds import KINDS
-from app.making.models import Build
+from app.making.models import Build, is_idea
 from app.making.names import without_names
 from app.making.not_yet import YEARS_AHEAD
 from app.making.parts import Failed, Goal, Wish
@@ -123,7 +123,7 @@ async def add_build(
     if added is None:  # Another family used this ID at the same moment.
         raise BuildNotFoundError
     await db.commit()
-    goals = _as_goals(offered.values())
+    goals = as_goals(offered.values())
     wish = Wish(
         year=new.year,
         subject=new.subject,
@@ -132,11 +132,11 @@ async def add_build(
         goals=tuple(goal for goal in goals if goal.code in new.goals),
         prompt=prompt,
     )
-    job = Job(new.id, parent_id, wish, offered=goals, later=tuple(map(_as_goals, later)))
+    job = Job(new.id, parent_id, wish, offered=goals, later=tuple(map(as_goals, later)))
     return await find_build(db, parent_id, new.id), job
 
 
-def _as_goals(objectives: Iterable[Objective]) -> tuple[Goal, ...]:
+def as_goals(objectives: Iterable[Objective]) -> tuple[Goal, ...]:
     return tuple(Goal(code=it.code, words=it.words, topic=it.topic) for it in objectives)
 
 
@@ -167,7 +167,7 @@ async def _tries_and_games(
     since = clock.now() - limits.A_GAME_COMES_BACK_AFTER
     rows = await db.execute(
         select(Build.created_at, or_(Build.step == "ready", is_running()))
-        .where(Build.parent_id == parent_id, Build.created_at > since)
+        .where(Build.parent_id == parent_id, Build.created_at > since, ~is_idea())
         .order_by(Build.created_at)
     )
     started = rows.all()

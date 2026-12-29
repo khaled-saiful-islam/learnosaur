@@ -1,7 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 import { addChildren, AINA, DANISH, enterAs, newParent, pause, typeIn } from "./family";
-import { gameCalled, giveSamples, playThrough, share } from "./games";
+import { eggOf, gameCalled, giveSamples, playThrough, share } from "./games";
 import { expectNothingCutOff, setTextSize } from "./looks";
+import { moreGames } from "./valley";
 
 /** A parent tries a game and shares it, and a child plays it. Each game's own tests are elsewhere. */
 
@@ -28,7 +29,7 @@ test("a parent plays first, then shares with both, and a child plays it", async 
   await expect(page.getByRole("heading", { name: "Waiting for a nest" })).toBeVisible();
   await expectNothingCutOff(page);
 
-  await page.getByRole("link", { name: /Rounding nests/ }).click();
+  await (await eggOf(page, "Rounding nests")).click();
   await expect(page.getByRole("list", { name: "Questions and answers" })).toBeVisible();
   await press(page, "Play it");
   await expectNothingCutOff(page);
@@ -111,7 +112,7 @@ test("nests full of games fit, also with large text", async ({ page }) => {
   await page.reload();
   await expect(page.getByRole("button", { name: /Aina.*10 games/ })).toBeVisible();
   await fits();
-  await page.getByRole("link", { name: /Rounding nests/ }).click();
+  await (await eggOf(page, "Rounding nests")).click();
   await expect(page.getByRole("list", { name: "Questions and answers" })).toBeVisible();
   await fits();
   // It's where the egg was a moment ago.
@@ -123,8 +124,17 @@ test("nests full of games fit, also with large text", async ({ page }) => {
   await press(page, "Back to nests");
   await press(page, "Children's area");
   await enterAs(page, AINA);
-  await expect(page.getByRole("button", { name: /Maths\. New/ })).toHaveCount(10);
-  await fits();
+  // One is the next game. The others stand along the path, a few at a time.
+  const eggs = page.getByRole("button", { name: /Maths\. New/ }).locator("[data-egg]");
+  await expect(eggs.first()).toBeVisible();
+  const seen = new Set<string | null>();
+  for (;;) {
+    for (const egg of await eggs.all()) seen.add(await egg.getAttribute("data-egg"));
+    await fits();
+    if ((await moreGames(page).count()) === 0) break;
+    await moreGames(page).click();
+  }
+  expect(seen.size).toBe(10);
 });
 
 test("the egg and the nests stand in the middle, also with large text", async ({ page }) => {
@@ -169,7 +179,7 @@ test("a game taken out while a child plays can be finished once", async ({ page,
   await expect(child.getByRole("button", { name: "Play", exact: true })).toBeVisible();
 
   await page.reload();
-  await page.getByRole("link", { name: /Rounding nests/ }).click();
+  await (await eggOf(page, "Rounding nests")).click();
   await press(page, "Take out of Aina's nest");
   await press(page, "Take out");
   await says(page, "Rounding nests is out of Aina's nest.");

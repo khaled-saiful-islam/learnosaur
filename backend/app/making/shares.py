@@ -4,11 +4,11 @@ from collections import Counter
 from collections.abc import Sequence
 from math import ceil
 
-from app.games.content import Question
+from app.games.content import Question, SortItem
 
 
 def fewest_each(least: int, goals: int) -> int:
-    """At least half of an equal share: with 3 goals and 18 questions, that's 3 for each.
+    """At least half of an equal share: with 3 goals and 10 questions, that's 2 for each.
 
     An equal share would throw away too many good questions. With one goal there's nothing to share.
     """
@@ -22,10 +22,19 @@ def missing(questions: Sequence[Question], goals: Sequence[str], fewest: int) ->
 
 
 def at_most(questions: Sequence[Question], most: int) -> tuple[Question, ...]:
-    """The goal with most questions gives its last one, until there aren't too many."""
+    """The goal with most questions gives one, until there aren't too many.
+
+    It's the last one, or the last of its fullest nest: writers often fill one nest after the other,
+    so without its last eggs a game could lose a whole nest.
+    """
     kept = list(questions)
     while len(kept) > most:
         have = Counter(it.goal for it in kept)
-        fullest = max(have.values())
-        del kept[max(n for n, it in enumerate(kept) if have[it.goal] == fullest)]
+        eggs = Counter(_nest(it) for it in kept)
+        gives = max(range(len(kept)), key=lambda n: (have[kept[n].goal], eggs[_nest(kept[n])], n))
+        del kept[gives]
     return tuple(kept)
+
+
+def _nest(question: Question) -> str | None:
+    return question.group if isinstance(question, SortItem) else None

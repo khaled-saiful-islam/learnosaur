@@ -16,6 +16,7 @@ from app.main import app
 from app.voice import sounds
 from app.voice.ilmu import Voice
 from app.voice.sounds import forget_the_rest, get_voice
+from tests.bank.games import bank_id, load_bank, quick, take
 from tests.helpers import PASSWORD, Family, new_game
 from tests.making.builds import UseParts
 from tests.making.test_changing import change
@@ -103,6 +104,16 @@ async def test_a_changed_question_leaves_no_sound_behind(
     assert [await is_kept(ilmu, it) for it in old] == [False, True, True]
 
 
+async def test_a_deleted_question_leaves_no_sound_behind(
+    parent_client: AsyncClient, ilmu: Ilmu, sprint: str
+) -> None:
+    old = ("5 × 3", "15", "8")
+    await hear(parent_client, sprint, *old)
+    assert (await parent_client.delete(f"/api/games/{sprint}/items/i3")).status_code == 200
+    # Other questions still have a 15 and an 8.
+    assert [await is_kept(ilmu, it) for it in old] == [False, True, True]
+
+
 async def test_the_sounds_of_a_deleted_family_go(
     parent_client: AsyncClient,
     strangers_client: AsyncClient,
@@ -118,6 +129,30 @@ async def test_the_sounds_of_a_deleted_family_go(
     reply = await parent_client.request("DELETE", "/api/account", json={"password": PASSWORD})
     assert reply.status_code == 204
     assert [await is_kept(ilmu, it) for it in ("5 × 3", "3 × 4")] == [False, True]
+
+
+async def test_a_game_in_the_bank_keeps_its_sounds(
+    parent_client: AsyncClient, ilmu: Ilmu, tmp_path: Path, dinosaur_list: None
+) -> None:
+    """Otherwise ILMU would make them again for every parent who plays it."""
+    await load_bank(tmp_path / "bank", {"stomps": quick("Stomps")})
+    stomps = await bank_id("stomps")
+    await hear(parent_client, stomps, "1 + 1", "1 + 1")
+    assert await is_kept(ilmu, "1 + 1")
+    assert len(ilmu.asked) == 1
+
+    async def take_and_delete() -> None:
+        copy = (await take(parent_client, stomps)).json()["id"]
+        assert (await parent_client.delete(f"/api/games/{copy}")).status_code == 204
+
+    await take_and_delete()
+    assert await is_kept(ilmu, "1 + 1")
+
+    # Once it has left the bank, its sounds go with the last copy.
+    copy = (await take(parent_client, stomps)).json()["id"]
+    await load_bank(tmp_path / "bank", {})
+    await parent_client.delete(f"/api/games/{copy}")
+    assert ilmu.files == []
 
 
 async def while_it_is_made(

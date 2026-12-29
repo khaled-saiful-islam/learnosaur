@@ -186,7 +186,9 @@
       "Open the sign-in page. Tap Children and type a child's PIN. That child's area opens, without choosing a name first.",
       "Give both children the same PIN and type it. Only then their names show. Tap one, and that child's area opens.",
       "Tap Children on a device where no parent has signed in. It says what to do first, without a name.",
-      "Tap Parents and sign in on the same page. It works."
+      "Tap Parents and sign in on the same page. It works.",
+      "Tap Parents and Children a few times, on a phone and on a computer. The nest, the hills, the paper and the two tabs stay exactly where they are. Only the words change, softly and without a flicker.",
+      "Tap Create an account, then Children, then Back. That page needs a taller paper, so the picture glides softly to its new place. It never jumps."
     ],
     "passes": true
   },
@@ -233,7 +235,9 @@
     "id": "GAME-6",
     "phase": 2,
     "steps": [
-      "Time each game type at a child's pace, including a few mistakes. A full game takes about 5 to 10 minutes."
+      "Make a game of each type, for Year 1 and for Year 6. Each has 10 to 12 questions.",
+      "Play an older game with more than 12 questions, twice. Each round asks 12, the second one has other ones, and every nest gets an egg.",
+      "Time each game type at a child's pace, including a few mistakes. A full game takes about 5 minutes."
     ],
     "passes": false
   },
@@ -277,7 +281,11 @@
     "phase": 2,
     "steps": [
       "Share with one child. Only that child sees the game.",
-      "Share with both. Both see it, and each has their own result."
+      "Share with both. Both see it, and each has their own result.",
+      "On the parent's home, drag an egg from Waiting for a nest into a nest with a mouse, and hold and drag it with a finger. The child has the game. Take it out again brings it back.",
+      "Drop an egg outside every nest, or press Escape while dragging. It goes back and nothing is saved.",
+      "Drag an egg that lies in one child's nest into the other nest, taking it by its middle. It leaves the first nest. Dropped between the nests, it's in both.",
+      "Do the same with the button under an egg, using only the keyboard."
     ],
     "passes": true
   },
@@ -311,7 +319,9 @@
     "id": "CHILD-3",
     "phase": 2,
     "steps": [
-      "Share a new game with a child who has played others. The new one comes first.",
+      "Share a new game with a child who has played others. It lies in the nest as the next game, with Play.",
+      "Share more than fit on the path. The arrow leads to every one of them.",
+      "Finish a game with 3 stars. A small dinosaur stands on the far hill, and the page says how many have hatched.",
       "Each game shows its subject and best result. A worse result later doesn't replace the best one."
     ],
     "passes": true
@@ -363,10 +373,16 @@
     "id": "MAKE-3",
     "phase": 4,
     "steps": [
-      "Pick a child, subject and level, then tap 'Suggest a prompt'. A prompt that fits them appears in a box that can be edited, and nothing is built yet.",
-      "Edit it and run it. The game follows the edited words."
+      "Pick a child, subject and level, then tap 'Suggest an idea'. While it's thinking, the box shows an egg that's being painted. An idea that fits them appears in a box that can be edited, and nothing is built yet.",
+      "Read it: it says who's in the story, what to practise and how far that goes, two or three usual mistakes, and how it gets harder. It has no question or answer in it, and no picture, sound or timer.",
+      "Tap 'Another idea' ten times. Each one is another story, none has a child's name, and none has more than 600 letters.",
+      "Tap 'The one before'. The idea before it is back, with its goal, and 'The newer one' goes forward again.",
+      "Write something first, then tap 'Suggest an idea' and 'Put my own words back'. Every word is there again.",
+      "Tap 'Suggest an idea' and choose another subject or level right away. No idea appears later.",
+      "Without an ILMU key, an idea still comes, just as detailed.",
+      "Edit an idea and run it. The game follows the edited words."
     ],
-    "passes": true
+    "passes": false
   },
   {
     "id": "MAKE-4",
@@ -434,7 +450,7 @@
     "phase": 4,
     "steps": [
       "Pick 3 objectives. A fourth can't be added, on the screen or by calling the API.",
-      "Tap 'Suggest a prompt'. It covers the ones picked, and so does the finished game."
+      "Tap 'Suggest an idea'. It covers the ones picked, and so does the finished game."
     ],
     "passes": true
   },
@@ -470,7 +486,9 @@
     "phase": 4,
     "steps": [
       "Change a question, then play the game. The change is there, and its answer was checked again.",
-      "Rebuild, unshare and delete a game. Each does what it says, and deleting asks first."
+      "Rebuild, unshare and delete a game. Each does what it says, and deleting asks first.",
+      "Delete a question while a child is playing with it. It asks first, the list has one less, the child finishes with all their stars, and the next round doesn't have it.",
+      "Try to delete questions until only 6 are left, the last egg of a nest, and a pair from a group of four. Each time the parent reads why not, and nothing is lost."
     ],
     "passes": true
   },
@@ -533,7 +551,10 @@
     "phase": 5,
     "steps": [
       "Play games as a child, then open their syllabus map. It shows what's practised, what's left and how they're doing.",
-      "Compare it with the answers given. They match."
+      "Compare it with the answers given. They match.",
+      "Open the map for a new child, for one with a goal that's hard, and for one who has practised everything well. Practise next shows only what's new, then both parts, and then it isn't there.",
+      "Keep the map open, play as the child in another tab, and come back. Practise next has changed too, and the line you were reading hasn't moved.",
+      "Press Make a game in Practise next, then Back. The same goal is in sight and in focus there."
     ],
     "passes": true
   },
@@ -589,6 +610,91 @@
       "Look at the syllabus map. They're never shown as covered."
     ],
     "passes": false
+  },
+  {
+    "id": "BANK-1",
+    "phase": 6,
+    "steps": [
+      "Sign in as a parent and open 'Games bank'. There are ready-made games for each of Years 1 to 6, for every subject that's switched on.",
+      "Open the same address with a child inside, and with nobody signed in. Neither sees it, and the API refuses both.",
+      "On the parent's home, find the way in at 390, 1440 and 2560 px: with games waiting, with none waiting, and in a family without games. 'Make a game' is still the first thing one sees."
+    ],
+    "passes": true
+  },
+  {
+    "id": "BANK-2",
+    "phase": 6,
+    "steps": [
+      "Count the files in backend/app/bank/games without the retired ones, and the games on the page. The numbers match.",
+      "Restart the server twice. The same games are there, with the same IDs, and none is there twice.",
+      "Delete a whole family. Every game is still in the bank."
+    ],
+    "passes": true
+  },
+  {
+    "id": "BANK-3",
+    "phase": 6,
+    "steps": [
+      "Open the bank from the nest of a Year 3 child, then from that of a Year 5 child. It opens on their year each time.",
+      "Choose another year, a subject and a level, one by one and together. Only games that fit are shown.",
+      "Type a word from a title, one from a topic, one from a goal, and a % sign. What's found has it.",
+      "Turn to the last page. No game is missing and none comes twice.",
+      "Choose year, subject, level and a word, turn the page, open a game, and go back. Reload, and open the address in another tab. It's the same shelf each time.",
+      "Look for 'unicorn'. The page says that there's nothing, shows all games of the year again with one tap, and can make a game about it."
+    ],
+    "passes": true
+  },
+  {
+    "id": "BANK-4",
+    "phase": 6,
+    "steps": [
+      "Open the bank for a child who has never played. Every game of their year is good for them now, and those come first.",
+      "As that child, do well twice in a game with one goal. Games for only that goal no longer come first. Then do badly once: they do again.",
+      "Look for the other child. Nothing changed for them.",
+      "Look at the first page without choosing a subject. The subjects take turns: Maths, English, Maths, English. Choose Maths: its games are in the same order as they were among the others."
+    ],
+    "passes": true
+  },
+  {
+    "id": "BANK-5",
+    "phase": 6,
+    "steps": [
+      "Open a game in the bank. Every question, its answer and its goals can be read.",
+      "Play it to the end. Afterwards the family has no new game, no stars and no progress."
+    ],
+    "passes": true
+  },
+  {
+    "id": "BANK-6",
+    "phase": 6,
+    "steps": [
+      "Put a game in one child's nest. The child can play it, and 'games left today' is the same as before.",
+      "Look at the bank again: it says that you have this one. Put it in the other nest too. It's still one game, and both children have it.",
+      "Change one question and delete another. The bank and another family's copy stay as they were.",
+      "Delete the copy. It can be taken again.",
+      "In the bank, put a game in both nests of children in different years. It asks first. Then take it out again and put it back, right there. Do the same by dragging.",
+      "Take a game with 'Keep it for later'. It waits for a nest on the home page."
+    ],
+    "passes": true
+  },
+  {
+    "id": "BANK-7",
+    "phase": 6,
+    "steps": [
+      "Load a file with only one reader, one with 9 questions, and one with a goal of another year. Each stops the loading, and the message says which file and where.",
+      "Mark a game as retired and restart the server. No parent finds it, and a family with a copy can still play it.",
+      "Read 24 games from the bank question by question, at least 3 for each year. No answer is wrong."
+    ],
+    "passes": true
+  },
+  {
+    "id": "BANK-8",
+    "phase": 6,
+    "steps": [
+      "As a child, look at every page and try the bank's addresses by hand. There's nothing of the bank.",
+      "As the parent, take a game for nobody. The child doesn't see it until it's shared."
+    ],
+    "passes": true
   },
   {
     "id": "ACC-2",

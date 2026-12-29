@@ -5,21 +5,29 @@ import { KeepsPlace } from "../../ui/KeepsPlace";
 import { Land } from "../../ui/Land";
 import { Notice } from "../../ui/Notice";
 import { useGoOnFrom } from "../../ui/useGoOnFrom";
-import { useMarks } from "../progress/marks";
-import { AreaOfLand, groundOf } from "./AreaOfLand";
+import { useMarks, useProgressHere } from "../progress/marks";
+import type { ComingBack } from "./comeBackTo";
+import { usePicking } from "./picking";
 import type { Syllabus, useSyllabus } from "./syllabus";
-import { useLeads, usePicking } from "./picking";
-import { TopicMeadow } from "./TopicMeadow";
+import { Topics } from "./Topics";
 
-/** Every topic as a flower, and below them every line. Or why it isn't there. */
-export function SyllabusList({ list }: { list: ReturnType<typeof useSyllabus> }) {
+/** The ground, with a low edge: the words above it are close. */
+const GROUND = "flex-1 [&>[data-edge]]:h-[clamp(20px,2.6vw,56px)]";
+
+type SyllabusListProps = {
+  list: ReturnType<typeof useSyllabus>;
+  /** The goal they've just been away from. It's open where it was. */ goal?: ComingBack | null;
+};
+
+/** Every topic, and the goals of the one that's open. Or why the list isn't there. */
+export function SyllabusList({ list, goal = null }: SyllabusListProps) {
   const { data, problem, tryAgain } = list;
   // The button goes while we ask again. Then go on from the list, or from the button.
   const [asked, setAsked] = useState(false);
   const button = useGoOnFrom<HTMLButtonElement>(asked && problem !== null);
-  if (data) return <ReadyList list={data} asked={asked} />;
+  if (data) return <ReadyList list={data} asked={asked} goal={goal} />;
   return (
-    <Land ground="hill" className="flex-1 pt-6 pb-24">
+    <Land className={`${GROUND} pt-10 pb-24`}>
       <div className="grid justify-items-center gap-5 text-center">
         {!problem && (
           <p role="status" className="animate-late">
@@ -56,59 +64,50 @@ export function SyllabusList({ list }: { list: ReturnType<typeof useSyllabus> })
   );
 }
 
-function ReadyList({ list, asked }: { list: Syllabus; asked: boolean }) {
-  const { areas, year, notice, curriculum, edition } = list;
+type ReadyListProps = { list: Syllabus; asked: boolean; goal: ComingBack | null };
+
+function ReadyList({ list, asked, goal }: ReadyListProps) {
+  const { areas, year } = list;
   // The ground of the bar below rises over the end of this page.
-  const room = usePicking() ? "pb-[clamp(56px,8vw,112px)]" : "pb-14";
-  const topicsIn = (some: typeof areas) => some.flatMap(({ topics }) => topics);
-  const heading = useGoOnFrom<HTMLHeadingElement>(asked);
-  const areThere = useMarks() !== null;
+  const room = usePicking() ? "pb-[clamp(56px,8vw,112px)]" : "pb-8";
+  // When a parent comes back to this page, there may be newer ones.
+  const marks = useMarks();
   return (
-    <KeepsPlace when={areThere}>
-      {areas.length > 0 ? (
-        <TopicMeadow topics={topicsIn(areas)} heading={heading} />
-      ) : (
-        <Land ground="hill" className="pt-6 pb-24 text-center">
-          <p className="text-lg">Nothing is on the list for Year {year}.</p>
-        </Land>
-      )}
-      {areas.map((area, i) => (
-        <AreaOfLand
-          key={area.name}
-          area={area}
-          layer={i}
-          first={topicsIn(areas.slice(0, i)).length}
-          note={i === 0 && <HowToRead list={list} />}
-        />
-      ))}
-      <Land ground={groundOf(areas.length)} className={`flex-1 pt-4 ${room}`}>
-        <p className="max-w-[60ch]">{notice}</p>
-        <p className="mt-2 text-[0.9375rem]">
-          {curriculum}, {edition}
-        </p>
+    <KeepsPlace when={marks}>
+      <Land className={`${GROUND} pt-3 ${room}`}>
+        {areas.length > 0 ? (
+          <Topics areas={areas} goal={goal} asked={asked} />
+        ) : (
+          <p className="py-10 text-center text-lg">Nothing is on the list for Year {year}.</p>
+        )}
+        <AboutTheList list={list} />
       </Land>
     </KeepsPlace>
   );
 }
 
-/** Above the first lines, where a parent meets a code and the leaves. */
-function HowToRead({ list: { areas, curriculum } }: { list: Syllabus }) {
-  const lines = areas.flatMap(({ topics }) => topics).flatMap(({ objectives }) => objectives);
-  const [first] = lines;
-  const canMake = useLeads() !== null;
-  const anyTogether = lines.some(({ practice }) => practice === "together");
+/** Below everything, for whoever wonders: what the petals and the codes are, and whose words. */
+function AboutTheList({ list: { areas, curriculum, edition, notice } }: { list: Syllabus }) {
+  const progress = useProgressHere();
+  const isGoing = progress && !progress.isMissing;
+  const [first] = areas.flatMap(({ topics }) => topics).flatMap(({ objectives }) => objectives);
   return (
-    <div className="mt-3 grid max-w-[62ch] gap-2">
-      {canMake && (
-        <p className="text-lg font-bold">Tap a line with an egg to make a game for it.</p>
-      )}
+    <div className="mt-8 grid gap-x-12 gap-y-2 text-[0.9375rem] text-far lg:grid-cols-2">
       {first && (
         <p>
-          The code with each line, such as {first.code}, is {curriculum}'s own number for it. You
-          only need it if you want to look it up.
+          {isGoing
+            ? "A flower's petals are painted as its topic goes better. "
+            : "Each petal is one thing to learn. "}
+          The code behind each goal, such as {first.code}, is {curriculum}'s own number, in case you
+          want to look it up.
         </p>
       )}
-      {anyTogether && <p>Two yellow leaves mean a game can't help, so do that one together.</p>}
+      <div>
+        <p>{notice}</p>
+        <p>
+          {curriculum}, {edition}
+        </p>
+      </div>
     </div>
   );
 }

@@ -1,0 +1,159 @@
+{
+  "title": "Brackets first",
+  "subject": "maths",
+  "year": 6,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "why": "Do the brackets first: 8 + 2 = 10. Then times by 5: 10 × 5 = 50.",
+        "goal": "6Ni.03",
+        "ask": "What is (8 + 2) × 5?",
+        "choices": [
+          "18",
+          "40",
+          "50"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q2",
+        "why": "Work left to right: 20 − 4 = 16. Then 16 + 6 = 22.",
+        "goal": "6Ni.03",
+        "ask": "What is 20 − 4 + 6?",
+        "choices": [
+          "10",
+          "2",
+          "22"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q3",
+        "why": "Do the times first: 3 × 7 = 21. Then add 9: 21 + 9 = 30.",
+        "goal": "6Ni.03",
+        "ask": "What is 3 × 7 + 9?",
+        "choices": [
+          "48",
+          "39",
+          "30"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q4",
+        "why": "Do the divide first: 15 ÷ 3 = 5. Then add 2: 5 + 2 = 7.",
+        "goal": "6Ni.03",
+        "ask": "What is 15 ÷ 3 + 2?",
+        "choices": [
+          "5",
+          "1",
+          "7"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q5",
+        "why": "Do the brackets first: 4 + 5 = 9. Then 9 × 6 = 54.",
+        "goal": "6Ni.03",
+        "ask": "What is (4 + 5) × 6?",
+        "choices": [
+          "54",
+          "34",
+          "90"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q6",
+        "why": "Do the times first: 8 × 2 = 16. Then add 7: 7 + 16 = 23.",
+        "goal": "6Ni.03",
+        "ask": "What is 7 + 8 × 2?",
+        "choices": [
+          "30",
+          "23",
+          "15"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q7",
+        "why": "Do the brackets first: 7 + 8 = 15. Then 15 × 2 = 30.",
+        "goal": "6Ni.03",
+        "ask": "What is (7 + 8) × 2?",
+        "choices": [
+          "23",
+          "15",
+          "30"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q8",
+        "why": "Do the times first: 6 × 10 = 60. Then 60 − 20 = 40.",
+        "goal": "6Ni.03",
+        "ask": "What is 6 × 10 − 20?",
+        "choices": [
+          "80",
+          "120",
+          "40"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q9",
+        "why": "Do the brackets first: 50 + 60 = 110. Then 110 ÷ 10 = 11.",
+        "goal": "6Ni.03",
+        "ask": "What is (50 + 60) ÷ 10?",
+        "choices": [
+          "11",
+          "56",
+          "560"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q10",
+        "why": "Do the times first: 9 × 8 = 72 and 7 × 5 = 35. Then 72 − 35 = 37.",
+        "goal": "6Ni.03",
+        "ask": "What is 9 × 8 − 7 × 5?",
+        "choices": [
+          "37",
+          "15",
+          "25"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q11",
+        "why": "Do the brackets first: 25 − 5 = 20. Then 100 ÷ 20 = 5.",
+        "goal": "6Ni.03",
+        "ask": "What is 100 ÷ (25 − 5)?",
+        "choices": [
+          "20",
+          "80",
+          "5"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q12",
+        "why": "Do the divide first: 100 ÷ 25 = 4. Then 4 − 5 = −1.",
+        "goal": "6Ni.03",
+        "ask": "What is 100 ÷ 25 − 5?",
+        "choices": [
+          "−1",
+          "5",
+          "20"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

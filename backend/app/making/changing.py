@@ -141,7 +141,9 @@ async def change_question(
         raise QuestionChangedError
     # Again, because another question may have changed: no two may be the same.
     saved = _with(game.content, before, _fields(new))
-    if _beside(before, latest) != _beside(before, content):
+    # One that was deleted meanwhile isn't in the way of anything.
+    were_beside = _beside(before, content)
+    if any(it not in were_beside for it in _beside(before, latest)):
         raise OtherPairChangedError
     gone = words_in(latest) - words_in(saved)
     game.content = saved.model_dump(mode="json")

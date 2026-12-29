@@ -1,0 +1,171 @@
+{
+  "title": "Days and months in order",
+  "subject": "maths",
+  "year": 1,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "order",
+    "items": [
+      {
+        "id": "q1",
+        "why": "The days go in order: Monday, Tuesday, Wednesday, Thursday, Friday.",
+        "goal": "1Gt.02",
+        "ask": "Start with Monday",
+        "cards": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ]
+      },
+      {
+        "id": "q2",
+        "why": "The days go in order: Saturday, Sunday, Monday, Tuesday, Wednesday.",
+        "goal": "1Gt.02",
+        "ask": "Start with Saturday",
+        "cards": [
+          "Saturday",
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday"
+        ]
+      },
+      {
+        "id": "q3",
+        "why": "The days go in order: Wednesday, Thursday, Friday, Saturday, Sunday.",
+        "goal": "1Gt.02",
+        "ask": "Start with Wednesday",
+        "cards": [
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ]
+      },
+      {
+        "id": "q4",
+        "why": "The days go in order: Friday, Saturday, Sunday, Monday, Tuesday.",
+        "goal": "1Gt.02",
+        "ask": "Start with Friday",
+        "cards": [
+          "Friday",
+          "Saturday",
+          "Sunday",
+          "Monday",
+          "Tuesday"
+        ]
+      },
+      {
+        "id": "q5",
+        "why": "The days go in order: Sunday, Monday, Tuesday, Wednesday, Thursday.",
+        "goal": "1Gt.02",
+        "ask": "Start with Sunday",
+        "cards": [
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday"
+        ]
+      },
+      {
+        "id": "q6",
+        "why": "The days go in order: Tuesday, Wednesday, Thursday, Friday, Saturday.",
+        "goal": "1Gt.02",
+        "ask": "Start with Tuesday",
+        "cards": [
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ]
+      },
+      {
+        "id": "q7",
+        "why": "The months go in order: June, July, August, September, October.",
+        "goal": "1Gt.02",
+        "ask": "Start with June",
+        "cards": [
+          "June",
+          "July",
+          "August",
+          "September",
+          "October"
+        ]
+      },
+      {
+        "id": "q8",
+        "why": "The months go in order: November, December, January, February, March.",
+        "goal": "1Gt.02",
+        "ask": "Start with November",
+        "cards": [
+          "November",
+          "December",
+          "January",
+          "February",
+          "March"
+        ]
+      },
+      {
+        "id": "q9",
+        "why": "The months go in order: August, September, October, November, December.",
+        "goal": "1Gt.02",
+        "ask": "Start with August",
+        "cards": [
+          "August",
+          "September",
+          "October",
+          "November",
+          "December"
+        ]
+      },
+      {
+        "id": "q10",
+        "why": "The months go in order: October, November, December, January, February.",
+        "goal": "1Gt.02",
+        "ask": "Start with October",
+        "cards": [
+          "October",
+          "November",
+          "December",
+          "January",
+          "February"
+        ]
+      },
+      {
+        "id": "q11",
+        "why": "The months go in order: April, May, June, July, August.",
+        "goal": "1Gt.02",
+        "ask": "Start with April",
+        "cards": [
+          "April",
+          "May",
+          "June",
+          "July",
+          "August"
+        ]
+      },
+      {
+        "id": "q12",
+        "why": "The months go in order: February, March, April, May, June.",
+        "goal": "1Gt.02",
+        "ask": "Start with February",
+        "cards": [
+          "February",
+          "March",
+          "April",
+          "May",
+          "June"
+        ]
+      }
+    ]
+  }
+}

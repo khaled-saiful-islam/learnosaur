@@ -53,7 +53,7 @@ def _plays(child_id: UUID, subject: Subject) -> Select[*tuple[Any, ...]]:
             SyllabusEdition.subject == subject,
             SyllabusEdition.offered,
             # A "do together" is never shown as covered (CURR-8).
-            Objective.practice == "game",
+            Objective.is_for_games,
         )
         .subquery()
     )

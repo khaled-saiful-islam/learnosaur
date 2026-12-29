@@ -2,7 +2,8 @@
 
 import unicodedata
 
-MOST_LETTERS = 300
+# Room for a whole idea: a story, what to practise, the traps, and how it gets harder (D-33).
+MOST_LETTERS = 600
 # They show nothing, but Hindi and some pictures need them.
 _JOINERS = {"\u200c", "\u200d"}
 # This one can stand for a space, also right before a name. `without_names` still needs to see it.

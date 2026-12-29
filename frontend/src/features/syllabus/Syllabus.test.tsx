@@ -7,7 +7,8 @@ import { AINA, DANISH } from "../../test/family";
 import { lookAgain } from "../../test/lookAgain";
 import { fakeServer, LET_IN, me, OFFERED, offering, type Sent } from "../../test/server";
 import { madeUp } from "../../test/syllabus";
-import type { Syllabus } from "./syllabus";
+import { goalIn, openTopic, screenIs, topicButton, topicList, topicsIn } from "../../test/topics";
+import type { Objective, Syllabus } from "./syllabus";
 
 const heading = (name: string | RegExp, level?: number) =>
   screen.findByRole("heading", { name, ...(level && { level }) });
@@ -15,7 +16,6 @@ const button = (name: string | RegExp) => screen.findByRole("button", { name });
 const link = (name: string | RegExp) => screen.findByRole("link", { name });
 const years = () => screen.findByRole("navigation", { name: "Years" });
 const year = async (name: string) => within(await years()).getByRole("link", { name });
-const meadow = () => screen.findByRole("navigation", { name: "Tap a flower to find a topic" });
 const listOf = (year: number, subject = "maths") =>
   `GET /api/syllabus/${subject}?year=${String(year)}`;
 const subjects = async () => within(await screen.findByRole("navigation", { name: "Subjects" }));
@@ -23,18 +23,20 @@ const namesOfSubjects = async () =>
   (await subjects()).getAllByRole("link").map(({ textContent }) => textContent);
 
 const YEAR_3 = madeUp(3);
-const topicsIn = ({ areas }: Syllabus) => areas.flatMap(({ topics }) => topics);
 const linesIn = (list: Syllabus) => topicsIn(list).flatMap(({ objectives }) => objectives);
-/** How many things on this line are painted in that colour */
-const painted = (line: Element, colour: "yolk" | "mark") =>
-  line.querySelectorAll(`[fill="var(--color-${colour})"]`).length;
-/** The code of the first line of a year. It's only there when that year's list is. */
-const firstOf = (year: number) => linesIn(madeUp(year))[0]?.code ?? "";
-const [LAST_TOPIC = { name: "", objectives: [] }] = topicsIn(YEAR_3).slice(-1);
+const isTogether = ({ practice }: Objective) => practice === "together";
+const isForGames = (it: Objective) => !isTogether(it);
+/** The code of the first goal of a year. It's only there when that year's list is. */
+const firstOf = (year: number) => linesIn(madeUp(year)).find(isForGames)?.code ?? "";
+const [FIRST_TOPIC, SECOND_TOPIC] = topicsIn(YEAR_3);
+const [LAST_TOPIC] = topicsIn(YEAR_3).slice(-1);
+if (!FIRST_TOPIC || !SECOND_TOPIC || !LAST_TOPIC) throw new Error("Too few topics");
+const nameOf = (one: Element) => one.querySelector("[data-name]")?.textContent;
 
 const syllabus = (sent: Sent[]) =>
   sent.map(({ route }) => route).filter((route) => route.includes("syllabus"));
 const NOT_READY = { status: 404, body: { detail: "The list for this subject isn't ready yet." } };
+const NO_MARKS = { "GET /api/children/*": { status: 500, body: {} } };
 
 type Routes = Parameters<typeof fakeServer>[0];
 function open(address = `/syllabus#${AINA.id}/maths`, routes: Routes = {}) {
@@ -56,19 +58,14 @@ function open(address = `/syllabus#${AINA.id}/maths`, routes: Routes = {}) {
   };
 }
 
-let broughtTo: { part: string | null; how: unknown }[] = [];
-let isWide = false;
+let broughtTo: (string | null)[] = [];
 beforeEach(() => {
   broughtTo = [];
-  Element.prototype.scrollIntoView = function (this: Element, how) {
-    broughtTo.push({ part: this.querySelector("h2, h3")?.textContent ?? null, how });
+  Element.prototype.scrollIntoView = function (this: Element) {
+    broughtTo.push(this.textContent);
   };
-  isWide = false;
-  vi.stubGlobal("matchMedia", (query: string) => ({
-    matches: query.includes("width") ? isWide : true,
-    addEventListener: () => undefined,
-    removeEventListener: () => undefined,
-  }));
+  vi.stubGlobal("scrollBy", () => undefined);
+  screenIs("wide", { still: true });
 });
 
 test("a parent goes from a child's nest to what they learn this year, and back", async () => {
@@ -91,83 +88,88 @@ test("each child's own name and year come with their list", async () => {
   expect(new Set(listsAsked())).toEqual(new Set([listOf(5)]));
 });
 
-test("every line is there in the server's order, under its area and topic, with its code", async () => {
-  open();
-  await screen.findByText(firstOf(3));
-  const names = (level: number) =>
-    screen.getAllByRole("heading", { level }).map(({ textContent }) => textContent);
-  expect(names(2)).toEqual([
-    "Tap a flower to find a topic",
-    ...YEAR_3.areas.map(({ name }) => name),
-  ]);
-  expect(names(3)).toEqual(topicsIn(YEAR_3).map(({ name }) => name));
-  for (const { name, objectives } of topicsIn(YEAR_3)) {
-    const lines = within(screen.getByRole("region", { name })).getAllByRole("listitem");
-    expect(lines.map(({ textContent }) => textContent)).toEqual(
-      objectives.map(({ words, code, practice }) =>
-        practice === "together"
-          ? `${words} ${code}Do this one together`
-          : `Make a game: ${words} ${code}`,
-      ),
+/** What the lines of an open topic say: first what a game can practise, then what it can't */
+const linesOf = ({ objectives }: { objectives: Objective[] }) => [
+  ...objectives.filter(isForGames).map(({ words, code }) => `${words} ${code} Make a game`),
+  ...objectives.filter(isTogether).map(({ words, code }) => `${words} ${code}`),
+];
+
+test.each(["wide", "narrow"] as const)(
+  "every topic is there in the server's order, under its area, and opens with all its goals (%s)",
+  async (size) => {
+    screenIs(size, { still: true });
+    const { user } = open();
+    const list = await topicList();
+    const areas = within(list).getAllByRole("heading", { level: 2 });
+    expect(areas.map(({ textContent }) => textContent)).toEqual(
+      YEAR_3.areas.map(({ name }) => name),
+    );
+    const topicsOf = (area: Element) =>
+      [...(area.nextElementSibling?.querySelectorAll("button") ?? [])].map(nameOf);
+    expect(areas.map(topicsOf)).toEqual(
+      YEAR_3.areas.map(({ topics }) => topics.map(({ name }) => name)),
+    );
+    for (const topic of topicsIn(YEAR_3)) {
+      const opens = await topicButton(topic.name);
+      if (opens.ariaCurrent !== "true") await user.click(opens);
+      await pass(600);
+      const region = screen.getByRole("region", { name: topic.name });
+      expect(screen.getAllByRole("region")).toEqual([region]);
+      const lines = within(region).getAllByRole("listitem");
+      expect(lines.map(({ textContent }) => textContent.replaceAll(/\s+/g, " "))).toEqual(
+        linesOf(topic),
+      );
+      // Read aloud without its line, each button still says which goal it's for.
+      expect(
+        within(region)
+          .queryAllByRole("link")
+          .map((it) => it.ariaLabel),
+      ).toEqual(topic.objectives.filter(isForGames).map(({ words }) => `Make a game: ${words}`));
+    }
+  },
+);
+
+test("what a game can't practise stands under its own heading, which says so once", async () => {
+  const { user } = open();
+  const mixed = topicsIn(YEAR_3).find(
+    ({ objectives }) => objectives.some(isTogether) && objectives.some(isForGames),
+  );
+  await user.click(await topicButton(mixed?.name ?? ""));
+  const apart = within(await openTopic());
+  const title = apart.getByRole("heading", { name: "Do these together" });
+  expect(apart.getAllByText(/no game can help/i)).toHaveLength(1);
+  for (const { code, practice } of mixed?.objectives ?? []) {
+    const after = title.compareDocumentPosition(apart.getByText(code));
+    expect(after, code).toBe(
+      practice === "together" ? Node.DOCUMENT_POSITION_FOLLOWING : Node.DOCUMENT_POSITION_PRECEDING,
     );
   }
 });
 
-test("in two columns every topic is still there once, under its own area", async () => {
-  isWide = true;
-  open();
-  await screen.findByText(firstOf(3));
-  const names = screen.getAllByRole("heading", { level: 3 }).map(({ textContent }) => textContent);
-  let from = 0;
-  for (const { topics } of YEAR_3.areas) {
-    const here = names.slice(from, from + topics.length);
-    expect(here.toSorted()).toEqual(topics.map(({ name }) => name).toSorted());
-    from += topics.length;
-  }
-  expect(names).toHaveLength(from);
+test("where a game can practise everything, nothing says to do it together", async () => {
+  const { user } = open();
+  const [all] = topicsIn(YEAR_3).filter(({ objectives }) => objectives.every(isForGames));
+  await user.click(await topicButton(all?.name ?? ""));
+  expect(await heading(all?.name ?? "")).toBeVisible();
+  expect(screen.queryByText(/together/i)).not.toBeInTheDocument();
 });
 
-test("only what a game can't practise says to do it together", async () => {
-  open();
-  await screen.findByText(firstOf(3));
-  const together = linesIn(YEAR_3).filter(({ practice }) => practice === "together");
-  expect(together.length).toBeGreaterThan(0);
-  expect(screen.getAllByText("Do this one together")).toHaveLength(together.length);
-  expect(screen.getByText(/Two yellow leaves/)).toBeVisible();
+test("a topic that's only for doing together says so, and has no other list", async () => {
+  const { user } = open();
+  const [all] = topicsIn(YEAR_3).filter(({ objectives }) => objectives.every(isTogether));
+  await user.click(await topicButton(all?.name ?? ""));
+  const apart = within(await openTopic());
+  expect(apart.getByRole("heading", { name: "Do these together" })).toBeVisible();
+  expect(apart.getAllByRole("list")).toHaveLength(1);
+  expect(apart.queryByRole("link")).not.toBeInTheDocument();
 });
 
-test("each line has the leaves of what it is: one green, or two yellow", async () => {
-  open();
-  await screen.findByText(firstOf(3));
-  for (const { code, practice } of linesIn(YEAR_3)) {
-    const line = screen.getByText(code).closest("li");
-    if (!line) throw new Error(`${code} isn't in a list`);
-    const stem = line.firstElementChild ?? line;
-    expect({ yellow: painted(stem, "yolk"), green: painted(stem, "mark") }, code).toEqual(
-      practice === "together" ? { yellow: 2, green: 0 } : { yellow: 0, green: 1 },
-    );
-  }
-});
-
-test("a parent reads what the codes are, before the first one", async () => {
+test("what the codes are is said once, below everything, with one of them", async () => {
   open();
   const first = await screen.findByText(firstOf(3));
   const explained = screen.getByText(/Made-up Primary's own number/);
-  expect(explained.compareDocumentPosition(first)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
-  expect(explained).toHaveTextContent(firstOf(3));
-});
-
-test("yellow leaves aren't explained where there are none", async () => {
-  const areas = YEAR_3.areas.map((area) => ({
-    ...area,
-    topics: area.topics.map((topic) => ({
-      ...topic,
-      objectives: topic.objectives.map((it) => ({ ...it, practice: "game" })),
-    })),
-  }));
-  open(undefined, { [listOf(3)]: { body: { ...YEAR_3, areas } } });
-  await screen.findByText(firstOf(3));
-  expect(screen.queryByText(/Two yellow leaves/)).not.toBeInTheDocument();
+  expect(first.compareDocumentPosition(explained)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  expect(explained).toHaveTextContent(linesIn(YEAR_3)[0]?.code ?? "nothing");
 });
 
 test("the edition and the server's notice are at the end, word for word", async () => {
@@ -176,10 +178,10 @@ test("the edition and the server's notice are at the end, word for word", async 
   expect(screen.getByText(`${YEAR_3.curriculum}, ${YEAR_3.edition}`)).toBeVisible();
 });
 
-test("without progress, a flower has one petal for each line of its topic", async () => {
-  open(undefined, { "GET /api/children/*": { status: 500, body: {} } });
-  expect(await screen.findByText("Each petal is one thing to learn.")).toBeVisible();
-  const flowers = within(within(await meadow()).getByRole("list")).getAllByRole("button");
+test("without progress, a flower has one petal for each goal of its topic", async () => {
+  open(undefined, NO_MARKS);
+  expect(await screen.findByText(/petal/)).toBeVisible();
+  const flowers = within(await topicList()).getAllByRole("button");
   expect(flowers.map(({ textContent }) => textContent)).toEqual(
     topicsIn(YEAR_3).map(({ name }) => name),
   );
@@ -188,26 +190,126 @@ test("without progress, a flower has one petal for each line of its topic", asyn
   );
 });
 
-test.each([false, true])(
-  "a flower brings the parent to its topic, and there's a way back up (wide: %s)",
-  async (wide) => {
-    isWide = wide;
-    const { user } = open();
-    for (const { name } of topicsIn(YEAR_3)) {
-      await user.click(within(await meadow()).getByRole("button", { name }));
-      expect(await heading(name, 3)).toHaveFocus();
-      // Someone who asked for less movement isn't scrolled past everything.
-      expect(broughtTo.at(-1)).toEqual({ part: name, how: { behavior: "auto" } });
-    }
-    const ways = screen.getAllByRole("button", { name: "All topics" });
-    expect(ways).toHaveLength(YEAR_3.areas.length);
-    for (const up of ways) {
-      await user.click(up);
-      expect(await heading("Tap a flower to find a topic")).toHaveFocus();
-      expect(broughtTo.at(-1)?.part).toBe("Tap a flower to find a topic");
-    }
+test("beside each other, a topic opens on the right and the parent goes on from its name", async () => {
+  const { user } = open(undefined, NO_MARKS);
+  // One is always open.
+  expect(await heading(FIRST_TOPIC.name)).toBeVisible();
+  expect(await topicButton(FIRST_TOPIC.name)).toHaveAttribute("aria-current", "true");
+  for (const { name } of topicsIn(YEAR_3).toReversed()) {
+    await user.click(await topicButton(name));
+    expect(await heading(name)).toHaveFocus();
+    const current = within(await topicList())
+      .getAllByRole("button")
+      .filter((one) => one.ariaCurrent === "true");
+    expect(current).toEqual([await topicButton(name)]);
+  }
+  // It's all on the screen, so the page stays where it is.
+  expect(broughtTo).toEqual([]);
+  // Someone who opens what's open already means to go there.
+  (await topicButton(FIRST_TOPIC.name)).focus();
+  await user.keyboard("{Enter}");
+  expect(await heading(FIRST_TOPIC.name)).toHaveFocus();
+});
+
+test("a topic whose name would be off the screen is brought into sight", async () => {
+  const { user } = open(undefined, NO_MARKS);
+  await heading(FIRST_TOPIC.name);
+  vi.spyOn(HTMLHeadingElement.prototype, "getBoundingClientRect").mockReturnValue(
+    new DOMRect(0, -300, 200, 30),
+  );
+  await user.click(await topicButton(LAST_TOPIC.name));
+  expect(broughtTo).toHaveLength(1);
+  expect(broughtTo[0]).toContain(LAST_TOPIC.name);
+});
+
+test("on a phone nothing is open at first. A topic opens in its place, one at a time", async () => {
+  screenIs("narrow", { still: true });
+  const { user } = open(undefined, NO_MARKS);
+  const [first, second] = [
+    await topicButton(FIRST_TOPIC.name),
+    await topicButton(SECOND_TOPIC.name),
+  ];
+  expect(screen.queryByRole("region")).not.toBeInTheDocument();
+  expect(first).toHaveAttribute("aria-expanded", "false");
+  await user.click(first);
+  expect(first).toHaveAttribute("aria-expanded", "true");
+  // The finger and the keyboard stay on the name, and the goals come right after it.
+  expect(first).toHaveFocus();
+  expect(first.closest("li")).toContainElement(await openTopic());
+  await user.tab();
+  expect(within(await openTopic()).getAllByRole("link")[0]).toHaveFocus();
+  await user.click(second);
+  expect(first).toHaveAttribute("aria-expanded", "false");
+  expect(second.closest("li")).toContainElement(await openTopic());
+  await pass(600);
+  await user.click(second);
+  expect(screen.queryByRole("region")).not.toBeInTheDocument();
+});
+
+test("on a phone a double tap opens a topic, and doesn't close it again", async () => {
+  screenIs("narrow", { still: true });
+  const { user } = open(undefined, NO_MARKS);
+  await user.dblClick(await topicButton(SECOND_TOPIC.name));
+  expect(await topicButton(SECOND_TOPIC.name)).toHaveAttribute("aria-expanded", "true");
+});
+
+test("on a phone the name stays under the finger when the topic above it closes", async () => {
+  screenIs("narrow", { still: true });
+  const moved: number[] = [];
+  vi.stubGlobal("scrollBy", (_: number, down: number) => moved.push(down));
+  const { user } = open(undefined, NO_MARKS);
+  const [first, second] = [
+    await topicButton(FIRST_TOPIC.name),
+    await topicButton(SECOND_TOPIC.name),
+  ];
+  await user.click(first);
+  // The open topic above it takes 1000 px. Without those, its own place is above the screen, and
+  // its name is only held at the top.
+  const place = second.closest("li");
+  if (!place) throw new Error("It isn't in a list");
+  const top = () => (first.ariaExpanded === "true" ? 700 : -300);
+  place.getBoundingClientRect = () => new DOMRect(0, top());
+  second.getBoundingClientRect = () => new DOMRect(0, Math.max(0, top()));
+  moved.length = 0;
+  await user.click(second);
+  expect(moved[0]).toBe(-1000);
+});
+
+test("on a phone a topic that closes leaves its name where it was held", async () => {
+  screenIs("narrow", { still: true });
+  const moved: number[] = [];
+  vi.stubGlobal("scrollBy", (_: number, down: number) => moved.push(down));
+  const { user } = open(undefined, NO_MARKS);
+  const name = await topicButton(SECOND_TOPIC.name);
+  await user.click(name);
+  await pass(600);
+  const place = name.closest("li");
+  if (!place) throw new Error("It isn't in a list");
+  // They've read 500 px of it.
+  place.getBoundingClientRect = () => new DOMRect(0, -500);
+  name.getBoundingClientRect = () => new DOMRect(0, name.ariaExpanded === "true" ? 0 : -500);
+  moved.length = 0;
+  await user.click(name);
+  expect(name.ariaExpanded).toBe("false");
+  expect(moved[0]).toBe(-500);
+});
+
+test.each(["wide", "narrow"] as const)(
+  "an address with a goal opens its topic, and they go on from that goal (%s)",
+  async (size) => {
+    screenIs(size, { still: true });
+    const goal = LAST_TOPIC.objectives.find(isForGames);
+    open(`/syllabus#${AINA.id}/maths/3/${goal?.code ?? ""}`);
+    expect(await screen.findByRole("region", { name: LAST_TOPIC.name })).toBeVisible();
+    expect(await link(`Make a game: ${goal?.words ?? ""}`)).toHaveFocus();
   },
 );
+
+test("an address with a goal that doesn't exist opens as usual", async () => {
+  open(`/syllabus#${AINA.id}/maths/3/9Zz.99`);
+  expect(await heading(FIRST_TOPIC.name)).toBeVisible();
+  expect(await heading("What Aina learns in Maths", 1)).toHaveFocus();
+});
 
 test("another year is named clearly, and Back still leads to the nests", async () => {
   const { user } = open("/parent");
@@ -215,7 +317,9 @@ test("another year is named clearly, and Back still leads to the nests", async (
   expect(await year("Year 3")).toHaveAttribute("aria-current", "page");
   await user.click(await year("Year 5"));
   expect(await heading("What Year 5 learns in Maths", 1)).toHaveFocus();
-  expect(screen.getByRole("main")).toHaveTextContent("Aina is in Year 3.");
+  expect(await screen.findByText(/Games are always for/)).toHaveTextContent(
+    "Games are always for Aina's own year, Year 3.",
+  );
   expect(await year("Year 5")).toHaveAttribute("aria-current", "page");
   expect(await year("Year 3")).not.toHaveAttribute("aria-current");
   expect(await screen.findByText(firstOf(5))).toBeVisible();
@@ -302,7 +406,7 @@ test("without internet the parent can try again, or look at another year", async
   expect(await screen.findByText(firstOf(3))).toBeVisible();
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   // The button they pressed is gone, so they go on from the list.
-  expect(await heading("Tap a flower to find a topic")).toHaveFocus();
+  expect(await topicList()).toHaveFocus();
 });
 
 test("a list that comes by itself takes nobody away from where they are", async () => {
@@ -323,7 +427,7 @@ test("trying again without luck keeps the button in hand", async () => {
     expect(await button("Try again")).toHaveFocus();
   });
   await user.keyboard("{Enter}");
-  expect(await heading("Tap a flower to find a topic")).toHaveFocus();
+  expect(await topicList()).toHaveFocus();
 });
 
 test("a list that's open stays when the internet goes", async () => {
@@ -364,7 +468,8 @@ test("a list that isn't ready is no alarm: the server says so, in its own words"
 test("a year with nothing in it says so", async () => {
   open(undefined, { [listOf(3)]: { body: { ...YEAR_3, areas: [] } } });
   expect(await screen.findByText("Nothing is on the list for Year 3.")).toBeVisible();
-  expect(screen.queryByText(/Tap a flower/)).not.toBeInTheDocument();
+  expect(screen.queryByLabelText("Topics")).not.toBeInTheDocument();
+  expect(screen.queryByText(/own number/)).not.toBeInTheDocument();
   expect(screen.getByText(YEAR_3.notice)).toBeVisible();
 });
 
@@ -404,8 +509,8 @@ test("a guest is asked to sign in", async () => {
   expect([...listsAsked(), ...subjectsAsked()]).toEqual([]);
 });
 
-test("the keyboard reaches everything: years, flowers, then the way back up", async () => {
-  const { user } = open();
+test("the keyboard reaches everything: years, topics, then the goals of the open one", async () => {
+  const { user } = open(undefined, NO_MARKS);
   await screen.findByText(firstOf(3));
   (await heading("What Aina learns in Maths", 1)).focus();
   await user.tab();
@@ -414,16 +519,28 @@ test("the keyboard reaches everything: years, flowers, then the way back up", as
   await user.keyboard("{Enter}");
   expect(await heading("What Year 2 learns in Maths", 1)).toHaveFocus();
   await screen.findByText(firstOf(2));
-  for (let i = 0; i < 7; i++) await user.tab();
-  const [first] = within(await meadow()).getAllByRole("button");
-  expect(first).toHaveFocus();
-  within(await meadow())
-    .getByRole("button", { name: LAST_TOPIC.name })
-    .focus();
-  await user.keyboard("{Enter}");
-  expect(await heading(LAST_TOPIC.name, 3)).toHaveFocus();
+  await user.click(await year("Year 3"));
+  await screen.findByText(firstOf(3));
+  (await year("Year 6")).focus();
   await user.tab();
-  expect(screen.getAllByRole("button", { name: "All topics" }).at(-1)).toHaveFocus();
+  expect(await button("Try again")).toHaveFocus();
+  await user.tab();
+  expect(await topicButton(FIRST_TOPIC.name)).toHaveFocus();
+  (await topicButton(LAST_TOPIC.name)).focus();
+  await user.keyboard("{Enter}");
+  expect(await heading(LAST_TOPIC.name)).toHaveFocus();
+  await user.tab();
+  expect(await link(`Make a game: ${LAST_TOPIC.objectives[0]?.words ?? ""}`)).toHaveFocus();
+});
+
+test("another year opens with its own first topic", async () => {
+  const { user } = open(undefined, NO_MARKS);
+  await user.click(await topicButton(LAST_TOPIC.name));
+  await user.click(await year("Year 5"));
+  await screen.findByText(firstOf(5));
+  expect(await topicButton(FIRST_TOPIC.name)).toHaveAttribute("aria-current", "true");
+  await goalIn(madeUp(5), topicsIn(madeUp(5)).at(-1)?.objectives[0]?.code ?? "", user);
+  expect(await heading(LAST_TOPIC.name)).toBeVisible();
 });
 
 /** English is offered too. */
@@ -497,7 +614,7 @@ test("a subject whose list isn't ready shows no years, and the way to the others
   expect(await screen.findByText(NOT_READY.body.detail)).toBeVisible();
   expect(await namesOfSubjects()).toEqual(["Maths", "English"]);
   expect(screen.queryByRole("navigation", { name: "Years" })).toBeNull();
-  expect(screen.queryByText(/Look at any year/)).toBeNull();
+  expect(screen.queryByText(/doing well|practising|practised/i)).toBeNull();
   await user.click((await subjects()).getByRole("link", { name: "Maths" }));
   expect(await screen.findByText(firstOf(3))).toBeVisible();
   expect(await years()).toBeVisible();

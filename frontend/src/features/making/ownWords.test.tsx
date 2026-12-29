@@ -191,7 +191,7 @@ test("words that a suggestion took the place of stay with their child too", asyn
     "POST /api/prompts": { body: { prompt: "Ten nests", goals: [] } },
   });
   await user.type(await promptBox(), "Eggs for tea");
-  await user.click(await button("Suggest a prompt"));
+  await user.click(await button("Suggest an idea"));
   expect(await button(PUT_BACK)).toBeVisible();
   await change(user, "Aina", "Danish");
   expect(putBack()).toBeNull();
@@ -204,7 +204,7 @@ test("a suggestion that comes when the other child's page is open changes nothin
     "POST /api/prompts": () => new Promise((resolve) => (answer = resolve)),
   });
   await user.type(await promptBox(), "Eggs for tea");
-  await user.click(await button("Suggest a prompt"));
+  await user.click(await button("Suggest an idea"));
   // The browser's own Back or Forward can do this at any time.
   act(() => {
     goAcross(FOR_DANISH);
@@ -236,4 +236,65 @@ test("a game that was made a moment ago is made again for the same child, also w
   expect(await promptBox()).toHaveValue("Rounding, with eggs");
   await change(user, "Danish", "Aina");
   expect(await promptBox()).toHaveValue("");
+});
+
+const AT_A_GOAL = makeWith(AINA.id, "maths", "3Ni.01");
+const DIDNT_WORK = [{ step: "failed", problem: "It didn't work this time." }] as const;
+
+async function expectWordsBack(user: User, words = "Eggs for tea") {
+  await user.click(await button(PUT_BACK));
+  expect(await promptBox()).toHaveValue(words);
+}
+
+test("the words of a game that didn't work aren't lost when the page is filled for a goal", async () => {
+  const id = await startForAina();
+  const failed = openMaking(`${FOR_AINA}/${id}`, [...DIDNT_WORK]);
+  expect(await promptBox()).toHaveValue("Eggs for tea");
+  failed.unmount();
+  const { user } = openMaking(AT_A_GOAL);
+  expect(await promptBox()).toHaveValue("");
+  await expectWordsBack(user);
+});
+
+test("nor when another game is made again", async () => {
+  const id = await startForAina();
+  const failed = openMaking(`${FOR_AINA}/${id}`, [...DIDNT_WORK]);
+  await promptBox();
+  failed.unmount();
+  const { user } = openMaking(`/game#${GAME.id}`, [{}], {
+    [`GET /api/games/${GAME.id}`]: { body: { ...GAME, shared_with: [AINA.id] } },
+  });
+  await user.click(await button("Make it again"));
+  expect(await sentence()).toContain("for Aina");
+  await expectWordsBack(user);
+});
+
+test("nor when it only fails while they're writing the next one", async () => {
+  const id = await startForAina();
+  const next = openMaking(AT_A_GOAL, [...GOING]);
+  await next.user.type(await promptBox(), "Shells");
+  // Nobody knows yet that it won't work, so there's nothing to put back.
+  expect(putBack()).toBeNull();
+  next.unmount();
+  const { user } = openMaking(`${FOR_AINA}/${id}`, [...DIDNT_WORK]);
+  expect(await promptBox()).toHaveValue("Shells");
+  await expectWordsBack(user);
+  await later(600);
+  await expectWordsBack(user, "Shells");
+});
+
+test("an idea of ours that didn't work isn't kept as if it was theirs", async () => {
+  const idea = { "POST /api/prompts": { body: { prompt: "Ten nests", goals: [] } } };
+  const first = openMaking(FOR_AINA, [...GOING], idea);
+  await first.user.click(await button("Suggest an idea"));
+  await screen.findByDisplayValue("Ten nests");
+  await first.user.click(await button("Make this game"));
+  await heading("Making a game for Aina");
+  first.unmount();
+  const next = openMaking(AT_A_GOAL, [...GOING]);
+  await promptBox();
+  next.unmount();
+  openMaking(`${FOR_AINA}/${first.asks()[0]?.id ?? ""}`, [...DIDNT_WORK]);
+  await promptBox();
+  expect(putBack()).toBeNull();
 });

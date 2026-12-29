@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Button } from "../../ui/Button";
+import { useEscape } from "../../ui/useEscape";
 import { useGame } from "./GameContext";
 import { Hear } from "./Hear";
 import { LIT, useLit } from "./lit";
@@ -23,17 +24,10 @@ export function AskToStop({ onStay, onStop }: { onStay: () => void; onStop: () =
   useEffect(() => {
     stay.current?.querySelector("button")?.focus();
   }, []);
+  useEscape(onStay);
   return (
     <div className="fixed inset-0 z-40 grid place-items-center overflow-auto bg-ink/45 py-4">
-      <div
-        role="alertdialog"
-        aria-modal="true"
-        aria-labelledby="ask-to-stop"
-        className="w-full"
-        onKeyDown={({ key }) => {
-          if (key === "Escape") onStay();
-        }}
-      >
+      <div role="alertdialog" aria-modal="true" aria-labelledby="ask-to-stop" className="w-full">
         <Paper>
           <h2 id="ask-to-stop" className="text-[clamp(1.625rem,4vw,2.125rem)]">
             {PHRASES.wantToStop}

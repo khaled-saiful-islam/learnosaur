@@ -55,6 +55,16 @@ test("a game can be made again, with everything filled in to change", async () =
   expect(ask?.id).not.toBe(GAME.id);
 });
 
+test("one of our own games can have more goals than a new one may: the first three stay", async () => {
+  const goals = TO_PICK.slice(0, 4).map(({ code, words }) => ({ code, words }));
+  expect(goals).toHaveLength(4);
+  const { user, asks } = openMaking(HERE, [{}], withGame({ goals }));
+  await user.click(await button("Make it again"));
+  await user.click(await button("Make this game"));
+  await later(0);
+  expect(asks()[0]?.goals).toEqual(goals.slice(0, 3).map(({ code }) => code));
+});
+
 test("Back leads to the game, and the old one is still there", async () => {
   const { user } = openMaking(HERE);
   await user.click(await button("Make it again"));
@@ -149,6 +159,16 @@ test("a game that's being made meanwhile isn't forgotten", async () => {
   // It really goes to the nests, not back to the game they came from.
   await user.click(await button("Back to nests"));
   expect(await screen.findByRole("link", { name: /Making your game/ })).toBeVisible();
+});
+
+test("while it's being made again, Back to nests doesn't lead to the old game", async () => {
+  const { user } = openMaking(`/game#${GAME.id}`, [{ step: "writing" }]);
+  await user.click(await button("Make it again"));
+  await user.click(await button("Make this game"));
+  await heading("Making a game for Aina");
+  await later(600);
+  await user.click(await button("Back to nests"));
+  expect(await heading("What will they play next?")).toBeVisible();
 });
 
 test("the note goes when the next game starts with an empty page", async () => {

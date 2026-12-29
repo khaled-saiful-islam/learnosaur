@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { addChildren, AINA, newParent, pause } from "./family";
 import { setTextSize } from "./looks";
+import { listOf, show } from "./topics";
 
 /** Someone without a mouse has to see where they are, on every page with something held in place. */
 
@@ -61,6 +62,7 @@ for (const [name, path] of [
   ["the map", (aina: string) => `/syllabus#${aina}/maths`],
   ["picking what a game practises", (aina: string) => `/make#${aina}/goals`],
   ["making a game", (aina: string) => `/make#${aina}`],
+  ["the Games bank", (aina: string) => `/bank#child=${aina}`],
 ] as const)
   for (const percent of [100, 200])
     test(`the keyboard is always in sight: ${name}, text at ${String(percent)}%`, async ({
@@ -74,6 +76,9 @@ for (const [name, path] of [
       await page.goto(path(aina));
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await page.waitForLoadState("networkidle");
+      // The topics are longer than the screen, and so is this one.
+      if (!["making a game", "the Games bank"].includes(name))
+        await show(page, (await listOf(page)).longest.name);
       await setTextSize(page, percent);
       for (const width of [390, 1024, 1440]) {
         await page.setViewportSize({ width, height: 900 });

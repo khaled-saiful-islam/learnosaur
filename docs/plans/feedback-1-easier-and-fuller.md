@@ -28,6 +28,7 @@ The owner tested the app and gave ten points: "your job is to handle each of the
 | 12 | The golden egg's zigzag line isn't finished. | The crack goes from one side to the other. | 7 |
 | 13 | It should glow only when you point at it. | The light comes on while someone points at it, reaches it with the keyboard or presses it. | 7 |
 | 14 | The sign-in page doesn't match the background and looks weird. | One landscape, with the form on a sheet of paper that stands on the hill. | 1 |
+| 15 | Changing between Parents and Children on the sign-in page flickers. | The page stands still and only the words change, with a soft movement. Checked in every frame that the browser draws. From "Create your account", which needs a taller paper, the picture glides instead of jumping. | 1 |
 
 ## Rules for every page
 
@@ -48,30 +49,31 @@ The owner tested the app and gave ten points: "your job is to handle each of the
 
 ### Task 2: 12 questions, and any of them can go (GAME-6, SHARE-4)
 
-- [ ] A new game has 10 to 12 questions, of every kind
-- [ ] A game with more asks 12 of them in a round, other ones each time, with every goal and every nest in it
-- [ ] The parent deletes a question. A child who's playing can still finish
+- [x] A new game has 10 to 12 questions, of every kind (18 games by the real AI on 2026-12-29: all five kinds, each with 10 to 12)
+- [x] A game with more asks 12 of them in a round, other ones each time, with every goal and every nest in it
+- [x] The parent deletes a question. A child who's playing can still finish
 
 ### Task 3: Ideas worth playing (MAKE-3)
 
-- [ ] AI writes the suggestion: a story, what to practise exactly, which mistakes to set as traps, how it gets harder
-- [ ] Each tap gives another one. If AI is silent, code writes one that's detailed too
-- [ ] The lead reads 20 suggestions, and makes games from 5 of them
+- [x] AI writes the suggestion: a story, what to practise exactly, which mistakes to set as traps, how it gets harder
+- [x] Each tap gives another one, also built from other sentences. If AI is silent, code writes one that's detailed too
+- [x] The lead reads 20 suggestions, and makes games from 5 of them
 
 ### Task 4: What they learn, one topic at a time (CURR-2, PROG-1, MAKE-12)
 
-- [ ] Topics by area on the left, one open topic on the right. On a phone a topic opens in its place
-- [ ] The same list for picking goals for a game
+- [x] Topics by area on the left, one open topic on the right. On a phone a topic opens in its place
+- [x] The same list for picking goals for a game
+- [x] `qa` checks both
 
 ### Task 5: Shelves and dragging (SHARE-3)
 
-- [ ] One shelf for the games that wait and one for each nest, with pages
-- [ ] Drag an egg into a nest with a mouse or a finger, or use **Put in a nest**. **Take it out again** undoes it
+- [x] One shelf for the games that wait and one for each nest, with pages
+- [x] Drag an egg into a nest with a mouse or a finger, or use **Put in a nest**. **Take it out again** undoes it
 
 ### Task 6: A child's own valley (CHILD-1, CHILD-3)
 
-- [ ] The first screen is full: the child's dinosaur, the next game to play, the others on a path
-- [ ] What they've finished with 3 stars lives on in their valley
+- [x] The first screen is full: the child's dinosaur, the next game to play, the others on a path
+- [x] What they've finished with 3 stars lives on in their valley
 
 ### Task 7: Moving from page to page, and the glowing egg
 
@@ -79,7 +81,15 @@ The owner tested the app and gave ten points: "your job is to handle each of the
 - [x] **Make a game** glows (MAKE-1)
 - [x] An egg for each subject, also while a game is being made (QUAL-3)
 
-### Task 8: All together
+### Task 8: All together, at the end
 
-- [ ] `make check` and `make e2e` pass
+- [x] `make check` and `make e2e` pass
 - [ ] The lead looks at every page in the owner's Chrome, and shows the owner
+
+## Found on the way, not part of this round
+
+- **Make a game** and the lower half of a game's own page leave the right side empty on a wide screen. The owner didn't ask for it, so it waits for their yes.
+
+## What comes after
+
+The owner on 2026-12-29: first this feedback, then the [Games bank](games-bank.md), then the rest of [Phase 6](phase-6-three-more-subjects.md), and then the whole team stops.

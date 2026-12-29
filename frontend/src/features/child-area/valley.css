@@ -1,0 +1,466 @@
+/*
+ * A child's own valley (`Dashboard.tsx`, `ui/art/Valley.tsx`). It has to fit on one screen, so what
+ * stands in it is measured by that screen's width and height, whichever is smaller. The words
+ * decide the rest, and they're measured in rem.
+ *
+ * On a phone the sign stands under the nest. On a wide screen it stands beside it.
+ */
+.valley-page {
+  container: valley / inline-size;
+  --nest: min(48vw, 34vh);
+  --dinosaur: calc(var(--nest) * 0.85);
+  --egg: min(23vw, 13vh, 112px);
+  --baby: min(11vw, 6vh);
+  /* How far the far hill rises above whatever stands in front of it */
+  --lift: min(15vw, 8vh);
+  --peak: min(22vw, 11vh);
+  --sun: min(78vw, 40vh);
+  --volcano: 84%;
+  /* The path goes up and down a little between two eggs. */
+  --dip: 16px;
+  --edge: clamp(20px, 3vw, 60px);
+}
+
+/* The sky, with the words in it. Below them there's room for the babies, and for all of the volcano. */
+.valley-hello {
+  padding-bottom: max(
+    var(--lift) + var(--baby),
+    var(--lift) * 0.8 + var(--peak) - var(--nest) * 0.13 + 6px
+  );
+}
+.valley-about {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+/* What stands on the near hill: the dinosaur, the nest and the sign */
+.valley-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  margin-top: auto;
+  padding-bottom: calc(var(--edge) + 16px);
+}
+.valley-land {
+  grid-area: 1 / 1 / 2 / -1;
+  align-self: stretch;
+  margin-inline: calc(max(20px, 5vw) * -1);
+  z-index: -1;
+}
+.valley-dinosaur {
+  grid-area: 1 / 1;
+  width: var(--dinosaur);
+  height: calc(var(--dinosaur) * 0.78);
+  transform-origin: 50% 100%;
+}
+/*
+ * It looks where `useLooks.ts` says, from -1 to 1. Both parts of the eye move just as far, and
+ * each measures that by its own size.
+ */
+.valley-dinosaur :is(.pupil, .pupil-light) {
+  --far: 24.5%;
+  transform-box: fill-box;
+  translate: calc(var(--look-x, 0) * var(--far)) calc(var(--look-y, 0) * var(--far));
+  transition: translate 0.2s;
+}
+.valley-dinosaur .pupil-light {
+  --far: 79.4%;
+}
+.valley-next,
+.valley-next > button {
+  grid-area: 1 / 1 / 3 / -1;
+  display: grid;
+  grid-template: subgrid / subgrid;
+  align-items: end;
+}
+.valley-nest {
+  grid-area: 1 / 2;
+  width: var(--nest);
+}
+.valley-empty {
+  height: calc(var(--nest) * 0.2);
+}
+.valley-sign {
+  grid-area: 2 / 1 / 3 / -1;
+  margin-top: calc(1.1rem + 6px);
+}
+.valley-board {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  --above: 16px;
+  padding: var(--above) 18px 20px;
+  text-align: center;
+}
+/* Why this game is next. It's pinned to the top of the board. */
+.valley-why {
+  margin-top: calc(var(--above) * -1 - 1.1rem);
+}
+.valley-board::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 3px dotted var(--color-rose);
+  border-radius: 20px 15px 22px 13px / 15px 22px 13px 20px;
+  opacity: 0.55;
+}
+.valley-posts {
+  position: absolute;
+  inset: 40% 18% calc(-26px - var(--nest) * 0.05);
+  z-index: -1;
+  border-inline: calc(14px * var(--big)) solid var(--color-wine);
+}
+.valley-title {
+  font-size: min(1.75rem, 8.4vw);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+/* The picture behind it, measured from their feet */
+.valley-far {
+  bottom: 0;
+  height: calc(100% + var(--lift));
+}
+.valley-if-wide {
+  display: none;
+}
+.valley-near {
+  top: calc(100% - var(--nest) * 0.19);
+  height: max(70vw, 900px);
+}
+.valley-sun {
+  width: var(--sun);
+  height: var(--sun);
+  left: 26%;
+  bottom: calc((100% + var(--lift)) * 0.86 - var(--sun) * 0.5);
+  translate: -50% 0;
+}
+.valley-volcano {
+  height: var(--peak);
+  left: var(--volcano);
+  bottom: calc((100% + var(--lift)) * 0.8);
+  translate: -50% 0;
+}
+.valley-baby {
+  left: var(--phone-x);
+  bottom: var(--phone-y);
+  width: var(--baby);
+  height: var(--baby);
+  translate: -50% calc(var(--near) * 9% + 3%);
+}
+/* They say hello once, when the page opens. */
+.valley-cheer {
+  animation: hop 0.55s ease-in-out;
+}
+/* A print keeps its shape, and grows on large screens as the words do. */
+.valley-print {
+  width: calc(100% / var(--big));
+  height: calc(100% / var(--big));
+  transform: scale(var(--big));
+}
+.valley-edge {
+  bottom: calc(100% - 1px);
+  height: var(--edge);
+}
+
+/* Without a path the picture has room for a larger sun and volcano. */
+.valley-page[data-path="false"] {
+  --lift: min(26vw, 13vh);
+  --peak: min(28vw, 15vh);
+  --sun: min(100vw, 50vh);
+  --volcano: 76%;
+}
+
+/*
+ * A short phone: everything is a little lower, so Play is always on the first screen and the first
+ * eggs of the path still look in. Very short is a small phone with the bars of its browser.
+ */
+@media (max-width: 480px) and (max-height: 720px) {
+  .valley-page[data-path="true"] {
+    --nest: min(48vw, 21vh);
+    --lift: min(15vw, 6vh);
+  }
+  .valley-page[data-path="false"] {
+    --nest: min(48vw, 28vh);
+    --lift: min(20vw, 9vh);
+    --peak: min(24vw, 12vh);
+  }
+  /* Both buttons stay on one line, also on the narrowest phone. */
+  .valley-page > header {
+    gap: 8px;
+  }
+  .valley-page > header > :is(a, button) {
+    padding-inline: min(14px, 3.2vw);
+  }
+  /* The words stand beside the hello if they fit there. That's a whole line more for the eggs. */
+  .valley-hello {
+    margin-bottom: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 14px;
+  }
+  .valley-hello h1 {
+    font-size: min(2.25rem, 10vw);
+  }
+  /* Who has stars knows how to begin, so the stars take the place of that hint. */
+  .valley-about > p:not(:last-child) {
+    display: none;
+  }
+  /* A star or an egg with a number says enough. A screen reader still says the word. */
+  .valley-word {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .valley-title {
+    font-size: min(1.5rem, 7.2vw);
+  }
+}
+@media (max-width: 480px) and (max-height: 620px) {
+  .valley-page > header {
+    padding-block: 8px;
+  }
+  .valley-page[data-path="true"] {
+    --nest: min(48vw, 17vh);
+    --lift: min(15vw, 5vh);
+    --baby: min(11vw, 5vh);
+    --peak: min(22vw, 7.5vh);
+  }
+  .valley-page[data-path="false"] {
+    --nest: min(48vw, 21vh);
+    --lift: min(20vw, 7vh);
+    --peak: min(24vw, 10vh);
+  }
+  .valley-stage {
+    padding-bottom: calc(var(--edge) + 8px);
+  }
+}
+
+/* The land in front, with the path */
+.valley-front {
+  height: 7vh;
+}
+/* What grows there, behind the words */
+.valley-plants {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+/* In front of the hill's edge, or it cuts them in two. Behind everything that can be tapped. */
+.valley-ferns {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.valley-plants > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.valley-path {
+  padding-block: 2px 20px;
+}
+.valley-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  row-gap: 10px;
+}
+.valley-pages {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.valley-stone {
+  width: calc(100% / var(--across));
+  max-width: 18rem;
+}
+.valley-stone[data-low="true"] {
+  translate: 0 var(--dip);
+}
+/* The row below starts under the lower half of this one. */
+.valley-stone {
+  padding-bottom: var(--dip);
+}
+.valley-egg {
+  width: var(--egg);
+}
+/* A flat stone in the path. The egg stands in the middle of it. */
+.valley-flat {
+  position: absolute;
+  bottom: -9%;
+  left: -14%;
+  width: 128%;
+}
+.valley-stars {
+  width: 4rem;
+}
+.valley-sign .valley-stars {
+  width: 5.75rem;
+}
+.valley-track {
+  top: calc(var(--egg) * 1.27 - 50px);
+  height: 100px;
+}
+.valley-track-shade {
+  stroke-width: calc(44px * var(--big));
+}
+.valley-track-ground {
+  stroke-width: calc(36px * var(--big));
+}
+.valley-track-dots {
+  stroke-width: calc(5px * var(--big));
+  stroke-dasharray: 0.1 calc(15px * var(--big));
+}
+.valley-arrow {
+  position: relative;
+  width: calc(76px * var(--big));
+  height: calc(76px * var(--big));
+}
+.valley-arrow[data-way="next"] {
+  grid-column: 2;
+  justify-self: end;
+}
+/* At the ends of the path, once there's room beside the eggs */
+.valley-row[data-wide="true"] {
+  grid-template-columns: 5.5rem minmax(0, 1fr) 5.5rem;
+}
+.valley-row[data-wide="true"] > .valley-pages {
+  grid-column: 2;
+}
+.valley-row[data-wide="true"] > .valley-arrow {
+  grid-row: 1;
+  margin-top: calc(var(--egg) * 1.27 - 38px * var(--big));
+}
+.valley-row[data-wide="true"] > .valley-arrow[data-way="next"] {
+  grid-column: 3;
+}
+.valley-row[data-wide="true"][data-rows="2"] > .valley-arrow {
+  align-self: center;
+  margin-top: 0;
+}
+
+@container valley (min-width: 47rem) {
+  .valley-hello,
+  .valley-stage,
+  .valley-path {
+    --egg: clamp(68px, min(11.4vh, 10.5vw), 170px);
+    /* What the words take up: the buttons, the hello and the names of the eggs. The nest gets the rest. */
+    --words: 30rem;
+    --nest: clamp(200px, (100vh - var(--words) - var(--egg) * 1.3) / 0.8, (100vw - 8rem) * 0.28);
+    --dinosaur: calc(var(--nest) * 1.04);
+    --baby: min(5vw, 8vh);
+    --lift: max(42px, 3.4vw);
+    --peak: min(15vw, 21vh);
+    --sun: min(38vw, 56vh);
+  }
+  /* Without a path everything stands closer and is larger. */
+  .valley-page[data-path="false"] > * {
+    --nest: clamp(200px, (100vh - 19rem) / 0.86, 28.5vw);
+    --dinosaur: var(--nest);
+    --lift: clamp(42px, 10vh, 8vw);
+    --peak: min(18vw, 27vh);
+    --sun: min(44vw, 66vh);
+  }
+  .valley-hello {
+    width: 62%;
+    padding-bottom: 0;
+  }
+  .valley-stage {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    column-gap: 3vw;
+    padding-bottom: calc(var(--edge) + 6px);
+  }
+  .valley-next {
+    grid-area: 1 / 2 / 2 / -1;
+  }
+  .valley-next > button {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+  .valley-nest {
+    grid-area: 1 / 1;
+  }
+  .valley-sign {
+    grid-area: 1 / 2;
+    justify-self: center;
+    margin: 0 0 calc(var(--nest) * 0.1);
+  }
+  .valley-board {
+    gap: clamp(4px, 1.1vh, 14px);
+    min-width: min(19rem, 100%);
+    --above: clamp(12px, 2.4vh, 32px);
+    padding: var(--above) clamp(24px, 3vw, 64px) clamp(18px, 3.2vh, 40px);
+  }
+  .valley-title {
+    font-size: clamp(1.75rem, 2.9vw, 3.375rem);
+  }
+  .valley-front {
+    height: 15vh;
+  }
+  .valley-row[data-rows="2"] {
+    --egg: clamp(68px, 8.2vh, 130px);
+  }
+  .valley-if-wide {
+    display: block;
+  }
+  .valley-if-phone {
+    display: none;
+  }
+  .valley-near {
+    top: calc(100% - var(--nest) * 0.13);
+    height: calc(var(--nest) * 3);
+  }
+  .valley-sun {
+    left: 47%;
+  }
+  .valley-volcano {
+    left: 75%;
+  }
+  .valley-baby {
+    left: var(--x);
+    bottom: var(--y);
+  }
+  /* A tablet that stands upright has more sky to fill. */
+  @media (orientation: portrait) {
+    .valley-stage {
+      --lift: 8vw;
+      --peak: 18vw;
+      --sun: 42vw;
+    }
+    .valley-page[data-path="false"] > .valley-stage {
+      --lift: 13vw;
+      --peak: 22vw;
+      --sun: 48vw;
+    }
+  }
+  @media (max-height: 819px) {
+    .valley-stage {
+      --words: 28.5rem;
+    }
+  }
+  @media (min-height: 820px) {
+    .valley-about {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+  /* A low window, such as on a small laptop */
+  @media (max-height: 759px) {
+    .valley-stage {
+      --words: 25rem;
+    }
+    .valley-path {
+      --egg: 56px;
+      padding-bottom: 8px;
+    }
+    .valley-hello h1 {
+      font-size: min(9vh, 3rem);
+    }
+  }
+}

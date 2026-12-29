@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { onLeave } from "./onLeave";
-import { goAcross, goBack, Link, Redirect, usePath } from "./route";
+import { goAcross, goBack, goRight, Link, Redirect, usePath } from "./route";
 import * as stillness from "./stillness";
 
 /** Each time the page moved: which way, and which egg flew along, before and after. */
@@ -93,6 +93,90 @@ test("going back sinks, and brings the egg back to its place", async () => {
   expect(await at("/")).toBeVisible();
   await settle();
   expect(moves.at(-1)).toEqual({ way: "out", from: "egg on /game", to: "egg on /" });
+});
+
+/** The two tabs, and a page without them that the second address may lead to instead */
+function Tabs({ second = "tabs" }: { second?: string }) {
+  const path = usePath();
+  return (
+    <>
+      <h1>{path}</h1>
+      {(path === "/" || second === "tabs") && (
+        <div data-door="sky">
+          <div data-door="paper">
+            <nav data-door="tabs">{path}</nav>
+          </div>
+        </div>
+      )}
+      <Link to="/play" go={goRight}>
+        Children
+      </Link>
+    </>
+  );
+}
+
+test("the tab beside this one comes from its own side, and Back leads to the other side", async () => {
+  const scrollTo = vi.fn();
+  vi.stubGlobal("scrollTo", scrollTo);
+  render(<Tabs />);
+  const user = typist();
+  await user.click(screen.getByRole("link", { name: "Children" }));
+  expect(await at("/play")).toBeVisible();
+  await settle();
+  act(() => {
+    goBack("/");
+  });
+  expect(await at("/")).toBeVisible();
+  await settle();
+  act(() => {
+    window.history.forward();
+  });
+  expect(await at("/play")).toBeVisible();
+  expect(moves.map(({ way }) => way)).toEqual(["right", "left", "right"]);
+  // The page is as good as the same, so it stays where they had it.
+  expect(scrollTo).not.toHaveBeenCalled();
+});
+
+test("a page without the tabs rises and sinks like any other, also when a tab led there", async () => {
+  render(<Tabs second="the child's own page" />);
+  const user = typist();
+  await user.click(screen.getByRole("link", { name: "Children" }));
+  expect(await at("/play")).toBeVisible();
+  await settle();
+  expect(document.documentElement).toHaveAttribute("data-way", "in");
+  act(() => {
+    goBack("/");
+  });
+  expect(await at("/")).toBeVisible();
+  expect(moves.at(-1)?.way).toBe("out");
+});
+
+test("a tab that needs more room lets the page glide there, and never jump", async () => {
+  // Two things follow from what's on the paper: how tall it is, and with it where the nest stands.
+  const glides: { part: string | undefined; from: unknown; to: unknown }[] = [];
+  const tall: Record<string, Record<string, number>> = {
+    "/": { sky: 300, paper: 913 },
+    "/play": { sky: 300, paper: 840 },
+  };
+  Element.prototype.animate = function (this: HTMLElement, steps) {
+    const [from, to] = steps as Keyframe[];
+    glides.push({ part: this.dataset.door, from: from?.height, to: to?.height });
+    return {} as Animation;
+  };
+  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
+    this: HTMLElement,
+  ) {
+    const page = document.querySelector("h1")?.textContent ?? "";
+    const height = tall[page]?.[this.dataset.door ?? ""] ?? 0;
+    return new DOMRect(0, 0, 0, height);
+  });
+  render(<Tabs />);
+  await typist().click(screen.getByRole("link", { name: "Children" }));
+  expect(await at("/play")).toBeVisible();
+  await settle();
+  // The sky is as high as before, so it has nothing to do.
+  expect(glides).toEqual([{ part: "paper", from: "913px", to: "840px" }]);
+  Reflect.deleteProperty(Element.prototype, "animate");
 });
 
 test("someone who came from outside also goes out", async () => {

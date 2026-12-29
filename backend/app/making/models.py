@@ -1,16 +1,30 @@
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, SmallInteger, String, Text
+from sqlalchemy import (
+    CheckConstraint,
+    ColumnElement,
+    DateTime,
+    ForeignKey,
+    Index,
+    SmallInteger,
+    String,
+    Text,
+)
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app import clock
 from app.db import Base
 
+AN_IDEA = "idea-"
+
 
 class Build(Base):
     """One time a parent asked for a game: what for, how it went and what it cost.
+
+    An idea for a game that AI was asked for is here too, so there's one book for all it costs. Its
+    `prompt_version` begins with `AN_IDEA`, and it never has a game (`ideas/book.py`).
 
     Nothing in it is about a child (D-26). It stays when its game is deleted, because it still
     counts towards the family's ten. The prompt goes with the game.
@@ -53,3 +67,8 @@ class Build(Base):
         DateTime(timezone=True), default=lambda: clock.now()
     )
     moved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: clock.now())
+
+
+def is_idea() -> ColumnElement[bool]:
+    """Not a game that somebody asked for, but an idea for one."""
+    return Build.prompt_version.startswith(AN_IDEA)

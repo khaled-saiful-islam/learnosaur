@@ -2,7 +2,13 @@ import { useGuarded } from "../../api/useGuarded";
 import type { Subject } from "../games/content";
 
 /** One thing to learn, in our words. `together`: a game can't practise it (CURR-8). */
-export type Objective = { code: string; words: string; practice: "game" | "together" };
+export type Objective = {
+  code: string;
+  words: string;
+  practice: "game" | "together";
+  /** The name of its topic, where goals of several stand together. The server doesn't send it. */
+  from?: string;
+};
 export type Topic = { name: string; objectives: Objective[] };
 export type Area = { name: string; topics: Topic[] };
 

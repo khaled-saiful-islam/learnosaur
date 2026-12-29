@@ -9,7 +9,7 @@ from sqlalchemy import event, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db import engine
-from app.games.content import check_content
+from app.games.content import read_content
 from app.games.models import Game, Round, Share
 from tests.helpers import (
     PASSWORD,
@@ -101,7 +101,7 @@ async def test_opening_a_game_shows_what_is_inside(
     reply = await parent_client.get(f"/api/games/{game}")
     assert reply.status_code == 200
     opened = reply.json()
-    assert check_content(opened.pop("content")) == sample(title).content
+    assert read_content(opened.pop("content")) == sample(title).content
     assert opened.pop("listen") is listen
     assert opened.pop("prompt") is None  # We wrote it ourselves.
     assert [it["code"] for it in opened.pop("goals")] == goals

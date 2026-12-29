@@ -1,26 +1,38 @@
 """A child's side of games: the ones shared with them, the rounds they play and their stars."""
 
+import logging
 from collections import Counter
 from collections.abc import Mapping
-from uuid import UUID
+from typing import Any, Protocol
+from uuid import UUID, uuid4
 
 from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app import clock
+from app.access.service import Actor
 from app.children.models import Child
-from app.games.content import GameContent, questions, read_content, without_goals
+from app.games.content import (
+    MOST_QUESTIONS,
+    GameContent,
+    questions,
+    read_content,
+    without_goals,
+)
 from app.games.models import Game, GameGoal, Round, Share
+from app.games.pick import asked_in
 from app.games.schemas import ChildsGame, GameToPlay, Result
 from app.games.service import GAME_TYPE, GameNotFoundError, is_for_listening
 from app.games.stars import stars_for
 from app.progress.models import GoalPlay
 from app.syllabus.models import Objective
 
+logger = logging.getLogger(__name__)
+
 
 class WrongItemsError(Exception):
-    """The tries aren't for exactly the items in this game."""
+    """Fewer tries than there were questions, or none for a question of this game."""
 
 
 async def games_for_child(db: AsyncSession, child_id: UUID) -> list[ChildsGame]:
@@ -78,15 +90,46 @@ async def start_round(
         # Another child or another game has this ID.
         raise GameNotFoundError
     await db.commit()
-    content = without_goals(read_content(game.content))
+    return to_play(game, round_id, min(child_year, game.year))
+
+
+async def try_round(db: AsyncSession, parent: Actor, game_id: UUID) -> GameToPlay:
+    """What a child would get, for a parent who plays it first (SHARE-1). Nothing is saved, so
+    each time it's a round of its own."""
+    theirs = select(Game).where(Game.id == game_id, Game.parent_id == parent.parent_id)
+    game = await db.scalar(theirs)
+    if game is None:
+        raise GameNotFoundError
+    return to_play(game, uuid4(), game.year)
+
+
+class Playable(Protocol):
+    """A family's game, or one in the bank."""
+
+    @property
+    def id(self) -> UUID: ...
+    @property
+    def title(self) -> str: ...
+    @property
+    def subject(self) -> str: ...
+    @property
+    def level(self) -> str: ...
+    @property
+    def content(self) -> dict[str, Any]: ...
+
+
+def to_play(game: Playable, round_id: UUID, year: int) -> GameToPlay:
+    everything = read_content(game.content)
+    content = without_goals(asked_in(everything, round_id))
     return GameToPlay(
         id=game.id,
         title=game.title,
         type=content.type,
         subject=game.subject,
         level=game.level,
-        listen=is_for_listening(min(child_year, game.year)),
+        listen=is_for_listening(year),
         content=content,
+        more=len(questions(everything)) > len(questions(content)),
     )
 
 
@@ -95,7 +138,9 @@ async def finish_round(
 ) -> Result:
     """Work out the stars. Only the first time counts, and later ones get that result again.
 
-    The game may have been unshared meanwhile (SHARE-6).
+    The game may have been unshared meanwhile (SHARE-6), or have lost a question (D-32). And a
+    device that was offline may send every question of an older game, because all of them were asked
+    then. So we don't compare the tries with what this round would ask now.
     """
     # Nobody can delete the child until we've finished. They come before the round, as they do when
     # a family is deleted, so the two can't end up waiting for each other.
@@ -111,14 +156,20 @@ async def finish_round(
     if played is None or content is None:
         raise GameNotFoundError
     game = read_content(content)
-    if tries.keys() != {it.id for it in questions(game)}:
+    known = {it.id: tries[it.id] for it in questions(game) if it.id in tries}
+    if not known or len(tries) < min(MOST_QUESTIONS, len(questions(game))):
         raise WrongItemsError
     if played.finished_at is None:
+        if gone := len(tries) - len(known):
+            answers = "answer" if gone == 1 else "answers"
+            logger.info(
+                "Left out %d %s: game %s has no such question", gone, answers, played.game_id
+            )
         played.finished_at = clock.now()
-        played.first_time_right = sum(number == 1 for number in tries.values())
-        played.items = len(tries)
-        played.stars = stars_for(played.first_time_right, played.items)
-        db.add_all(await _goals_played(db, played, game, tries))
+        played.first_time_right, played.items = _count(known)
+        # A question that's gone never takes away a star they've just seen.
+        played.stars = max(stars_for(*_count(known)), stars_for(*_count(tries)))
+        db.add_all(await _goals_played(db, played, game, known))
         await db.flush()
     best = await db.scalar(
         select(func.max(Round.stars)).where(
@@ -129,12 +180,18 @@ async def finish_round(
     return Result.model_validate({"stars": played.stars, "best_stars": best})
 
 
+def _count(tries: Mapping[str, int]) -> tuple[int, int]:
+    """How many were right first time, and how many there were"""
+    return sum(number == 1 for number in tries.values()), len(tries)
+
+
 async def _goals_played(
     db: AsyncSession, played: Round, game: GameContent, tries: Mapping[str, int]
 ) -> list[GoalPlay]:
     """How many were asked for each goal, and how many of those were right first time."""
-    asked = Counter(it.goal for it in questions(game) if it.goal)
-    right = Counter(it.goal for it in questions(game) if it.goal and tries[it.id] == 1)
+    played_ones = [it for it in questions(game) if it.goal and it.id in tries]
+    asked = Counter(it.goal for it in played_ones)
+    right = Counter(it.goal for it in played_ones if tries[it.id] == 1)
     goals = await db.execute(
         select(Objective.code, Objective.id)
         .join(GameGoal, GameGoal.objective_id == Objective.id)

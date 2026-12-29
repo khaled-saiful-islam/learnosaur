@@ -16,6 +16,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.db import engine
 from app.games.models import Game
 from app.games.samples import SAMPLES
+from tests.bank.games import bank_id, load_bank, quick, take
 from tests.helpers import (
     Family,
     Kid,
@@ -36,9 +37,11 @@ BEFORE_GAMES = "0004"
 BEFORE_SYLLABUS = "0005"
 BEFORE_MAKING = "0006"
 BEFORE_DEVICE_PAUSES = "0007"
+BEFORE_BANK = "0008"
 GAME_TABLES = {"games", "shares", "rounds"}
 SYLLABUS_TABLES = {"syllabus_editions", "objectives"}
 MAKING_TABLES = {"builds", "game_goals", "goal_plays"}
+BANK_TABLES = {"bank_games", "bank_game_goals"}
 # The older app refuses a game with any other field in a question.
 ALWAYS = {"id", "why", "say"}
 OLDER_FIELDS = {
@@ -242,6 +245,53 @@ async def test_wrong_passwords_still_count_after_each_change(
         await connection.execute(text("delete from sign_in_failures where device_id is null"))
     await wrong(9)
     assert (await to_parent(device_client, parent.password)).status_code == 200
+
+
+async def test_the_bank_can_be_added_to_and_removed_from_a_used_database(
+    back_to_newest: None,
+    parent_client: AsyncClient,
+    kids_client: AsyncClient,
+    kid: Kid,
+    shared_game: str,
+    dinosaur_list: None,
+    tmp_path: Path,
+) -> None:
+    """What a family took from the bank is theirs, also in the older app."""
+    folder = tmp_path / "bank"
+    await load_bank(folder, {"stomps": quick("Stomps")})
+    stomps = await bank_id("stomps")
+    copy = (await take(parent_client, stomps, kid.id)).json()["id"]
+    await play(kids_client, copy)
+    await play(kids_client, shared_game)
+
+    async def every_row() -> list[dict[str, Any]]:
+        """Of the tables that families' games are in, without the link to the bank"""
+        async with engine.connect() as connection:
+            return [
+                {name: it for name, it in row.items() if name != "bank_game_id"}
+                for table in sorted(GAME_TABLES | {"game_goals", "goal_plays"})
+                for row in (await connection.execute(text(f"select * from {table}"))).mappings()  # noqa: S608
+            ]
+
+    before = await every_row()
+    played = await my_games(kids_client)
+
+    await migrate(BEFORE_BANK)
+    assert not BANK_TABLES & await tables()
+    async with engine.connect() as connection:
+        columns = text(
+            "select column_name from information_schema.columns where table_name='games'"
+        )
+        assert "bank_game_id" not in (await connection.scalars(columns)).all()
+    assert await every_row() == before
+
+    await migrate("head")
+    assert await tables() >= BANK_TABLES
+    assert await every_row() == before
+    assert await my_games(kids_client) == played
+    assert (await parent_client.get("/api/bank")).json()["total"] == 0
+    await load_bank(folder, {"stomps": quick("Stomps")})
+    assert (await take(parent_client, await bank_id("stomps"), kid.id)).status_code == 201
 
 
 async def test_the_migrations_make_the_tables_the_code_expects() -> None:

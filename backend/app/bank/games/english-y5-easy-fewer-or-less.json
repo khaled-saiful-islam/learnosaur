@@ -1,0 +1,109 @@
+{
+  "title": "Fewer or less?",
+  "subject": "english",
+  "year": 5,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "fewer"
+      },
+      {
+        "id": "g2",
+        "label": "less"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "You can count chairs, so you use 'fewer'.",
+        "goal": "5Rg.03",
+        "text": "chairs",
+        "group": "g1"
+      },
+      {
+        "id": "q2",
+        "why": "You cannot count patience, so you use 'less'.",
+        "goal": "5Rg.03",
+        "text": "patience",
+        "group": "g2"
+      },
+      {
+        "id": "q3",
+        "why": "You can count children, so you use 'fewer'.",
+        "goal": "5Rg.03",
+        "text": "children",
+        "group": "g1"
+      },
+      {
+        "id": "q4",
+        "why": "You cannot count effort, so you use 'less'.",
+        "goal": "5Rg.03",
+        "text": "effort",
+        "group": "g2"
+      },
+      {
+        "id": "q5",
+        "why": "You cannot count happiness, so you use 'less'.",
+        "goal": "5Rg.03",
+        "text": "happiness",
+        "group": "g2"
+      },
+      {
+        "id": "q6",
+        "why": "You cannot count space, so you use 'less'.",
+        "goal": "5Rg.03",
+        "text": "space",
+        "group": "g2"
+      },
+      {
+        "id": "q7",
+        "why": "You can count mice, so you use 'fewer'.",
+        "goal": "5Rg.03",
+        "text": "mice",
+        "group": "g1"
+      },
+      {
+        "id": "q8",
+        "why": "You can count friends, so you use 'fewer'.",
+        "goal": "5Rg.03",
+        "text": "friends",
+        "group": "g1"
+      },
+      {
+        "id": "q9",
+        "why": "You cannot count advice, so you use 'less'.",
+        "goal": "5Rg.03",
+        "text": "advice",
+        "group": "g2"
+      },
+      {
+        "id": "q10",
+        "why": "You can count people, so you use 'fewer'.",
+        "goal": "5Rg.03",
+        "text": "people",
+        "group": "g1"
+      },
+      {
+        "id": "q11",
+        "why": "You cannot count time, so you use 'less'.",
+        "goal": "5Rg.03",
+        "text": "time",
+        "group": "g2"
+      },
+      {
+        "id": "q12",
+        "why": "You can count coins, so you use 'fewer'.",
+        "goal": "5Rg.03",
+        "text": "coins",
+        "group": "g1"
+      }
+    ]
+  }
+}

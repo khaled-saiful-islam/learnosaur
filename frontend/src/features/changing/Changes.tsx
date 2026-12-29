@@ -12,6 +12,7 @@ import { api, ApiError } from "../../api/client";
 import { onNotesForgotten } from "../../api/notes";
 import { useMe, useRefreshMe } from "../../api/me";
 import type { OpenGame } from "../games/games";
+import { questionsIn } from "../games/questions";
 import { isSame, onTopOf, questionIn, tidy, type Question } from "./question";
 
 /** One question that a parent is changing */
@@ -23,6 +24,12 @@ export type Change = {
 };
 type All = Record<string, Change>;
 type Newest = (game: OpenGame) => void;
+/** A question that was just deleted */
+export type Gone = {
+  gameId: string;
+  /** How many questions the game has left */ left: number;
+  /** The one that has its place now */ at: string | undefined;
+};
 
 type Changes = {
   find: (gameId: string, itemId: string) => Change | undefined;
@@ -32,7 +39,11 @@ type Changes = {
   save: (gameId: string, change: Change, onNewest: Newest) => Promise<void>;
   /** It turns out to be saved already. */
   settle: (gameId: string, change: Change) => void;
-  /** They've seen that these are saved. */
+  /** It was deleted, and what they wrote goes too. The game's own page says so once. */
+  forgetQuestion: (game: OpenGame, itemId: string, newest: OpenGame) => void;
+  /** The question of this game that was just deleted */
+  goneFrom: (gameId: string) => Gone | null;
+  /** They've seen what was saved and what was deleted. */
   forgetNews: (gameId: string) => void;
   /** The game was deleted, and its changes go too. The parent's home says so once. */
   forgetGame: (gameId: string, title: string) => void;
@@ -114,6 +125,7 @@ async function checkAndSave(
 export function ChangesProvider({ children }: { children: ReactNode }) {
   const [all, setAll] = useState(readKept);
   const [deleted, setDeleted] = useState<string | null>(null);
+  const [gone, setGone] = useState<Gone | null>(null);
   const refresh = useRefreshMe();
   const { role } = useMe();
   const [holder, setHolder] = useState(role);
@@ -131,6 +143,8 @@ export function ChangesProvider({ children }: { children: ReactNode }) {
   }
   /** One check at a time for each question, also after a double tap */
   const checking = useRef(new Set<string>());
+  /** A check can end after its question was deleted. Then there's nothing left to say about it. */
+  const forgotten = useRef(new Set<string>());
   useEffect(() => {
     keep(all);
   }, [all]);
@@ -142,13 +156,15 @@ export function ChangesProvider({ children }: { children: ReactNode }) {
         timesForgotten.current += 1;
         checking.current.clear();
         setAll({});
+        setGone(null);
         setDeleted(null);
       }),
     [],
   );
 
   const set = useCallback((gameId: string, change: Change) => {
-    setAll((old) => ({ ...old, [keyOf(gameId, change.now.item.id)]: change }));
+    const key = keyOf(gameId, change.now.item.id);
+    if (!forgotten.current.has(key)) setAll((old) => ({ ...old, [key]: change }));
   }, []);
   const settle = useCallback(
     (gameId: string, change: Change) => {
@@ -196,8 +212,19 @@ export function ChangesProvider({ children }: { children: ReactNode }) {
       write,
       save,
       settle,
+      forgetQuestion: (game, itemId, newest) => {
+        const key = keyOf(game.id, itemId);
+        forgotten.current.add(key);
+        setAll((old) => without(old, (it) => it === key));
+        const place = questionsIn(game.content).findIndex(({ id }) => id === itemId);
+        const left = questionsIn(newest.content);
+        const at = (left[place] ?? left.at(-1))?.id;
+        setGone({ gameId: game.id, left: left.length, at });
+      },
+      goneFrom: (gameId) => (gone?.gameId === gameId ? gone : null),
       forgetNews: (gameId) => {
         setAll((old) => without(old, (key, { state }) => isOf(gameId)(key) && state === "saved"));
+        setGone((old) => (old?.gameId === gameId ? null : old));
       },
       forgetGame: (gameId, title) => {
         setAll((old) => without(old, isOf(gameId)));
@@ -211,7 +238,7 @@ export function ChangesProvider({ children }: { children: ReactNode }) {
         Object.entries(all).filter(([key, { state }]) => isOf(gameId)(key) && state === "saved")
           .length,
     }),
-    [all, deleted, write, save, settle],
+    [all, deleted, gone, write, save, settle],
   );
   return <ChangesContext value={changes}>{children}</ChangesContext>;
 }

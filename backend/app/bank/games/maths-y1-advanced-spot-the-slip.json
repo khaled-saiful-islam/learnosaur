@@ -1,0 +1,171 @@
+{
+  "title": "Spot the slip",
+  "subject": "maths",
+  "year": 1,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "spot",
+    "items": [
+      {
+        "id": "q1",
+        "why": "Take 5 away from 10 and you have 5 left.",
+        "goal": "1Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "10 − 2 = 8",
+          "10 − 5 = 6",
+          "10 − 7 = 3"
+        ],
+        "wrong": 1,
+        "fix": "10 − 5 = 5"
+      },
+      {
+        "id": "q2",
+        "why": "If you take 8 from 10, 2 are left.",
+        "goal": "1Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "10 − 1 = 9",
+          "10 − 8 = 1",
+          "10 − 4 = 6"
+        ],
+        "wrong": 1,
+        "fix": "10 − 8 = 2"
+      },
+      {
+        "id": "q3",
+        "why": "One more than 9 is 10, so 9 + 1 = 10.",
+        "goal": "1Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "3 + 7 = 10",
+          "9 + 2 = 10",
+          "8 + 2 = 10"
+        ],
+        "wrong": 1,
+        "fix": "9 + 1 = 10"
+      },
+      {
+        "id": "q4",
+        "why": "Take 9 from 10 and you have 1 left.",
+        "goal": "1Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "10 − 9 = 0",
+          "10 − 3 = 7",
+          "10 − 6 = 4"
+        ],
+        "wrong": 0,
+        "fix": "10 − 9 = 1"
+      },
+      {
+        "id": "q5",
+        "why": "You need to add 8 to 2 to make 10.",
+        "goal": "1Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "5 + 5 = 10",
+          "0 + 10 = 10",
+          "2 + 7 = 10"
+        ],
+        "wrong": 2,
+        "fix": "2 + 8 = 10"
+      },
+      {
+        "id": "q6",
+        "why": "If you take 2 from 10, 8 are left.",
+        "goal": "1Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "10 − 2 = 7",
+          "10 − 0 = 10",
+          "10 − 5 = 5"
+        ],
+        "wrong": 0,
+        "fix": "10 − 2 = 8"
+      },
+      {
+        "id": "q7",
+        "why": "You need to add 7 to 3 to make 10.",
+        "goal": "1Ni.04",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "4 + 6 = 10",
+          "3 + 8 = 10",
+          "1 + 9 = 10"
+        ],
+        "wrong": 1,
+        "fix": "3 + 7 = 10"
+      },
+      {
+        "id": "q8",
+        "why": "13 and 4 more makes 17.",
+        "goal": "1Ni.05",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "13 + 3 = 17",
+          "12 + 5 = 17",
+          "11 + 6 = 17"
+        ],
+        "wrong": 0,
+        "fix": "13 + 4 = 17"
+      },
+      {
+        "id": "q9",
+        "why": "You need to add 11 to 6 to make 17.",
+        "goal": "1Ni.05",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "8 + 9 = 17",
+          "6 + 10 = 17",
+          "7 + 10 = 17"
+        ],
+        "wrong": 1,
+        "fix": "6 + 11 = 17"
+      },
+      {
+        "id": "q10",
+        "why": "Take 1 away from 18 and you have 17.",
+        "goal": "1Ni.05",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "18 − 0 = 17",
+          "20 − 3 = 17",
+          "19 − 2 = 17"
+        ],
+        "wrong": 0,
+        "fix": "18 − 1 = 17"
+      },
+      {
+        "id": "q11",
+        "why": "Take 1 away from 17 and you have 16.",
+        "goal": "1Ni.05",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "17 − 0 = 16",
+          "20 − 4 = 16",
+          "19 − 3 = 16"
+        ],
+        "wrong": 0,
+        "fix": "17 − 1 = 16"
+      },
+      {
+        "id": "q12",
+        "why": "You need to add 7 to 9 to make 16.",
+        "goal": "1Ni.05",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "11 + 5 = 16",
+          "9 + 8 = 16",
+          "10 + 6 = 16"
+        ],
+        "wrong": 1,
+        "fix": "9 + 7 = 16"
+      }
+    ]
+  }
+}

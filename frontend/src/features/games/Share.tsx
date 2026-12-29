@@ -1,24 +1,27 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import type { ApiError } from "../../api/client";
 import { GameEgg } from "../../ui/art/GameEgg";
 import { Button } from "../../ui/Button";
 import { Notice } from "../../ui/Notice";
 import { prefersStillness } from "../../ui/stillness";
+import { useEscape } from "../../ui/useEscape";
 import { NestAndSign, Nickname } from "../children/ChildNest";
 import type { FamilyChild } from "../children/useChildren";
 import type { OpenGame } from "./games";
 import { useShares, type Change } from "./useShares";
 
-type Sharing = ReturnType<typeof useShares>;
+export type Sharing = ReturnType<typeof useShares>;
 
 type ShareProps = {
-  game: OpenGame;
+  game: Pick<OpenGame, "id" | "subject" | "level" | "year" | "shared_with">;
   family: FamilyChild[];
   sharing: Sharing;
   /** Goes between the nests, with the egg */ children: ReactNode;
+  /** Comes after all that */ last?: ReactNode;
 };
 
 /** The game's egg between the children's nests. Sharing puts it in one of them, or in both. */
-export function Share({ game, family, sharing, children }: ShareProps) {
+export function Share({ game, family, sharing, children, last }: ShareProps) {
   const { has, start } = sharing;
   const [first, second] = family;
   // Only an egg that's put in now drops in. The others were there already.
@@ -45,7 +48,7 @@ export function Share({ game, family, sharing, children }: ShareProps) {
       <Button
         className="max-w-full"
         onClick={() => {
-          start(has(child) ? { take: child } : { put: [child] });
+          start(has(child) ? { take: [child] } : { put: [child] });
         }}
       >
         {has(child) ? "Take out of " : "Put in "}
@@ -71,6 +74,7 @@ export function Share({ game, family, sharing, children }: ShareProps) {
               Put in both nests
             </Button>
           )}
+          {last}
         </div>
         {first &&
           nest(first, second ? "@[46rem]:order-1" : "@max-[46rem]:col-span-full @[46rem]:order-1")}
@@ -80,25 +84,27 @@ export function Share({ game, family, sharing, children }: ShareProps) {
   );
 }
 
-type ShareNewsProps = Pick<ShareProps, "game" | "family" | "sharing">;
+type ShareNewsProps = Pick<ShareProps, "game" | "family" | "sharing"> & {
+  /** What to do after what just happened */ children?: ReactNode;
+};
 
 /** What just happened, or what to answer first. It's on the ground, so the sky never moves. */
-export function ShareNews({ game, family, sharing }: ShareNewsProps) {
-  const { asking, message, problem, goAhead, cancel } = sharing;
+export function ShareNews({ game, family, sharing, children }: ShareNewsProps) {
+  const { asking, about, message, problem, goAhead, cancel } = sharing;
   const news = useRef<HTMLParagraphElement>(null);
   const all = useRef<HTMLDivElement>(null);
   useEffect(() => {
     // On a phone it's below the screen. A question comes into view by itself.
-    if (message || problem)
+    if (about)
       all.current?.scrollIntoView({
         block: "nearest",
         behavior: prefersStillness() ? "auto" : "smooth",
       });
-  }, [message, problem]);
+  }, [about]);
   useEffect(() => {
     // The button they pressed may be gone. Then go on from here.
-    if (message && document.activeElement === document.body) news.current?.focus();
-  }, [message]);
+    if (about && document.activeElement === document.body) news.current?.focus();
+  }, [about]);
   return (
     <div ref={all} className="mx-auto grid max-w-[620px] scroll-mb-6 gap-4 text-center">
       <p
@@ -109,34 +115,53 @@ export function ShareNews({ game, family, sharing }: ShareNewsProps) {
       >
         {message}
       </p>
-      {asking && (
-        <Question change={asking} family={family} year={game.year} {...{ goAhead, cancel }} />
-      )}
+      {message && children}
+      {asking && <Question game={game} change={asking} family={family} {...{ goAhead, cancel }} />}
       {problem && <Notice>{problem.message}</Notice>}
     </div>
   );
 }
 
+type QuestionBelowProps = Omit<QuestionProps, "game" | "change"> & {
+  asking: Pick<QuestionProps, "game" | "change">;
+  /** The answer couldn't be saved. */ problem: ApiError | null;
+};
+
+/** The same question at the bottom of the screen, on a page where nests or eggs are above it */
+export const QuestionBelow = ({ asking, problem, ...rest }: QuestionBelowProps) => (
+  <div
+    data-held
+    className="fixed inset-x-3 bottom-3 z-30 mx-auto grid max-w-[620px] justify-items-center gap-3 text-center"
+  >
+    {problem && <Notice>{problem.message}</Notice>}
+    <Question {...asking} {...rest} />
+  </div>
+);
+
 type QuestionProps = {
+  game: Pick<OpenGame, "year">;
   change: Change;
   family: FamilyChild[];
-  year: number;
   goAhead: () => void;
   cancel: () => void;
 };
 
-function Question({ change, family, year, goAhead, cancel }: QuestionProps) {
+/** What a parent should know before a game goes into both nests, or out of one */
+function Question({ game, change, family, goAhead, cancel }: QuestionProps) {
+  const { year } = game;
   const heading = useRef<HTMLHeadingElement>(null);
   useLayoutEffect(() => {
     // Bring them to the question, and back to where they were when it's answered.
     const before = document.activeElement;
     heading.current?.focus();
     return () => {
-      if (before instanceof HTMLElement) before.focus();
+      // That may be far away by now, and the page mustn't jump there.
+      if (before instanceof HTMLElement) before.focus({ preventScroll: true });
     };
   }, []);
+  useEscape(cancel);
   const [first, second] = family;
-  const taken = "take" in change ? <Nickname>{change.take.nickname}</Nickname> : null;
+  const taken = change.take && <Nickname>{change.take[0]?.nickname ?? ""}</Nickname>;
   return (
     <div
       role="group"

@@ -15,7 +15,6 @@ from pydantic import (
     Field,
     StringConstraints,
     TypeAdapter,
-    ValidationInfo,
     model_validator,
 )
 
@@ -175,18 +174,10 @@ GameContent = Annotated[
     Field(discriminator="type"),
 ]
 
-# At a child's pace, a game takes 5 to 10 minutes (GAME-6). Some types take longer for each item, so
-# they need fewer. How we worked it out is in `docs/plans/phase-2-play-and-share.md`.
-_LEAST = {"sort": 14, "match": 16, "order": 10, "spot": 12, "quick": 20}
-# From Year 3 on, children are quicker at these.
-_LEAST_WHEN_OLDER = {**_LEAST, "sort": 18, "match": 18, "quick": 24}
-_OLDER_FROM_YEAR = 3
-MOST_QUESTIONS = 24
-
-
-def least_questions(type_: str, year: int) -> int:
-    """How many questions a new game of this type needs, so that it lasts long enough."""
-    return (_LEAST_WHEN_OLDER if year >= _OLDER_FROM_YEAR else _LEAST)[type_]
+# About 5 minutes at a child's pace, for every kind of game and every year (GAME-6, D-32).
+FEWEST_QUESTIONS, MOST_QUESTIONS = 10, 12
+# Before D-32 a game could have so many. They stay, and a round asks some of them (`pick.py`).
+MOST_IN_OLDER_GAMES = 24
 
 
 def questions(content: GameContent) -> tuple[Question, ...]:
@@ -194,17 +185,29 @@ def questions(content: GameContent) -> tuple[Question, ...]:
     return content.pairs if isinstance(content, MatchContent) else content.items
 
 
+def with_questions(content: GameContent, asked: Sequence[Question]) -> GameContent:
+    """The same game with these questions instead. Whoever calls it makes sure that they fit."""
+    name = "pairs" if isinstance(content, MatchContent) else "items"
+    return content.model_copy(update={name: tuple(asked)})
+
+
+def in_a_row(pairs: Sequence[Pair]) -> tuple[Pair, ...]:
+    """Tables 1, 2 and 3, also if one between them has gone. A game has no more than nine."""
+    numbers = {table: n for n, table in enumerate(dict.fromkeys(it.table for it in pairs), 1)}
+    return tuple(it.model_copy(update={"table": numbers[it.table]}) for it in pairs)
+
+
 def without_goals(content: GameContent) -> GameContent:
     """A child's copy. What a question is for is only for their parent."""
-    name = "pairs" if isinstance(content, MatchContent) else "items"
-    plain = tuple(it.model_copy(update={"goal": None}) for it in questions(content))
-    return content.model_copy(update={name: plain})
+    return with_questions(
+        content, [it.model_copy(update={"goal": None}) for it in questions(content)]
+    )
 
 
-def _has_enough(content: GameContent, info: ValidationInfo) -> GameContent:
-    least, count = least_questions(content.type, (info.context or {})["year"]), questions(content)
-    if not least <= len(count) <= MOST_QUESTIONS:
-        raise ValueError(f"It needs {least} to {MOST_QUESTIONS} items, not {len(count)}.")
+def _has_enough(content: GameContent) -> GameContent:
+    count = len(questions(content))
+    if not FEWEST_QUESTIONS <= count <= MOST_QUESTIONS:
+        raise ValueError(f"It needs {FEWEST_QUESTIONS} to {MOST_QUESTIONS} items, not {count}.")
     return content
 
 
@@ -295,16 +298,13 @@ _new: TypeAdapter[GameContent] = TypeAdapter(
 )
 
 
-def check_content(raw: dict[str, Any], year: int = 1) -> GameContent:
-    """Refuse a new game that doesn't fit, with a ValidationError. Nothing is guessed.
-
-    Give the year: from Year 3 on, some types need more questions.
-    """
-    return _new.validate_python(raw, context={"year": year})
+def check_content(raw: dict[str, Any]) -> GameContent:
+    """Refuse a new game that doesn't fit, with a ValidationError. Nothing is guessed."""
+    return _new.validate_python(raw)
 
 
 def check_changed(raw: dict[str, Any]) -> GameContent:
-    """The same for a game with a changed question. It may be shorter than new ones are now."""
+    """The same for a game that isn't new. It may be shorter or longer than new ones are now."""
     return _changed.validate_python(raw)
 
 

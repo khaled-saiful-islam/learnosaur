@@ -23,6 +23,8 @@ import { useVoice } from "./useVoice";
 const LAST_LOOK_MS = 900;
 /** Nobody can read something new and answer it faster than this. */
 const FIRST_LOOK_MS = 500;
+/** Nobody waits longer for other questions than this. Then it's the same ones again. */
+const OTHERS_COME_WITHIN_MS = 3_000;
 
 type GameProps = {
   /** The game's ID, not the round's. The voice needs it. */
@@ -35,8 +37,11 @@ type GameProps = {
   onFinish: (tries: Tries) => void;
   /** They want to go. If something would be lost, they've already been asked. */
   onLeave: () => void;
-  /** They play again, with the same questions in another order. A new round starts here. */
-  onAgain?: () => void;
+  /**
+   * They play again, and a new round starts here. If it has other questions, it's a promise of
+   * those. Otherwise it's the same ones in another order.
+   */
+  onAgain?: () => Promise<GameContent | null> | undefined;
   /** The game's egg, as on the page they came from */
   egg?: EggLook;
   /** From the server, once it knows. Until then the finish counts them itself, by the same rule. */
@@ -54,21 +59,21 @@ const MATHS: EggLook = { subject: "maths" };
 
 function Play(props: GameProps) {
   const { id, title, listen, onFinish, onLeave, onAgain, egg = MATHS, stars, note, after } = props;
-  // Keep the first one: the page may load the same game again halfway.
-  const [content] = useState(props.content);
   const [calm] = useState(prefersStillness);
   const [phase, setPhase] = useState<Phase>("waiting");
   const [asking, setAsking] = useState(false);
   /** The same, for a move that began before the question */
   const isAsking = useRef(false);
-  const round = useRound(content);
+  /** Other questions are on their way. */
+  const [isComing, setIsComing] = useState(false);
+  const round = useRound(props.content);
   const voice = useVoice(id);
   const sounds = useSounds();
   const isOpen = useIsOpen();
   const back = useRef<HTMLDivElement>(null);
+  const { content, done, total, tries, why } = round;
   const { Board, finished } = kindOf(content);
   const readsItself = listen && sounds.on;
-  const { done, total, tries, why } = round;
   /** When the newest question came */
   const askedAt = useRef(-Infinity);
   const onAsked = useCallback(() => {
@@ -125,10 +130,25 @@ function Play(props: GameProps) {
   }
 
   function playAgain() {
+    if (isComing) return;
     voice.stop();
-    round.again();
+    const others = onAgain?.();
+    if (!others) {
+      begin();
+      return;
+    }
+    setIsComing(true);
+    const tooLate = wait(OTHERS_COME_WITHIN_MS).then(() => null);
+    void Promise.race([others, tooLate]).then((next) => {
+      if (!isOpen()) return;
+      setIsComing(false);
+      begin(next ?? undefined);
+    });
+  }
+
+  function begin(others?: GameContent) {
+    round.again(others);
     setPhase("playing");
-    onAgain?.();
   }
 
   function leave() {
@@ -198,7 +218,7 @@ function Play(props: GameProps) {
               )}
               <SoundSwitch on={sounds.on} onSwitch={switchSound} />
             </header>
-            {phase === "waiting" && <Start title={title} egg={egg} onPlay={start} />}
+            {phase === "waiting" && <Start id={id} title={title} egg={egg} onPlay={start} />}
             {phase === "finished" && (
               <Finish
                 heading={finished}
@@ -207,6 +227,7 @@ function Play(props: GameProps) {
                 note={note}
                 after={after}
                 onAgain={playAgain}
+                isWaiting={isComing}
                 onLeave={onLeave}
               />
             )}

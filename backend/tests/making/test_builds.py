@@ -82,7 +82,7 @@ async def test_a_parent_gets_a_game(
             {"code": BONE, "words": BONES["words"]},
         ],
     }
-    assert [it["goal"] for it in content["items"]] == [STOMP, BONE] * 10
+    assert [it["goal"] for it in content["items"]] == [STOMP, BONE] * 6
 
     stored = await only_build(db)
     assert (stored.models, stored.prompt_version, stored.tokens) == (
@@ -283,7 +283,7 @@ async def test_until_the_ai_part_is_there_a_build_fails_kindly(parent_client: As
         ({"goals": [STOMP.lower()]}, "goals"),
         ({"goals": [ROAR]}, "goals"),  # Another year's
         ({"goals": [TAILS["code"]]}, "goals"),  # A game can't practise it (CURR-8).
-        ({"prompt": "a" * 301}, "prompt"),
+        ({"prompt": "a" * 601}, "prompt"),
         ({"prompt": None}, "prompt"),
         ({"prompt": 7}, "prompt"),
         ({"goals": [], "prompt": ""}, "prompt"),
@@ -315,10 +315,10 @@ async def test_nothing_may_be_missing(parent_client: AsyncClient, name: str) -> 
 
 async def test_the_longest_prompt(parent_client: AsyncClient, stand_in: UseParts) -> None:
     """Some letters become two when they're spelled our way. What's too long then is refused."""
-    game_id = await made_game(parent_client, goals=[], prompt="\u0958" * 150)
+    game_id = await made_game(parent_client, goals=[], prompt="\u0958" * 300)
     game = (await parent_client.get(f"/api/games/{game_id}")).json()
-    assert game["prompt"] == "\u0915\u093c" * 150
-    assert (await build(parent_client, prompt="\u0958" * 151)).status_code == 422
+    assert game["prompt"] == "\u0915\u093c" * 300
+    assert (await build(parent_client, prompt="\u0958" * 301)).status_code == 422
 
 
 async def test_a_subject_without_a_list(

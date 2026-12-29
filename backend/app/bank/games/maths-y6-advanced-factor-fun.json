@@ -1,0 +1,113 @@
+{
+  "title": "Factor fun",
+  "subject": "maths",
+  "year": 6,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Divisible by 3 but not 6 or 9"
+      },
+      {
+        "id": "g2",
+        "label": "Divisible by 6 but not 9"
+      },
+      {
+        "id": "g3",
+        "label": "Divisible by 9"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "2 + 1 = 3, so it is divisible by 3. It is not even, so it is not divisible by 6.",
+        "goal": "6Ni.07",
+        "text": "21",
+        "group": "g1"
+      },
+      {
+        "id": "q2",
+        "why": "It is an even number divisible by 3, so it is divisible by 6. 6 + 6 = 12, so it is not divisible by 9.",
+        "goal": "6Ni.07",
+        "text": "66",
+        "group": "g2"
+      },
+      {
+        "id": "q3",
+        "why": "1 + 5 = 6, so it is divisible by 3. It is not even, so it is not divisible by 6.",
+        "goal": "6Ni.07",
+        "text": "15",
+        "group": "g1"
+      },
+      {
+        "id": "q4",
+        "why": "It is an even number divisible by 3, so it is divisible by 6. 4 + 8 = 12, so it is not divisible by 9.",
+        "goal": "6Ni.07",
+        "text": "48",
+        "group": "g2"
+      },
+      {
+        "id": "q5",
+        "why": "1 + 3 + 5 = 9, and 9 is divisible by 9. So 135 is divisible by 9.",
+        "goal": "6Ni.07",
+        "text": "135",
+        "group": "g3"
+      },
+      {
+        "id": "q6",
+        "why": "1 + 5 + 3 = 9, and 9 is divisible by 9. So 153 is divisible by 9.",
+        "goal": "6Ni.07",
+        "text": "153",
+        "group": "g3"
+      },
+      {
+        "id": "q7",
+        "why": "5 + 7 = 12, so it is divisible by 3. It is not even, so it is not divisible by 6.",
+        "goal": "6Ni.07",
+        "text": "57",
+        "group": "g1"
+      },
+      {
+        "id": "q8",
+        "why": "It is an even number divisible by 3, so it is divisible by 6. 1 + 1 + 4 = 6, so it is not divisible by 9.",
+        "goal": "6Ni.07",
+        "text": "114",
+        "group": "g2"
+      },
+      {
+        "id": "q9",
+        "why": "1 + 8 + 9 = 18, and 18 is divisible by 9. So 189 is divisible by 9.",
+        "goal": "6Ni.07",
+        "text": "189",
+        "group": "g3"
+      },
+      {
+        "id": "q10",
+        "why": "2 + 3 + 4 = 9, and 9 is divisible by 9. So 234 is divisible by 9.",
+        "goal": "6Ni.07",
+        "text": "234",
+        "group": "g3"
+      },
+      {
+        "id": "q11",
+        "why": "8 + 7 = 15, so it is divisible by 3. It is not even, so it is not divisible by 6.",
+        "goal": "6Ni.07",
+        "text": "87",
+        "group": "g1"
+      },
+      {
+        "id": "q12",
+        "why": "It is an even number divisible by 3, so it is divisible by 6. 1 + 3 + 8 = 12, so it is not divisible by 9.",
+        "goal": "6Ni.07",
+        "text": "138",
+        "group": "g2"
+      }
+    ]
+  }
+}

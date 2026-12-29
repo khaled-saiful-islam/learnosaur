@@ -1,19 +1,17 @@
 import { useMemo, useState } from "react";
-import { Avatar } from "../../ui/art/Avatar";
 import { Bloom } from "../../ui/art/Bloom";
 import { Button } from "../../ui/Button";
 import { Land } from "../../ui/Land";
-import { Logo } from "../../ui/Logo";
 import { goBack } from "../../ui/route";
 import { useStays } from "../../ui/useStays";
 import type { FamilyChild } from "../children/useChildren";
 import { useSecondTap } from "../games/boards/useSecondTap";
 import { SUBJECTS } from "../games/games";
-import { ParentSky } from "../parent-area/ParentSky";
 import { ProgressContext, useProgress } from "../progress/marks";
 import { PickingContext } from "../syllabus/picking";
 import { SyllabusList } from "../syllabus/SyllabusList";
 import { useSyllabus } from "../syllabus/syllabus";
+import { Top } from "../syllabus/Top";
 import { makeFor } from "./address";
 import { MOST_GOALS } from "./builds";
 import type { MakingWork } from "./draft";
@@ -22,7 +20,7 @@ import { findGoals, type PickedGoal } from "./goals";
 type GoalsPageProps = { child: FamilyChild; work: MakingWork };
 
 /**
- * The same flowers, lines and marks as on the map of what a child learns, and here the lines can be
+ * The same topics, goals and marks as on the page of what a child learns, and here the goals can be
  * picked (MAKE-10 to MAKE-12). The marks are for the parent: nothing about them is ever sent.
  */
 export function GoalsPage({ child, work: { draft, change } }: GoalsPageProps) {
@@ -53,26 +51,20 @@ export function GoalsPage({ child, work: { draft, change } }: GoalsPageProps) {
   };
   return (
     <main className="flex min-h-dvh flex-col">
-      <ParentSky
+      <Top
         title="What should it practise?"
         tab="Pick what to practise"
-        header={
-          <>
-            <Button onClick={done}>Back</Button>
-            <Logo />
-          </>
-        }
+        back={<Button onClick={done}>Back</Button>}
+        avatar={child.avatar}
+        progress={list.data && progress}
       >
-        <p className="gutter mt-2 text-center text-lg text-balance">
+        <p className="text-lg">
           Pick up to {MOST_GOALS} things from Year {year} {SUBJECTS[subject]}.
         </p>
-        <div className="mx-auto mt-3 h-[clamp(96px,13vw,170px)] w-[clamp(140px,19vw,240px)]">
-          <Avatar name={child.avatar} />
-        </div>
-      </ParentSky>
+      </Top>
       <ProgressContext value={progress}>
         <PickingContext value={picking}>
-          <SyllabusList list={list} />
+          <SyllabusList key={child.id} list={list} />
         </PickingContext>
       </ProgressContext>
       <Bar goals={goals} count={draft.goals.length} tooMany={tooMany} done={done} />

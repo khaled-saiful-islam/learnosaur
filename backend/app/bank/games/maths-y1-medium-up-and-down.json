@@ -1,0 +1,159 @@
+{
+  "title": "Up and down",
+  "subject": "maths",
+  "year": 1,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "order",
+    "items": [
+      {
+        "id": "q1",
+        "why": "The numbers go up: 3, then 7, then 12, then 19.",
+        "goal": "1Np.03",
+        "ask": "Smallest first",
+        "cards": [
+          "3",
+          "7",
+          "12",
+          "19"
+        ]
+      },
+      {
+        "id": "q2",
+        "why": "The numbers go down: 20, then 15, then 8, then 2.",
+        "goal": "1Np.03",
+        "ask": "Largest first",
+        "cards": [
+          "20",
+          "15",
+          "8",
+          "2"
+        ]
+      },
+      {
+        "id": "q3",
+        "why": "The numbers go up: 0, then 5, then 11, then 18.",
+        "goal": "1Np.03",
+        "ask": "Smallest first",
+        "cards": [
+          "0",
+          "5",
+          "11",
+          "18"
+        ]
+      },
+      {
+        "id": "q4",
+        "why": "The numbers go down: 17, then 9, then 4, then 1.",
+        "goal": "1Np.03",
+        "ask": "Largest first",
+        "cards": [
+          "17",
+          "9",
+          "4",
+          "1"
+        ]
+      },
+      {
+        "id": "q5",
+        "why": "The numbers go up: 1, then 4, then 9, then 15.",
+        "goal": "1Np.03",
+        "ask": "Smallest first",
+        "cards": [
+          "1",
+          "4",
+          "9",
+          "15"
+        ]
+      },
+      {
+        "id": "q6",
+        "why": "The numbers go down: 11, then 6, then 3, then 0.",
+        "goal": "1Np.03",
+        "ask": "Largest first",
+        "cards": [
+          "11",
+          "6",
+          "3",
+          "0"
+        ]
+      },
+      {
+        "id": "q7",
+        "why": "The numbers go down: 19, then 12, then 5, then 1.",
+        "goal": "1Np.03",
+        "ask": "Largest first",
+        "cards": [
+          "19",
+          "12",
+          "5",
+          "1"
+        ]
+      },
+      {
+        "id": "q8",
+        "why": "The numbers go up: 4, then 7, then 10, then 17.",
+        "goal": "1Np.03",
+        "ask": "Smallest first",
+        "cards": [
+          "4",
+          "7",
+          "10",
+          "17"
+        ]
+      },
+      {
+        "id": "q9",
+        "why": "The numbers go down: 18, then 10, then 3, then 0.",
+        "goal": "1Np.03",
+        "ask": "Largest first",
+        "cards": [
+          "18",
+          "10",
+          "3",
+          "0"
+        ]
+      },
+      {
+        "id": "q10",
+        "why": "The numbers go up: 5, then 9, then 14, then 16.",
+        "goal": "1Np.03",
+        "ask": "Smallest first",
+        "cards": [
+          "5",
+          "9",
+          "14",
+          "16"
+        ]
+      },
+      {
+        "id": "q11",
+        "why": "The numbers go down: 15, then 8, then 2, then 1.",
+        "goal": "1Np.03",
+        "ask": "Largest first",
+        "cards": [
+          "15",
+          "8",
+          "2",
+          "1"
+        ]
+      },
+      {
+        "id": "q12",
+        "why": "The numbers go up: 0, then 6, then 11, then 19.",
+        "goal": "1Np.03",
+        "ask": "Smallest first",
+        "cards": [
+          "0",
+          "6",
+          "11",
+          "19"
+        ]
+      }
+    ]
+  }
+}

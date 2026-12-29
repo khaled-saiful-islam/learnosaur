@@ -16,9 +16,12 @@ type Loading<T> = Loaded<T> & {
 
 const NOTHING_YET = { data: null, problem: null, isOld: false };
 
-async function ask<T>(path: string): Promise<Loaded<T>> {
+/** How to get it, if that takes more than one question. The same one each time the page is drawn. */
+export type Read<T> = (path: string) => Promise<T>;
+
+async function ask<T>(path: string, read: Read<T>): Promise<Loaded<T>> {
   try {
-    return { data: await api<T>(path), problem: null };
+    return { data: await read(path), problem: null };
   } catch (error) {
     if (!(error instanceof ApiError)) throw error;
     return { data: null, problem: error };
@@ -33,7 +36,7 @@ const isHiccup = (problem: ApiError | null) =>
  * Get something from the server now, and again whenever someone comes back to this page. The
  * family may have signed out or changed something in another tab or on another device.
  */
-export function useLoad<T>(path: string): Loading<T> {
+export function useLoad<T>(path: string, read: Read<T> = api): Loading<T> {
   const [state, setState] = useState<Loaded<T> & { isOld: boolean; path: string }>({
     ...NOTHING_YET,
     path,
@@ -42,7 +45,7 @@ export function useLoad<T>(path: string): Loading<T> {
 
   const load = useCallback(
     ({ quietly = false } = {}) => {
-      const mine: Promise<void> = ask<T>(path).then((answer) => {
+      const mine: Promise<void> = ask<T>(path, read).then((answer) => {
         // Answers can arrive out of order. Only the newest question counts, so wait for that one.
         if (newest.current !== mine && newest.current) return newest.current;
         setState((old) => {
@@ -55,7 +58,7 @@ export function useLoad<T>(path: string): Loading<T> {
       newest.current = mine;
       return mine;
     },
-    [path],
+    [path, read],
   );
 
   useEffect(() => {

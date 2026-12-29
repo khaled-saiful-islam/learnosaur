@@ -1,0 +1,107 @@
+{
+  "title": "One and many",
+  "subject": "english",
+  "year": 2,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "match",
+    "pairs": [
+      {
+        "id": "q1",
+        "why": "The plural of mouse is mice.",
+        "goal": "2Ww.04",
+        "left": "one mouse",
+        "right": "two mice"
+      },
+      {
+        "id": "q4",
+        "why": "The plural of leaf is leaves.",
+        "goal": "2Ww.04",
+        "left": "one leaf",
+        "right": "two leaves"
+      },
+      {
+        "id": "q8",
+        "why": "The plural of elf is elves.",
+        "goal": "2Ww.04",
+        "left": "one elf",
+        "right": "two elves"
+      },
+      {
+        "id": "q12",
+        "why": "The plural of life is lives.",
+        "goal": "2Ww.04",
+        "left": "one life",
+        "right": "two lives"
+      },
+      {
+        "id": "q3",
+        "why": "The plural of ox is oxen.",
+        "goal": "2Ww.04",
+        "left": "one ox",
+        "right": "two oxen",
+        "table": 2
+      },
+      {
+        "id": "q5",
+        "why": "The plural of wolf is wolves.",
+        "goal": "2Ww.04",
+        "left": "one wolf",
+        "right": "two wolves",
+        "table": 2
+      },
+      {
+        "id": "q7",
+        "why": "The plural of half is halves.",
+        "goal": "2Ww.04",
+        "left": "one half",
+        "right": "two halves",
+        "table": 2
+      },
+      {
+        "id": "q9",
+        "why": "The plural of loaf is loaves.",
+        "goal": "2Ww.04",
+        "left": "one loaf",
+        "right": "two loaves",
+        "table": 2
+      },
+      {
+        "id": "q2",
+        "why": "The plural of person is people.",
+        "goal": "2Ww.04",
+        "left": "one person",
+        "right": "many people",
+        "table": 3
+      },
+      {
+        "id": "q6",
+        "why": "The plural of knife is knives.",
+        "goal": "2Ww.04",
+        "left": "one knife",
+        "right": "two knives",
+        "table": 3
+      },
+      {
+        "id": "q10",
+        "why": "The plural of calf is calves.",
+        "goal": "2Ww.04",
+        "left": "one calf",
+        "right": "two calves",
+        "table": 3
+      },
+      {
+        "id": "q11",
+        "why": "The plural of shelf is shelves.",
+        "goal": "2Ww.04",
+        "left": "one shelf",
+        "right": "two shelves",
+        "table": 3
+      }
+    ]
+  }
+}

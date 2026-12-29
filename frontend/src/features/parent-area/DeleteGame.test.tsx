@@ -11,7 +11,7 @@ const RESULTS =
 /** A name is in an element of its own, so look at the whole sentence. */
 const sentence = (words: RegExp) =>
   screen.getByText((_, element) => element?.tagName === "P" && words.test(element.textContent));
-const question = () => screen.findByRole("heading", { name: "Delete Meadow sprint?" });
+const question = () => screen.findByRole("heading", { name: "Delete “Meadow sprint”?" });
 
 beforeEach(() => {
   sessionStorage.clear();

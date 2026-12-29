@@ -1,0 +1,107 @@
+{
+  "title": "What do you hear?",
+  "subject": "english",
+  "year": 3,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "match",
+    "pairs": [
+      {
+        "id": "q1",
+        "left": "a busy bee",
+        "right": "buzz",
+        "why": "Say it aloud: 'buzz' sounds like what you hear.",
+        "goal": "3Rv.07"
+      },
+      {
+        "id": "q2",
+        "left": "a clock on the wall",
+        "right": "tick",
+        "why": "Say it aloud: 'tick' sounds like what you hear.",
+        "goal": "3Rv.07"
+      },
+      {
+        "id": "q3",
+        "left": "a balloon that bursts",
+        "right": "pop",
+        "why": "Say it aloud: 'pop' sounds like what you hear.",
+        "goal": "3Rv.07"
+      },
+      {
+        "id": "q4",
+        "left": "thunder far away",
+        "right": "rumble",
+        "why": "Say it aloud: 'rumble' sounds like what you hear.",
+        "goal": "3Rv.07"
+      },
+      {
+        "id": "q5",
+        "left": "an angry snake",
+        "right": "hiss",
+        "why": "Say it aloud: 'hiss' sounds like what you hear.",
+        "table": 2,
+        "goal": "3Rv.07"
+      },
+      {
+        "id": "q6",
+        "left": "a stone that falls into a pond",
+        "right": "splash",
+        "why": "Say it aloud: 'splash' sounds like what you hear.",
+        "table": 2,
+        "goal": "3Rv.07"
+      },
+      {
+        "id": "q7",
+        "left": "a tiny mouse",
+        "right": "squeak",
+        "why": "Say it aloud: 'squeak' sounds like what you hear.",
+        "table": 2,
+        "goal": "3Rv.07"
+      },
+      {
+        "id": "q8",
+        "left": "a doorbell",
+        "right": "ding-dong",
+        "why": "Say it aloud: 'ding-dong' sounds like what you hear.",
+        "table": 2,
+        "goal": "3Rv.07"
+      },
+      {
+        "id": "q9",
+        "left": "bacon in a hot pan",
+        "right": "sizzle",
+        "why": "Say it aloud: 'sizzle' sounds like what you hear.",
+        "table": 3,
+        "goal": "3Rv.07"
+      },
+      {
+        "id": "q10",
+        "left": "dry leaves under your boots",
+        "right": "crunch",
+        "why": "Say it aloud: 'crunch' sounds like what you hear.",
+        "table": 3,
+        "goal": "3Rv.07"
+      },
+      {
+        "id": "q11",
+        "left": "an owl at night",
+        "right": "hoot",
+        "why": "Say it aloud: 'hoot' sounds like what you hear.",
+        "table": 3,
+        "goal": "3Rv.07"
+      },
+      {
+        "id": "q12",
+        "left": "a small key in a lock",
+        "right": "click",
+        "why": "Say it aloud: 'click' sounds like what you hear.",
+        "table": 3,
+        "goal": "3Rv.07"
+      }
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "title": "Apostrophe mix-up",
+  "subject": "english",
+  "year": 3,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "spot",
+    "items": [
+      {
+        "id": "q1",
+        "why": "The apostrophe shows the 'a' is missing in 'you are'.",
+        "goal": "3Wg.02",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "Youre very clever.",
+          "I'm going to the park.",
+          "She's my best friend."
+        ],
+        "wrong": 0,
+        "fix": "You're very clever."
+      },
+      {
+        "id": "q2",
+        "why": "The apostrophe shows the 'ha' is missing in 'we have'.",
+        "goal": "3Wg.02",
+        "ask": "Which one has a mistake?",
+        "lines": [
+          "He's a good runner.",
+          "It's a sunny day.",
+          "Weve finished our work."
+        ],
+        "wrong": 2,
+        "fix": "We've finished our work."
+      },
+      {
+        "id": "q3",
+        "why": "The apostrophe shows the 'o' is missing in 'do not'.",
+        "goal": "3Wg.02",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "I dont like sprouts.",
+          "I'll see you later.",
+          "We'll go to the zoo."
+        ],
+        "wrong": 0,
+        "fix": "I don't like sprouts."
+      },
+      {
+        "id": "q4",
+        "why": "Put an apostrophe in 'does not' to show the 'o' is missing.",
+        "goal": "3Wg.02",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "It's a lovely day.",
+          "She doesnt know the answer.",
+          "What's the time?"
+        ],
+        "wrong": 1,
+        "fix": "She doesn't know the answer."
+      },
+      {
+        "id": "q5",
+        "why": "Put an apostrophe in 'we have' to show the 'ha' is missing.",
+        "goal": "3Wg.02",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "I'm feeling tired.",
+          "She's a good singer.",
+          "Weve got a new car."
+        ],
+        "wrong": 2,
+        "fix": "We've got a new car."
+      },
+      {
+        "id": "q6",
+        "why": "Put an apostrophe in 'she will' to show the 'wi' is missing.",
+        "goal": "3Wg.02",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "He'll be here soon.",
+          "I'll see you tomorrow.",
+          "Shell be eight next week."
+        ],
+        "wrong": 2,
+        "fix": "She'll be eight next week."
+      },
+      {
+        "id": "q7",
+        "why": "Put an apostrophe in 'is not' to show the 'o' is missing.",
+        "goal": "3Wg.02",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "It's too hot today.",
+          "I can't reach it.",
+          "That isnt my bag."
+        ],
+        "wrong": 2,
+        "fix": "That isn't my bag."
+      },
+      {
+        "id": "q8",
+        "why": "Put an apostrophe in 'they are' to show the 'a' is missing.",
+        "goal": "3Wg.02",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "I'm not sure.",
+          "Theyre not listening.",
+          "She's not here."
+        ],
+        "wrong": 1,
+        "fix": "They're not listening."
+      },
+      {
+        "id": "q9",
+        "why": "'Can't' is short for 'cannot'. The apostrophe shows where letters are missing.",
+        "goal": "3Wg.02",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "What's for lunch?",
+          "It's my turn.",
+          "He cant find his hat."
+        ],
+        "wrong": 2,
+        "fix": "He can't find his hat."
+      },
+      {
+        "id": "q10",
+        "why": "Put an apostrophe in 'you will' to show the 'wi' is missing.",
+        "goal": "3Wg.02",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "I'll help you.",
+          "Youll need a coat.",
+          "She'll be late."
+        ],
+        "wrong": 1,
+        "fix": "You'll need a coat."
+      },
+      {
+        "id": "q11",
+        "why": "Put an apostrophe in 'are not' to show the 'o' is missing.",
+        "goal": "3Wg.02",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "We arent ready.",
+          "It's a big dog.",
+          "I can't see it."
+        ],
+        "wrong": 0,
+        "fix": "We aren't ready."
+      },
+      {
+        "id": "q12",
+        "why": "Put an apostrophe in 'I have' to show the 'ha' is missing.",
+        "goal": "3Wg.02",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "You're my best friend.",
+          "Ive lost my pen.",
+          "We're very busy."
+        ],
+        "wrong": 1,
+        "fix": "I've lost my pen."
+      }
+    ]
+  }
+}

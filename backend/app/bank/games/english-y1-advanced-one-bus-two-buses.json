@@ -1,0 +1,159 @@
+{
+  "title": "One bus, two buses",
+  "subject": "english",
+  "year": 1,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "ask": "one bus, two ___",
+        "choices": [
+          "busies",
+          "buss",
+          "buses"
+        ],
+        "why": "'Bus' ends in a hissing sound, so we add -es.",
+        "answer": 2,
+        "goal": "1Ww.04"
+      },
+      {
+        "id": "q2",
+        "ask": "one cat, two ___",
+        "choices": [
+          "cates",
+          "cats",
+          "cat"
+        ],
+        "why": "We add -s to most words.",
+        "answer": 1,
+        "goal": "1Ww.04"
+      },
+      {
+        "id": "q3",
+        "ask": "one box, two ___",
+        "choices": [
+          "boxies",
+          "boxes",
+          "boxs"
+        ],
+        "why": "'Box' ends in a hissing sound, so we add -es.",
+        "answer": 1,
+        "goal": "1Ww.04"
+      },
+      {
+        "id": "q4",
+        "ask": "one hen, two ___",
+        "choices": [
+          "hens",
+          "hen",
+          "henes"
+        ],
+        "why": "We add -s to most words.",
+        "answer": 0,
+        "goal": "1Ww.04"
+      },
+      {
+        "id": "q5",
+        "ask": "one dish, two ___",
+        "choices": [
+          "dish",
+          "dishes",
+          "dishs"
+        ],
+        "why": "'Dish' ends in a hissing sound, so we add -es.",
+        "answer": 1,
+        "goal": "1Ww.04"
+      },
+      {
+        "id": "q6",
+        "ask": "one bench, two ___",
+        "choices": [
+          "bench",
+          "benchs",
+          "benches"
+        ],
+        "why": "'Bench' ends in a hissing sound, so we add -es.",
+        "answer": 2,
+        "goal": "1Ww.04"
+      },
+      {
+        "id": "q7",
+        "ask": "one frog, two ___",
+        "choices": [
+          "frog",
+          "frogs",
+          "froges"
+        ],
+        "why": "We add -s to most words.",
+        "answer": 1,
+        "goal": "1Ww.04"
+      },
+      {
+        "id": "q8",
+        "ask": "one dress, two ___",
+        "choices": [
+          "dress",
+          "dresss",
+          "dresses"
+        ],
+        "why": "'Dress' ends in a hissing sound, so we add -es.",
+        "answer": 2,
+        "goal": "1Ww.04"
+      },
+      {
+        "id": "q9",
+        "ask": "one fox, two ___",
+        "choices": [
+          "foxs",
+          "fox",
+          "foxes"
+        ],
+        "why": "'Fox' ends in a hissing sound, so we add -es.",
+        "answer": 2,
+        "goal": "1Ww.04"
+      },
+      {
+        "id": "q10",
+        "ask": "one book, two ___",
+        "choices": [
+          "books",
+          "book",
+          "bookes"
+        ],
+        "why": "We add -s to most words.",
+        "answer": 0,
+        "goal": "1Ww.04"
+      },
+      {
+        "id": "q11",
+        "ask": "one brush, two ___",
+        "choices": [
+          "brushs",
+          "brush",
+          "brushes"
+        ],
+        "why": "'Brush' ends in a hissing sound, so we add -es.",
+        "answer": 2,
+        "goal": "1Ww.04"
+      },
+      {
+        "id": "q12",
+        "ask": "one tent, two ___",
+        "choices": [
+          "tent",
+          "tentes",
+          "tents"
+        ],
+        "why": "We add -s to most words.",
+        "answer": 2,
+        "goal": "1Ww.04"
+      }
+    ]
+  }
+}

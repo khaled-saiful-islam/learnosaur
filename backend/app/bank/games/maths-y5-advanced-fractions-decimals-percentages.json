@@ -1,0 +1,107 @@
+{
+  "title": "Fractions, decimals, percentages",
+  "subject": "maths",
+  "year": 5,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "match",
+    "pairs": [
+      {
+        "id": "q1",
+        "why": "1/5 is 20 out of 100, so 20%.",
+        "goal": "5Nf.04",
+        "left": "1/5",
+        "right": "20%"
+      },
+      {
+        "id": "q2",
+        "why": "0.6 is 6 tenths, which is 3/5.",
+        "goal": "5Nf.04",
+        "left": "0.6",
+        "right": "3/5"
+      },
+      {
+        "id": "q3",
+        "why": "0.8 is 8 tenths, which is 4/5.",
+        "goal": "5Nf.04",
+        "left": "0.8",
+        "right": "4/5"
+      },
+      {
+        "id": "q4",
+        "why": "2/5 is 40 out of 100, so 40%.",
+        "goal": "5Nf.04",
+        "left": "2/5",
+        "right": "40%"
+      },
+      {
+        "id": "q5",
+        "why": "0.2 is 2 tenths, which is 1/5.",
+        "goal": "5Nf.04",
+        "left": "0.2",
+        "right": "1/5",
+        "table": 2
+      },
+      {
+        "id": "q6",
+        "why": "0.9 is 9 tenths, which is 9/10.",
+        "goal": "5Nf.04",
+        "left": "0.9",
+        "right": "9/10",
+        "table": 2
+      },
+      {
+        "id": "q7",
+        "why": "0.4 is 4 tenths, which is 2/5.",
+        "goal": "5Nf.04",
+        "left": "0.4",
+        "right": "2/5",
+        "table": 2
+      },
+      {
+        "id": "q8",
+        "why": "12.5% is 12.5/100, which is 1/8.",
+        "goal": "5Nf.04",
+        "left": "12.5%",
+        "right": "1/8",
+        "table": 2
+      },
+      {
+        "id": "q9",
+        "why": "1 divided by 2 is 0.5.",
+        "goal": "5Nf.04",
+        "left": "1/2",
+        "right": "0.5",
+        "table": 3
+      },
+      {
+        "id": "q10",
+        "why": "1/4 is one part of four, which is 25%.",
+        "goal": "5Nf.04",
+        "left": "1/4",
+        "right": "25%",
+        "table": 3
+      },
+      {
+        "id": "q11",
+        "why": "3/4 is three parts of four, which is 75%.",
+        "goal": "5Nf.04",
+        "left": "3/4",
+        "right": "75%",
+        "table": 3
+      },
+      {
+        "id": "q12",
+        "why": "0.1 is one tenth, which is 1/10.",
+        "goal": "5Nf.04",
+        "left": "0.1",
+        "right": "1/10",
+        "table": 3
+      }
+    ]
+  }
+}

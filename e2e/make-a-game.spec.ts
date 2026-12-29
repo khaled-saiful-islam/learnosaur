@@ -1,6 +1,7 @@
 import { expect, test, type Page, type Route } from "@playwright/test";
 import { addChildren, AINA, DANISH, newParent, pause, typeIn } from "./family";
 import { expectDarkWordsInTheSky, expectNothingCutOff, SCREENS, setTextSize } from "./looks";
+import { listOf, show } from "./topics";
 
 /**
  * As agreed in docs/plans/phase-4-make-games-with-ai.md. The server makes these games with its
@@ -66,7 +67,7 @@ test("a parent makes a game, sees what it practises, and puts it in the nest", a
   await word(page, "Medium").click();
   await page.getByRole("group", { name: "Level" }).getByRole("button", { name: "Easy" }).click();
   await button(page, /^Pick what to practise from Year 3 Maths/).click();
-  const goal = page.getByRole("checkbox").first();
+  const goal = (await show(page)).getByRole("checkbox").first();
   await goal.check();
   await expect(page.getByText("1 of 3 picked")).toBeVisible();
   await button(page, "Done").click();
@@ -89,12 +90,73 @@ test("a parent makes a game, sees what it practises, and puts it in the nest", a
   await expect(page.getByRole("link", { name: "Make a game" })).toBeVisible();
 });
 
-test("Suggest a prompt gives words to change, and makes nothing yet", async ({ page }) => {
+test("Suggest an idea gives another one each time, and makes nothing yet", async ({ page }) => {
   await openPage(page);
-  await button(page, "Suggest a prompt").click();
-  await expect(prompt(page)).not.toBeEmpty({ timeout: 60_000 });
-  await expect(page.getByText("You can change anything in it.")).toBeVisible();
+  await typeIn(prompt(page), "Eggs of my own");
+  await button(page, "Suggest an idea").click();
+  await expect(page.getByText("You can change anything in it.")).toBeVisible({ timeout: 20_000 });
+  const first = await prompt(page).inputValue();
+  await pause(page);
+  await button(page, "Another idea").click();
+  await expect(prompt(page)).not.toHaveValue(first, { timeout: 20_000 });
+  const second = await prompt(page).inputValue();
+  expect([first.length > 100, second.length > 100]).toEqual([true, true]);
+
+  await button(page, "The one before").click();
+  await expect(prompt(page)).toHaveValue(first);
+  await pause(page);
+  await button(page, "The newer one").click();
+  await expect(prompt(page)).toHaveValue(second);
+  await pause(page);
+  await button(page, "Put my own words back").click();
+  await expect(prompt(page)).toHaveValue("Eggs of my own");
   expect(await gamesOf(page)).toEqual([]);
+});
+
+test("while an idea is on its way the box shows an egg, and a late one changes nothing", async ({
+  page,
+}) => {
+  await openPage(page);
+  let arrive: () => void = () => undefined;
+  const isLate = new Promise<void>((resolve) => (arrive = resolve));
+  await page.route("**/api/prompts", async (route) => {
+    await isLate;
+    await route.fulfill({ json: { prompt: "Too late", goals: [] } }).catch(() => undefined);
+  });
+  await typeIn(prompt(page), "Eggs of my own");
+  await button(page, "Suggest an idea").click();
+  await expect(page.getByRole("status")).toContainText("Thinking of a game…");
+  for (const percent of [200, 100]) {
+    await setTextSize(page, percent);
+    await expectNothingCutOff(page);
+  }
+  await word(page, "Medium").click();
+  await page.getByRole("group", { name: "Level" }).getByRole("button", { name: "Easy" }).click();
+  await expect(page.getByText("Thinking of a game…")).toBeHidden();
+  arrive();
+  await pause(page);
+  await expect(prompt(page)).toHaveValue("Eggs of my own");
+});
+
+test("the box is as high as the longest idea, on every screen", async ({ page }) => {
+  await openPage(page);
+  const longest = "A baker packs trays of rolls, and Pip keeps losing count. "
+    .repeat(11)
+    .slice(0, 600);
+  await page.route("**/api/prompts", (route) =>
+    route.fulfill({ json: { prompt: `${longest.slice(0, 599)}.`, goals: [] } }),
+  );
+  await button(page, "Suggest an idea").click();
+  await expect(page.getByText("0 letters left")).toBeVisible();
+  for (const percent of [200, 100]) {
+    await setTextSize(page, percent);
+    for (const [width, height] of [...SCREENS, [2560, 1300]] as const) {
+      await page.setViewportSize({ width, height });
+      const hidden = () => prompt(page).evaluate((it) => it.scrollHeight - it.clientHeight);
+      await expect.poll(hidden, `at ${String(width)} px, ${String(percent)}%`).toBeLessThan(1);
+    }
+    await expectNothingCutOff(page);
+  }
 });
 
 test("pressing twice, loading the page again and going Back make one game", async ({ page }) => {
@@ -292,6 +354,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const)
     await expectMessageInSight(page);
 
     await button(page, /^Pick what to practise/).click();
+    await show(page);
     for (const i of [0, 1, 2]) await page.getByRole("checkbox").nth(i).check();
     await button(page, "Done").click();
     await typeIn(prompt(page), "Dragons");
@@ -348,7 +411,7 @@ for (const percent of [100, 200])
     await expectNothingCutOff(page);
     await page.keyboard.press("Escape");
     await button(page, /^Pick what to practise/).click();
-    await page.getByRole("checkbox").first().check();
+    await (await show(page)).getByRole("checkbox").first().check();
     await expectNothingCutOff(page);
     await button(page, "Done").click();
     await expectNothingCutOff(page);
@@ -425,6 +488,7 @@ test("the keyboard is enough, and the bar never hides where it is", async ({ pag
 
   await button(page, /^Pick what to practise/).press("Enter");
   await expect(title(page, "What should it practise?")).toBeFocused();
+  await show(page, (await listOf(page)).longest.name);
   const boxes = page.getByRole("checkbox");
   await expect(boxes.first()).toBeVisible();
   await boxes.first().focus();

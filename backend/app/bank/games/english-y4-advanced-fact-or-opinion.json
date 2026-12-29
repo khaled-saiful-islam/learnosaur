@@ -1,0 +1,109 @@
+{
+  "title": "Fact or opinion?",
+  "subject": "english",
+  "year": 4,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Fact"
+      },
+      {
+        "id": "g2",
+        "label": "Opinion"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "This can be checked and proven true with a measurement.",
+        "goal": "4Ri.12",
+        "text": "A lion's roar can be heard from 8 kilometres away.",
+        "group": "g1"
+      },
+      {
+        "id": "q2",
+        "why": "'Most majestic' is a feeling, not a fact that can be proven.",
+        "goal": "4Ri.12",
+        "text": "Lions are the most majestic of all the big cats.",
+        "group": "g2"
+      },
+      {
+        "id": "q3",
+        "why": "This can be checked and proven true by counting bones.",
+        "goal": "4Ri.12",
+        "text": "Giraffes have the same number of neck bones as humans.",
+        "group": "g1"
+      },
+      {
+        "id": "q4",
+        "why": "'Best' is a personal belief, not a fact that can be proven.",
+        "goal": "4Ri.12",
+        "text": "Giraffes have the best patterned coats in the world.",
+        "group": "g2"
+      },
+      {
+        "id": "q5",
+        "why": "This is a name that can be checked in a book or online.",
+        "goal": "4Ri.12",
+        "text": "A group of flamingos is called a 'flamboyance'.",
+        "group": "g1"
+      },
+      {
+        "id": "q6",
+        "why": "'More beautiful' is a personal belief, not a fact.",
+        "goal": "4Ri.12",
+        "text": "Flamingos are more beautiful than swans.",
+        "group": "g2"
+      },
+      {
+        "id": "q7",
+        "why": "'Strangest' is a personal belief, not a fact that can be proven.",
+        "goal": "4Ri.12",
+        "text": "An octopus must be the strangest animal alive.",
+        "group": "g2"
+      },
+      {
+        "id": "q8",
+        "why": "This can be checked and proven true with a speed test.",
+        "goal": "4Ri.12",
+        "text": "A cheetah is the fastest land animal on Earth.",
+        "group": "g1"
+      },
+      {
+        "id": "q9",
+        "why": "This can be checked by looking at kangaroos.",
+        "goal": "4Ri.12",
+        "text": "A kangaroo carries its baby in a pouch.",
+        "group": "g1"
+      },
+      {
+        "id": "q10",
+        "why": "'Cutest' is a personal belief, not a fact that can be proven.",
+        "goal": "4Ri.12",
+        "text": "Kangaroos have the cutest babies of all animals.",
+        "group": "g2"
+      },
+      {
+        "id": "q11",
+        "why": "This can be checked by looking at snails.",
+        "goal": "4Ri.12",
+        "text": "A snail carries its shell on its back.",
+        "group": "g1"
+      },
+      {
+        "id": "q12",
+        "why": "'Most boring' is a personal belief, not a fact that can be proven.",
+        "goal": "4Ri.12",
+        "text": "Snails are the most boring creatures in the garden.",
+        "group": "g2"
+      }
+    ]
+  }
+}

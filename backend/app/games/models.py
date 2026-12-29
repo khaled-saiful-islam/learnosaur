@@ -14,7 +14,11 @@ class Game(Base):
     """A game a parent has. Nobody else sees it until there's a share."""
 
     __tablename__ = "games"
-    __table_args__ = (CheckConstraint("year between 1 and 6", name="year_1_to_6"),)
+    __table_args__ = (
+        CheckConstraint("year between 1 and 6", name="year_1_to_6"),
+        # One copy of a ready-made game is enough for a family.
+        Index("uq_games_parent_id_bank_game_id", "parent_id", "bank_game_id", unique=True),
+    )
 
     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
     parent_id: Mapped[UUID] = mapped_column(
@@ -26,6 +30,10 @@ class Game(Base):
     level: Mapped[str] = mapped_column(String(10))
     # Its type is in here too. Read it with read_content, and don't load it for a list.
     content: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    # Only if they took it from the Games bank. It's theirs, whatever happens there (BANK-6).
+    bank_game_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("bank_games.id", ondelete="SET NULL")
+    )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: clock.now()
     )

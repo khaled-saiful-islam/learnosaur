@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { addChildren, AINA, DANISH, enterAs, newParent, pause, typeIn } from "./family";
 import { gameCalled, giveSamples, share, type Game } from "./games";
 import { expectNothingCutOff, setTextSize } from "./looks";
+import { show } from "./topics";
 
 /** Make a game again with another goal or level (MAKE-13), and delete one (SHARE-4). */
 
@@ -11,7 +12,7 @@ const prompt = (page: Page) => page.getByLabel("What should it be about?");
 const sentence = (page: Page) => title(page, /^Make a .+ game for/);
 const egg = (page: Page, { id }: Pick<Game, "id">) => page.locator(`a[href="/game#${id}"]`);
 const isAsking = (page: Page, name: string) =>
-  page.getByRole("heading", { name: `Delete ${name}?` });
+  page.getByRole("heading", { name: `Delete “${name}”?` });
 
 async function newFamily(page: Page) {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -31,7 +32,7 @@ test("a game is made again with another level, and the old one stays", async ({ 
   // On a phone the list's button comes where the link was, and a second tap there does nothing.
   await pause(page);
   await page.getByRole("button", { name: /^Pick what to practise/ }).click();
-  await page.getByRole("checkbox").first().check();
+  await (await show(page)).getByRole("checkbox").first().check();
   await button(page, "Done").click();
   const goal = await page.getByRole("button", { name: /^Take off: / }).getAttribute("aria-label");
   await typeIn(prompt(page), "A long-neck who collects eggs");

@@ -2,6 +2,8 @@ import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { MeProvider, useMe, useRefreshMe, type Me } from "./api/me";
 import { SignIn } from "./features/accounts/SignIn";
 import { SignUp } from "./features/accounts/SignUp";
+import { BankGamePage } from "./features/bank/BankGamePage";
+import { BankPage } from "./features/bank/BankPage";
 import { AskAParent } from "./features/child-area/AskAParent";
 import { ChangePage } from "./features/changing/ChangePage";
 import { ChangesProvider } from "./features/changing/Changes";
@@ -41,6 +43,9 @@ const PAGES: Record<string, Record<Role, ReactNode>> = {
   "/game/play": forParents(<TryGame />),
   "/game/change": forParents(<ChangePage />),
   "/syllabus": forParents(<SyllabusPage />),
+  "/bank": forParents(<BankPage />),
+  "/bank/game": forParents(<BankGamePage />),
+  "/bank/play": forParents(<TryGame of="bank" />),
   "/make": forParents(<MakePage />),
   "/play": {
     guest: <AskAParent />,

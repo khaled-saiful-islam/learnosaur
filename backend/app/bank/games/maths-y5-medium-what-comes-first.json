@@ -1,0 +1,159 @@
+{
+  "title": "What comes first?",
+  "subject": "maths",
+  "year": 5,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "why": "Do the divide first: 6 ÷ 2 = 3. Then take away: 10 − 3 = 7.",
+        "goal": "5Ni.03",
+        "ask": "10 − 6 ÷ 2",
+        "choices": [
+          "2",
+          "7",
+          "4"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q2",
+        "why": "Do the divide first: 20 ÷ 4 = 5. Then add: 5 + 3 = 8.",
+        "goal": "5Ni.03",
+        "ask": "20 ÷ 4 + 3",
+        "choices": [
+          "2",
+          "23",
+          "8"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q3",
+        "why": "Do the multiply first: 2 × 8 = 16. Then add: 9 + 16 = 25.",
+        "goal": "5Ni.03",
+        "ask": "9 + 2 × 8",
+        "choices": [
+          "88",
+          "17",
+          "25"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q4",
+        "why": "Do the divide first: 60 ÷ 6 = 10. Then add: 10 + 9 = 19.",
+        "goal": "5Ni.03",
+        "ask": "60 ÷ 6 + 9",
+        "choices": [
+          "19",
+          "1",
+          "69"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q5",
+        "why": "Do the multiply first: 9 × 4 = 36. Then take away: 45 − 36 = 9.",
+        "goal": "5Ni.03",
+        "ask": "45 − 9 × 4",
+        "choices": [
+          "9",
+          "144",
+          "36"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q6",
+        "why": "Do the multiply first: 6 × 10 = 60. Then take away: 90 − 60 = 30.",
+        "goal": "5Ni.03",
+        "ask": "90 − 6 × 10",
+        "choices": [
+          "30",
+          "840",
+          "60"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q7",
+        "why": "Do the multiply first: 8 × 8 = 64. Then take away: 100 − 64 = 36.",
+        "goal": "5Ni.03",
+        "ask": "100 − 8 × 8",
+        "choices": [
+          "144",
+          "36",
+          "64"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q8",
+        "why": "Do the divide first: 81 ÷ 9 = 9. Then add: 9 + 9 = 18.",
+        "goal": "5Ni.03",
+        "ask": "81 ÷ 9 + 9",
+        "choices": [
+          "1",
+          "18",
+          "90"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q9",
+        "why": "Do the multiply first: 4 × 4 = 16. Then add: 11 + 16 = 27.",
+        "goal": "5Ni.03",
+        "ask": "11 + 4 × 4",
+        "choices": [
+          "60",
+          "27",
+          "15"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q10",
+        "why": "Do the times first: 3 × 7 = 21. Then add 6.",
+        "goal": "5Ni.03",
+        "ask": "6 + 3 × 7",
+        "choices": [
+          "63",
+          "27",
+          "21"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q11",
+        "why": "Do the times first: 4 × 3 = 12. Then take 12 from 20.",
+        "goal": "5Ni.03",
+        "ask": "20 − 4 × 3",
+        "choices": [
+          "8",
+          "48",
+          "16"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q12",
+        "why": "Do the divide first: 18 ÷ 3 = 6. Then add 5.",
+        "goal": "5Ni.03",
+        "ask": "18 ÷ 3 + 5",
+        "choices": [
+          "23",
+          "11",
+          "6"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

@@ -170,7 +170,7 @@ test("a suggestion leaves the kind as it is", async () => {
   });
   await chooseSubject(page, "Maths", "Science");
   await chooseWay(page, ANY, "matching");
-  await page.user.click(await button("Suggest a prompt"));
+  await page.user.click(await button("Suggest an idea"));
   await later(0);
   expect(await promptBox()).toHaveValue("Practise this: nests.");
   expect(await make(page)).toMatchObject({ type: "match", prompt: "Practise this: nests." });

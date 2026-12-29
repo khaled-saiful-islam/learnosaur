@@ -76,7 +76,7 @@ const Start = ({ child, ...rest }: WithWork) => (
 /** One build, from the moment it was asked for until there's a game, or a reason why not. */
 function OneBuild({ id, child, family, work }: WithWork & { id: string }) {
   const { data, problem, isOld, tryAgain } = useBuild(id);
-  const { setReady, setArrived, setTold } = work;
+  const { setReady, setArrived, setMissed } = work;
   const isOurs = work.sent?.id === id;
   const isThere = data !== null;
   useEffect(() => {
@@ -88,8 +88,8 @@ function OneBuild({ id, child, family, work }: WithWork & { id: string }) {
   }, [isReady, id, setReady]);
   const isMissed = data !== null && isOver(data);
   useEffect(() => {
-    if (isMissed) setTold(id);
-  }, [isMissed, id, setTold]);
+    if (isMissed) setMissed(id);
+  }, [isMissed, id, setMissed]);
 
   // The words never got there, so they're all that's left of it.
   if (problem?.status === 404 && isOurs) return <Start child={child} family={family} work={work} />;
@@ -119,6 +119,7 @@ function OneBuild({ id, child, family, work }: WithWork & { id: string }) {
         step={data.step}
         isOld={isOld}
         asked={work.draft.id === id ? work.draft : null}
+        isAgain={work.again !== null}
       />
     );
   return (

@@ -55,7 +55,7 @@ services:
       - ./backend:/srv
       # What ILMU has read aloud. Safe to delete: each sound is made again when it's asked for.
       - sounds:/sounds
-    command: sh -c "alembic upgrade head && python -m app.syllabus.load && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --reload-dir app"
+    command: sh -c "alembic upgrade head && python -m app.syllabus.load && python -m app.bank.load && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --reload-dir app"
     ports:
       - "127.0.0.1:${API_PORT:-1002}:8000"
 
@@ -88,7 +88,7 @@ services:
       DATABASE_URL: postgresql+asyncpg://learnosaur:learnosaur@db:5432/learnosaur_e2e
       # Safari keeps secure cookies only from https. The server tests check that they're secure.
       COOKIE_SECURE: "false"
-    command: sh -c "alembic downgrade base && alembic upgrade head && python -m app.syllabus.load && exec uvicorn tests.app_for_browsers:app --host 0.0.0.0 --port 8000"
+    command: sh -c "alembic downgrade base && alembic upgrade head && python -m app.syllabus.load && python -m app.bank.load && exec uvicorn tests.app_for_browsers:app --host 0.0.0.0 --port 8000"
 
   web-e2e:
     <<: *web

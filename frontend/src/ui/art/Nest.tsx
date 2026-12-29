@@ -53,7 +53,9 @@ export function Nest({ children, wide = false, eggs }: NestProps) {
       <svg
         viewBox="0 0 240 92"
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 w-full overflow-visible"
+        data-testid="nest-front"
+        // The eggs behind it can be picked up, also where it covers them.
+        className="pointer-events-none absolute inset-x-0 bottom-0 w-full overflow-visible"
       >
         <defs>
           <clipPath id={id}>

@@ -7,7 +7,10 @@ from uuid import UUID
 from fastapi import APIRouter, Header, HTTPException, Query, Response, status
 
 from app.access.deps import SignedInPlayer
+from app.access.service import Actor
+from app.bank.service import NotInBankError, content_to_try
 from app.db import Database
+from app.games.content import GameContent
 from app.games.service import GameNotFoundError, content_for_player
 from app.voice.ilmu import NoVoiceError
 from app.voice.sounds import PHRASES, OurVoice, forget_if_gone
@@ -33,6 +36,16 @@ def as_asked(sound: bytes, wanted: str | None) -> Response:
     return Response(sound, headers=headers, media_type="audio/mpeg")
 
 
+async def _content(db: Database, player: Actor, game_id: UUID) -> GameContent:
+    """A game this person may play. A parent may also try one from the Games bank (BANK-5)."""
+    try:
+        return await content_for_player(db, player, game_id)
+    except GameNotFoundError:
+        if player.role != "parent":
+            raise
+        return await content_to_try(db, game_id)
+
+
 @router.get("/{game_id}", response_class=Response)
 async def read_aloud(
     game_id: UUID,
@@ -44,8 +57,8 @@ async def read_aloud(
 ) -> Response:
     """Only words from a game this person may play: this isn't a voice for anything else."""
     try:
-        content = await content_for_player(db, player, game_id)
-    except GameNotFoundError as error:
+        content = await _content(db, player, game_id)
+    except (GameNotFoundError, NotInBankError) as error:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "We can't find that game.") from error
     if text not in words_in(content) | PHRASES:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "That isn't in this game.")

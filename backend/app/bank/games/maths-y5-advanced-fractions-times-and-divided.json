@@ -1,0 +1,159 @@
+{
+  "title": "Fractions times and divided",
+  "subject": "maths",
+  "year": 5,
+  "level": "advanced",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "why": "Multiply the top number by 11. 1 × 11 = 11. The bottom number stays the same.",
+        "goal": "5Nf.06",
+        "ask": "1/7 × 11",
+        "choices": [
+          "1/77",
+          "11/7",
+          "11"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q2",
+        "why": "Multiply the top number by 14. 1 × 14 = 14. The bottom number stays the same.",
+        "goal": "5Nf.06",
+        "ask": "1/9 × 14",
+        "choices": [
+          "1/126",
+          "14",
+          "14/9"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q3",
+        "why": "Dividing by 4 is the same as multiplying by 1/4. So, 1/3 × 1/4 = 1/12.",
+        "goal": "5Nf.06",
+        "ask": "1/3 ÷ 4",
+        "choices": [
+          "1/12",
+          "4/3",
+          "1/7"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q4",
+        "why": "Dividing by 7 is the same as multiplying by 1/7. So, 1/6 × 1/7 = 1/42.",
+        "goal": "5Nf.06",
+        "ask": "1/6 ÷ 7",
+        "choices": [
+          "1/42",
+          "7/6",
+          "1/1"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q5",
+        "why": "Dividing by 6 is the same as multiplying by 1/6. So, 1/2 × 1/6 = 1/12.",
+        "goal": "5Nf.06",
+        "ask": "1/2 ÷ 6",
+        "choices": [
+          "6/2",
+          "1/4",
+          "1/12"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q6",
+        "why": "Dividing by 8 is the same as multiplying by 1/8. So, 1/3 × 1/8 = 1/24.",
+        "goal": "5Nf.06",
+        "ask": "1/3 ÷ 8",
+        "choices": [
+          "1/24",
+          "8/3",
+          "1/5"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q7",
+        "why": "Multiply the top number by 13. 1 × 13 = 13. The bottom number stays the same.",
+        "goal": "5Nf.06",
+        "ask": "1/10 × 13",
+        "choices": [
+          "13/10",
+          "1/130",
+          "13"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q8",
+        "why": "Multiply the top number by 5. 1 × 5 = 5. The bottom number stays the same.",
+        "goal": "5Nf.06",
+        "ask": "1/12 × 5",
+        "choices": [
+          "1/60",
+          "5",
+          "5/12"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q9",
+        "why": "Multiply the top number by 8. 1 × 8 = 8. The bottom number stays the same.",
+        "goal": "5Nf.06",
+        "ask": "1/11 × 8",
+        "choices": [
+          "1/88",
+          "8",
+          "8/11"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q10",
+        "why": "Dividing by 4 is the same as multiplying by 1/4. So, 1/7 × 1/4 = 1/28.",
+        "goal": "5Nf.06",
+        "ask": "1/7 ÷ 4",
+        "choices": [
+          "4/7",
+          "1/3",
+          "1/28"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q11",
+        "why": "Dividing by 9 is the same as multiplying by 1/9. So, 1/5 × 1/9 = 1/45.",
+        "goal": "5Nf.06",
+        "ask": "1/5 ÷ 9",
+        "choices": [
+          "9/5",
+          "1/4",
+          "1/45"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q12",
+        "why": "Dividing by 11 is the same as multiplying by 1/11. So, 1/6 × 1/11 = 1/66.",
+        "goal": "5Nf.06",
+        "ask": "1/6 ÷ 11",
+        "choices": [
+          "11/6",
+          "1/66",
+          "1/5"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

@@ -154,7 +154,7 @@ async def test_a_game_that_is_there_already_still_works(
     assert (await share(parent_client, science_game, kid, brother)).status_code == 200
 
     assert [it["id"] for it in await my_games(kids_client)] == [science_game]
-    reply = await play(kids_client, science_game, QUICK)
+    reply = await play(kids_client, science_game)
     assert (reply.status_code, reply.json()["stars"]) == (200, 3)
     assert (await parent_client.delete(where)).status_code == 204
 
@@ -183,11 +183,11 @@ async def test_what_was_played_meanwhile_is_there_when_it_comes_back(
     kids_client: AsyncClient,
     kid: Kid,
 ) -> None:
-    await play(kids_client, science_game, QUICK, wrong=2)
+    await play(kids_client, science_game, wrong=2)
     assert (await progress(parent_client, kid)).json() == NO_LIST
     await load_files(tmp_path, science=science(True))
     [goal] = (await progress(parent_client, kid)).json()["goals"]
-    assert (goal["code"], goal["right"], goal["asked"]) == (STOMP, 18, 20)
+    assert (goal["code"], goal["right"], goal["asked"]) == (STOMP, 10, 12)
 
 
 async def test_a_round_that_was_going_on_can_be_finished(

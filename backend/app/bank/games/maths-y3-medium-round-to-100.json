@@ -1,0 +1,107 @@
+{
+  "title": "Round to 100",
+  "subject": "maths",
+  "year": 3,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "match",
+    "pairs": [
+      {
+        "id": "q1",
+        "why": "449 is nearer to 400 than 500.",
+        "goal": "3Np.05",
+        "left": "449",
+        "right": "400"
+      },
+      {
+        "id": "q2",
+        "why": "819 is nearer to 800 than 900.",
+        "goal": "3Np.05",
+        "left": "819",
+        "right": "800"
+      },
+      {
+        "id": "q3",
+        "why": "511 is nearer to 500 than 600.",
+        "goal": "3Np.05",
+        "left": "511",
+        "right": "500"
+      },
+      {
+        "id": "q4",
+        "why": "150 is exactly in the middle, so we round up to 200.",
+        "goal": "3Np.05",
+        "left": "150",
+        "right": "200"
+      },
+      {
+        "id": "q5",
+        "why": "399 is nearer to 400 than 300.",
+        "goal": "3Np.05",
+        "left": "399",
+        "right": "400",
+        "table": 2
+      },
+      {
+        "id": "q6",
+        "why": "649 is nearer to 600 than 700.",
+        "goal": "3Np.05",
+        "left": "649",
+        "right": "600",
+        "table": 2
+      },
+      {
+        "id": "q7",
+        "why": "750 is exactly in the middle, so we round up to 800.",
+        "goal": "3Np.05",
+        "left": "750",
+        "right": "800",
+        "table": 2
+      },
+      {
+        "id": "q8",
+        "why": "249 is nearer to 200 than 300.",
+        "goal": "3Np.05",
+        "left": "249",
+        "right": "200",
+        "table": 2
+      },
+      {
+        "id": "q9",
+        "why": "351 is nearer to 400 than 300.",
+        "goal": "3Np.05",
+        "left": "351",
+        "right": "400",
+        "table": 3
+      },
+      {
+        "id": "q10",
+        "why": "651 is nearer to 700 than 600.",
+        "goal": "3Np.05",
+        "left": "651",
+        "right": "700",
+        "table": 3
+      },
+      {
+        "id": "q11",
+        "why": "860 is nearer to 900 than 800.",
+        "goal": "3Np.05",
+        "left": "860",
+        "right": "900",
+        "table": 3
+      },
+      {
+        "id": "q12",
+        "why": "450 is exactly in the middle, so we round up to 500.",
+        "goal": "3Np.05",
+        "left": "450",
+        "right": "500",
+        "table": 3
+      }
+    ]
+  }
+}

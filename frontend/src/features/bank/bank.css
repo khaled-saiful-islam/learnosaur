@@ -1,0 +1,87 @@
+/*
+ * The top of the Games bank: six years on a hillside, each with the child's dinosaur at that age.
+ * `--foot` is the part of the hill where the signs stand, in rem, because large text makes them
+ * higher. The hill climbs by `--climb` over them. Both have to match `hillside.ts`.
+ */
+.bank-top {
+  /* How high the largest one is. It's as wide as its place, a sixth of the page, and never wider:
+     then a tap on one is never a tap on its neighbour. */
+  --dino: 11.4vw;
+  --foot: 4.375rem;
+  --climb: calc(var(--foot) * 0.4 / 0.6);
+}
+.bank-years {
+  position: relative;
+  pointer-events: none;
+}
+.bank-hill {
+  right: auto;
+  bottom: 0;
+  left: -100%;
+  width: 300%;
+  height: calc(var(--foot) + var(--climb));
+}
+.bank-year {
+  margin-bottom: calc(var(--climb) * var(--up));
+  padding-bottom: 0.7rem;
+}
+.bank-dino {
+  display: block;
+  --wide: calc(min(100cqi / 6, var(--dino) * 1.36) * (0.42 + 0.58 * var(--age)));
+  width: var(--wide);
+  height: calc(var(--wide) / 1.36);
+  margin-bottom: 0.3rem;
+}
+/* The other years are cut from the green of the hill, until someone points at one. */
+.bank-year a:not([aria-current], :hover, :focus-visible) .bank-dino {
+  --color-ink: var(--color-hill);
+  --color-ink-deep: var(--color-land);
+  --color-plum: var(--color-hill);
+  --color-plum-deep: var(--color-land);
+  --color-wine: var(--color-land);
+  --color-verm: var(--color-grass);
+  --color-verm-deep: var(--color-land);
+  --color-yolk: var(--color-mark);
+  --color-mint: var(--color-mark);
+  --color-lilac: var(--color-mark);
+  --color-pink: var(--color-mark);
+  --color-rose: var(--color-grass);
+  --color-sun: var(--color-mark);
+  --color-ray: var(--color-mark);
+  --color-shell: var(--color-far);
+}
+.bank-far {
+  bottom: 0;
+  height: calc(var(--foot) + var(--climb) + var(--dino) * 0.8);
+}
+.bank-sun {
+  --sun: calc(var(--dino) * 3.1);
+  right: calc(50% - min(50vw, var(--page) / 2) + max(20px, 5vw) - var(--sun) * 0.24);
+  bottom: calc(var(--foot) + var(--climb) - var(--sun) * 0.33);
+  width: var(--sun);
+  height: var(--sun);
+}
+
+/* With large text on a phone there are two rows of signs, on level ground and without dinosaurs. */
+@container (max-width: 17rem) {
+  .bank-year {
+    margin-bottom: 0;
+  }
+  .bank-hill {
+    height: 100%;
+  }
+  .bank-dino {
+    display: none;
+  }
+}
+
+/* On a wide screen the title stands in the sky over the small ones. */
+@media (min-width: 64rem) {
+  .bank-top {
+    --dino: min(11vw, 21svh, var(--page) * 0.107);
+    --foot: 4.625rem;
+  }
+  .bank-title {
+    padding-bottom: calc(var(--foot) + var(--climb) * 0.4 + var(--dino) * 0.66 + 10px);
+  }
+}

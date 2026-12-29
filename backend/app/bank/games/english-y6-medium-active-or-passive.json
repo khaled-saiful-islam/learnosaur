@@ -1,0 +1,109 @@
+{
+  "title": "Active or passive?",
+  "subject": "english",
+  "year": 6,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Active voice"
+      },
+      {
+        "id": "g2",
+        "label": "Passive voice"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "The subject 'the ball' has the action done to it.",
+        "goal": "6Rg.06",
+        "text": "The ball was chased by the dog.",
+        "group": "g2"
+      },
+      {
+        "id": "q2",
+        "why": "The subject 'the chef' does the action.",
+        "goal": "6Rg.06",
+        "text": "The chef prepared the meal.",
+        "group": "g1"
+      },
+      {
+        "id": "q3",
+        "why": "The subject 'the meal' has the action done to it.",
+        "goal": "6Rg.06",
+        "text": "The meal was cooked in a hurry.",
+        "group": "g2"
+      },
+      {
+        "id": "q4",
+        "why": "The subject 'the children' do the action.",
+        "goal": "6Rg.06",
+        "text": "The children built a sandcastle.",
+        "group": "g1"
+      },
+      {
+        "id": "q5",
+        "why": "The subject 'the gardener' does the action.",
+        "goal": "6Rg.06",
+        "text": "The gardener planted the seeds by the wall.",
+        "group": "g1"
+      },
+      {
+        "id": "q6",
+        "why": "The subject 'the picture' has the action done to it.",
+        "goal": "6Rg.06",
+        "text": "The picture was painted by the artist.",
+        "group": "g2"
+      },
+      {
+        "id": "q7",
+        "why": "The subject 'the story' has the action done to it.",
+        "goal": "6Rg.06",
+        "text": "The story was written by the writer.",
+        "group": "g2"
+      },
+      {
+        "id": "q8",
+        "why": "The subject 'the baker' does the action.",
+        "goal": "6Rg.06",
+        "text": "The baker made the bread.",
+        "group": "g1"
+      },
+      {
+        "id": "q9",
+        "why": "The subject 'the bread' has the action done to it.",
+        "goal": "6Rg.06",
+        "text": "The bread was baked this morning.",
+        "group": "g2"
+      },
+      {
+        "id": "q10",
+        "why": "The subject 'the audience' does the action.",
+        "goal": "6Rg.06",
+        "text": "The audience enjoyed the play.",
+        "group": "g1"
+      },
+      {
+        "id": "q11",
+        "why": "The subject 'the play' has the action done to it.",
+        "goal": "6Rg.06",
+        "text": "The play was cancelled because of the rain.",
+        "group": "g2"
+      },
+      {
+        "id": "q12",
+        "why": "The subject 'the scientist' does the action.",
+        "goal": "6Rg.06",
+        "text": "The scientist sat down by the window.",
+        "group": "g1"
+      }
+    ]
+  }
+}

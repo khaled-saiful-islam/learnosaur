@@ -24,7 +24,10 @@ from app.syllabus.service import goals_for_games
 
 
 class Played(NamedTuple):
-    """A whole round of a sample. `wrong` is how many questions of a goal took a second try."""
+    """A round of a sample with all its questions, as every round was before D-32.
+
+    `wrong` is how many questions of a goal took a second try.
+    """
 
     days_ago: int
     title: str

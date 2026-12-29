@@ -1,0 +1,109 @@
+{
+  "title": "ai and ay sounds",
+  "subject": "english",
+  "year": 2,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "ai"
+      },
+      {
+        "id": "g2",
+        "label": "ay"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "The 'ai' sound in 'train' is spelled 'ai'.",
+        "goal": "2Ww.01",
+        "text": "tr__n",
+        "group": "g1"
+      },
+      {
+        "id": "q2",
+        "why": "The 'ai' sound in 'rain' is spelled 'ai'.",
+        "goal": "2Ww.01",
+        "text": "r__n",
+        "group": "g1"
+      },
+      {
+        "id": "q3",
+        "why": "The 'ai' sound in 'wait' is spelled 'ai'.",
+        "goal": "2Ww.01",
+        "text": "w__t",
+        "group": "g1"
+      },
+      {
+        "id": "q4",
+        "why": "The 'ai' sound in 'fail' is spelled 'ai'.",
+        "goal": "2Ww.01",
+        "text": "f__l",
+        "group": "g1"
+      },
+      {
+        "id": "q5",
+        "why": "The 'ai' sound in 'sail' is spelled 'ai'.",
+        "goal": "2Ww.01",
+        "text": "s__l",
+        "group": "g1"
+      },
+      {
+        "id": "q6",
+        "why": "The 'ai' sound in 'mail' is spelled 'ai'.",
+        "goal": "2Ww.01",
+        "text": "m__l",
+        "group": "g1"
+      },
+      {
+        "id": "q7",
+        "why": "The 'ai' sound in 'day' is spelled 'ay'.",
+        "goal": "2Ww.01",
+        "text": "d__",
+        "group": "g2"
+      },
+      {
+        "id": "q8",
+        "why": "The 'ai' sound in 'say' is spelled 'ay'.",
+        "goal": "2Ww.01",
+        "text": "s__",
+        "group": "g2"
+      },
+      {
+        "id": "q9",
+        "why": "The 'ai' sound in 'way' is spelled 'ay'.",
+        "goal": "2Ww.01",
+        "text": "w__",
+        "group": "g2"
+      },
+      {
+        "id": "q10",
+        "why": "The 'ai' sound in 'stay' is spelled 'ay'.",
+        "goal": "2Ww.01",
+        "text": "st__",
+        "group": "g2"
+      },
+      {
+        "id": "q11",
+        "why": "The 'ai' sound in 'stray' is spelled 'ay'.",
+        "goal": "2Ww.01",
+        "text": "str__",
+        "group": "g2"
+      },
+      {
+        "id": "q12",
+        "why": "The 'ai' sound in 'spray' is spelled 'ay'.",
+        "goal": "2Ww.01",
+        "text": "spr__",
+        "group": "g2"
+      }
+    ]
+  }
+}

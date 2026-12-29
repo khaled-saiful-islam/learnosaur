@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { newParent, typeIn } from "./family";
+import { newParent, pause, typeIn } from "./family";
 import { expectNothingCutOff, setTextSize } from "./looks";
 
 type Child = { nickname: string; dinosaur: string; year: string; pin: string };
@@ -54,6 +54,7 @@ test("two parents can change the same child at the same time", async ({ page, br
   });
   const other = await theirPhone.newPage();
   await other.goto("/parent");
+  await pause(page); // On a phone "Change details" is where "Save" was a moment ago.
   for (const it of [page, other]) await it.getByRole("button", { name: "Change details" }).click();
 
   await other.getByRole("radio", { name: "4", exact: true }).check();

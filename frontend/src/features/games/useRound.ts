@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import type { GameContent } from "./content";
 import { shuffled } from "./shuffle";
 import type { Tries } from "./stars";
@@ -12,6 +12,8 @@ const MOST_TRIES = 99;
 type Round = {
   /** Counts up with each "Play again" */
   number: number;
+  /** What it asks. The next round of a longer game has other questions. */
+  content: GameContent;
   order: string[];
   tries: Tries;
   done: string[];
@@ -19,20 +21,25 @@ type Round = {
   why: string | null;
 };
 
-const startRound = (ids: string[], last?: Round): Round => ({
-  number: (last?.number ?? 0) + 1,
-  order: shuffled(ids, last?.order ?? ids),
-  tries: {},
-  done: [],
-  why: null,
-});
+function startRound(content: GameContent, last?: Round): Round {
+  const ids = itemsOf(content).map(({ id }) => id);
+  return {
+    number: (last?.number ?? 0) + 1,
+    content,
+    order: shuffled(ids, last?.order ?? ids),
+    tries: {},
+    done: [],
+    why: null,
+  };
+}
+
+const itemIn = ({ content }: Round, itemId: string) =>
+  itemsOf(content).find(({ id }) => id === itemId);
 
 /** One time through the game: the order, what has been tried, and what's done. */
-export function useRound(content: GameContent) {
+export function useRound(first: GameContent) {
   // The page may load the same game again halfway. The round goes on with what it started with.
-  const [items] = useState(() => itemsOf(content));
-  const ids = useMemo(() => items.map(({ id }) => id), [items]);
-  const [round, setRound] = useState(() => startRound(ids));
+  const [round, setRound] = useState(() => startRound(first));
   /** Two taps can come before React has drawn the first one. */
   const newest = useRef(round);
 
@@ -45,7 +52,7 @@ export function useRound(content: GameContent) {
   /** Nothing if it doesn't count, because the item was already done. */
   function record(itemId: string, isRight: boolean): Round | null {
     const now = newest.current;
-    const item = items.find(({ id }) => id === itemId);
+    const item = itemIn(now, itemId);
     if (!item || now.done.includes(itemId)) return null;
     return change({
       ...now,
@@ -58,18 +65,19 @@ export function useRound(content: GameContent) {
   /** Part of a try, so nothing is counted. After a wrong step its reason is shown again. */
   function step(itemId: string, isRight: boolean): Round | null {
     const now = newest.current;
-    const item = items.find(({ id }) => id === itemId);
+    const item = itemIn(now, itemId);
     if (!item || now.done.includes(itemId)) return null;
     return change({ ...now, why: isRight ? null : item.why });
   }
 
   return {
     ...round,
-    total: ids.length,
+    total: round.order.length,
     record,
     step,
-    isOver: () => newest.current.done.length === ids.length,
-    again: () => change(startRound(ids, newest.current)),
+    isOver: () => newest.current.done.length === newest.current.order.length,
+    /** The same questions in another order, or these ones */
+    again: (content = newest.current.content) => change(startRound(content, newest.current)),
     isNow: (number: number) => newest.current.number === number,
   };
 }

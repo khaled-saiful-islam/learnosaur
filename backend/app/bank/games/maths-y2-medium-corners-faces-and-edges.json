@@ -1,0 +1,159 @@
+{
+  "title": "Corners, faces and edges",
+  "subject": "maths",
+  "year": 2,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "why": "A square has 4 equal sides. Count them.",
+        "goal": "2Gg.01",
+        "ask": "How many sides does a square have?",
+        "choices": [
+          "5",
+          "3",
+          "4"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q2",
+        "why": "A rectangle has 4 sides. Count them.",
+        "goal": "2Gg.01",
+        "ask": "How many sides does a rectangle have?",
+        "choices": [
+          "4",
+          "2",
+          "3"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q3",
+        "why": "A rectangle has 4 corners. Count them.",
+        "goal": "2Gg.01",
+        "ask": "How many corners does a rectangle have?",
+        "choices": [
+          "4",
+          "5",
+          "6"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q4",
+        "why": "A pentagon has 5 sides. Count them.",
+        "goal": "2Gg.01",
+        "ask": "How many sides does a pentagon have?",
+        "choices": [
+          "5",
+          "4",
+          "3"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q5",
+        "why": "A hexagon has 6 sides. Count them.",
+        "goal": "2Gg.01",
+        "ask": "How many sides does a hexagon have?",
+        "choices": [
+          "8",
+          "6",
+          "7"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q6",
+        "why": "A hexagon has 6 corners. Count them.",
+        "goal": "2Gg.01",
+        "ask": "How many corners does a hexagon have?",
+        "choices": [
+          "6",
+          "5",
+          "7"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q7",
+        "why": "A cube has 8 corners. Count them.",
+        "goal": "2Gg.05",
+        "ask": "How many corners does a cube have?",
+        "choices": [
+          "6",
+          "8",
+          "12"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q8",
+        "why": "A cuboid has 8 corners. Count them.",
+        "goal": "2Gg.05",
+        "ask": "How many corners does a cuboid have?",
+        "choices": [
+          "6",
+          "8",
+          "4"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q9",
+        "why": "A cuboid has 12 edges. Count them.",
+        "goal": "2Gg.05",
+        "ask": "How many edges does a cuboid have?",
+        "choices": [
+          "12",
+          "8",
+          "6"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q10",
+        "why": "A triangular prism has 2 triangle faces and 3 rectangle faces. 2 + 3 = 5.",
+        "goal": "2Gg.05",
+        "ask": "How many faces does a triangular prism have?",
+        "choices": [
+          "5",
+          "6",
+          "9"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q11",
+        "why": "A square has 4 equal sides. A rectangle has 2 long and 2 short sides.",
+        "goal": "2Gg.01",
+        "ask": "Which shape has 4 equal sides?",
+        "choices": [
+          "rectangle",
+          "square",
+          "triangle"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q12",
+        "why": "A rectangle has 2 pairs of equal sides. A square has 4 equal sides.",
+        "goal": "2Gg.01",
+        "ask": "Which shape has 2 long sides and 2 short sides?",
+        "choices": [
+          "square",
+          "rectangle",
+          "pentagon"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

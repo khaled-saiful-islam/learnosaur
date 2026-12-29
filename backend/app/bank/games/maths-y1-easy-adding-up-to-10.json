@@ -1,0 +1,159 @@
+{
+  "title": "Adding up to 10",
+  "subject": "maths",
+  "year": 1,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "why": "Count on 2 from 3. 4, 5. So 3 + 2 = 5.",
+        "goal": "1Ni.05",
+        "ask": "3 + 2",
+        "choices": [
+          "4",
+          "5",
+          "6"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q2",
+        "why": "If you add 0, the number does not change. So 5 + 0 = 5.",
+        "goal": "1Ni.05",
+        "ask": "5 + 0",
+        "choices": [
+          "0",
+          "5",
+          "4"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q3",
+        "why": "Count on 7 from 1. 2, 3, 4, 5, 6, 7, 8. So 1 + 7 = 8.",
+        "goal": "1Ni.05",
+        "ask": "1 + 7",
+        "choices": [
+          "6",
+          "8",
+          "7"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q4",
+        "why": "Count on 2 from 6. 7, 8. So 6 + 2 = 8.",
+        "goal": "1Ni.05",
+        "ask": "6 + 2",
+        "choices": [
+          "8",
+          "9",
+          "10"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q5",
+        "why": "Count on 4 from 3. 4, 5, 6, 7. So 3 + 4 = 7.",
+        "goal": "1Ni.05",
+        "ask": "3 + 4",
+        "choices": [
+          "6",
+          "8",
+          "7"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q6",
+        "why": "Count on 7 from 2. 3, 4, 5, 6, 7, 8, 9. So 2 + 7 = 9.",
+        "goal": "1Ni.05",
+        "ask": "2 + 7",
+        "choices": [
+          "5",
+          "8",
+          "9"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q7",
+        "why": "Count on 8 from 1. 2, 3, 4, 5, 6, 7, 8, 9. So 1 + 8 = 9.",
+        "goal": "1Ni.05",
+        "ask": "1 + 8",
+        "choices": [
+          "9",
+          "7",
+          "8"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q8",
+        "why": "Count on 5 from 4. 5, 6, 7, 8, 9. So 4 + 5 = 9.",
+        "goal": "1Ni.05",
+        "ask": "4 + 5",
+        "choices": [
+          "8",
+          "9",
+          "10"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q9",
+        "why": "Count on 3 from 3. 4, 5, 6. So 3 + 3 = 6.",
+        "goal": "1Ni.05",
+        "ask": "3 + 3",
+        "choices": [
+          "7",
+          "8",
+          "6"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q10",
+        "why": "Count on 2 from 2. 3, 4. So 2 + 2 = 4.",
+        "goal": "1Ni.05",
+        "ask": "2 + 2",
+        "choices": [
+          "6",
+          "5",
+          "4"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q11",
+        "why": "Count on 6 from 3. 4, 5, 6, 7, 8, 9. So 3 + 6 = 9.",
+        "goal": "1Ni.05",
+        "ask": "3 + 6",
+        "choices": [
+          "8",
+          "10",
+          "9"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q12",
+        "why": "Count on 5 from 1. 2, 3, 4, 5, 6. So 1 + 5 = 6.",
+        "goal": "1Ni.05",
+        "ask": "1 + 5",
+        "choices": [
+          "7",
+          "8",
+          "6"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

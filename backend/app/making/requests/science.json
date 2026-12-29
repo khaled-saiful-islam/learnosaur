@@ -205,6 +205,49 @@
     "6Bp.04"
    ],
    "prompt": ""
+  },
+  {
+   "id": "s21",
+   "year": 1,
+   "level": "easy",
+   "type": null,
+   "goals": [
+    "1Pe.01"
+   ],
+   "prompt": "things at home that need electricity"
+  },
+  {
+   "id": "s22",
+   "year": 1,
+   "level": "medium",
+   "type": null,
+   "goals": [
+    "1Bp.02",
+    "1Bp.03"
+   ],
+   "prompt": ""
+  },
+  {
+   "id": "s23",
+   "year": 6,
+   "level": "easy",
+   "type": null,
+   "goals": [
+    "6ESp.01"
+   ],
+   "prompt": "kinds of rock"
+  },
+  {
+   "id": "s24",
+   "year": 6,
+   "level": "medium",
+   "type": null,
+   "goals": [
+    "6Bp.02",
+    "6Bp.03",
+    "6Bp.04"
+   ],
+   "prompt": "how my body fights germs"
   }
  ],
  "advanced": [],

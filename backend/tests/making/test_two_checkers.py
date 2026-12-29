@@ -232,7 +232,8 @@ async def test_one_hard_question_takes_only_two_others_with_it(model: str) -> No
     """In our trial one never came back from the same nine questions, and the game was lost."""
     more = [QUESTIONS[0] | {"ask": f"What is more than one {it}?"} for it in ("sun", "log", "bin")]
     key = {it["ask"]: [it["right"]] for it in [*QUESTIONS, *more]}
-    ai, seen = TwoModels(key, [QUICK, QUICK | {"questions": more}]), list[tuple[str, Any]]()
+    first_twelve = QUICK | {"questions": QUESTIONS[:12]}
+    ai, seen = TwoModels(key, [first_twelve, QUICK | {"questions": more}]), list[tuple[str, Any]]()
 
     def stuck(sent: Sent, reply: dict[str, Any]) -> dict[str, Any]:
         if any("one cat?" in asked_in(sent, it) for it in sent["questions"]):
@@ -371,31 +372,74 @@ OPPOSITES = {
 }  # fmt: skip
 
 
+def matching(title: str, pairs: Sequence[tuple[str, str]]) -> dict[str, Any]:
+    each = [
+        {"left": a, "right": b, "why": "They go together.", "goal": PLURALS.code} for a, b in pairs
+    ]
+    return {"type": "match", "title": title, "questions": each}
+
+
+def tables(result: object) -> dict[str, int]:
+    assert isinstance(result, Made)
+    assert isinstance(result.content, MatchContent)
+    return {it.left: it.table for it in result.content.pairs}
+
+
 @pytest.mark.parametrize("model", CHECKERS)
 async def test_two_that_one_of_them_mixes_up_never_share_a_table(model: str) -> None:
-    pairs = [
-        {"left": it, "right": OPPOSITES[it], "why": "They're opposites.", "goal": PLURALS.code}
-        for it in OPPOSITES
-    ]
-    written = {"type": "match", "title": "Opposites", "questions": pairs}
+    written = matching("Opposites", list(OPPOSITES.items()))
     key = {it: [right] for it, right in OPPOSITES.items()}
-
-    def tables(result: object) -> dict[str, int]:
-        assert isinstance(result, Made)
-        assert isinstance(result.content, MatchContent)
-        return {it.left: it.table for it in result.content.pairs}
-
     ai = TwoModels(key, [written])
     agreed = tables(await make(ai, "match"))
-    assert agreed["old"] == agreed["big"]
+    one, other, *_ = [it for it, table in agreed.items() if table == 1]
     # The rights have other letters for each of them.
     assert ai.sent_to(FIRST)[0]["choices"] != ai.sent_to(SECOND)[0]["choices"]
 
     ai = TwoModels(key, [written])
-    # "Old" goes with "small" too, one of them says. Then that's a fault on one table.
-    ai.changes[model] = says('"old"', ["new", "small"])
+    # Say it's "old", and it goes with "small" too, one of them says. That's a fault on one table.
+    ai.changes[model] = says(f'"{one}"', [OPPOSITES[one], OPPOSITES[other]])
     apart = tables(await make(ai, "match"))
-    assert apart["old"] != apart["big"]
+    assert apart.get(one) != apart.get(other)
+
+
+async def test_in_matching_each_is_asked_about_a_few_pairs_at_a_time() -> None:
+    """With all right sides of a game to choose from, one of them thought until it was too late."""
+    things = [f"a {it}" for it in NOUNS[:14]]
+    made_of = ["wood", "glass", "paper", "stone", "wool", "metal", "rubber"]
+    pairs = [(it, made_of[n % 7]) for n, it in enumerate(things)]
+    ai = TwoModels({a: [b] for a, b in pairs}, [matching("What it's made of", pairs)])
+    laid = tables(await make(ai, "match", "science"))
+
+    def asked(model: str) -> list[tuple[set[str], list[str]]]:
+        sent = ai.sent_to(model)
+        return [
+            ({asked_in(it, n) for n in it["questions"]}, list(it["choices"].values()))
+            for it in sent
+        ]
+
+    first, second = asked(FIRST), asked(SECOND)
+    assert [len(questions) for questions, _ in first] == [7, 7]
+    # Both see the same few, each in a mix of its own, and nothing that isn't one of them.
+    assert [it for it, _ in first] == [it for it, _ in second]
+    assert all(sorted(choices) == sorted(made_of) for _, choices in first + second)
+    # Each thing they're made of is there twice, and never on the same table.
+    assert len(laid) >= 10
+    for table in set(laid.values()):
+        rights = [right for left, right in pairs if laid.get(left) == table]
+        assert len(rights) == len(set(rights)) >= 4
+
+
+async def test_if_one_never_answers_about_a_few_pairs_the_others_still_make_a_game() -> None:
+    ai = TwoModels({it: [right] for it, right in OPPOSITES.items()}, [])
+    ai.written = [matching("Opposites", list(OPPOSITES.items()))] * 3
+
+    def stuck(sent: Sent, reply: dict[str, Any]) -> dict[str, Any]:
+        return nothing() if "cold" in sent["choices"].values() else reply
+
+    ai.changes[FIRST] = stuck
+    laid = tables(await make(ai, "match"))
+    assert "hot" not in laid
+    assert len(laid) >= 10
 
 
 async def test_code_puts_the_alphabet_right_and_both_still_look() -> None:

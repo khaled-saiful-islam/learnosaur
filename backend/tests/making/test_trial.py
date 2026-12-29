@@ -83,6 +83,8 @@ class FakeIlmu:
         self.asked.append((model, system, sent))
         if model in self.silent:
             raise NoAnswerError("late", 3)
+        if "spark" in sent:
+            return Answer(self.idea(sent), 700)
         if model == WRITER and "parent_wrote" in sent and "level" in sent:
             return Answer({"type": "quick", "title": "Words", "questions": self.written(sent)}, 10)
         if "Nobody tells you" in system:
@@ -90,6 +92,19 @@ class FakeIlmu:
         if "questions" in sent:
             return Answer({"steps": dict.fromkeys(sent["questions"], "Read."), "faults": {}}, 10)
         return Answer({"verdict": "fine", "goals": [*sent["goals"]][:1]}, 10)
+
+    @staticmethod
+    def idea(sent: dict[str, Any]) -> dict[str, Any]:
+        """Good at once for one level, only the second time for another, and never for the last."""
+        [level] = [it for it in ("Easy", "Medium", "Advanced") if sent["level"].startswith(it)]
+        is_good = level == "Easy" or (level == "Medium" and "last_time" in sent)
+        return {
+            "story": f"{sent['spark']['place']} {sent['spark']['helper']} is new there.",
+            "practise": f"Practise this: {' and '.join(sent['goals'])}.",
+            "mistakes": "Build in two usual slips: being one out, and stopping too early.",
+            "harder": "Start with easy ones, and end with the hardest"
+            + (" of this year." if is_good else " against the clock."),
+        }
 
     @staticmethod
     def written(sent: dict[str, Any]) -> list[dict[str, Any]]:
@@ -218,6 +233,48 @@ async def test_many_times_says_how_often_each_fault_was_found(
     assert said["tokens"] == 5 * 30
 
 
+@pytest.mark.usefixtures("folder")
+async def test_ideas_shows_each_one_with_all_there_is_to_judge_it_by(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    *ideas, all_ = await run(monkeypatch, capsys, "ideas", "--count", "6", "--subject", "english")
+    assert len(ideas) == 6
+    for it in ideas:
+        assert it.keys() == {
+            *("year", "level", "goals", "spark", "by", "idea", "letters"),
+            *("tokens", "refused", "seconds"),
+        }
+        assert it["goals"] == [{3: "Words of 3En.01", 4: LATER}[it["year"]]]
+        assert it["letters"] == len(it["idea"])
+        assert it["spark"]["helper"] in it["idea"]
+    assert len({(it["year"], it["level"]) for it in ideas}) == 6
+    how = {it["level"]: (it["by"], it["tokens"], len(it["refused"])) for it in ideas}
+    assert how == {"easy": ("ai", 700, 0), "medium": ("ai", 1400, 1), "advanced": ("code", 2100, 3)}
+    refused = [why for it in ideas for why, _ in it["refused"]]
+    assert all("against the clock" in it for it in refused)
+    assert (all_["ideas"], all_["by"]) == (6, {"ai": 4, "code": 2})
+    assert (all_["tokens"], all_["tokens each"]) == (8400, 1400)
+    assert all_["seconds at most"] >= 0
+
+
+@pytest.mark.usefixtures("folder")
+async def test_an_idea_without_an_answer_is_written_by_code(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(FakeIlmu, "silent", (WRITER,))
+    idea, _ = await run(monkeypatch, capsys, "ideas", "--count", "1")
+    assert (idea["by"], idea["tokens"], idea["refused"]) == ("code", 3, [])
+    assert idea["idea"]
+
+
+@pytest.mark.usefixtures("folder")
+async def test_ideas_can_come_from_another_writer(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    await run(monkeypatch, capsys, "ideas", "--count", "3", "--writer", "another")
+    assert {model for model, _, _ in FakeIlmu.asked} == {"another"}
+
+
 def test_what_was_dropped_though_it_was_right_has_each_reason() -> None:
     one = {"found": {"i1": "a"}, "too much": {"i3": "too hard"}, "tokens": 5, "seconds": 1.5}
     other = {"found": {}, "too much": {"i3": "untrue"}, "tokens": 5, "seconds": 2.5}
@@ -249,6 +306,8 @@ async def test_no_answer_from_one_of_them_is_said_and_the_rest_goes_on(
     [
         (["check", "--times", "0"], "at least 1"),
         (["make", "--times", "2"], "only for check"),
+        (["ideas", "--count", "0"], "at least 1"),
+        (["make", "--count", "2"], "only for ideas"),
         (["check", "--subject", "english", "--checker", FIRST], "two different models"),
         (["check", "--subject", "english", "--checker", f"{FIRST},{FIRST}"], "two different"),
         (["check", "--subject", "music"], "invalid choice"),

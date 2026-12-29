@@ -1,0 +1,109 @@
+{
+  "title": "Multiples of 3 or 4?",
+  "subject": "maths",
+  "year": 4,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Multiples of 3"
+      },
+      {
+        "id": "g2",
+        "label": "Multiples of 4"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "4 goes into 8 two times, so 8 is a multiple of 4.",
+        "goal": "4Ni.07",
+        "text": "8",
+        "group": "g2"
+      },
+      {
+        "id": "q2",
+        "why": "3 goes into 15 five times, so 15 is a multiple of 3.",
+        "goal": "4Ni.07",
+        "text": "15",
+        "group": "g1"
+      },
+      {
+        "id": "q3",
+        "why": "3 goes into 18 six times, so 18 is a multiple of 3.",
+        "goal": "4Ni.07",
+        "text": "18",
+        "group": "g1"
+      },
+      {
+        "id": "q4",
+        "why": "4 goes into 28 seven times, so 28 is a multiple of 4.",
+        "goal": "4Ni.07",
+        "text": "28",
+        "group": "g2"
+      },
+      {
+        "id": "q5",
+        "why": "3 goes into 30 ten times, so 30 is a multiple of 3.",
+        "goal": "4Ni.07",
+        "text": "30",
+        "group": "g1"
+      },
+      {
+        "id": "q6",
+        "why": "4 goes into 32 eight times, so 32 is a multiple of 4.",
+        "goal": "4Ni.07",
+        "text": "32",
+        "group": "g2"
+      },
+      {
+        "id": "q7",
+        "why": "3 goes into 27 nine times, so 27 is a multiple of 3.",
+        "goal": "4Ni.07",
+        "text": "27",
+        "group": "g1"
+      },
+      {
+        "id": "q8",
+        "why": "4 goes into 40 ten times, so 40 is a multiple of 4.",
+        "goal": "4Ni.07",
+        "text": "40",
+        "group": "g2"
+      },
+      {
+        "id": "q9",
+        "why": "4 goes into 44 eleven times, so 44 is a multiple of 4.",
+        "goal": "4Ni.07",
+        "text": "44",
+        "group": "g2"
+      },
+      {
+        "id": "q10",
+        "why": "3 goes into 39 thirteen times, so 39 is a multiple of 3.",
+        "goal": "4Ni.07",
+        "text": "39",
+        "group": "g1"
+      },
+      {
+        "id": "q11",
+        "why": "3 goes into 45 fifteen times, so 45 is a multiple of 3.",
+        "goal": "4Ni.07",
+        "text": "45",
+        "group": "g1"
+      },
+      {
+        "id": "q12",
+        "why": "4 goes into 52 thirteen times, so 52 is a multiple of 4.",
+        "goal": "4Ni.07",
+        "text": "52",
+        "group": "g2"
+      }
+    ]
+  }
+}

@@ -10,10 +10,11 @@ import { LEVELS, SUBJECTS } from "../games/games";
 import { BackToNests } from "../parent-area/BackToNests";
 import { useSyllabus } from "../syllabus/syllabus";
 import type { Step } from "./builds";
-import type { Draft } from "./draft";
+import type { Draft } from "./work";
 import { findGoals } from "./goals";
 import { Workshop } from "./Workshop";
 import { WAYS } from "./words";
+import { GoalWords } from "../syllabus/GoalWords";
 
 type Work = Extract<Step, "reading" | "writing" | "checking">;
 
@@ -39,10 +40,12 @@ type BuildingProps = {
   step: Work;
   /** We can't reach the server, so this may not be the latest. */ isOld: boolean;
   /** Only if it was asked for in this tab */ asked: Draft | null;
+  /** It's another one like an older game, so the page they came from is that game's. */
+  isAgain: boolean;
 };
 
 /** A game on its way: what happens right now, and that nobody has to wait here (MAKE-9). */
-export function Building({ child, step, isOld, asked }: BuildingProps) {
+export function Building({ child, step, isOld, asked, isAgain }: BuildingProps) {
   const [seen, setSeen] = useState<Work[]>([step]);
   if (seen.at(-1) !== step) setSeen([...seen, step]);
   const isChecked = seen.includes("checking");
@@ -63,7 +66,7 @@ export function Building({ child, step, isOld, asked }: BuildingProps) {
         {/* In rem, so large text counts too. */}
         <div className="@[62rem]:grid @[62rem]:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] @[62rem]:grid-rows-[auto_1fr]">
           <header className="gutter mx-auto flex w-full max-w-(--page) flex-wrap items-center justify-between gap-3 py-3.5 @[62rem]:col-span-2">
-            <BackToNests to={child.id} />
+            <BackToNests to={child.id} isFar={isAgain} />
             <Logo />
           </header>
           {/* On wide screens the dark hill grows with the width. The words stay above it. */}
@@ -157,7 +160,9 @@ function Asked({ asked: { subject, year, level, type, goals: codes, prompt } }: 
               <span className="w-[min(2rem,9vw)] flex-none">
                 <Bloom kind={kind} petals={petals} />
               </span>
-              <span className="hyphenate min-w-0">{words}</span>
+              <span className="min-w-0">
+                <GoalWords>{words}</GoalWords>
+              </span>
             </li>
           ))}
         </ul>

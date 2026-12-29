@@ -6,10 +6,12 @@ import { Failed, Waiting } from "../../ui/Moments";
 import { goTo, onMove } from "../../ui/route";
 import { useChanges } from "../changing/Changes";
 import { useChildren, type FamilyChild } from "../children/useChildren";
-import { LEVELS, SUBJECTS, useGame, type OpenGame } from "../games/games";
+import { A_ROUND_ASKS, LEVELS, SUBJECTS, useGame, type OpenGame } from "../games/games";
 import { LookThrough } from "../games/LookThrough";
+import { questionsIn } from "../games/questions";
 import { Share, ShareNews } from "../games/Share";
 import { useShares } from "../games/useShares";
+import { WhatItPractises } from "../games/WhatItPractises";
 import { bringTo } from "../syllabus/bringTo";
 import { BackToNests } from "./BackToNests";
 import { GameActions } from "./GameActions";
@@ -92,6 +94,7 @@ function ReadyGame({ game, family, onSaved, at, madeFor, children }: ReadyGamePr
   const { id, title, subject, level, year, goals = [] } = game;
   const sharing = useShares(game, family, onSaved);
   const isNew = madeFor !== undefined;
+  const count = questionsIn(game.content).length;
   return (
     <main className="flex min-h-dvh flex-col">
       <ParentSky
@@ -129,26 +132,18 @@ function ReadyGame({ game, family, onSaved, at, madeFor, children }: ReadyGamePr
       </ParentSky>
       <Land className="flex-1 pt-3 pb-14">
         <ShareNews game={game} family={family} sharing={sharing} />
-        {goals.length > 0 && (
-          <section className="mt-8">
-            <h2 className="text-[clamp(1.625rem,3vw,2.25rem)]">What it practises</h2>
-            <ul className="mt-3 grid max-w-[62ch] gap-1.5">
-              {goals.map(({ code, words }) => (
-                <li key={code}>
-                  <span className="hyphenate">{words}</span>{" "}
-                  <span className="text-[0.9375rem] whitespace-nowrap text-far">{code}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+        <WhatItPractises goals={goals} />
         <GameActions game={game} family={family} madeFor={madeFor} />
         <section id={QUESTIONS} className="scroll-mt-4 pt-8">
           <h2 tabIndex={-1} className="text-[clamp(1.625rem,3vw,2.25rem)]">
             Questions and answers
           </h2>
-          <p className="mt-2">Children don't see this page.</p>
-          <LookThrough game={game} at={at} />
+          <p className="mt-2">
+            Children don't see this page.
+            {count > A_ROUND_ASKS &&
+              ` Each time they play, they get ${String(A_ROUND_ASKS)} of these ${String(count)} questions.`}
+          </p>
+          <LookThrough game={game} at={at} onNewest={onSaved} />
         </section>
         {children}
       </Land>

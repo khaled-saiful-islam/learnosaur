@@ -1,7 +1,7 @@
-import { createContext, use } from "react";
+import { createContext, use, type ReactNode } from "react";
 import type { Subject } from "../games/content";
 
-/** A parent picks lines of the list for a game. Without this around it, the list is only read. */
+/** A parent picks goals from the list for a game. Without this around it, the list is only read. */
 export type Picking = {
   picked: string[];
   /** No more fit in one game. */ isFull: boolean;
@@ -9,16 +9,20 @@ export type Picking = {
   toggle: (code: string, at: number | null) => void;
 };
 
-/** Where a line of the list leads: to a new game for it. */
+/** Where a goal of the list leads: to a new game for it. */
 export type Leads = {
   subject: Subject;
   to: (code: string) => string;
-  /** The address of the list itself, at this line */ here: (code: string) => string;
-  /** They've just been there from this line, so they go on from it. */ at: string | null;
+  /** The address of the list itself, at this goal. `isNext`: where it stands in Practise next. */
+  here: (code: string, isNext: boolean) => string;
 };
-/** Null: the lines lead nowhere. */
+/** Null: the goals lead nowhere. */
 export const LeadsContext = createContext<Leads | null>(null);
 export const useLeads = () => use(LeadsContext);
+
+/** Why no game can be made from these goals, where a parent would look for the button. */
+export const WhyNoGamesContext = createContext<ReactNode>(null);
+export const useWhyNoGames = () => use(WhyNoGamesContext);
 
 export const PickingContext = createContext<Picking | null>(null);
 export const usePicking = () => use(PickingContext);

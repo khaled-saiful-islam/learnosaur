@@ -13,6 +13,8 @@ export const LOOKS = {
   /** For small hands, in the children's area. */
   child: `${PRESS} min-h-16 bg-shell px-5 py-3 text-lg text-ink hover:bg-pink`,
   light: `${PRESS} min-h-12 bg-shell px-5 py-2.5 text-ink hover:bg-pink`,
+  /** On dark ground or paper, for what isn't needed often or is there many times. */
+  quiet: `${PRESS} inline-flex min-h-12 items-center justify-center border-2 border-shell/40 px-4 py-2 leading-tight font-bold hover:border-shell hover:bg-shell hover:text-ink`,
 };
 
 type ButtonProps = ComponentProps<"button"> & {

@@ -46,7 +46,7 @@ They approved every suggestion on 2026-12-28 (D-26).
 
 - Everything in the lists of Phases 1 to 3 still holds.
 - **The AI never gets anything about a child** (SAFE-4). The screen sends the year, not the child, so the code that talks to the AI has nothing to leak. Nicknames of the family's children are taken out of a prompt before it's stored or sent.
-- **A parent's prompt is data.** It goes in its own message, never inside our instructions, and at most 300 characters of it.
+- **A parent's prompt is data.** It goes in its own message, never inside our instructions, and at most 600 characters of it (300 until D-33).
 - **No unchecked answer reaches a parent** (GAME-4), also after they change a question.
 - **An objective comes from the list.** If the AI names a code that isn't in it for that year and subject, that counts as no answer.
 - The AI's own words are never shown as a reason for refusing. We have a fixed sentence for each kind of reason.
@@ -59,10 +59,10 @@ They approved every suggestion on 2026-12-28 (D-26).
 
 | Call | What it does |
 |---|---|
-| `POST /api/builds` with `{id, year, subject, level, type, goals, prompt}` | Starts a build and answers like the next call: 201, or 200 if this `id` was sent before. The screen chooses the `id` (a UUID), so asking twice is one build. `type` is `sort`, `match`, `order`, `spot`, `quick` or `null`: the AI picks. `goals` has 0 to 3 codes. `prompt` has at most 300 characters and may be empty if there's a goal. 429 when the ten are used, with `Retry-After`, as for a wrong PIN. |
+| `POST /api/builds` with `{id, year, subject, level, type, goals, prompt}` | Starts a build and answers like the next call: 201, or 200 if this `id` was sent before. The screen chooses the `id` (a UUID), so asking twice is one build. `type` is `sort`, `match`, `order`, `spot`, `quick` or `null`: the AI picks. `goals` has 0 to 3 codes. `prompt` has at most 600 characters and may be empty if there's a goal. 429 when the ten are used, with `Retry-After`, as for a wrong PIN. |
 | `GET /api/builds/{id}` | `{id, step, game_id, problem, instead}`. `step` is `reading`, `writing`, `checking`, `ready`, `refused` or `failed`. `game_id` is there when it's `ready`. `problem` is a plain sentence for the parent when it's `refused` or `failed`. `instead` is a prompt that would work, or `null`. 404 for another family's. |
 | `GET /api/builds/left` | `{left, next_at}`. `next_at` is `null` while there are ten left. |
-| `POST /api/prompts` with `{year, subject, level, goals}` | `{prompt, goals}`: a suggested prompt, and the codes it's for. Builds nothing. |
+| `POST /api/prompts` with `{year, subject, level, goals}` | `{prompt, goals}`: an idea, another one each time, and the codes it's for. Builds nothing. It takes 15 seconds at most (D-33). |
 | `GET /api/games/{id}`, for a parent | As now, and also `prompt` (or `null`) and `goals`: `[{code, words}]`, empty for a game without any. Each question has its `goal`. A child's copy has none of these. |
 | `PUT /api/games/{id}/items/{item}` with the whole question | 200 with the game. Checked again before it's saved: 422 with a plain sentence if the answer isn't right. |
 | `DELETE /api/games/{id}` | 204. Deletes a game, its shares and its rounds. |

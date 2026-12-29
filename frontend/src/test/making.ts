@@ -67,6 +67,7 @@ export function openMaking(address: string, states: State[] = [{}], routes: Rout
     }),
     "GET /api/builds/*": looks,
     [`GET /api/games/${GAME.id}`]: { body: GAME },
+    [`GET /api/games/${GAME.id}/round`]: { body: GAME },
     ...routes,
   });
   const { unmount } = render(createElement(App));

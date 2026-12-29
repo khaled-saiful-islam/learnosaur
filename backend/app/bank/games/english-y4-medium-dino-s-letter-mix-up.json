@@ -1,0 +1,171 @@
+{
+  "title": "Dino's letter mix-up",
+  "subject": "english",
+  "year": 4,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "spot",
+    "items": [
+      {
+        "id": "q1",
+        "why": "'They're' means 'they are'.",
+        "goal": "4Ww.05",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "Their my best friends.",
+          "Please put it over there.",
+          "There is a bird in the tree."
+        ],
+        "wrong": 0,
+        "fix": "They're my best friends."
+      },
+      {
+        "id": "q2",
+        "why": "'Their' shows who the hutch belongs to.",
+        "goal": "4Ww.05",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "They're very good at drawing.",
+          "I think they're lost.",
+          "The rabbit is in there hutch."
+        ],
+        "wrong": 2,
+        "fix": "The rabbit is in their hutch."
+      },
+      {
+        "id": "q3",
+        "why": "'There' tells you the place.",
+        "goal": "4Ww.05",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "Look at the bird over their.",
+          "Their house has a red door.",
+          "We went to their party."
+        ],
+        "wrong": 0,
+        "fix": "Look at the bird over there."
+      },
+      {
+        "id": "q4",
+        "why": "'Their' shows who owns the dog.",
+        "goal": "4Ww.05",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "There are three apples left.",
+          "Don't go in there.",
+          "I saw they're dog yesterday."
+        ],
+        "wrong": 2,
+        "fix": "I saw their dog yesterday."
+      },
+      {
+        "id": "q5",
+        "why": "'There' tells you that something exists.",
+        "goal": "4Ww.05",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "Their new puppy is so cute.",
+          "They're is no milk left.",
+          "Is that their car?"
+        ],
+        "wrong": 1,
+        "fix": "There is no milk left."
+      },
+      {
+        "id": "q6",
+        "why": "'They're' means 'they are'.",
+        "goal": "4Ww.05",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "He is over there by the gate.",
+          "There she is!",
+          "I hope their having fun."
+        ],
+        "wrong": 2,
+        "fix": "I hope they're having fun."
+      },
+      {
+        "id": "q7",
+        "why": "'Their' shows who owns the house.",
+        "goal": "4Ww.05",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "They're not coming to the cinema.",
+          "We are going to there house.",
+          "I'm sure they're tired."
+        ],
+        "wrong": 1,
+        "fix": "We are going to their house."
+      },
+      {
+        "id": "q8",
+        "why": "'There' tells you the place to sit.",
+        "goal": "4Ww.05",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "Please sit they're.",
+          "Their garden is full of flowers.",
+          "That is their idea."
+        ],
+        "wrong": 0,
+        "fix": "Please sit there."
+      },
+      {
+        "id": "q9",
+        "why": "'They're' means 'they are'.",
+        "goal": "4Ww.05",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "Their going to be late.",
+          "There is a spider on the wall.",
+          "From there, you can see the sea."
+        ],
+        "wrong": 0,
+        "fix": "They're going to be late."
+      },
+      {
+        "id": "q10",
+        "why": "'There' tells you that something exists.",
+        "goal": "4Ww.05",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "I left my bag over there.",
+          "Their are many stars tonight.",
+          "Are you going there?"
+        ],
+        "wrong": 1,
+        "fix": "There are many stars tonight."
+      },
+      {
+        "id": "q11",
+        "why": "'There' tells you the place.",
+        "goal": "4Ww.05",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "It's cold in they're.",
+          "Their teacher is very kind.",
+          "We visited their new school."
+        ],
+        "wrong": 0,
+        "fix": "It's cold in there."
+      },
+      {
+        "id": "q12",
+        "why": "'There' tells you the place.",
+        "goal": "4Ww.05",
+        "ask": "Which one is wrong?",
+        "lines": [
+          "Their dog barks all night.",
+          "We will meet you over they're.",
+          "I borrowed their pen."
+        ],
+        "wrong": 1,
+        "fix": "We will meet you over there."
+      }
+    ]
+  }
+}

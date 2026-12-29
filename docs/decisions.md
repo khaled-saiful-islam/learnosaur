@@ -35,6 +35,9 @@ What was decided, by whom and why. Add new entries at the bottom. If a decision 
 | D-29 | 2026-12-29 | On to English and Phase 6, with 8.5 million tokens in all | Decided by owner |
 | D-30 | 2026-12-29 | How we check answers that code can't work out, and which subjects are on | Decided by lead, after a trial |
 | D-31 | 2026-12-29 | One door, and nothing about the children before a PIN | Decided by owner |
+| D-32 | 2026-12-29 | A game has 10 to 12 questions, and a parent can delete any of them | Asked by owner, details by lead |
+| D-33 | 2026-12-29 | Suggest an idea: AI writes a new one each time, and code does if AI is silent | Asked for by owner, details by backend |
+| D-34 | 2026-12-29 | The Games bank: files in this repo, and a copy for each family | Asked for by owner, details by lead |
 
 ## D-1 Name
 
@@ -63,7 +66,7 @@ The owner agreed to Maths, Science and English and asked for two more. Computing
 
 ## D-7 Topic or prompt, plus level
 
-Parents can pick from the syllabus or write a prompt. **Suggest a prompt** helps those who don't know what to write. Levels are Easy, Medium and Advanced.
+Parents can pick from the syllabus or write a prompt. **Suggest an idea** helps those who don't know what to write (it was called "Suggest a prompt" until D-33). Levels are Easy, Medium and Advanced.
 
 ## D-8 AI fills tested game types
 
@@ -303,7 +306,7 @@ The owner's words, when asked about confirming a parent's email: "email: dont ne
 
 - **English games don't wait** for the owner's own test of Maths any more. This replaces the last point of D-26.
 - **Phase 6 is approved** with the suggestions in [its plan](plans/phase-6-three-more-subjects.md): Computing first, the 2020 edition for Science, no pictures, and Humanities waits until somebody can give us its list.
-- **ILMU tokens:** 2.5 million more, so 7.5 million in all. Later the same day the owner said yes to 1 million more, to finish Phase 6: **8.5 million in all is the limit now.** Ask before going over.
+- **ILMU tokens:** 2.5 million more, so 7.5 million in all. Later the same day the owner said yes to 1 million more, to finish Phase 6: 8.5 million in all. That evening they said yes to 500,000 more, "finish Science first, later computing": **9 million in all is the limit now.** Ask before going over.
 - **The Science document** may be downloaded from pea.ae, only to make our own list. It stays out of the repo. Computing is read on its web page, without a download.
 
 ## D-30 Checking answers that code can't work out
@@ -317,21 +320,27 @@ The owner's words, when asked about confirming a parent's email: "email: dont ne
 - **If a model is silent,** it's asked once more, in groups of three questions and for 12 seconds. Only the group with the hard question is lost.
 - **Maths keeps code and one model.** Since QA's round five, code also works out what a name says about a number: "Divisible by 5" next to 700. That pair had been on a table with "Divisible by 10", so a child was told off for a right answer. None of the 59 matching games made before had this fault. Since round six the writer also hears what's learnt two years later, not only one: a Year 2 game went on to change hours into minutes, which is for Year 4.
 - **A goal that Cambridge repeats in later years** under another code stays a goal of its own in each year.
-- **Each subject offers only the kinds of game that suit it,** one line each in `backend/app/making/kinds.py`. Science and Humanities start without "find the slip", because nearly every "wrong" fact has an exception. It's only about new games: older ones stay as they are.
+- **Each subject offers only the kinds of game that suit it,** one line each in `backend/app/making/kinds.py`. It's only about new games: older ones stay as they are. "Find the slip" is left out for three subjects:
+  - **Science and Humanities:** nearly every "wrong" fact has an exception.
+  - **Computing:** "Start at 0. Add 8. IF it is 0 THEN you win" was marked as the slip, and both models agreed. But the step isn't wrong, it only never happens, and a child would learn a mistake. Asked again without slips, the same goal made ten good questions like "Start with 5. IF it is more than 10, add 5. ELSE add 10. What is the number?"
+- **Matching asks about seven pairs at a time** outside Maths, and never fewer than five. Before, a careful model had every right side of the game to choose from for each question, and thought until it was too late: five of six matching games failed. Now four of the six we tried were made, in 15 to 57 seconds. The other two were refused rightly: "a glass window" goes with "glass" and with "see-through", and a goal about three devices has too few answers for a table.
+- **We pick the kind best.** Three Year 5 goals in Computing failed with a kind that we had forced on them. When the writer could pick, all three were made at once. So a new game starts without a kind, and a parent who picks one that doesn't fit is told to pick another or leave it to us.
 
 **The numbers,** with the code of 2026-12-29:
 
 | | English | Science | Computing |
 |---|---|---|---|
-| Games made, of those asked for | 24 of 26 | 9 of 12 | 4 of 8 |
-| Half ready within | 22 s | 25 s | 19 s |
-| Tokens for a game | about 22,500 | about 28,400 | about 31,900 |
-| Known wrong questions found | 17 of 17, twice | 22 of 22 (17 of them twice) | 13 of 13 in five sets; a sixth had no answer in time |
+| Games made, of those asked for | 24 of 26 | 18 of 20, some at the second try | 14 of 19, some at the second try |
+| Made for Years 1, 2, 3, 4, 5, 6 | 4 or more each | 2, 3, 4, 4, 3, 2 | 3, 2, 2, 2, 3, 2 |
+| Half ready within | 22 s | 32 s | 35 s |
+| Tokens for a game | about 22,500 | about 24,000 | about 24,000 |
+| Known wrong questions found | 17 of 17, twice | 22 of 22 (17 of them twice) | 13 of 13 in five sets, then 15 of 15 in all six |
 
 - **English is on.** The lead read every question of the 24 games and found no wrong answer. Then QA read 484 questions of 25 games more strictly. None marks a wrong answer as right, but one had a second right answer ("You are ___." goes with "right", and "too" was on the same table), one whole game gave its answers away (only the wrong line was never a full sentence), and two reasons gave a rule that isn't one. Code now finds games like the second. It also checks what a reason says about letters: in a game made in the app itself, both models had let "'occasion' has two 'c's and two 's's" through, because they can't count letters. For the other two only the prompts were made clearer, so expect one now and then. The two that weren't made: matching where many pairs have the same answer, and putting long sentences in order.
 - **Science is off.** The trial isn't finished: the plan asks for 20 games, at least 3 for each year. Two of the first seven games had wrong ones, about shadows and about changes that can be undone. The four made since the rules above have no wrong answer, but in one about changes that can be undone, three of 18 could be argued about ("cutting a string", "mixing flour and sugar", "washing off mud"). "Find the slip" about shadows was refused twice, which is right: a lamp that's off does make a shadow.
-- **Computing is off.** Four of eight were made, and one of those can't be played: "What is 1?" for a secret code that the child never sees. The writer and the reader now know that a code stands in the question itself, but that isn't tried yet. In Year 5 the writer's questions were longer than our 80 letters, three rounds long. Sorting and quick-fire work so far; order, slips and matching didn't in one try each.
-- **To finish both,** the trials need about 1 million more tokens (D-29). The owner said yes on 2026-12-29. Then it's one word in each list to switch a subject on ([curriculum.md](curriculum.md#loading-it-and-going-back)).
+- **Science since then:** three matching games that had failed are made, with clear pairs on every table.
+- **Computing is off, but nearly there.** The secret codes that couldn't be played now carry the code in every question. Years 5 and 6 work when we pick the kind. The lead worked through the last six games and found no wrong answer, except the game of slips that made us leave that kind out. One sorting game about sizes was weak: "1000 bytes" went into the nest "About 1,000 bytes".
+- **Still to do for both:** a third game for each year, the planted wrong questions five times over, and `qa` making games in the app. That needs about 500,000 more tokens than the owner's limit leaves (D-29). Then it's one word in each list to switch a subject on ([curriculum.md](curriculum.md#loading-it-and-going-back)).
 
 **Watch out:** all games were read by the lead, an AI. No teacher has read any yet.
 
@@ -348,3 +357,49 @@ The owner's words, when asked about confirming a parent's email: "email: dont ne
 - **Nothing a parent was writing outlives signing out.** The words for a new game can hold a child's name and what they find hard. The tab keeps them so a reload loses nothing, and they go from every tab at once, also from one that's opened again later (`api/notes.ts`). Handing the device to a child keeps them. They also go when the server says that no family belongs to this browser, and when somebody leaves while their password is being checked. A reply that comes later puts nothing back. Sign out never waits for something else that's being sent. What stays: results that still have to be sent, under random numbers, and such numbers in the browser's own history. They open nothing.
 
 **Watch out:** a parent who gives both children the same PIN makes them choose a name each time. That's fine, and we don't warn about it: a warning would tell one child the other's PIN.
+
+## D-32 Twelve questions, and any of them can go
+
+**Asked:** the owner found 20 questions too many, and wanted to delete one.
+**Decided:**
+
+- **A new game has 10 to 12 questions,** of every kind and for every year: about 5 minutes. Until now it had up to 24, and older children got more. We ask the writer for 17, because some never pass the check.
+- **An older game stays as it is.** A round asks 12 of its questions, other ones each time, with every goal and every nest in it. Matching keeps at least four pairs on a table. The server picks them from the round's own ID, so the same round always asks the same ones and nothing new is stored. A parent who plays it first gets such a round too: `GET /api/games/{id}/round`.
+- **A parent can delete any question,** without AI: `DELETE /api/games/{id}/items/{item}`. The game keeps at least 6, every nest keeps an egg, and a table keeps four pairs. If it can't go, the parent reads why, and can change it instead.
+- **A child never loses stars by it.** Answers to a question that's gone are left out, and the stars are the better of both counts.
+- **A goal goes with its last question,** so the game doesn't say that it practises something it never asks. What children practised with it still counts, as when a whole game is deleted (D-28).
+
+**Watch out:** if a parent deletes or changes a question while a child plays it, our voice can't read that question any more, and the device's own voice does. In a game of three tables with four pairs each, no pair can be deleted, only changed. Pairs can't move to another table, because only pairs of one table were checked against each other.
+
+## D-33 A new idea for a game each time
+
+**The problem:** "Suggest a prompt" put one goal into the same few sentences. The owner asked for a new, detailed idea each time.
+**Decided:**
+
+- **AI writes it, code picks what's new in it.** Asked the same thing twice, a model tells the same story twice. So code first draws a spark: one of 54 places, one of 14 turns in the story and a helper's name (`backend/app/making/ideas/sparks.py`). It also picks the shape of the sentences (`voices.py`): in the first try with real AI every story was new, and still all 20 said "Build in Pip's usual slips … Start with …, and end with …". A family gets 12 other places before one comes back. AI hears the year, subject, level, goals, kinds of game, what children usually get wrong with these goals, the spark and the shapes, and never anything about a child (SAFE-4).
+- **It answers in four parts:** story, what to practise, usual mistakes, how it gets harder. So none can be missing.
+- **Code reads it before the parent does** (`good.py`): length, every goal's own words, numbers for that year, no question or answer, nothing our games can't do, no brands, and no name of their own child. If it isn't good, AI hears why and tries again, up to three times.
+- **Then code writes one,** with the same spark and real mistakes for that goal. That's also what happens if AI is silent, after 15 seconds, and after 30 ideas in 24 hours. The parent sees no difference and no error.
+- **The money is in the same book as the games:** a row in `builds` whose prompt version begins with `idea-`. It needs no new table, and it counts for none of the ten games or thirty tries. It holds no text of the idea.
+- **No words are lost.** What a parent wrote comes back with **Put my own words back**, also if they wrote twice. When a game is ready the next page starts empty, but words that no game was made from can still come back there. They stay in that tab, and go with signing out. After a change of level an idea stays, and the page says which level it was for.
+- **A parent's words may have 600 letters** instead of 300, so a whole idea fits.
+
+**Tried with real AI on 2026-12-29:** 20 ideas, 10 for Maths and 10 for English, all written by AI, about 1,020 tokens each and none later than 3 seconds. The lead read them all: all could become a game, and none sounded like the one before. `qa` read them too and found the helper called "he" in 5 of 20. Now code refuses that, and 12 more ideas had none. Of five games made from ideas, four were good, with 12 questions each. The fifth asked for "words that make a text stronger", where careful readers don't agree, so it was refused. To see it again: `python -m app.making.trial ideas --subject maths --count 20`.
+
+## D-34 The Games bank: files here, copies for families
+
+**The owner asked for** ready-made games for Years 1 to 6, kept in the database.
+**Decided:**
+
+- **The files are the master copy,** one for each game in `backend/app/bank/games/`, as with the syllabus (D-14). `python -m app.bank.load` puts them in the database each time a server starts, after the syllabus. So every server has the same games, a change can be read in git, and loading again changes nothing.
+- **The name of the file is the game's name for ever,** such as `maths-y3-medium-times-tables`. A corrected file corrects the game in the bank and keeps its ID. A file with a new name is a new game.
+- **One bad file stops the server from starting,** and the message says which file and where. A file needs 10 to 12 questions, a goal of its own year and subject for each question, a title that no other game of that year and subject has (a retired one doesn't count), and two different names under `read_by` (BANK-7).
+- **A family gets a copy, never the game itself.** So a parent can change it, and nothing they do reaches the bank or another family. The other way round too: a correction doesn't reach copies, because the parent may have changed theirs and a child may be in the middle of a round.
+- **One copy for each family.** Asking twice gives the same one, for the new children as well. If two tabs put it in two nests, nobody is asked about the years; the page says it's in both nests, with the way back. Whoever had it keeps it. After deleting it they can take it again.
+- **It isn't one of the ten games** (COST-1). That limit is there for what AI costs, and this costs nothing.
+- **To take a game out,** put `"retired": true` in its file, or delete the file, and restart the server. Nobody finds it any more, and families keep their copies. Its row stays in the database, so it can come back as the same game.
+- **Our voice reads a game in the bank too,** to a parent who tries it before taking it. A child hears only the family's own copy. The sounds are kept, so ILMU makes each one once. They stay when a game leaves the bank: they hold no family's words, and it may come back.
+- **Which subjects:** only those that are offered. Files for a subject that's off are checked and loaded, and appear when it's switched on.
+- **What's good for a child now** is worked out from the same states as "What Aina learns" (D-28), each time somebody looks. Nothing new is stored about a child. We do store which game in the bank a family's copy came from.
+
+**Watch out:** a mistake in a game stays in the copies that families took before it was found. We can see which games those are (`games.bank_game_id`), but nobody tells the parents. And when a goal gets another code or year in the syllabus, its games in the bank have to change with it, or the server doesn't start.

@@ -11,6 +11,7 @@ import {
   promptBox,
   READY,
 } from "../../test/making";
+import { madeUp } from "../../test/syllabus";
 
 /** Two games on their way at once: each parent's wish is asked for, and for the right child. */
 
@@ -198,13 +199,68 @@ test("the first game being ready leaves the words for the second alone", async (
   expect(await promptBox()).toHaveValue("Sharks who share");
 });
 
+const NO_SCHOOL_WORK = {
+  step: "refused",
+  problem: "This isn't school work.",
+  instead: null,
+} as const;
+
+test("words that no game was made from can still come back when the next game is ready", async () => {
+  await startForAina();
+  const home = openMaking("/parent", [NO_SCHOOL_WORK]);
+  await home.user.click(await screen.findByRole("link", { name: /We couldn't make your game/ }));
+  await screen.findByRole("alert");
+  home.unmount();
+  // From a goal of the syllabus they begin another one, and that one works.
+  const goal = madeUp(3).areas[0]?.topics[0]?.objectives[0]?.code ?? "";
+  const next = openMaking(`${FOR_AINA}/maths/${goal}`, [READY]);
+  expect(await button("Put my own words back")).toBeVisible();
+  await make(next, "Sharks who share");
+  await heading("Nests of ten is ready!");
+  await next.user.click(await button("Make another game"));
+  expect(await promptBox()).toHaveValue("");
+  await later(600);
+  await next.user.click(await button("Put my own words back"));
+  expect(await promptBox()).toHaveValue("Eggs for tea");
+  expect(screen.queryByRole("button", { name: "Put my own words back" })).toBeNull();
+});
+
+test("what a game's words were is said right, also when the next one's are in the box", async () => {
+  const id = await startForAina();
+  const goal = madeUp(3).areas[0]?.topics[0]?.objectives[0]?.code ?? "";
+  const next = openMaking(`${FOR_AINA}/maths/${goal}`);
+  await next.user.type(await promptBox(), "Sharks who share");
+  next.unmount();
+  openMaking(`${FOR_AINA}/${id}`, [NO_SCHOOL_WORK]);
+  const alert = await screen.findByRole("alert");
+  expect(alert).toHaveTextContent("This isn't school work.");
+  expect(await promptBox()).toHaveValue("Sharks who share");
+  expect(screen.queryByText(/What you wrote is still here/)).toBeNull();
+  expect(
+    screen.getByText(/These are the words for your next game. What you wrote before can come back/),
+  ).toBeVisible();
+  expect(await button("Put my own words back")).toBeVisible();
+});
+
+test("the words of a game that's being made say so, when another one failed", async () => {
+  const id = await startForAina();
+  const goal = madeUp(3).areas[0]?.topics[0]?.objectives[0]?.code ?? "";
+  const next = openMaking(`${FOR_AINA}/maths/${goal}`, [...GOING]);
+  await make(next, "Sharks who share");
+  await heading("Making a game for Aina");
+  next.unmount();
+  openMaking(`${FOR_AINA}/${id}`, [NO_SCHOOL_WORK]);
+  await screen.findByRole("alert");
+  expect(await promptBox()).toHaveValue("Sharks who share");
+  expect(screen.getByText(/These are the words for the game that's being made/)).toBeVisible();
+});
+
 test("why the first game didn't work can be read, also after writing the second", async () => {
   await startForAina();
   const page = openMaking(FOR_DANISH);
   await page.user.type(await promptBox(), "Sharks who share");
   page.unmount();
-  const refused = { step: "refused", problem: "This isn't school work.", instead: null } as const;
-  const { user } = openMaking("/parent", [refused]);
+  const { user } = openMaking("/parent", [NO_SCHOOL_WORK]);
   await user.click(await screen.findByRole("link", { name: /We couldn't make your game/ }));
   expect(await screen.findByRole("alert")).toHaveTextContent("This isn't school work.");
   expect(await promptBox()).toHaveValue("Eggs for tea");

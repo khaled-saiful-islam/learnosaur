@@ -1,0 +1,109 @@
+{
+  "title": "Shape sorter",
+  "subject": "maths",
+  "year": 1,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "sort",
+    "groups": [
+      {
+        "id": "g1",
+        "label": "Flat shape"
+      },
+      {
+        "id": "g2",
+        "label": "Solid shape"
+      }
+    ],
+    "items": [
+      {
+        "id": "q1",
+        "why": "A square is a flat shape with 4 straight sides.",
+        "goal": "1Gg.06",
+        "text": "square",
+        "group": "g1"
+      },
+      {
+        "id": "q2",
+        "why": "A circle is a flat shape with one curved side.",
+        "goal": "1Gg.06",
+        "text": "circle",
+        "group": "g1"
+      },
+      {
+        "id": "q3",
+        "why": "A cube is a solid shape with 6 flat square faces.",
+        "goal": "1Gg.06",
+        "text": "cube",
+        "group": "g2"
+      },
+      {
+        "id": "q4",
+        "why": "A cone is a solid shape with 1 flat face and 1 curved face.",
+        "goal": "1Gg.06",
+        "text": "cone",
+        "group": "g2"
+      },
+      {
+        "id": "q5",
+        "why": "A pentagon is a flat shape with 5 straight sides.",
+        "goal": "1Gg.01",
+        "text": "pentagon",
+        "group": "g1"
+      },
+      {
+        "id": "q6",
+        "why": "A hexagon is a flat shape with 6 straight sides.",
+        "goal": "1Gg.01",
+        "text": "hexagon",
+        "group": "g1"
+      },
+      {
+        "id": "q7",
+        "why": "A rectangle is a flat shape with 4 straight sides.",
+        "goal": "1Gg.01",
+        "text": "rectangle",
+        "group": "g1"
+      },
+      {
+        "id": "q8",
+        "why": "A cylinder is a solid shape with 2 flat faces and 1 curved face.",
+        "goal": "1Gg.03",
+        "text": "cylinder",
+        "group": "g2"
+      },
+      {
+        "id": "q9",
+        "why": "A cuboid is a solid shape with 6 flat faces.",
+        "goal": "1Gg.03",
+        "text": "cuboid",
+        "group": "g2"
+      },
+      {
+        "id": "q10",
+        "why": "An oval is a flat shape with one curved side.",
+        "goal": "1Gg.01",
+        "text": "oval",
+        "group": "g1"
+      },
+      {
+        "id": "q11",
+        "why": "A sphere is a solid shape with 1 curved face.",
+        "goal": "1Gg.03",
+        "text": "sphere",
+        "group": "g2"
+      },
+      {
+        "id": "q12",
+        "why": "A triangle is a flat shape with 3 straight sides.",
+        "goal": "1Gg.01",
+        "text": "triangle",
+        "group": "g1"
+      }
+    ]
+  }
+}

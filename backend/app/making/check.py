@@ -12,7 +12,15 @@ from dataclasses import dataclass
 from random import Random
 from typing import Any
 
-from app.games.content import OrderItem, Pair, Question, QuickItem, SortItem, SpotItem
+from app.games.content import (
+    MOST_QUESTIONS,
+    OrderItem,
+    Pair,
+    Question,
+    QuickItem,
+    SortItem,
+    SpotItem,
+)
 from app.making.blind import in_parts, puzzle, solve, to_solve, what_fits
 from app.making.by_code import (
     FalseReason,
@@ -125,7 +133,8 @@ async def check(draft: Draft, about: dict[str, Any], by: Checkers, rng: Random) 
     if not left.questions:
         return Checked(left, dropped=tuple(dropped))
     solved, faults = await by.both(
-        solve(left, to_solve(left, code), by, rng), _read(left, about | {"title": left.title}, by)
+        solve(left, to_solve(left, code), by, rng, is_new=True),
+        _read(left, about | {"title": left.title}, by),
     )
     kept: list[Question] = []
     for number, it in enumerate(left.questions, 1):
@@ -211,9 +220,9 @@ def _says(name: str, text: str, draft: Draft) -> bool:
 
 
 def _too_many_guesses(draft: Draft) -> tuple[Question, ...]:
-    """Yes-or-no questions, for example. One in four is enough."""
+    """Yes-or-no questions, for example. One in four of what the game will have is enough."""
     guesses = [it for it in draft.questions if isinstance(it, QuickItem) and len(it.choices) == 2]
-    return tuple(guesses[len(draft.questions) // 4 :])
+    return tuple(guesses[min(len(draft.questions), MOST_QUESTIONS) // 4 :])
 
 
 def _put_right(question: Question, draft: Draft) -> Question:

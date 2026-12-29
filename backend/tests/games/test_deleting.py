@@ -39,9 +39,9 @@ async def test_everything_about_it_goes_and_the_rest_stays(
     db: AsyncSession,
 ) -> None:
     gone, stays = [await new_game(parent, it) for it in ("Times table twins", "Number line-up")]
-    for game, title in ((gone, "Times table twins"), (stays, "Number line-up")):
+    for game in (gone, stays):
         await share(parent_client, game, kid)
-        await play(kids_client, game, title)
+        await play(kids_client, game)
     reply = await parent_client.delete(f"/api/games/{gone}")
     assert (reply.status_code, reply.content) == (204, b"")
     assert [it["id"] for it in (await parent_client.get("/api/games")).json()] == [stays]

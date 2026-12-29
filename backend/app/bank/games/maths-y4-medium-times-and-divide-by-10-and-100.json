@@ -1,0 +1,159 @@
+{
+  "title": "Times and divide by 10 and 100",
+  "subject": "maths",
+  "year": 4,
+  "level": "medium",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "quick",
+    "items": [
+      {
+        "id": "q1",
+        "why": "To multiply by 100, move the digits two places to the left.",
+        "goal": "4Np.02",
+        "ask": "5 × 100",
+        "choices": [
+          "50",
+          "500",
+          "5000"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q2",
+        "why": "Move the 4 and the 5 two places to the left.",
+        "goal": "4Np.02",
+        "ask": "45 × 100",
+        "choices": [
+          "405",
+          "4500",
+          "450"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q3",
+        "why": "Move the 6 and the 2 one place to the right.",
+        "goal": "4Np.02",
+        "ask": "620 ÷ 10",
+        "choices": [
+          "6200",
+          "62",
+          "26"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q4",
+        "why": "Move the 8 and the 4 two places to the right.",
+        "goal": "4Np.02",
+        "ask": "8400 ÷ 100",
+        "choices": [
+          "840",
+          "84000",
+          "84"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q5",
+        "why": "To multiply by 100, move the digits two places to the left.",
+        "goal": "4Np.02",
+        "ask": "3 × 100",
+        "choices": [
+          "300",
+          "30",
+          "3000"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q6",
+        "why": "To multiply by 10, move the digits one place to the left.",
+        "goal": "4Np.02",
+        "ask": "9 × 10",
+        "choices": [
+          "90",
+          "19",
+          "900"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q7",
+        "why": "Move the 7 and the 3 one place to the right.",
+        "goal": "4Np.02",
+        "ask": "730 ÷ 10",
+        "choices": [
+          "7300",
+          "37",
+          "73"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q8",
+        "why": "To multiply by 100, move the digits two places to the left.",
+        "goal": "4Np.02",
+        "ask": "2 × 100",
+        "choices": [
+          "200",
+          "20",
+          "2000"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q9",
+        "why": "Move the 6 one place to the right.",
+        "goal": "4Np.02",
+        "ask": "600 ÷ 10",
+        "choices": [
+          "60",
+          "6000",
+          "16"
+        ],
+        "answer": 0
+      },
+      {
+        "id": "q10",
+        "why": "Move the 5 and the 2 two places to the left.",
+        "goal": "4Np.02",
+        "ask": "52 × 100",
+        "choices": [
+          "502",
+          "520",
+          "5200"
+        ],
+        "answer": 2
+      },
+      {
+        "id": "q11",
+        "why": "Move the 4 and the 1 one place to the right.",
+        "goal": "4Np.02",
+        "ask": "410 ÷ 10",
+        "choices": [
+          "4100",
+          "41",
+          "14"
+        ],
+        "answer": 1
+      },
+      {
+        "id": "q12",
+        "why": "To multiply by 10, move the digits one place to the left.",
+        "goal": "4Np.02",
+        "ask": "1 × 10",
+        "choices": [
+          "11",
+          "100",
+          "10"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

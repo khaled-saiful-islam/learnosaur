@@ -1,0 +1,107 @@
+{
+  "title": "Friends of 10",
+  "subject": "maths",
+  "year": 1,
+  "level": "easy",
+  "read_by": [
+    "lead",
+    "qa"
+  ],
+  "content": {
+    "type": "match",
+    "pairs": [
+      {
+        "id": "q1",
+        "why": "10 is the whole. 0 + 10 makes 10.",
+        "goal": "1Ni.04",
+        "left": "0",
+        "right": "10"
+      },
+      {
+        "id": "q2",
+        "why": "10 is the whole. 2 + 8 makes 10.",
+        "goal": "1Ni.04",
+        "left": "2",
+        "right": "8"
+      },
+      {
+        "id": "q3",
+        "why": "10 is the whole. 4 + 6 makes 10.",
+        "goal": "1Ni.04",
+        "left": "4",
+        "right": "6"
+      },
+      {
+        "id": "q4",
+        "why": "10 is the whole. 5 + 5 makes 10.",
+        "goal": "1Ni.04",
+        "left": "5",
+        "right": "5"
+      },
+      {
+        "id": "q5",
+        "why": "What plus 0 is 10? 10 + 0 makes 10.",
+        "goal": "1Ni.04",
+        "left": "0 + ? = 10",
+        "right": "10",
+        "table": 2
+      },
+      {
+        "id": "q6",
+        "why": "What plus 1 is 10? 9 + 1 makes 10.",
+        "goal": "1Ni.04",
+        "left": "1 + ? = 10",
+        "right": "9",
+        "table": 2
+      },
+      {
+        "id": "q7",
+        "why": "What plus 2 is 10? 8 + 2 makes 10.",
+        "goal": "1Ni.04",
+        "left": "2 + ? = 10",
+        "right": "8",
+        "table": 2
+      },
+      {
+        "id": "q8",
+        "why": "What plus 4 is 10? 6 + 4 makes 10.",
+        "goal": "1Ni.04",
+        "left": "4 + ? = 10",
+        "right": "6",
+        "table": 2
+      },
+      {
+        "id": "q9",
+        "why": "What plus 0 is 10? 10 + 0 makes 10.",
+        "goal": "1Ni.04",
+        "left": "? + 0 = 10",
+        "right": "10",
+        "table": 3
+      },
+      {
+        "id": "q10",
+        "why": "What plus 1 is 10? 9 + 1 makes 10.",
+        "goal": "1Ni.04",
+        "left": "? + 1 = 10",
+        "right": "9",
+        "table": 3
+      },
+      {
+        "id": "q11",
+        "why": "What plus 2 is 10? 8 + 2 makes 10.",
+        "goal": "1Ni.04",
+        "left": "? + 2 = 10",
+        "right": "8",
+        "table": 3
+      },
+      {
+        "id": "q12",
+        "why": "What plus 3 is 10? 7 + 3 makes 10.",
+        "goal": "1Ni.04",
+        "left": "? + 3 = 10",
+        "right": "7",
+        "table": 3
+      }
+    ]
+  }
+}

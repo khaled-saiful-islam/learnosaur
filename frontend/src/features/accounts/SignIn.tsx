@@ -36,7 +36,7 @@ export function SignIn() {
         </Nest>
       }
     >
-      <form noValidate onSubmit={submit} className="mt-6 grid gap-y-5">
+      <form noValidate onSubmit={submit} className="mt-6 grid gap-y-5 @[54rem]:gap-y-7">
         <Field
           label="Your email"
           name="email"

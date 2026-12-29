@@ -37,7 +37,6 @@ export function TypePin() {
       tab={isAsking ? "Who are you?" : "Type your PIN"}
       title={isAsking ? "Who are you?" : "Type your PIN"}
       welcome="Ready to play?"
-      isShort={isAsking}
       picture={
         <Nest>
           <PaintedEgg painted={Math.min(typed, 3)} hatched={isAsking} />
@@ -166,7 +165,7 @@ const Key = ({ children, label, asleep, last = false, onPress }: KeyProps) => (
     aria-label={label}
     aria-disabled={asleep}
     onClick={onPress}
-    className={`cut grid h-[clamp(56px,7.6vh,calc(68px*var(--big)))] w-[clamp(64px,22vw,calc(92px*var(--big)))] place-items-center bg-sun font-display text-3xl text-ink transition-[background,scale] duration-150 hover:bg-yolk active:scale-93 active:bg-yolk aria-disabled:bg-far aria-disabled:text-hill ${last ? "col-start-2" : ""}`}
+    className={`cut grid h-(--key) w-[clamp(64px,22vw,calc(92px*var(--big)))] place-items-center bg-sun font-display text-3xl text-ink transition-[background,scale] duration-150 hover:bg-yolk active:scale-93 active:bg-yolk aria-disabled:bg-far aria-disabled:text-hill ${last ? "col-start-2" : ""}`}
   >
     {children}
   </button>

@@ -212,8 +212,8 @@ async def test_demo_progress_is_put_back_too(
     await enter(other_client, Kid(id=aina, nickname="Aina", pin="1234"))
     for _ in range(2):
         twins = "Times table twins"
-        assert (await play(other_client, games[twins], twins)).status_code == 200
-    assert (await how_its_going(client, aina))[TIMES_TABLES] == (DOING_WELL, 36, 36, 2, 0)
+        assert (await play(other_client, games[twins])).status_code == 200
+    assert (await how_its_going(client, aina))[TIMES_TABLES] == (DOING_WELL, 24, 24, 2, 0)
     # The games they really played can be deleted, and what they learned stays.
     before = await how_its_going(client, aina)
     assert (await client.delete(f"/api/games/{games['Meadow sprint']}")).status_code == 204
