@@ -257,6 +257,7 @@ The lead adds a line after a task when something went wrong or took too long. Ev
 | For a day, all the joined work was only in a scratch folder. | After each join, keep a local branch of it in the project's own repo. |
 | The lead read 24 English games question by question and called them right. QA read them again and found a whole game whose wrong line was always the shortest: you see that only when you look at all its questions together. | Read a made game twice: each question by itself, then the game as a child who wants to win without thinking. |
 | Four new rules for dropping questions were ready in an hour. | Before a new rule goes in, run old and new code over all stored trial games and read the difference. This time it was exactly the 15 questions QA had named, and no good one. |
+| After all tests and six rounds of QA, two real games in the owner's app still showed a crash and a false reason. Our tests use questions we thought of; the AI writes others. | After a change to making games, make one or two real ones in the app, read every question, and turn what's wrong into a test. |
 
 ## 10. Why the repo is set up this way
 

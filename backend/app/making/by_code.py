@@ -16,6 +16,7 @@ from app.making.answers import Fits
 from app.making.checkers import code_knows
 from app.making.drafts import Draft
 from app.making.letters import has_a_letter_like_a_number
+from app.making.letters_in_words import is_wrong_about_letters
 from app.making.pairs import Unclear, has_open_gap, unclear
 from app.making.solids import needs_its_base
 from app.values import Subject
@@ -75,6 +76,8 @@ def has_false_reason(question: Question, subject: Subject) -> bool:
         # The slip may be repeated to talk about it, although we ask the writer not to.
         why = why.replace(question.lines[question.wrong], "")
     if not code_knows(subject):
+        if is_wrong_about_letters(why):
+            return True
         why = _SAID_TO_BE_FALSE.sub("", why)
     return not _may_be_binary(subject, why) and answers.false_sums(why)
 
