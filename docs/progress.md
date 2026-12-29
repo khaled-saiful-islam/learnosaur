@@ -14,28 +14,28 @@ Phase 3, the Maths syllabus, is built, checked and committed: 288 learning objec
 
 **The owner restarted the work** on 2026-12-28 at 18:14: "go ahead, finish until phase 6 and let me know. you can proceed your remaining tasks as well". So English games no longer wait for the owner's own test, and Phase 6 is approved with its suggestions. Their data was backed up first, in `~/.learnosaur-backups/`.
 
-**Going on now, side by side:**
+**Finished on 2026-12-28, not in this repo yet:** QA's round four, the check for subjects that code can't judge, the 1-pixel fault (a longer reason pushed the cards down), and the pages for more than one subject. The last three are joined in the copy `learnosaur-join2`, port 1401, where all server and screen tests pass.
+
+**What QA found:** with three goals picked, all questions were for one of them (serious); some Advanced games had work of a later year; three questions of 1,059 had a second right answer; one child's prompt stood ready for the other child.
+
+**Going on now, side by side.** The copies are in the session's scratchpad, and each one hands in a `.patch` there:
 
 | Who | What | Copy |
 |---|---|---|
-| `qa` | Round four: the last changes, a family's week, the open features | `learnosaur-qa-round4`, port 1371 |
-| A second `qa` | Judges the questions of the 40 trial games (MAKE-5, GAME-4). No tokens, no Docker | none |
-| `backend` | Two models answer without seeing ours, for the subjects that code can't check (Phase 4, Task 10) | `learnosaur-be-subjects`, port 1381 |
-| `frontend` | Why all cards moved by 1 pixel in one browser test, and all pages with English in them | `learnosaur-fe-pixel`, port 1391 |
-| Lead | Requests and prompts for English, then the Phase 6 lists | |
+| `backend` | Every picked goal practised, and nothing of a later year | `learnosaur-be-goals`, 1411 |
+| A second `backend` | Phase 6, Task 2, and `GET /api/syllabus` | `learnosaur-be-years`, 1421 |
+| `frontend` | A prompt stays with its child; subjects from the new address | `learnosaur-fe-draft`, 1431 |
+| Two more | The lists for Computing and Science (Phase 6, Task 1) | `learnosaur-lists-computing`, `learnosaur-lists-science` |
+| `reviewer` | Reads the check with two models | `learnosaur-review4` |
+| Lead | English prompts and requests, and the trial with the real AI | `learnosaur-join2` |
 
-The copies are in the session's scratchpad.
-
-- **The browser test that failed once** in the last full run (431 passed): `match-and-order.spec.ts`, "nothing jumps: order-3". All cards moved by 1 pixel at 360 x 560. Alone it passed six times out of six. That run was busy with other work too.
-
-**ILMU tokens:** 5 million in all is a hard stop: "not more than that". About 4.72 million are used. About 200,000 are kept for the games the owner makes while testing, and about 85,000 are left for checks. The trials for English and Phase 6 need more, so the owner is asked first.
+**ILMU tokens:** 7.5 million in all is the limit (D-29). `spent.py` in the scratchpad counts them; run it before each trial. About 4.8 million were used on the morning of 2026-12-29.
 
 **At the end:** the branch `backup-phase-4`, the copies in the scratchpad and the test account `games@demo.test` (48 AI games, for the owner to look at) can go when the owner doesn't need them.
 
 ## Waiting for the owner
 
-- **More ILMU tokens** for the trials of English, Computing and Science, and **a yes to downloading the Science document** (question 5 in the [Phase 6 plan](plans/phase-6-three-more-subjects.md)).
-- **For Phase 6 too:** the Humanities list (0065) and the newest Science one (0097) aren't public. Does the owner know a Cambridge school or teacher who can download them?
+- **For Phase 6:** the Humanities list (0065) and the newest Science one (0097) aren't public. Does the owner know a Cambridge school or teacher who can download them?
 
 ## Good to know
 

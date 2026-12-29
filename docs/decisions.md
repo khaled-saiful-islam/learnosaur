@@ -32,6 +32,7 @@ What was decided, by whom and why. Add new entries at the bottom. If a decision 
 | D-26 | 2026-12-28 | How making games works: limits, what we keep, and what we may use | Decided by owner |
 | D-27 | 2026-12-28 | Which AI models write and check games | Decided by lead, after a trial |
 | D-28 | 2026-12-28 | Progress, more AI trials, and two limits | Decided by owner |
+| D-29 | 2026-12-29 | On to English and Phase 6, with 7.5 million tokens in all | Decided by owner |
 
 ## D-1 Name
 
@@ -292,3 +293,14 @@ The owner's words, when asked about confirming a parent's email: "email: dont ne
   - **Accepted:** someone holding a linked tablet gets 20 tries in 15 minutes: its own ten, then the shared ten without its cookie. Without the cookie, nobody can tell it from the parent's new phone.
   - **Accepted:** someone holding a linked device can check a guess at the parent's email, by seeing whether ten wrong passwords there also pause another device.
   - **Stays so:** a stranger, or a child in a private window, can still pause the email everywhere, the linked devices too. The owner was asked about it and said to leave it.
+
+## D-29 On to English and Phase 6
+
+**Asked:** the owner restarted the work on 2026-12-28 at 18:14 with "go ahead, finish until phase 6", and answered two questions on 2026-12-29.
+**Decided:**
+
+- **English games don't wait** for the owner's own test of Maths any more. This replaces the last point of D-26.
+- **Phase 6 is approved** with the suggestions in [its plan](plans/phase-6-three-more-subjects.md): Computing first, the 2020 edition for Science, no pictures, and Humanities waits until somebody can give us its list.
+- **ILMU tokens:** 2.5 million more, so 7.5 million in all. Ask before going over.
+- **The Science document** may be downloaded from pea.ae, only to make our own list. It stays out of the repo. Computing is read on its web page, without a download.
+
