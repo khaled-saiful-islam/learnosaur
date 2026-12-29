@@ -4,11 +4,12 @@ import { Game } from "../src/features/games/Game";
 import type { Tries } from "../src/features/games/stars";
 import { LONGEST } from "../src/test/longest";
 import { SAMPLES } from "../src/test/samples";
+import { WORDY } from "../src/test/wordy";
 import { GameEgg } from "../src/ui/art/GameEgg";
 import { LOOKS } from "../src/ui/Button";
 
 /**
- * Every sample game, and one with the longest words we allow. For whoever builds the games: it's
+ * Every sample game, one with the longest words we allow, and English games. For whoever builds the games: it's
  * only on the development server, at /try/. The address keeps what was chosen, so a test or a
  * reload can open one game directly: /try/?game=sort-3&listen
  */
@@ -25,6 +26,13 @@ const GAMES: Choice[] = [
     year: null,
     subject: SUBJECTS[i % 5] ?? "maths",
     level: "advanced" as const,
+  })),
+  ...WORDY.map((it) => ({
+    ...it,
+    id: `${it.content.type}-wordy`,
+    year: null,
+    subject: "english" as const,
+    level: "medium" as const,
   })),
 ];
 
@@ -99,7 +107,8 @@ export function TryPage() {
               </span>
               <span>
                 <b className="block">{title}</b>
-                {content.type}, {year ? `Year ${String(year)}` : "longest words"}
+                {content.type},{" "}
+                {year ? `Year ${String(year)}` : id.endsWith("wordy") ? "English" : "longest words"}
               </span>
             </button>
           </li>

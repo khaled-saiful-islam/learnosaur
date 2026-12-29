@@ -8,6 +8,7 @@ import { LONGEST_PROMPT } from "./builds";
 const ALMOST = 40;
 
 type PromptBoxProps = {
+  /** Something they could write */ example: string;
   prompt: string;
   /** Goals alone are enough, so this may stay empty. */ optional: boolean;
   onChange: (prompt: string) => void;
@@ -21,7 +22,8 @@ type PromptBoxProps = {
 
 /** What the game should be about, in the parent's own words or in suggested ones. */
 export function PromptBox(props: PromptBoxProps) {
-  const { prompt, optional, onChange, suggest, suggesting, before, putBack, wrong, ref } = props;
+  const { example, prompt, optional, onChange, suggest, suggesting, before, putBack, wrong, ref } =
+    props;
   const id = useId();
   const { busy } = useBusy();
   const left = LONGEST_PROMPT - lengthOf(prompt);
@@ -41,7 +43,7 @@ export function PromptBox(props: PromptBoxProps) {
         readOnly={busy}
         aria-invalid={left < 0 || wrong !== null}
         aria-describedby={wrong ? `${wrong} ${id}note` : `${id}note`}
-        placeholder="For example: rounding numbers, with a dinosaur who collects eggs"
+        placeholder={`For example: ${example}`}
         onChange={({ target }) => {
           onChange(target.value);
         }}

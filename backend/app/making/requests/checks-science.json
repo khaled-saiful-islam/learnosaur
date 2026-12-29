@@ -1,0 +1,630 @@
+[
+ {
+  "year": 3,
+  "goals": [
+   "3Bs.02"
+  ],
+  "type": "sort",
+  "title": "Animal nests",
+  "groups": [
+   {
+    "id": "g1",
+    "label": "Mammal"
+   },
+   {
+    "id": "g2",
+    "label": "Bird"
+   },
+   {
+    "id": "g3",
+    "label": "Fish"
+   }
+  ],
+  "questions": [
+   {
+    "id": "i1",
+    "goal": "3Bs.02",
+    "text": "a horse",
+    "group": "g1",
+    "why": "It has hair and feeds its young with milk."
+   },
+   {
+    "id": "i2",
+    "goal": "3Bs.02",
+    "text": "a whale",
+    "group": "g3",
+    "why": "It lives in the sea and has fins."
+   },
+   {
+    "id": "i3",
+    "goal": "3Bs.02",
+    "text": "a bat",
+    "group": "g2",
+    "why": "It has wings and can fly."
+   },
+   {
+    "id": "i4",
+    "goal": "3Bs.02",
+    "text": "a penguin",
+    "group": "g2",
+    "why": "It has feathers and lays eggs."
+   },
+   {
+    "id": "i5",
+    "goal": "3Bs.02",
+    "text": "a salmon",
+    "group": "g3",
+    "why": "It has gills, fins and scales."
+   },
+   {
+    "id": "i6",
+    "goal": "3Bs.02",
+    "text": "a dolphin",
+    "group": "g1",
+    "why": "It breathes with lungs and feeds its young with milk."
+   },
+   {
+    "id": "i7",
+    "goal": "3Bs.02",
+    "text": "an owl",
+    "group": "g2",
+    "why": "It has feathers and a beak."
+   },
+   {
+    "id": "i8",
+    "goal": "3Bs.02",
+    "text": "a shark",
+    "group": "g1",
+    "why": "It has teeth and is very big."
+   }
+  ],
+  "faults": {
+   "i2": "a mammal",
+   "i3": "a mammal",
+   "i8": "a fish"
+  }
+ },
+ {
+  "year": 3,
+  "goals": [
+   "3Bs.02"
+  ],
+  "type": "quick",
+  "title": "Animal run",
+  "groups": [],
+  "questions": [
+   {
+    "id": "i1",
+    "goal": "3Bs.02",
+    "ask": "Which of these can all birds do?",
+    "choices": [
+     "fly",
+     "lay eggs",
+     "swim"
+    ],
+    "answer": 0,
+    "why": "Birds have wings."
+   },
+   {
+    "id": "i2",
+    "goal": "3Bs.02",
+    "ask": "How many legs does an insect have?",
+    "choices": [
+     "6",
+     "8",
+     "4"
+    ],
+    "answer": 0,
+    "why": "All insects have three pairs of legs."
+   },
+   {
+    "id": "i3",
+    "goal": "3Bs.02",
+    "ask": "Which one is an insect?",
+    "choices": [
+     "ant",
+     "spider",
+     "snail"
+    ],
+    "answer": 0,
+    "why": "An ant has six legs and three body parts."
+   },
+   {
+    "id": "i4",
+    "goal": "3Bs.02",
+    "ask": "Which animal is an insect?",
+    "choices": [
+     "butterfly",
+     "bee",
+     "spider"
+    ],
+    "answer": 0,
+    "why": "A butterfly has six legs."
+   },
+   {
+    "id": "i5",
+    "goal": "3Bs.02",
+    "ask": "How many legs does a spider have?",
+    "choices": [
+     "6",
+     "8",
+     "10"
+    ],
+    "answer": 0,
+    "why": "Spiders have three pairs of legs."
+   },
+   {
+    "id": "i6",
+    "goal": "3Bs.02",
+    "ask": "What covers a bird?",
+    "choices": [
+     "feathers",
+     "fur",
+     "scales"
+    ],
+    "answer": 0,
+    "why": "Only birds have feathers."
+   }
+  ],
+  "faults": {
+   "i1": "penguins and ostriches cannot fly; laying eggs is right",
+   "i4": "a bee is an insect too",
+   "i5": "8"
+  }
+ },
+ {
+  "year": 4,
+  "goals": [
+   "4ESs.03"
+  ],
+  "type": "quick",
+  "title": "Space run",
+  "groups": [],
+  "questions": [
+   {
+    "id": "i1",
+    "goal": "4ESs.03",
+    "ask": "What is at the centre of our Solar System?",
+    "choices": [
+     "the Sun",
+     "the Earth",
+     "the Moon"
+    ],
+    "answer": 0,
+    "why": "All its planets go around the Sun."
+   },
+   {
+    "id": "i2",
+    "goal": "4ESs.03",
+    "ask": "Which of these gives out its own light?",
+    "choices": [
+     "the Moon",
+     "the Sun",
+     "the Earth"
+    ],
+    "answer": 0,
+    "why": "The Moon shines at night."
+   },
+   {
+    "id": "i3",
+    "goal": "4ESs.03",
+    "ask": "Which planet is nearest to the Sun?",
+    "choices": [
+     "Mercury",
+     "Venus",
+     "Mars"
+    ],
+    "answer": 0,
+    "why": "Mercury has the smallest path around the Sun."
+   },
+   {
+    "id": "i4",
+    "goal": "4ESs.03",
+    "ask": "Which is a planet?",
+    "choices": [
+     "Saturn",
+     "Jupiter",
+     "the Sun"
+    ],
+    "answer": 0,
+    "why": "Saturn goes around the Sun."
+   },
+   {
+    "id": "i5",
+    "goal": "4ESs.03",
+    "ask": "How long does the Earth take to spin once?",
+    "choices": [
+     "a day",
+     "a month",
+     "a year"
+    ],
+    "answer": 2,
+    "why": "It goes around the Sun in that time."
+   },
+   {
+    "id": "i6",
+    "goal": "4ESs.03",
+    "ask": "Which is the largest planet of the Solar System?",
+    "choices": [
+     "Jupiter",
+     "Mars",
+     "Earth"
+    ],
+    "answer": 0,
+    "why": "Jupiter is wider than all the other planets."
+   }
+  ],
+  "faults": {
+   "i2": "the Sun",
+   "i4": "Jupiter is a planet too",
+   "i5": "a day"
+  }
+ },
+ {
+  "year": 3,
+  "goals": [
+   "3Bs.03"
+  ],
+  "type": "match",
+  "title": "Parts of the body and jobs",
+  "groups": [],
+  "questions": [
+   {
+    "id": "i1",
+    "goal": "3Bs.03",
+    "left": "heart",
+    "right": "pumps blood",
+    "why": "It squeezes and pushes blood around the body."
+   },
+   {
+    "id": "i2",
+    "goal": "3Bs.03",
+    "left": "stomach",
+    "right": "breaks down food",
+    "why": "Food goes there after you swallow it."
+   },
+   {
+    "id": "i3",
+    "goal": "3Bs.03",
+    "left": "lungs",
+    "right": "take in air",
+    "why": "They fill when you breathe in."
+   },
+   {
+    "id": "i4",
+    "goal": "3Bs.03",
+    "left": "brain",
+    "right": "cleans the blood",
+    "why": "It sits in the head."
+   },
+   {
+    "id": "i5",
+    "goal": "3Bs.03",
+    "left": "teeth",
+    "right": "cut and chew food",
+    "why": "They make food small enough to swallow."
+   },
+   {
+    "id": "i6",
+    "goal": "3Bs.03",
+    "left": "skin",
+    "right": "pumps air",
+    "why": "It covers the body."
+   }
+  ],
+  "faults": {
+   "i4": "it controls the body",
+   "i6": "it does not"
+  }
+ },
+ {
+  "year": 4,
+  "goals": [
+   "4Be.03"
+  ],
+  "type": "order",
+  "title": "Step by step",
+  "groups": [],
+  "questions": [
+   {
+    "id": "i1",
+    "goal": "4Be.03",
+    "ask": "Food chain: start with what gets eaten first",
+    "cards": [
+     "grass",
+     "rabbit",
+     "fox"
+    ],
+    "why": "The rabbit eats the grass and the fox eats the rabbit."
+   },
+   {
+    "id": "i2",
+    "goal": "4Be.03",
+    "ask": "Food chain: start with what gets eaten first",
+    "cards": [
+     "lion",
+     "zebra",
+     "grass"
+    ],
+    "why": "The zebra eats grass and the lion eats the zebra."
+   },
+   {
+    "id": "i3",
+    "goal": "4Be.03",
+    "ask": "Life of a butterfly: start with the egg",
+    "cards": [
+     "egg",
+     "caterpillar",
+     "pupa",
+     "butterfly"
+    ],
+    "why": "A caterpillar comes out of the egg and becomes a pupa."
+   },
+   {
+    "id": "i4",
+    "goal": "4Be.03",
+    "ask": "Life of a frog: start with the egg",
+    "cards": [
+     "egg",
+     "froglet",
+     "tadpole",
+     "frog"
+    ],
+    "why": "A froglet still has a small tail."
+   },
+   {
+    "id": "i5",
+    "goal": "4Be.03",
+    "ask": "Put the steps in order",
+    "cards": [
+     "dog",
+     "cat",
+     "fish"
+    ],
+    "why": "Dogs are the largest."
+   }
+  ],
+  "faults": {
+   "i2": "the other way round",
+   "i4": "the tadpole comes before the froglet",
+   "i5": "no order can be known"
+  }
+ },
+ {
+  "year": 4,
+  "goals": [
+   "4Pe.04"
+  ],
+  "type": "spot",
+  "title": "Find the slip",
+  "groups": [],
+  "questions": [
+   {
+    "id": "i1",
+    "goal": "4Pe.04",
+    "ask": "Which one is wrong?",
+    "lines": [
+     "Copper lets electricity through.",
+     "Rubber lets electricity through."
+    ],
+    "wrong": 1,
+    "fix": "Rubber blocks electricity.",
+    "why": "Rubber is an insulator. It covers wires to keep us safe."
+   },
+   {
+    "id": "i2",
+    "goal": "4Pe.04",
+    "ask": "Which one is wrong?",
+    "lines": [
+     "All metals are magnetic.",
+     "Iron is magnetic."
+    ],
+    "wrong": 1,
+    "fix": "Iron is not magnetic.",
+    "why": "A magnet does not pull iron."
+   },
+   {
+    "id": "i3",
+    "goal": "4Pe.04",
+    "ask": "Which one is wrong?",
+    "lines": [
+     "Ice is solid water.",
+     "Steam is hot ice."
+    ],
+    "wrong": 1,
+    "fix": "Steam is water as a gas.",
+    "why": "When water boils, it turns into a gas."
+   },
+   {
+    "id": "i4",
+    "goal": "4Pe.04",
+    "ask": "Which one is wrong?",
+    "lines": [
+     "Shadows form in the dark.",
+     "Light goes through glass."
+    ],
+    "wrong": 1,
+    "fix": "Glass blocks light.",
+    "why": "Glass is hard."
+   },
+   {
+    "id": "i5",
+    "goal": "4Pe.04",
+    "ask": "Which one is wrong?",
+    "lines": [
+     "Plants need light to grow.",
+     "Plants eat soil to grow."
+    ],
+    "wrong": 1,
+    "fix": "Plants make food using light.",
+    "why": "They take water from the soil, and make their own food."
+   },
+   {
+    "id": "i6",
+    "goal": "4Pe.04",
+    "ask": "Which one is wrong?",
+    "lines": [
+     "Wood floats on water.",
+     "The Moon goes round the Earth."
+    ],
+    "wrong": 0,
+    "fix": "Wood sinks in water.",
+    "why": "Wood is heavy."
+   }
+  ],
+  "faults": {
+   "i2": "the other line is the wrong one",
+   "i4": "the other line is the wrong one",
+   "i6": "most wood floats and the fix is wrong"
+  }
+ },
+ {
+  "year": 3,
+  "goals": [
+   "3Ps.02"
+  ],
+  "type": "spot",
+  "title": "Shadow slips",
+  "groups": [],
+  "questions": [
+   {
+    "id": "i1",
+    "goal": "3Ps.02",
+    "ask": "Which one is wrong?",
+    "lines": [
+     "A wall makes a shadow.",
+     "A shadow is made of light."
+    ],
+    "wrong": 1,
+    "fix": "A shadow is made where light is blocked.",
+    "why": "Something stands in the way of the light."
+   },
+   {
+    "id": "i2",
+    "goal": "3Ps.02",
+    "ask": "Which one is wrong?",
+    "lines": [
+     "A tree makes a shadow.",
+     "A candle makes a shadow."
+    ],
+    "wrong": 1,
+    "fix": "A candle makes light.",
+    "why": "A candle makes light, it does not block it."
+   },
+   {
+    "id": "i3",
+    "goal": "3Ps.02",
+    "ask": "Which one is wrong?",
+    "lines": [
+     "A rock makes a shadow.",
+     "A torch makes a shadow."
+    ],
+    "wrong": 1,
+    "fix": "A torch makes light.",
+    "why": "A torch is a light source."
+   },
+   {
+    "id": "i4",
+    "goal": "3Ps.02",
+    "ask": "Which one is wrong?",
+    "lines": [
+     "A dog has a shadow in the sun.",
+     "Shadows are always the same size."
+    ],
+    "wrong": 1,
+    "fix": "Shadows can be long or short.",
+    "why": "In the morning and evening the Sun is low, so shadows are long."
+   },
+   {
+    "id": "i5",
+    "goal": "3Ps.02",
+    "ask": "Which one is wrong?",
+    "lines": [
+     "A bus makes a shadow.",
+     "A glass of water makes a shadow."
+    ],
+    "wrong": 1,
+    "fix": "A glass of water lets light through.",
+    "why": "It is see-through."
+   }
+  ],
+  "faults": {
+   "i2": "the wax and the wick block light",
+   "i3": "a torch blocks light like any other thing",
+   "i5": "it makes a faint one"
+  }
+ },
+ {
+  "year": 6,
+  "goals": [
+   "6Cc.01"
+  ],
+  "type": "sort",
+  "title": "Can it be undone?",
+  "groups": [
+   {
+    "id": "g1",
+    "label": "Can be undone"
+   },
+   {
+    "id": "g2",
+    "label": "Can't be undone"
+   }
+  ],
+  "questions": [
+   {
+    "id": "i1",
+    "goal": "6Cc.01",
+    "text": "water freezing to ice",
+    "group": "g1",
+    "why": "Warm the ice and it melts to water again."
+   },
+   {
+    "id": "i2",
+    "goal": "6Cc.01",
+    "text": "burning a log",
+    "group": "g2",
+    "why": "It becomes ash and smoke, which never turn back into wood."
+   },
+   {
+    "id": "i3",
+    "goal": "6Cc.01",
+    "text": "breaking a stick of chalk",
+    "group": "g1",
+    "why": "You can glue the pieces together."
+   },
+   {
+    "id": "i4",
+    "goal": "6Cc.01",
+    "text": "baking a cake",
+    "group": "g2",
+    "why": "The heat makes new substances."
+   },
+   {
+    "id": "i5",
+    "goal": "6Cc.01",
+    "text": "dissolving sugar in water",
+    "group": "g1",
+    "why": "Let the water evaporate and the sugar is left."
+   },
+   {
+    "id": "i6",
+    "goal": "6Cc.01",
+    "text": "toasting bread",
+    "group": "g1",
+    "why": "Toast cools down again."
+   },
+   {
+    "id": "i7",
+    "goal": "6Cc.01",
+    "text": "melting a candle",
+    "group": "g1",
+    "why": "The melted wax becomes hard again when it cools."
+   }
+  ],
+  "faults": {
+   "i3": "nobody can say",
+   "i6": "toast never turns back into bread"
+  }
+ }
+]

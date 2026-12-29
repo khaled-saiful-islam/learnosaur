@@ -18,13 +18,17 @@ import { nestsWith } from "./nestsWith";
 /** What goes with a game, and what stays (D-28) */
 const WHAT_GOES = "Its stars are deleted too, but what was practised with it still counts.";
 
-type GameActionsProps = { game: OpenGame; family: FamilyChild[] };
+type AboutGame = { game: OpenGame; family: FamilyChild[] };
+type GameActionsProps = AboutGame & {
+  /** The child it was made for, if that was a moment ago. The game itself doesn't say. */
+  madeFor: string | undefined;
+};
 
 /** Make another one like it (MAKE-13), or delete it (SHARE-4). */
-export function GameActions({ game, family }: GameActionsProps) {
+export function GameActions({ game, family, madeFor }: GameActionsProps) {
   const [isAsking, setIsAsking] = useState(false);
   const [isBack, setIsBack] = useState(false);
-  const child = childFor(game, family);
+  const child = family.find(({ id }) => id === madeFor) ?? childFor(game, family);
   const deleteIt = useRef<HTMLButtonElement>(null);
   useLayoutEffect(() => {
     if (isBack) deleteIt.current?.focus();
@@ -95,7 +99,7 @@ function childFor({ year, shared_with }: OpenGame, family: FamilyChild[]) {
   return fits.map((isFit) => family.find(isFit)).find(Boolean);
 }
 
-type DeleteGameProps = GameActionsProps & { onKeep: () => void };
+type DeleteGameProps = AboutGame & { onKeep: () => void };
 
 function DeleteGame({ game, family, onKeep }: DeleteGameProps) {
   const { saving, problem, save } = useSave();

@@ -9,6 +9,7 @@ from collections.abc import Callable, Sequence
 from fractions import Fraction
 from itertools import pairwise
 
+from app.making import alphabet
 from app.making.amounts import Amount, read, read_number, tidy, unit
 from app.making.truths import Test, nearest, rounded, said_about, truth
 
@@ -312,6 +313,8 @@ def _rounds_to(end: Amount | None, to: Fraction | None) -> Test:
 
 def in_order(ask: str, cards: Sequence[str]) -> bool | None:
     """Whether these cards are in the asked order, and no other order would do."""
+    if by_letters := alphabet.asked(ask):
+        return alphabet.is_in_order(cards, by_letters)
     question = _order_asked(ask)
     is_up = _UP.fullmatch(question)
     if places := _days_or_months(cards):
@@ -350,6 +353,10 @@ def asks_their_size(ask: str, cards: Sequence[str]) -> bool:
     return bool(by_size and _days_or_months(cards) and not re.search("short|long", question))
 
 
+def are_days_or_months(cards: Sequence[str]) -> bool:
+    return _days_or_months(cards) is not None
+
+
 def _order_asked(ask: str) -> str:
     return tidy(ask).rstrip(" .!").replace(":", ",")
 
@@ -384,6 +391,8 @@ def _goes_round(question: str, names: Sequence[str], places: Sequence[int]) -> b
 
 def put_in_order(ask: str, cards: Sequence[str]) -> list[str] | None:
     """The right order. None if only a reader can tell, or if two are worth the same."""
+    if by_letters := alphabet.asked(ask):
+        return alphabet.put_in_order(cards, by_letters)
     worth = {it: _seconds(amount) for it in cards if (amount := read(it))}
     for from_the_top in (False, True):
         ordered = sorted(cards, key=lambda it: worth.get(it, Fraction(0)), reverse=from_the_top)
@@ -391,6 +400,9 @@ def put_in_order(ask: str, cards: Sequence[str]) -> list[str] | None:
             return ordered
     return None
 
+
+# A square also has 4 sides, and a cube 6 faces.
+_MAY_BE_A_SHAPE = re.compile(r"(?:an? )?(?:square|cube)s?")
 
 type Fits = dict[tuple[str, str], bool | None]
 """Whether a left side and a right side belong together. None if only a reader can tell."""
@@ -406,7 +418,8 @@ def fits(pairs: Sequence[tuple[str, str]]) -> Fits:
         one, other = lefts[left], rights[right]
         if one and other:
             return belong(one, other) if belong else None
-        return _fills_the_gap(left, right)
+        fills = _fills_the_gap(left, right)
+        return _is_said_of_it(left, right) if fills is None else fills
 
     return {(left, right): verdict(left, right) for left in lefts for right in rights}
 
@@ -422,6 +435,16 @@ def _fills_the_gap(left: str, right: str) -> bool | None:
     for line, answer in ((left, right), (right, left)):
         if "=" in line and len(GAP.findall(line)) == 1 and read(answer):
             return truth(_filled(tidy(line), answer))
+    return None
+
+
+def _is_said_of_it(left: str, right: str) -> bool | None:
+    """ "Divisible by 5" with "700", whichever of the two pairs has it."""
+    for words, number in ((left, right), (right, left)):
+        amount = read(number)
+        if amount and not read(words) and not _MAY_BE_A_SHAPE.fullmatch(tidy(words)):
+            is_so = said_about(words)
+            return is_so(amount) if is_so else truth(f"{number} {words}")
     return None
 
 
@@ -482,9 +505,18 @@ def spotted(lines: Sequence[str], wrong: int, fix: str) -> bool | None:
     return None if None in (*truths, put_right) else True
 
 
+# "About 4 weeks" is fine, and so is "4 weeks and a few days".
+_MONTH_OF_FOUR_WEEKS = re.compile(
+    r"\b(?:a|1|one|each|every) month (?:has|is|=)(?: exactly| only)? (?:4|four) weeks\b"
+    r"(?! (?:and|plus|or)\b)"
+)
+
+
 def false_sums(text: str) -> bool:
     """Whether a reason has a sum in it that isn't true, such as "7 + 5 = 13"."""
     words = tidy(text)
+    if _MONTH_OF_FOUR_WEEKS.search(words):
+        return True
     shared_out = list(_LEFT_OVER.finditer(words))
     rounded_off = list(_ROUNDED_SUM.finditer(words))
     if not all(map(_is_shared_out, shared_out)) or any(map(_is_rounded_wrong, rounded_off)):

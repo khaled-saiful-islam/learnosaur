@@ -3,7 +3,7 @@
     "id": "cambridge-primary",
     "name": "Cambridge Primary"
   },
-  "offered": false,
+  "offered": true,
   "subject": "english",
   "edition": "Version 2.1, June 2025",
   "source": "https://resources.pastpapersacademy.com/resources/curriculum/cambridge/0058-English-Curriculum-Framework.pdf",
@@ -38,7 +38,7 @@
                 1
               ],
               "words": "Run two consonants next to each other together when reading, such as br in 'bread' and nd in 'hand' (blending)",
-              "practice": "game"
+              "practice": "together"
             },
             {
               "code": "1Rw.04",
@@ -54,7 +54,7 @@
                 1
               ],
               "words": "Read words that can be worked out from the sounds of their letters (phonics)",
-              "practice": "game"
+              "practice": "together"
             },
             {
               "code": "1Rw.06",
@@ -62,7 +62,7 @@
                 1
               ],
               "words": "Use the sounds of letters to work out some parts of a new word",
-              "practice": "game"
+              "practice": "together"
             },
             {
               "code": "1Rw.07",
@@ -70,7 +70,7 @@
                 1
               ],
               "words": "Start to read common words at a glance, also those that don't follow the rules, such as 'said' (exception words)",
-              "practice": "game"
+              "practice": "together"
             },
             {
               "code": "2Rw.01",
@@ -102,7 +102,7 @@
                 2
               ],
               "words": "Read words you know quickly and correctly, mostly without sounding them out loud",
-              "practice": "game"
+              "practice": "together"
             },
             {
               "code": "2Rw.05",
@@ -110,7 +110,7 @@
                 2
               ],
               "words": "Use the sounds of letters (phonics) to work out new words",
-              "practice": "game"
+              "practice": "together"
             },
             {
               "code": "2Rw.06",
@@ -126,7 +126,7 @@
                 2
               ],
               "words": "Know more common words at a glance, including homophones (they sound the same) and ones that sound nearly the same",
-              "practice": "game"
+              "practice": "together"
             },
             {
               "code": "3Rw.01",

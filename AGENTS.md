@@ -2,7 +2,7 @@
 
 Learnosaur lets parents make practice games with AI for their own children.
 
-**Stage: Phases 0 to 5 are built. The last checks of 4 and 5, English games and Phase 6 (more subjects) are going on.** Requirements 1.3, the tech stack (React, FastAPI, Postgres), the build plan and the look are approved. Don't start a phase until its plan in `docs/plans/` says `**Approved:** yes`.
+**Stage: Phases 0 to 5 are built, with Maths and English games. Of Phase 6, Science and Computing are built but switched off until their trials are finished (D-30), and Humanities waits for its list.** Requirements 1.3, the tech stack (React, FastAPI, Postgres), the build plan and the look are approved. Don't start a phase until its plan in `docs/plans/` says `**Approved:** yes`.
 
 ## Your role: the lead
 

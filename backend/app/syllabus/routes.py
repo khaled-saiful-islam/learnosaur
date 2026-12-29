@@ -2,15 +2,20 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, HTTPException, Query, status
+from fastapi import APIRouter, Query
 
 from app.access.deps import SignedInParent
 from app.db import Database
 from app.syllabus import service
-from app.syllabus.schemas import SyllabusOut
+from app.syllabus.schemas import SubjectsOut, SyllabusOut
 from app.values import Subject
 
 router = APIRouter(prefix="/api/syllabus", tags=["syllabus"])
+
+
+@router.get("")
+async def list_subjects(parent: SignedInParent, db: Database) -> SubjectsOut:
+    return SubjectsOut(subjects=await service.offered_subjects(db))
 
 
 @router.get("/{subject}")
@@ -20,7 +25,4 @@ async def read_syllabus(
     parent: SignedInParent,
     db: Database,
 ) -> SyllabusOut:
-    syllabus = await service.read_syllabus(db, subject, year)
-    if syllabus is None:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "The list for this subject isn't ready yet.")
-    return syllabus
+    return await service.read_syllabus(db, subject, year)

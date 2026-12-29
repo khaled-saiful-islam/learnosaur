@@ -78,6 +78,11 @@ def _dash(found: _Found) -> str:
     return f"{found['first']} {_MINUS if is_sum else 'to'} "
 
 
+def _word_to_find(found: _Found) -> str:
+    """In a sum it's a number, also in "___ g + 5 g"."""
+    return found[0] if re.search(_JOIN, found.string) else " blank "
+
+
 def _missing(found: _Found) -> str:
     """ "6 + ? = 10" is "six plus what equals ten"."""
     is_last = not found.string[found.end() :].strip()
@@ -122,6 +127,8 @@ _ONE_WAY_OF_WRITING = (
     _rule(r"(?<=\d) ?[x*] ?(?=[\d?])", " × "),
     _rule(r"(?<=\d) / (?=\d)", " ÷ "),
     _rule(r"(?<=\d) ?[rR] ?(?=\d)", " remainder "),
+    # A word to find. "Yesterday I what my toy" isn't how anyone reads that.
+    _rule(r"(?:^|(?<=[A-Za-z])|(?<=[A-Za-z] ))_{2,}(?=[.!?]|$| ?[A-Za-z])", _word_to_find),
     # A number to find
     _rule(
         rf"(?:{_EMPTY}|(?<=[=]) ?\?) ?({UNIT})", lambda it: f" what {lone_unit(it[1], one=False)}"
@@ -131,7 +138,7 @@ _ONE_WAY_OF_WRITING = (
     _rule(rf"(?:^|(?<=, )|(?<={_JOIN} )|(?<!or {_JOIN})(?<={_JOIN})){_BLANK}", _missing),
     _rule(rf"(?<!\S){_BLANK}(?= ?(?:{_JOIN}|\d))", _missing),
     _rule(r"(?<=\w )\?(?= [a-z])", "what"),
-    _rule(rf"_|{_EMPTY}", " what "),
+    _rule(rf"{_EMPTY}|_", " what "),
     # A letter in a sum is said by its name.
     _rule(rf"(?<!\d ){_NOT_IN_A_WORD}[a-z](?= ?{_JOIN})", lambda it: it[0].upper()),
     _rule(rf"(?:(?<={_JOIN})|(?<={_JOIN} ))[a-z]{_NOT_GOING_ON}", lambda it: it[0].upper()),
@@ -145,6 +152,12 @@ _CLOCK = _rule(
 )
 # "10:15" is a time, but not in these.
 _ABOUT_RATIOS = re.compile(r"\bratios?\b", re.IGNORECASE)
+
+# "101" is a hundred and one, but not in binary.
+_ABOUT_BINARY = re.compile(r"\bbinary\b", re.IGNORECASE)
+_ZEROS_AND_ONES = _rule(
+    r"(?<![\d.,])[01]{2,}(?![\d,]|\.\d)", lambda it: " ".join(number(digit) for digit in it[0])
+)
 
 _NUMBERS = (
     _rule(
@@ -206,4 +219,5 @@ _THE_REST = (
 
 def rules_for(text: str) -> tuple[Rule, ...]:
     clock = () if _ABOUT_RATIOS.search(text) else (_CLOCK,)
-    return (*_ONE_WAY_OF_WRITING, *clock, *_NUMBERS, *_THE_REST)
+    binary = (_ZEROS_AND_ONES,) if _ABOUT_BINARY.search(text) else ()
+    return (*binary, *_ONE_WAY_OF_WRITING, *clock, *_NUMBERS, *_THE_REST)

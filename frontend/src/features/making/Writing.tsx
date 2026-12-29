@@ -9,6 +9,7 @@ import { SUBJECTS } from "../games/games";
 import { useIsOpen } from "../games/useIsOpen";
 import { BackToNests } from "../parent-area/BackToNests";
 import { useSyllabus } from "../syllabus/syllabus";
+import { useSubjects } from "../syllabus/useSubjects";
 import { isOver, LONGEST_PROMPT, type Build, type Suggestion } from "./builds";
 import { Dock } from "./Dock";
 import type { MakingWork } from "./draft";
@@ -19,6 +20,7 @@ import { Sentence } from "./Sentence";
 import { Trouble } from "./Trouble";
 import { useLeft } from "./useLeft";
 import { inWords } from "./when";
+import { EXAMPLES } from "./words";
 
 /** Someone else has to think of a prompt first, and that takes longer than our own server does. */
 const THINKING_MS = 45_000;
@@ -50,8 +52,9 @@ const isAboutPrompt = (problem: ApiError | null) =>
 
 /** The page Make a game, until something is being made (MAKE-1 to MAKE-4, MAKE-7, MAKE-8). */
 export function Writing({ child, family, work, miss, onStart }: WritingProps) {
-  const { draft, change, again } = work;
+  const { draft, change, again, before } = work;
   const { subject, year, level, goals: codes, prompt } = draft;
+  const { subjects } = useSubjects();
   const list = useSyllabus(subject, year);
   const goals = findGoals(list.data, codes);
   // Without the list we can't show them, but they're still picked.
@@ -59,7 +62,6 @@ export function Writing({ child, family, work, miss, onStart }: WritingProps) {
   const left = useLeft();
   const starting = useSave();
   const suggesting = useSave();
-  const [before, setBefore] = useState(work.before);
   const [nothingYet, setNothingYet] = useState(false);
   // Not if they've read it and changed something since: then it's about another game.
   const isOld = work.sent?.id === miss?.id && work.sent?.isTold && draft.id !== miss?.id;
@@ -94,14 +96,15 @@ export function Writing({ child, family, work, miss, onStart }: WritingProps) {
     void starting.save(async () => {
       const { sent } = work;
       // Its reply may have been lost, and then this game is being made already. One is enough.
-      const isLost = sent && !sent.hasArrived && sent.childId === child.id && sent.id !== draft.id;
+      const isLost = sent && !sent.hasArrived && sent.id !== draft.id;
       const first = isLost && (await find(sent.id));
       if (first && !isOver(first)) {
         open(first);
         return;
       }
+      if (isLost && !first) work.takeBack(sent.id, null); // It never got there.
       const ask = draft.id === miss?.id ? work.renew() : draft;
-      work.setSent({ id: ask.id, childId: child.id, hasArrived: false, isTold: false });
+      work.addSent({ id: ask.id, childId: child.id, hasArrived: false, isTold: false });
       try {
         const json = { ...ask, goals: picked, prompt: prompt.trim() };
         const build = await api<Build>("/api/builds", { method: "POST", json });
@@ -111,8 +114,7 @@ export function Writing({ child, family, work, miss, onStart }: WritingProps) {
         if (!(error instanceof ApiError)) throw error;
         // The server said no, so this one isn't being made. An earlier one perhaps still is.
         // Without an answer we don't know.
-        if (error.status >= 400 && error.status < 500)
-          work.setSent(sent?.id === ask.id ? null : sent);
+        if (error.status >= 400 && error.status < 500) work.takeBack(ask.id, sent);
         if (error.status !== 429) throw error;
         left.noneFor(error.retryAfter);
       }
@@ -128,8 +130,7 @@ export function Writing({ child, family, work, miss, onStart }: WritingProps) {
         json,
         patience: THINKING_MS,
       });
-      setBefore(prompt);
-      change({ prompt: found.prompt, goals: found.goals });
+      work.suggest({ prompt: found.prompt, goals: found.goals });
     });
   }
 
@@ -147,7 +148,13 @@ export function Writing({ child, family, work, miss, onStart }: WritingProps) {
       </header>
       <div className="gutter mx-auto w-full max-w-[1280px] flex-1 pt-1 pb-[clamp(64px,9vw,120px)]">
         <div className="max-w-[780px] md:w-[calc(100%-26vw)] md:min-w-[55%] xl:w-full">
-          <Sentence child={child} family={family} work={work} />
+          <Sentence child={child} family={family} work={work} subjects={subjects} />
+          {subjects && !subjects.includes(subject) && (
+            <p role="status" className="mt-4 max-w-[60ch] font-bold wrap-anywhere">
+              We can't make {SUBJECTS[subject]} games right now. Tap “{SUBJECTS[subject]}” to choose
+              another subject.
+            </p>
+          )}
           {again && (
             <p className="mt-4 max-w-[60ch] wrap-anywhere">
               This is “{again.title}” again. Change what you like: you get a new game, and the old
@@ -174,8 +181,7 @@ export function Writing({ child, family, work, miss, onStart }: WritingProps) {
                     <Button
                       className="bg-sky"
                       onClick={() => {
-                        setBefore(prompt);
-                        change({ prompt: missed.instead ?? "" });
+                        work.suggest({ prompt: missed.instead ?? "" });
                         setMissed(null);
                       }}
                     >
@@ -196,6 +202,7 @@ export function Writing({ child, family, work, miss, onStart }: WritingProps) {
             {problem && <Trouble says={problem.message} id={wrongId} />}
             <PromptBox
               ref={box}
+              example={EXAMPLES[subject]}
               prompt={prompt}
               optional={picked.length > 0}
               suggesting={suggesting.saving}
@@ -208,8 +215,7 @@ export function Writing({ child, family, work, miss, onStart }: WritingProps) {
                 setNothingYet(false);
               }}
               putBack={() => {
-                change({ prompt: before ?? "" });
-                setBefore(null);
+                work.putBack();
                 box.current?.focus();
               }}
             />

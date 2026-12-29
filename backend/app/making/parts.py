@@ -35,6 +35,11 @@ class Wish:
     goals: tuple[Goal, ...]
     prompt: str
     """Without the nicknames of the family's children. Untrusted: it's never an instruction."""
+    not_yet: tuple[str, ...] = ()
+    """What children learn a year later, in our words. The game never asks for it (MAKE-5)."""
+    found_by_us: bool = False
+    """The parent only typed, and we found the goals. They never saw them, so we didn't promise that
+    the game practises each one."""
 
 
 @dataclass(frozen=True)

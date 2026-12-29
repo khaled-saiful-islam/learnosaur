@@ -274,3 +274,14 @@ test("when children listen, the note at the end is read too, even if it comes la
     expect(heard()).toContain(PHRASES.enterPinToSave);
   });
 });
+
+test("the paper keeps room for every reason, but nobody can read or hear one too early", async () => {
+  const { container } = await start();
+  const room = [...container.querySelectorAll("[data-words]")];
+  const kept = room.map((it) => it.getAttribute("data-words"));
+  for (const { text, why } of YEAR_3.items) {
+    expect(kept).toEqual(expect.arrayContaining([text, why]));
+    expect(screen.queryByText(why)).toBeNull();
+  }
+  for (const it of room) expect(it.closest("[aria-hidden=true]")).not.toBeNull();
+});

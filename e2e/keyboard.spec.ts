@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { addChildren, AINA, newParent } from "./family";
+import { addChildren, AINA, newParent, pause } from "./family";
 import { setTextSize } from "./looks";
 
 /** Someone without a mouse has to see where they are, on every page with something held in place. */
@@ -77,6 +77,7 @@ for (const [name, path] of [
       await setTextSize(page, percent);
       for (const width of [390, 1024, 1440]) {
         await page.setViewportSize({ width, height: 900 });
+        await pause(page); // The bar measures itself again. Nobody presses a key that soon.
         for (const key of ["Tab", "Shift+Tab"] as const) {
           const { stops, unseen } = await goThrough(page, key);
           const where = `${key} at ${String(width)} px`;

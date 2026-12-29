@@ -1,0 +1,2617 @@
+{
+  "curriculum": {
+    "id": "cambridge-primary",
+    "name": "Cambridge Primary"
+  },
+  "offered": false,
+  "subject": "science",
+  "edition": "Version 1, September 2020",
+  "source": "https://www.pea.ae/linkfiles/Science-Curriculum-Framework0097_tcm142-592534.pdf",
+  "read_on": "2026-12-29",
+  "notice": "These are Learnosaur's own words for the goals in Cambridge Primary Science (0097). Cambridge hasn't checked or approved them, or this app.",
+  "areas": [
+    {
+      "name": "Working like a scientist",
+      "topics": [
+        {
+          "name": "Models and diagrams",
+          "objectives": [
+            {
+              "code": "2TWSm.01",
+              "years": [
+                2
+              ],
+              "words": "Know that a model is a clear way to show a thing or an idea",
+              "practice": "game"
+            },
+            {
+              "code": "2TWSm.02",
+              "years": [
+                2
+              ],
+              "words": "Build a model you can touch of a system (parts that work together) or an idea you know well, and use it",
+              "practice": "together"
+            },
+            {
+              "code": "2TWSm.03",
+              "years": [
+                2
+              ],
+              "words": "Say how a diagram (a simple drawing that explains something) differs from a picture",
+              "practice": "together"
+            },
+            {
+              "code": "3TWSm.01",
+              "years": [
+                3
+              ],
+              "words": "Know that science has several kinds of models, including diagrams and ones you can touch",
+              "practice": "game"
+            },
+            {
+              "code": "3TWSm.02",
+              "years": [
+                3
+              ],
+              "words": "Build models you can touch, and use them",
+              "practice": "together"
+            },
+            {
+              "code": "3TWSm.03",
+              "years": [
+                3
+              ],
+              "words": "Draw a diagram that shows something from real life, an idea from science, or both",
+              "practice": "together"
+            },
+            {
+              "code": "4TWSm.01",
+              "years": [
+                4
+              ],
+              "words": "Know that a model never shows everything about the real thing or the idea behind it",
+              "practice": "game"
+            },
+            {
+              "code": "4TWSm.02",
+              "years": [
+                4
+              ],
+              "words": "Use models to show how things are linked, how much there is, or how sizes compare (scale)",
+              "practice": "together"
+            },
+            {
+              "code": "4TWSm.03",
+              "years": [
+                4
+              ],
+              "words": "Draw a diagram that shows something from real life, an idea from science, or both",
+              "practice": "together"
+            },
+            {
+              "code": "5TWSm.01",
+              "years": [
+                5
+              ],
+              "words": "Know that a model shows some of what matters most about a thing, an idea or how something happens (a process)",
+              "practice": "game"
+            },
+            {
+              "code": "5TWSm.02",
+              "years": [
+                5
+              ],
+              "words": "Show and describe ideas in science, and things that happen in the world, with diagrams and other models",
+              "practice": "together"
+            },
+            {
+              "code": "6TWSm.01",
+              "years": [
+                6
+              ],
+              "words": "Say how a model helps people to make sense of, and talk about, science ideas and things that happen in the world",
+              "practice": "game"
+            },
+            {
+              "code": "6TWSm.02",
+              "years": [
+                6
+              ],
+              "words": "Show and describe ideas in science, and things that happen in the world, with diagrams and other models",
+              "practice": "together"
+            }
+          ]
+        },
+        {
+          "name": "Asking questions and planning",
+          "objectives": [
+            {
+              "code": "1TWSp.01",
+              "years": [
+                1
+              ],
+              "words": "Be curious: ask about the things you see and hear, and talk about how you could find out",
+              "practice": "together"
+            },
+            {
+              "code": "1TWSp.02",
+              "years": [
+                1
+              ],
+              "words": "Say what you think is going to happen (make a prediction)",
+              "practice": "game"
+            },
+            {
+              "code": "2TWSp.01",
+              "years": [
+                2
+              ],
+              "words": "Be curious: ask about the things you see and hear, and talk about how you could find out",
+              "practice": "together"
+            },
+            {
+              "code": "2TWSp.02",
+              "years": [
+                2
+              ],
+              "words": "Say what you think is going to happen (make a prediction)",
+              "practice": "game"
+            },
+            {
+              "code": "3TWSp.01",
+              "years": [
+                3
+              ],
+              "words": "Ask science questions that you could answer by investigating",
+              "practice": "game"
+            },
+            {
+              "code": "3TWSp.02",
+              "years": [
+                3
+              ],
+              "words": "Know the 5 main ways to investigate: look it up, test fairly, watch over time, name and sort, and look for patterns",
+              "practice": "game"
+            },
+            {
+              "code": "3TWSp.03",
+              "years": [
+                3
+              ],
+              "words": "Make a prediction that names some of the results an investigation could have",
+              "practice": "game"
+            },
+            {
+              "code": "3TWSp.04",
+              "years": [
+                3
+              ],
+              "words": "Spot what could be dangerous in hands-on science work, and say how to keep safe",
+              "practice": "game"
+            },
+            {
+              "code": "4TWSp.01",
+              "years": [
+                4
+              ],
+              "words": "Ask science questions that you could answer by investigating",
+              "practice": "game"
+            },
+            {
+              "code": "4TWSp.02",
+              "years": [
+                4
+              ],
+              "words": "Know the 5 main ways to investigate: look it up, test fairly, watch over time, name and sort, and look for patterns",
+              "practice": "game"
+            },
+            {
+              "code": "4TWSp.03",
+              "years": [
+                4
+              ],
+              "words": "Make a prediction that names some of the results an investigation could have",
+              "practice": "game"
+            },
+            {
+              "code": "4TWSp.04",
+              "years": [
+                4
+              ],
+              "words": "Work out which things that can change (variables) you have to think about in a fair test",
+              "practice": "game"
+            },
+            {
+              "code": "4TWSp.05",
+              "years": [
+                4
+              ],
+              "words": "Spot what could be dangerous in hands-on science work, and say how to keep safe",
+              "practice": "game"
+            },
+            {
+              "code": "5TWSp.01",
+              "years": [
+                5
+              ],
+              "words": "Ask science questions, and choose a good way to investigate each one",
+              "practice": "game"
+            },
+            {
+              "code": "5TWSp.02",
+              "years": [
+                5
+              ],
+              "words": "Know what each of the 5 main ways to investigate is like, such as a fair test or looking for patterns",
+              "practice": "game"
+            },
+            {
+              "code": "5TWSp.03",
+              "years": [
+                5
+              ],
+              "words": "Use what you know about science to predict what will happen, in situations you know and in new ones",
+              "practice": "game"
+            },
+            {
+              "code": "5TWSp.04",
+              "years": [
+                5
+              ],
+              "words": "Plan a fair test: what you change (independent variable), measure (dependent) and keep the same (control)",
+              "practice": "game"
+            },
+            {
+              "code": "5TWSp.05",
+              "years": [
+                5
+              ],
+              "words": "While planning hands-on work, say what could be dangerous and think of ways to lower the risk",
+              "practice": "game"
+            },
+            {
+              "code": "6TWSp.01",
+              "years": [
+                6
+              ],
+              "words": "Ask science questions, and choose a good way to investigate each one",
+              "practice": "game"
+            },
+            {
+              "code": "6TWSp.02",
+              "years": [
+                6
+              ],
+              "words": "Know what each of the 5 main ways to investigate is like, such as a fair test or looking for patterns",
+              "practice": "game"
+            },
+            {
+              "code": "6TWSp.03",
+              "years": [
+                6
+              ],
+              "words": "Use what you know about science to predict what will happen, in situations you know and in new ones",
+              "practice": "game"
+            },
+            {
+              "code": "6TWSp.04",
+              "years": [
+                6
+              ],
+              "words": "Plan a fair test: what you change (independent variable), measure (dependent) and keep the same (control)",
+              "practice": "game"
+            },
+            {
+              "code": "6TWSp.05",
+              "years": [
+                6
+              ],
+              "words": "While planning hands-on work, say what could be dangerous and think of ways to lower the risk",
+              "practice": "game"
+            }
+          ]
+        },
+        {
+          "name": "Doing investigations",
+          "objectives": [
+            {
+              "code": "1TWSc.01",
+              "years": [
+                1
+              ],
+              "words": "Look closely at things, materials and living things, and group them by what's the same and what's different",
+              "practice": "together"
+            },
+            {
+              "code": "1TWSc.02",
+              "years": [
+                1
+              ],
+              "words": "Use the equipment you're given in the right way",
+              "practice": "together"
+            },
+            {
+              "code": "1TWSc.03",
+              "years": [
+                1
+              ],
+              "words": "Measure in units such as hand spans or cubes (non-standard units)",
+              "practice": "together"
+            },
+            {
+              "code": "1TWSc.04",
+              "years": [
+                1
+              ],
+              "words": "Stay safe and follow the steps you're given in hands-on science work",
+              "practice": "together"
+            },
+            {
+              "code": "1TWSc.05",
+              "years": [
+                1
+              ],
+              "words": "Gather what you see or measure, and note it down by labelling pictures and filling in simple tables",
+              "practice": "together"
+            },
+            {
+              "code": "2TWSc.01",
+              "years": [
+                2
+              ],
+              "words": "Look closely at things, materials and living things, and group them by what's the same and what's different",
+              "practice": "together"
+            },
+            {
+              "code": "2TWSc.02",
+              "years": [
+                2
+              ],
+              "words": "Use the equipment you're given in the right way",
+              "practice": "together"
+            },
+            {
+              "code": "2TWSc.03",
+              "years": [
+                2
+              ],
+              "words": "Measure in units such as hand spans or cubes (non-standard units)",
+              "practice": "together"
+            },
+            {
+              "code": "2TWSc.04",
+              "years": [
+                2
+              ],
+              "words": "Stay safe and follow the steps you're given in hands-on science work",
+              "practice": "together"
+            },
+            {
+              "code": "2TWSc.05",
+              "years": [
+                2
+              ],
+              "words": "Find the answer to a question in a book, website or other source that you're given",
+              "practice": "together"
+            },
+            {
+              "code": "2TWSc.06",
+              "years": [
+                2
+              ],
+              "words": "Gather what you see or measure, and note it down by labelling pictures and filling in simple tables",
+              "practice": "together"
+            },
+            {
+              "code": "3TWSc.01",
+              "years": [
+                3
+              ],
+              "words": "Look closely at things and test them, to sort them into groups and say what kind they are",
+              "practice": "together"
+            },
+            {
+              "code": "3TWSc.02",
+              "years": [
+                3
+              ],
+              "words": "Pick what you need from the equipment you're offered, and use it in the right way",
+              "practice": "together"
+            },
+            {
+              "code": "3TWSc.03",
+              "years": [
+                3
+              ],
+              "words": "Measure in standard units, such as centimetres, and say why they work better than hand spans or cubes",
+              "practice": "together"
+            },
+            {
+              "code": "3TWSc.04",
+              "years": [
+                3
+              ],
+              "words": "Stay safe while you do hands-on science work",
+              "practice": "together"
+            },
+            {
+              "code": "3TWSc.05",
+              "years": [
+                3
+              ],
+              "words": "Look things up in books, on websites or in other sources to answer a question",
+              "practice": "together"
+            },
+            {
+              "code": "3TWSc.06",
+              "years": [
+                3
+              ],
+              "words": "Gather what you see or measure, and note it down in tables and diagrams",
+              "practice": "together"
+            },
+            {
+              "code": "4TWSc.01",
+              "years": [
+                4
+              ],
+              "words": "Look closely at things and test them, to sort them into groups and say what kind they are",
+              "practice": "together"
+            },
+            {
+              "code": "4TWSc.02",
+              "years": [
+                4
+              ],
+              "words": "Use a key (questions that lead to a name) to find out what a thing, material or living thing is",
+              "practice": "game"
+            },
+            {
+              "code": "4TWSc.03",
+              "years": [
+                4
+              ],
+              "words": "Pick what you need from the equipment you're offered, and use it in the right way",
+              "practice": "together"
+            },
+            {
+              "code": "4TWSc.04",
+              "years": [
+                4
+              ],
+              "words": "Say why measuring or looking more than once can give results you can trust more",
+              "practice": "game"
+            },
+            {
+              "code": "4TWSc.05",
+              "years": [
+                4
+              ],
+              "words": "Measure in standard units, such as centimetres, and say why they work better than hand spans or cubes",
+              "practice": "together"
+            },
+            {
+              "code": "4TWSc.06",
+              "years": [
+                4
+              ],
+              "words": "Stay safe while you do hands-on science work",
+              "practice": "together"
+            },
+            {
+              "code": "4TWSc.07",
+              "years": [
+                4
+              ],
+              "words": "Look things up in books, on websites or in other sources to answer a question",
+              "practice": "together"
+            },
+            {
+              "code": "4TWSc.08",
+              "years": [
+                4
+              ],
+              "words": "Gather what you see or measure, and note it down in tables and diagrams",
+              "practice": "together"
+            },
+            {
+              "code": "5TWSc.01",
+              "years": [
+                5
+              ],
+              "words": "Sort things, materials and living things into kinds, by testing, looking closely and looking things up",
+              "practice": "together"
+            },
+            {
+              "code": "5TWSc.02",
+              "years": [
+                5
+              ],
+              "words": "Fill in a key (questions that lead to a name) with differences that are easy to see",
+              "practice": "game"
+            },
+            {
+              "code": "5TWSc.03",
+              "years": [
+                5
+              ],
+              "words": "Decide which equipment an investigation needs, and use it in the right way",
+              "practice": "together"
+            },
+            {
+              "code": "5TWSc.04",
+              "years": [
+                5
+              ],
+              "words": "Decide when to look or measure again, so that you can trust the results more",
+              "practice": "game"
+            },
+            {
+              "code": "5TWSc.05",
+              "years": [
+                5
+              ],
+              "words": "Measure as exactly as the investigation needs",
+              "practice": "together"
+            },
+            {
+              "code": "5TWSc.06",
+              "years": [
+                5
+              ],
+              "words": "Stay safe while you do hands-on science work",
+              "practice": "together"
+            },
+            {
+              "code": "5TWSc.07",
+              "years": [
+                5
+              ],
+              "words": "Look in different books, websites and other sources, and pick the evidence that helps to answer a question",
+              "practice": "together"
+            },
+            {
+              "code": "5TWSc.08",
+              "years": [
+                5
+              ],
+              "words": "Gather what you see or measure, and note it down in a table or diagram that suits the kind of investigation",
+              "practice": "together"
+            },
+            {
+              "code": "6TWSc.01",
+              "years": [
+                6
+              ],
+              "words": "Sort things, materials and living things into kinds, by testing, looking closely and looking things up",
+              "practice": "together"
+            },
+            {
+              "code": "6TWSc.02",
+              "years": [
+                6
+              ],
+              "words": "Fill in a key (questions that lead to a name) with differences that are easy to see",
+              "practice": "game"
+            },
+            {
+              "code": "6TWSc.03",
+              "years": [
+                6
+              ],
+              "words": "Decide which equipment an investigation needs, and use it in the right way",
+              "practice": "together"
+            },
+            {
+              "code": "6TWSc.04",
+              "years": [
+                6
+              ],
+              "words": "Decide when to look or measure again, so that you can trust the results more",
+              "practice": "game"
+            },
+            {
+              "code": "6TWSc.05",
+              "years": [
+                6
+              ],
+              "words": "Measure as exactly as the investigation needs",
+              "practice": "together"
+            },
+            {
+              "code": "6TWSc.06",
+              "years": [
+                6
+              ],
+              "words": "Stay safe while you do hands-on science work",
+              "practice": "together"
+            },
+            {
+              "code": "6TWSc.07",
+              "years": [
+                6
+              ],
+              "words": "Look in different books, websites and other sources, and pick the evidence that helps to answer a question",
+              "practice": "together"
+            },
+            {
+              "code": "6TWSc.08",
+              "years": [
+                6
+              ],
+              "words": "Gather what you see or measure, and note it down in a table or diagram that suits the kind of investigation",
+              "practice": "together"
+            }
+          ]
+        },
+        {
+          "name": "Making sense of results",
+          "objectives": [
+            {
+              "code": "1TWSa.01",
+              "years": [
+                1
+              ],
+              "words": "Say what happened when you tried something out, and if it's what you predicted",
+              "practice": "together"
+            },
+            {
+              "code": "2TWSa.01",
+              "years": [
+                2
+              ],
+              "words": "Say what happened when you tried something out, and if it's what you predicted",
+              "practice": "together"
+            },
+            {
+              "code": "2TWSa.02",
+              "years": [
+                2
+              ],
+              "words": "Spot simple patterns in results, such as numbers that go up or down",
+              "practice": "game"
+            },
+            {
+              "code": "2TWSa.03",
+              "years": [
+                2
+              ],
+              "words": "Show results in tables and block graphs, and say what they tell you",
+              "practice": "together"
+            },
+            {
+              "code": "3TWSa.01",
+              "years": [
+                3
+              ],
+              "words": "Decide if results fit what was predicted, or don't",
+              "practice": "game"
+            },
+            {
+              "code": "3TWSa.02",
+              "years": [
+                3
+              ],
+              "words": "Look at results, and put any easy pattern you see into words",
+              "practice": "game"
+            },
+            {
+              "code": "3TWSa.03",
+              "years": [
+                3
+              ],
+              "words": "Say what the results tell you (a conclusion), and link it back to the question you set out to answer",
+              "practice": "game"
+            },
+            {
+              "code": "3TWSa.04",
+              "years": [
+                3
+              ],
+              "words": "Show results in tables and bar charts, and say what they tell you",
+              "practice": "together"
+            },
+            {
+              "code": "4TWSa.01",
+              "years": [
+                4
+              ],
+              "words": "Decide if results fit what was predicted, or don't",
+              "practice": "game"
+            },
+            {
+              "code": "4TWSa.02",
+              "years": [
+                4
+              ],
+              "words": "Look at results, and put any easy pattern you see into words",
+              "practice": "game"
+            },
+            {
+              "code": "4TWSa.03",
+              "years": [
+                4
+              ],
+              "words": "Say what the results tell you (a conclusion), and link it back to the question you set out to answer",
+              "practice": "game"
+            },
+            {
+              "code": "4TWSa.04",
+              "years": [
+                4
+              ],
+              "words": "Show results in tables, dot plots and bar charts, and say what they tell you",
+              "practice": "together"
+            },
+            {
+              "code": "5TWSa.01",
+              "years": [
+                5
+              ],
+              "words": "Use the results to say how close a prediction was",
+              "practice": "game"
+            },
+            {
+              "code": "5TWSa.02",
+              "years": [
+                5
+              ],
+              "words": "Say what patterns the results show, and spot any result that doesn't fit (an anomalous result)",
+              "practice": "game"
+            },
+            {
+              "code": "5TWSa.03",
+              "years": [
+                5
+              ],
+              "words": "Use the results, and what you know about science, to say what you found out (a conclusion)",
+              "practice": "game"
+            },
+            {
+              "code": "5TWSa.04",
+              "years": [
+                5
+              ],
+              "words": "Say how to make an investigation better, and why each change would help",
+              "practice": "game"
+            },
+            {
+              "code": "5TWSa.05",
+              "years": [
+                5
+              ],
+              "words": "Show results in tables, line graphs, bar charts and dot plots, and say what they tell you",
+              "practice": "together"
+            },
+            {
+              "code": "6TWSa.01",
+              "years": [
+                6
+              ],
+              "words": "Use the results to say how close a prediction was",
+              "practice": "game"
+            },
+            {
+              "code": "6TWSa.02",
+              "years": [
+                6
+              ],
+              "words": "Say what patterns the results show, and spot any result that doesn't fit (an anomalous result)",
+              "practice": "game"
+            },
+            {
+              "code": "6TWSa.03",
+              "years": [
+                6
+              ],
+              "words": "Use the results, and what you know about science, to say what you found out (a conclusion)",
+              "practice": "game"
+            },
+            {
+              "code": "6TWSa.04",
+              "years": [
+                6
+              ],
+              "words": "Say how to make an investigation better, and why each change would help",
+              "practice": "game"
+            },
+            {
+              "code": "6TWSa.05",
+              "years": [
+                6
+              ],
+              "words": "Show results in tables, line graphs, scatter graphs, bar charts and dot plots, and say what they tell you",
+              "practice": "together"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Living things",
+      "topics": [
+        {
+          "name": "Parts of living things, and what they do",
+          "objectives": [
+            {
+              "code": "1Bs.01",
+              "years": [
+                1
+              ],
+              "words": "Find and name the roots, stem, leaves and flowers on flowering plants you know",
+              "practice": "together"
+            },
+            {
+              "code": "1Bs.02",
+              "years": [
+                1
+              ],
+              "words": "Know the 5 senses (see, hear, smell, taste, touch), what each one tells you and which body part it uses",
+              "practice": "game"
+            },
+            {
+              "code": "1Bs.03",
+              "years": [
+                1
+              ],
+              "words": "Know the main parts on the outside of a person's body, and what they're called",
+              "practice": "game"
+            },
+            {
+              "code": "2Bs.01",
+              "years": [
+                2
+              ],
+              "words": "Compare animals, and people too, by their outer body parts and by what covers them, such as skin, fur or feathers",
+              "practice": "game"
+            },
+            {
+              "code": "2Bs.02",
+              "years": [
+                2
+              ],
+              "words": "Know the kinds of teeth people have, how each one suits its job, and how to look after your teeth",
+              "practice": "game"
+            },
+            {
+              "code": "3Bs.01",
+              "years": [
+                3
+              ],
+              "words": "Say what the roots, stem, leaves and flowers of a flowering plant are for",
+              "practice": "game"
+            },
+            {
+              "code": "3Bs.02",
+              "years": [
+                3
+              ],
+              "words": "Know what sets groups of animals apart, including mammals, birds, fish, insects, reptiles and amphibians",
+              "practice": "game"
+            },
+            {
+              "code": "3Bs.03",
+              "years": [
+                3
+              ],
+              "words": "Know some important parts inside your body (brain, lungs, heart, stomach, intestine) and what each one does",
+              "practice": "game"
+            },
+            {
+              "code": "4Bs.01",
+              "years": [
+                4
+              ],
+              "words": "Name these important bones in your body: skull, jaw, spine, rib cage, hip, and those of the arms and legs",
+              "practice": "game"
+            },
+            {
+              "code": "4Bs.02",
+              "years": [
+                4
+              ],
+              "words": "Know that muscles joined to a bone move it in pairs, by getting shorter (contracting) and loosening (relaxing)",
+              "practice": "game"
+            },
+            {
+              "code": "4Bs.03",
+              "years": [
+                4
+              ],
+              "words": "Know what a skeleton does: it protects and holds up organs, lets the body move and gives it its shape",
+              "practice": "game"
+            },
+            {
+              "code": "4Bs.04",
+              "years": [
+                4
+              ],
+              "words": "Know that the skeleton of some animals, such as crabs, is on the outside (an exoskeleton)",
+              "practice": "game"
+            },
+            {
+              "code": "4Bs.05",
+              "years": [
+                4
+              ],
+              "words": "Tell animals with a backbone (vertebrates) from those without one (invertebrates)",
+              "practice": "game"
+            },
+            {
+              "code": "5Bs.01",
+              "years": [
+                5
+              ],
+              "words": "Know that some plants never have flowers",
+              "practice": "game"
+            },
+            {
+              "code": "5Bs.02",
+              "years": [
+                5
+              ],
+              "words": "Find the petals, sepals, stamens (anther, filament) and carpel (stigma, style, ovary) in a flower",
+              "practice": "together"
+            },
+            {
+              "code": "5Bs.03",
+              "years": [
+                5
+              ],
+              "words": "Know the jobs of a flower's petals, anthers (make pollen), stigma (catches pollen) and ovary (where seeds form)",
+              "practice": "game"
+            },
+            {
+              "code": "5Bs.04",
+              "years": [
+                5
+              ],
+              "words": "Know what the mouth, food pipe, stomach, small and large intestine and anus do with food (similar in many vertebrates)",
+              "practice": "game"
+            },
+            {
+              "code": "6Bs.01",
+              "years": [
+                6
+              ],
+              "words": "Know how the heart pumps blood (arteries, veins, capillaries) with oxygen, nutrients and waste, as in many vertebrates",
+              "practice": "game"
+            },
+            {
+              "code": "6Bs.02",
+              "years": [
+                6
+              ],
+              "words": "Know how your lungs pass oxygen from the air into your blood, and that many animals with a backbone breathe like this",
+              "practice": "game"
+            },
+            {
+              "code": "6Bs.03",
+              "years": [
+                6
+              ],
+              "words": "Learn the proper names of the body parts that make it possible to have a baby (the reproductive system)",
+              "practice": "together"
+            }
+          ]
+        },
+        {
+          "name": "Living, growing and staying healthy",
+          "objectives": [
+            {
+              "code": "1Bp.01",
+              "years": [
+                1
+              ],
+              "words": "Tell living things from things that were never alive",
+              "practice": "game"
+            },
+            {
+              "code": "1Bp.02",
+              "years": [
+                1
+              ],
+              "words": "Know that people and other animals need air, water and the right food to stay alive",
+              "practice": "game"
+            },
+            {
+              "code": "1Bp.03",
+              "years": [
+                1
+              ],
+              "words": "Know that a plant can't live without light and water",
+              "practice": "game"
+            },
+            {
+              "code": "1Bp.04",
+              "years": [
+                1
+              ],
+              "words": "Say how people are like each other, and how they're different",
+              "practice": "together"
+            },
+            {
+              "code": "2Bp.01",
+              "years": [
+                2
+              ],
+              "words": "Know that to stay healthy, people need to eat well, keep clean and move often",
+              "practice": "game"
+            },
+            {
+              "code": "2Bp.02",
+              "years": [
+                2
+              ],
+              "words": "Say what being ill means, and name common signs that a person is ill",
+              "practice": "game"
+            },
+            {
+              "code": "2Bp.03",
+              "years": [
+                2
+              ],
+              "words": "Say how baby animals, and human babies too, change as they get older",
+              "practice": "game"
+            },
+            {
+              "code": "2Bp.04",
+              "years": [
+                2
+              ],
+              "words": "Know that young animals, and children too, have a mix of features from both parents",
+              "practice": "game"
+            },
+            {
+              "code": "3Bp.01",
+              "years": [
+                3
+              ],
+              "words": "Say how three groups differ: things that are alive, things that used to be alive and things that never were",
+              "practice": "game"
+            },
+            {
+              "code": "3Bp.02",
+              "years": [
+                3
+              ],
+              "words": "Know some things that both plants and animals do: get food, grow, move and make more of their own kind (life processes)",
+              "practice": "game"
+            },
+            {
+              "code": "3Bp.03",
+              "years": [
+                3
+              ],
+              "words": "Know that plants need the right conditions to stay healthy, including water, light and a temperature that suits them",
+              "practice": "game"
+            },
+            {
+              "code": "3Bp.04",
+              "years": [
+                3
+              ],
+              "words": "Say how young animals become adults, including frogs, birds, butterflies and people, and compare them",
+              "practice": "game"
+            },
+            {
+              "code": "4Bp.01",
+              "years": [
+                4
+              ],
+              "words": "Know that some illnesses can be treated with medicine, and say how to use it safely",
+              "practice": "game"
+            },
+            {
+              "code": "4Bp.02",
+              "years": [
+                4
+              ],
+              "words": "Know that both animals and plants can catch diseases, and that vaccines can protect animals from some of them",
+              "practice": "game"
+            },
+            {
+              "code": "4Bp.03",
+              "years": [
+                4
+              ],
+              "words": "Know that life, growth and health need energy: plants get it from light, and animals by eating plants or other animals",
+              "practice": "game"
+            },
+            {
+              "code": "4Bp.04",
+              "years": [
+                4
+              ],
+              "words": "Say why moving your body matters for staying healthy",
+              "practice": "game"
+            },
+            {
+              "code": "5Bp.01",
+              "years": [
+                5
+              ],
+              "words": "Know that people and other animals need enough food, and the right mix of it, to be healthy",
+              "practice": "game"
+            },
+            {
+              "code": "5Bp.02",
+              "years": [
+                5
+              ],
+              "words": "Know the steps in the life of a flowering plant, from a seed to a plant that makes new seeds",
+              "practice": "game"
+            },
+            {
+              "code": "5Bp.03",
+              "years": [
+                5
+              ],
+              "words": "Say how flowering plants make new plants: pollen moves (pollination), fruit and seeds form, and seeds spread",
+              "practice": "game"
+            },
+            {
+              "code": "5Bp.04",
+              "years": [
+                5
+              ],
+              "words": "Say how a seed starts to grow (germinates), and know that most need water and the right temperature for it",
+              "practice": "game"
+            },
+            {
+              "code": "6Bp.01",
+              "years": [
+                6
+              ],
+              "words": "Talk about how a child's body changes on the way to becoming an adult (puberty)",
+              "practice": "together"
+            },
+            {
+              "code": "6Bp.02",
+              "years": [
+                6
+              ],
+              "words": "Know that viruses, bacteria, fungi and parasites cause some diseases, which can pass from one living thing to another",
+              "practice": "game"
+            },
+            {
+              "code": "6Bp.03",
+              "years": [
+                6
+              ],
+              "words": "Say how keeping clean limits diseases from food, water and body fluids, and how to avoid insect bites that spread them",
+              "practice": "game"
+            },
+            {
+              "code": "6Bp.04",
+              "years": [
+                6
+              ],
+              "words": "Know that the body protects itself from diseases you can catch, such as with skin, sticky mucus and stomach acid",
+              "practice": "game"
+            }
+          ]
+        },
+        {
+          "name": "Habitats and food chains",
+          "objectives": [
+            {
+              "code": "2Be.01",
+              "years": [
+                2
+              ],
+              "words": "Know what a habitat is: the natural home of a plant or an animal",
+              "practice": "game"
+            },
+            {
+              "code": "2Be.02",
+              "years": [
+                2
+              ],
+              "words": "Know that you find different plants and animals in different places in nature (habitats)",
+              "practice": "game"
+            },
+            {
+              "code": "2Be.03",
+              "years": [
+                2
+              ],
+              "words": "Compare places near you: hot or cold, wet or dry, and with many or few plants and animals",
+              "practice": "together"
+            },
+            {
+              "code": "3Be.01",
+              "years": [
+                3
+              ],
+              "words": "Follow a simple food chain: plants make food (producers), and animals eat plants, other animals or both (consumers)",
+              "practice": "game"
+            },
+            {
+              "code": "4Be.01",
+              "years": [
+                4
+              ],
+              "words": "Know that animals live in habitats that suit them, so you'll meet other animals in other habitats",
+              "practice": "game"
+            },
+            {
+              "code": "4Be.02",
+              "years": [
+                4
+              ],
+              "words": "Know that plants and animals can also stay alive in places that aren't their habitat",
+              "practice": "game"
+            },
+            {
+              "code": "4Be.03",
+              "years": [
+                4
+              ],
+              "words": "Tell producers from consumers in a food chain, and sort consumers (herbivore, carnivore, omnivore, predator, prey)",
+              "practice": "game"
+            },
+            {
+              "code": "5Be.01",
+              "years": [
+                5
+              ],
+              "words": "Say how plants and animals suit the places they live in, whether hot, cold, wet or dry (adaptation)",
+              "practice": "game"
+            },
+            {
+              "code": "5Be.02",
+              "years": [
+                5
+              ],
+              "words": "Say how flowering plants are built to attract animals that carry pollen (pollinators) and to spread their seeds",
+              "practice": "game"
+            },
+            {
+              "code": "5Be.03",
+              "years": [
+                5
+              ],
+              "words": "Say which features (adaptations) often help animals that hunt (predators), and which often help their prey",
+              "practice": "game"
+            },
+            {
+              "code": "6Be.01",
+              "years": [
+                6
+              ],
+              "words": "Read a food web (food chains that are linked), and pick out the chains in it",
+              "practice": "game"
+            },
+            {
+              "code": "6Be.02",
+              "years": [
+                6
+              ],
+              "words": "Know that poisonous (toxic) substances harm living things, and can be passed on when one eats another (food chain, web)",
+              "practice": "game"
+            },
+            {
+              "code": "6Be.03",
+              "years": [
+                6
+              ],
+              "words": "Say where the energy in a food chain or web comes from, and how it passes from one living thing to the next",
+              "practice": "game"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Materials",
+      "topics": [
+        {
+          "name": "What things are made of",
+          "objectives": [
+            {
+              "code": "1Cm.01",
+              "years": [
+                1
+              ],
+              "words": "Name everyday materials, say what they're like and sort them, including paper, fabric, wood, glass, metal, rock, plastic",
+              "practice": "game"
+            },
+            {
+              "code": "1Cm.02",
+              "years": [
+                1
+              ],
+              "words": "Know the difference between a thing (object), such as a cup, and what it's made of (material), such as plastic",
+              "practice": "game"
+            },
+            {
+              "code": "2Cm.01",
+              "years": [
+                2
+              ],
+              "words": "Know that some materials are found in nature, and others are made by people",
+              "practice": "game"
+            },
+            {
+              "code": "3Cm.01",
+              "years": [
+                3
+              ],
+              "words": "Know the three forms a material can take: solid, liquid or gas",
+              "practice": "game"
+            },
+            {
+              "code": "3Cm.02",
+              "years": [
+                3
+              ],
+              "words": "Know that a mixture has at least two materials in it, and that you can separate them again, such as with a sieve",
+              "practice": "game"
+            },
+            {
+              "code": "4Cm.01",
+              "years": [
+                4
+              ],
+              "words": "Say how the tiny particles in solids and in liquids are arranged and move (the particle model)",
+              "practice": "game"
+            },
+            {
+              "code": "4Cm.02",
+              "years": [
+                4
+              ],
+              "words": "Tell apart a material (such as wood), a substance (one pure thing, such as oxygen) and the tiny particles in both",
+              "practice": "game"
+            },
+            {
+              "code": "4Cm.03",
+              "years": [
+                4
+              ],
+              "words": "Know that the tiny particles in things never stop moving, not even in a solid",
+              "practice": "game"
+            },
+            {
+              "code": "5Cm.01",
+              "years": [
+                5
+              ],
+              "words": "Describe solids, liquids (also solutions, with something dissolved in them) and gases by what their particles do",
+              "practice": "game"
+            },
+            {
+              "code": "5Cm.02",
+              "years": [
+                5
+              ],
+              "words": "Know the common substances that are gases at room temperature: nitrogen, oxygen, hydrogen, carbon dioxide, water vapour",
+              "practice": "game"
+            }
+          ]
+        },
+        {
+          "name": "What materials are like",
+          "objectives": [
+            {
+              "code": "1Cp.01",
+              "years": [
+                1
+              ],
+              "words": "Know that every material has several properties (what it's like), such as being hard, smooth or shiny",
+              "practice": "game"
+            },
+            {
+              "code": "1Cp.02",
+              "years": [
+                1
+              ],
+              "words": "Say what common materials are like, such as bendy, rough or see-through (their properties)",
+              "practice": "game"
+            },
+            {
+              "code": "2Cp.01",
+              "years": [
+                2
+              ],
+              "words": "Know that a property says what a material is like, and that one material can have several",
+              "practice": "game"
+            },
+            {
+              "code": "2Cp.02",
+              "years": [
+                2
+              ],
+              "words": "Say why people choose a material for a job by its properties, such as glass for windows because it's see-through",
+              "practice": "game"
+            },
+            {
+              "code": "2Cp.03",
+              "years": [
+                2
+              ],
+              "words": "Know that you can test a material to find out what it's like (its properties)",
+              "practice": "game"
+            },
+            {
+              "code": "3Cp.01",
+              "years": [
+                3
+              ],
+              "words": "Say how solids and liquids differ, such as in how they flow or keep their shape (their properties)",
+              "practice": "game"
+            },
+            {
+              "code": "3Cp.02",
+              "years": [
+                3
+              ],
+              "words": "Know that, in most cases, a material keeps its own properties when it's mixed with others",
+              "practice": "game"
+            },
+            {
+              "code": "3Cp.03",
+              "years": [
+                3
+              ],
+              "words": "Say how to separate mixed solids by what they're like, such as with a sieve or a magnet (no dissolving needed)",
+              "practice": "game"
+            },
+            {
+              "code": "3Cp.04",
+              "years": [
+                3
+              ],
+              "words": "Say how to separate a liquid from a solid that doesn't dissolve in it, such as sand in water",
+              "practice": "game"
+            },
+            {
+              "code": "4Cp.01",
+              "years": [
+                4
+              ],
+              "words": "Use what you know about particles to explain what solids and liquids are like (their properties)",
+              "practice": "game"
+            },
+            {
+              "code": "4Cp.02",
+              "years": [
+                4
+              ],
+              "words": "Say how some solids, such as powders, can act like a liquid, and use the particle model to explain why",
+              "practice": "game"
+            },
+            {
+              "code": "5Cp.01",
+              "years": [
+                5
+              ],
+              "words": "Know that it's a property of a solid if it can dissolve, and of a liquid if it can dissolve things (a solvent)",
+              "practice": "game"
+            },
+            {
+              "code": "5Cp.02",
+              "years": [
+                5
+              ],
+              "words": "Know water's boiling and melting points, and that it dissolves a lot and, unlike many substances, expands as it freezes",
+              "practice": "game"
+            },
+            {
+              "code": "6Cp.01",
+              "years": [
+                6
+              ],
+              "words": "Know that each substance melts and boils at its own temperature, and that this is one of its properties",
+              "practice": "game"
+            },
+            {
+              "code": "6Cp.02",
+              "years": [
+                6
+              ],
+              "words": "Know that a gas has properties too, including mass (how much matter is in it)",
+              "practice": "game"
+            },
+            {
+              "code": "6Cp.03",
+              "years": [
+                6
+              ],
+              "words": "Know that each substance lets heat and electricity through more or less well, and that this is a property (conductivity)",
+              "practice": "game"
+            }
+          ]
+        },
+        {
+          "name": "How materials change",
+          "objectives": [
+            {
+              "code": "1Cc.01",
+              "years": [
+                1
+              ],
+              "words": "Say how you can change a material by doing something to it, such as pulling, squashing, bending or twisting",
+              "practice": "game"
+            },
+            {
+              "code": "2Cc.01",
+              "years": [
+                2
+              ],
+              "words": "Know that a material can change so much that it becomes another one, such as wood that burns to ash",
+              "practice": "game"
+            },
+            {
+              "code": "3Cc.01",
+              "years": [
+                3
+              ],
+              "words": "Know that a solid doesn't go away when it dissolves in a liquid, and that this is a kind of mixing",
+              "practice": "game"
+            },
+            {
+              "code": "4Cc.01",
+              "years": [
+                4
+              ],
+              "words": "Say what happens when something freezes or sets (solidifies) and when it melts, and what its particles do",
+              "practice": "game"
+            },
+            {
+              "code": "4Cc.02",
+              "years": [
+                4
+              ],
+              "words": "Know that melting, freezing and other changes of state don't make a new substance (a physical process)",
+              "practice": "game"
+            },
+            {
+              "code": "4Cc.03",
+              "years": [
+                4
+              ],
+              "words": "Know that some substances, when they meet, turn into one or more new ones (a chemical reaction)",
+              "practice": "game"
+            },
+            {
+              "code": "5Cc.01",
+              "years": [
+                5
+              ],
+              "words": "Explain with particles how warming turns a liquid to gas (evaporation) and cooling turns it back (condensation)",
+              "practice": "game"
+            },
+            {
+              "code": "5Cc.02",
+              "years": [
+                5
+              ],
+              "words": "Know that dissolving can be undone, and try ways to separate the liquid (solvent) from what's dissolved in it (solute)",
+              "practice": "game"
+            },
+            {
+              "code": "5Cc.03",
+              "years": [
+                5
+              ],
+              "words": "Try out what happens when things dissolve, describe it, and say how it's a kind of mixing",
+              "practice": "together"
+            },
+            {
+              "code": "6Cc.01",
+              "years": [
+                6
+              ],
+              "words": "Find examples of physical changes that can be undone, such as ice melting, and describe them",
+              "practice": "game"
+            },
+            {
+              "code": "6Cc.02",
+              "years": [
+                6
+              ],
+              "words": "Say what temperature does to the way solids dissolve in liquids, and link it to how particles move",
+              "practice": "game"
+            },
+            {
+              "code": "6Cc.03",
+              "years": [
+                6
+              ],
+              "words": "Say how boiling differs from evaporation (when a liquid turns to gas without boiling)",
+              "practice": "game"
+            },
+            {
+              "code": "6Cc.04",
+              "years": [
+                6
+              ],
+              "words": "Know that in a chemical reaction, substances (reactants) act on each other and become new ones (products)",
+              "practice": "game"
+            },
+            {
+              "code": "6Cc.05",
+              "years": [
+                6
+              ],
+              "words": "Look for signs of a chemical reaction, and describe them: a gas, a new colour, or getting warmer or colder",
+              "practice": "together"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Forces, light, sound and electricity",
+      "topics": [
+        {
+          "name": "Forces and energy",
+          "objectives": [
+            {
+              "code": "1Pf.01",
+              "years": [
+                1
+              ],
+              "words": "Watch how things you know move, try it out, and say what you see",
+              "practice": "together"
+            },
+            {
+              "code": "1Pf.02",
+              "years": [
+                1
+              ],
+              "words": "Know that every push and every pull is a force",
+              "practice": "game"
+            },
+            {
+              "code": "1Pf.03",
+              "years": [
+                1
+              ],
+              "words": "Try out which things float and which ones sink",
+              "practice": "together"
+            },
+            {
+              "code": "2Pf.01",
+              "years": [
+                2
+              ],
+              "words": "Know that a push or a pull (a force) can change how something moves",
+              "practice": "game"
+            },
+            {
+              "code": "2Pf.02",
+              "years": [
+                2
+              ],
+              "words": "Know that a push or a pull (a force) can make something a different shape",
+              "practice": "game"
+            },
+            {
+              "code": "2Pf.03",
+              "years": [
+                2
+              ],
+              "words": "Know that nothing gets faster, gets slower or turns unless something else makes it",
+              "practice": "game"
+            },
+            {
+              "code": "3Pf.01",
+              "years": [
+                3
+              ],
+              "words": "Know that you can use a forcemeter to find out how strong a push or a pull (a force) is",
+              "practice": "game"
+            },
+            {
+              "code": "3Pf.02",
+              "years": [
+                3
+              ],
+              "words": "Know that Earth's gravity is a force, and that it pulls things towards the middle of the planet",
+              "practice": "game"
+            },
+            {
+              "code": "3Pf.03",
+              "years": [
+                3
+              ],
+              "words": "Know that when two surfaces rub, a force called friction makes it harder for them to move",
+              "practice": "game"
+            },
+            {
+              "code": "3Pf.04",
+              "years": [
+                3
+              ],
+              "words": "Say how rough and smooth surfaces can cause more or less friction (the force when things rub)",
+              "practice": "game"
+            },
+            {
+              "code": "4Pf.01",
+              "years": [
+                4
+              ],
+              "words": "Know that there's energy in everything around you, and in heat, light and sound",
+              "practice": "game"
+            },
+            {
+              "code": "4Pf.02",
+              "years": [
+                4
+              ],
+              "words": "Know that energy can move from one thing to another, but can't be made, used up, lost or destroyed",
+              "practice": "game"
+            },
+            {
+              "code": "4Pf.03",
+              "years": [
+                4
+              ],
+              "words": "Know that nothing can move or happen without energy",
+              "practice": "game"
+            },
+            {
+              "code": "4Pf.04",
+              "years": [
+                4
+              ],
+              "words": "Know that when energy passes between things, some often goes into the air and things around, as light, sound or warmth",
+              "practice": "game"
+            },
+            {
+              "code": "5Pf.01",
+              "years": [
+                5
+              ],
+              "words": "Know the forces gravity, friction, applied (push, pull), normal (surfaces push back), upthrust, air and water resistance",
+              "practice": "game"
+            },
+            {
+              "code": "5Pf.02",
+              "years": [
+                5
+              ],
+              "words": "Know that several forces can act on a thing at once, even when it isn't moving",
+              "practice": "game"
+            },
+            {
+              "code": "5Pf.03",
+              "years": [
+                5
+              ],
+              "words": "Draw a diagram with arrows that name the forces on a thing and show which way they go",
+              "practice": "together"
+            },
+            {
+              "code": "6Pf.01",
+              "years": [
+                6
+              ],
+              "words": "Know how mass (how much matter there is, in kg) differs from weight (how hard gravity pulls, in newtons, N)",
+              "practice": "game"
+            },
+            {
+              "code": "6Pf.02",
+              "years": [
+                6
+              ],
+              "words": "Say what gravity does, and know that if it gets weaker or stronger, weight changes but mass stays the same",
+              "practice": "game"
+            },
+            {
+              "code": "6Pf.03",
+              "years": [
+                6
+              ],
+              "words": "Draw a diagram with arrows for the forces on a thing, with their names, how strong they are and which way they go",
+              "practice": "together"
+            },
+            {
+              "code": "6Pf.04",
+              "years": [
+                6
+              ],
+              "words": "Say what different forces do to something that's still and to something that's moving",
+              "practice": "game"
+            },
+            {
+              "code": "6Pf.05",
+              "years": [
+                6
+              ],
+              "words": "Know that something's shape and its mass can make a difference to whether it floats",
+              "practice": "game"
+            }
+          ]
+        },
+        {
+          "name": "Light and sound",
+          "objectives": [
+            {
+              "code": "1Ps.01",
+              "years": [
+                1
+              ],
+              "words": "Know different things that make sounds, such as a bell, a dog and a drum",
+              "practice": "game"
+            },
+            {
+              "code": "1Ps.02",
+              "years": [
+                1
+              ],
+              "words": "Try out how a sound gets quieter the further it has to travel",
+              "practice": "together"
+            },
+            {
+              "code": "2Ps.01",
+              "years": [
+                2
+              ],
+              "words": "Know that light comes from many things, and that the Sun is one of them",
+              "practice": "game"
+            },
+            {
+              "code": "2Ps.02",
+              "years": [
+                2
+              ],
+              "words": "Know that it's dark when there's no light",
+              "practice": "game"
+            },
+            {
+              "code": "3Ps.01",
+              "years": [
+                3
+              ],
+              "words": "Test which materials let light through, with the words transparent (clear), translucent (partly) and opaque (not at all)",
+              "practice": "game"
+            },
+            {
+              "code": "3Ps.02",
+              "years": [
+                3
+              ],
+              "words": "Know that a shadow forms where something blocks the light",
+              "practice": "game"
+            },
+            {
+              "code": "3Ps.03",
+              "years": [
+                3
+              ],
+              "words": "Try out how a shadow grows or shrinks when you move the thing or the light",
+              "practice": "together"
+            },
+            {
+              "code": "4Ps.01",
+              "years": [
+                4
+              ],
+              "words": "Know that light goes in straight lines, and that a diagram can show it as lines (rays)",
+              "practice": "game"
+            },
+            {
+              "code": "4Ps.02",
+              "years": [
+                4
+              ],
+              "words": "Know that surfaces can bounce light back (reflect it)",
+              "practice": "game"
+            },
+            {
+              "code": "4Ps.03",
+              "years": [
+                4
+              ],
+              "words": "Say how you can see things that don't make their own light",
+              "practice": "game"
+            },
+            {
+              "code": "5Ps.01",
+              "years": [
+                5
+              ],
+              "words": "Find out how things make sounds by shaking very fast (vibrating)",
+              "practice": "together"
+            },
+            {
+              "code": "5Ps.02",
+              "years": [
+                5
+              ],
+              "words": "Describe a sound by its volume (quiet or loud) and its pitch (low or high)",
+              "practice": "game"
+            },
+            {
+              "code": "5Ps.03",
+              "years": [
+                5
+              ],
+              "words": "Find out how to make sounds louder or quieter, and higher or lower",
+              "practice": "together"
+            },
+            {
+              "code": "6Ps.01",
+              "years": [
+                6
+              ],
+              "words": "Say which way a ray of light goes when a flat mirror reflects it",
+              "practice": "game"
+            },
+            {
+              "code": "6Ps.02",
+              "years": [
+                6
+              ],
+              "words": "Say how light bends as it goes from one material into another, such as from air into water (refraction)",
+              "practice": "game"
+            }
+          ]
+        },
+        {
+          "name": "Electricity and magnets",
+          "objectives": [
+            {
+              "code": "1Pe.01",
+              "years": [
+                1
+              ],
+              "words": "Know which things need electricity to work",
+              "practice": "game"
+            },
+            {
+              "code": "1Pe.02",
+              "years": [
+                1
+              ],
+              "words": "Try out what a magnet does when it gets near and touches different materials, and talk about it",
+              "practice": "together"
+            },
+            {
+              "code": "2Pe.01",
+              "years": [
+                2
+              ],
+              "words": "Know what we use electricity for, and say how to stay safe with it",
+              "practice": "game"
+            },
+            {
+              "code": "2Pe.02",
+              "years": [
+                2
+              ],
+              "words": "Know the parts of a simple circuit when you see them: cells (batteries), wires and lamps",
+              "practice": "together"
+            },
+            {
+              "code": "2Pe.03",
+              "years": [
+                2
+              ],
+              "words": "Try building simple circuits in one loop (series), with cells (batteries), wires and lamps",
+              "practice": "together"
+            },
+            {
+              "code": "3Pe.01",
+              "years": [
+                3
+              ],
+              "words": "Know that magnets have two poles, called north and south",
+              "practice": "game"
+            },
+            {
+              "code": "3Pe.02",
+              "years": [
+                3
+              ],
+              "words": "Say what two magnets do when they're close: pull together (attract) or push apart (repel)",
+              "practice": "game"
+            },
+            {
+              "code": "3Pe.03",
+              "years": [
+                3
+              ],
+              "words": "Test which materials a magnet pulls, and see that many aren't magnetic",
+              "practice": "together"
+            },
+            {
+              "code": "4Pe.01",
+              "years": [
+                4
+              ],
+              "words": "Know that a gap in the circuit stops an electrical thing from working",
+              "practice": "game"
+            },
+            {
+              "code": "4Pe.02",
+              "years": [
+                4
+              ],
+              "words": "Say how a simple switch can open a circuit (off) or close it (on)",
+              "practice": "game"
+            },
+            {
+              "code": "4Pe.03",
+              "years": [
+                4
+              ],
+              "words": "Say how more, fewer or different parts in a one-loop (series) circuit change how bright a lamp is",
+              "practice": "game"
+            },
+            {
+              "code": "4Pe.04",
+              "years": [
+                4
+              ],
+              "words": "Know that electricity passes easily through some materials, mostly metals (conductors), but not others (insulators)",
+              "practice": "game"
+            },
+            {
+              "code": "5Pe.01",
+              "years": [
+                5
+              ],
+              "words": "Know how a magnet differs from a material that a magnet can pull, such as iron (a magnetic material)",
+              "practice": "game"
+            },
+            {
+              "code": "5Pe.02",
+              "years": [
+                5
+              ],
+              "words": "Know that magnets act on each other, and on magnetic materials such as iron, without having to touch",
+              "practice": "game"
+            },
+            {
+              "code": "5Pe.03",
+              "years": [
+                5
+              ],
+              "words": "Know that some magnets are stronger than others",
+              "practice": "game"
+            },
+            {
+              "code": "6Pe.01",
+              "years": [
+                6
+              ],
+              "words": "Draw, build and compare circuits, with the usual symbols for lamps, buzzers, cells (batteries) and switches",
+              "practice": "together"
+            },
+            {
+              "code": "6Pe.02",
+              "years": [
+                6
+              ],
+              "words": "Build simple circuits, and compare how bright lamps are in one loop (series) and with branches (parallel)",
+              "practice": "together"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Earth and space",
+      "topics": [
+        {
+          "name": "Our planet",
+          "objectives": [
+            {
+              "code": "1ESp.01",
+              "years": [
+                1
+              ],
+              "words": "Know that water covers most of the Earth",
+              "practice": "game"
+            },
+            {
+              "code": "1ESp.02",
+              "years": [
+                1
+              ],
+              "words": "Know that the dry parts of the Earth's surface are rock and soil",
+              "practice": "game"
+            },
+            {
+              "code": "2ESp.01",
+              "years": [
+                2
+              ],
+              "words": "Say what different kinds of rock are like, and compare them",
+              "practice": "together"
+            },
+            {
+              "code": "2ESp.02",
+              "years": [
+                2
+              ],
+              "words": "Know different ways to take rocks out of the ground, including from mines, quarries and riverbeds",
+              "practice": "game"
+            },
+            {
+              "code": "2ESp.03",
+              "years": [
+                2
+              ],
+              "words": "Know that the things people do can make a difference to the environment",
+              "practice": "game"
+            },
+            {
+              "code": "3ESp.01",
+              "years": [
+                3
+              ],
+              "words": "Know that the Earth gives us all our materials, and rocks hold many useful ones, including metals, oil and natural gas",
+              "practice": "game"
+            },
+            {
+              "code": "3ESp.02",
+              "years": [
+                3
+              ],
+              "words": "Know that a fossil is a print, or what's left, of something that used to be alive",
+              "practice": "game"
+            },
+            {
+              "code": "4ESp.01",
+              "years": [
+                4
+              ],
+              "words": "Know the layers of the Earth: the crust outside, the mantle below it and the core in the middle",
+              "practice": "game"
+            },
+            {
+              "code": "4ESp.02",
+              "years": [
+                4
+              ],
+              "words": "Say what volcanoes are usually like, and know that they're where the Earth's outer layer (the crust) is broken",
+              "practice": "game"
+            },
+            {
+              "code": "4ESp.03",
+              "years": [
+                4
+              ],
+              "words": "Know that the Earth's outer layer (the crust) moves, and that a sudden move of its parts is an earthquake",
+              "practice": "game"
+            },
+            {
+              "code": "5ESp.01",
+              "years": [
+                5
+              ],
+              "words": "Know that the air around the Earth (the atmosphere) is a mix of gases, including oxygen, nitrogen and carbon dioxide",
+              "practice": "game"
+            },
+            {
+              "code": "5ESp.02",
+              "years": [
+                5
+              ],
+              "words": "Know that most of the Earth's water isn't pure, because other substances are dissolved in it",
+              "practice": "game"
+            },
+            {
+              "code": "5ESp.03",
+              "years": [
+                5
+              ],
+              "words": "Know that pollution is when people put harmful things into the environment, and give examples",
+              "practice": "game"
+            },
+            {
+              "code": "6ESp.01",
+              "years": [
+                6
+              ],
+              "words": "Know the three kinds of rock, igneous, sedimentary and metamorphic, and how to tell them apart",
+              "practice": "game"
+            },
+            {
+              "code": "6ESp.02",
+              "years": [
+                6
+              ],
+              "words": "Say how a fossil can form in rock made of layers of mud or sand (sedimentary rock)",
+              "practice": "game"
+            },
+            {
+              "code": "6ESp.03",
+              "years": [
+                6
+              ],
+              "words": "Know that soils differ, and are sorted by how much sand, clay and once-living matter (organic) they have",
+              "practice": "game"
+            },
+            {
+              "code": "6ESp.04",
+              "years": [
+                6
+              ],
+              "words": "Know that what's in soil can change, and that this can help plants grow or make it harder",
+              "practice": "game"
+            }
+          ]
+        },
+        {
+          "name": "The water cycle and the rock cycle",
+          "objectives": [
+            {
+              "code": "5ESc.01",
+              "years": [
+                5
+              ],
+              "words": "Say how the water cycle works: water evaporates, condenses into clouds, and falls as rain or snow (precipitation)",
+              "practice": "game"
+            },
+            {
+              "code": "6ESc.01",
+              "years": [
+                6
+              ],
+              "words": "Say how the rock cycle makes the three kinds of rock: rock wears away, settles, is buried, changes, melts and hardens",
+              "practice": "game"
+            }
+          ]
+        },
+        {
+          "name": "The Sun, the Moon and the planets",
+          "objectives": [
+            {
+              "code": "1ESs.01",
+              "years": [
+                1
+              ],
+              "words": "Know that our home is a planet, and that it's called Earth",
+              "practice": "game"
+            },
+            {
+              "code": "1ESs.02",
+              "years": [
+                1
+              ],
+              "words": "Know that the Sun is a star like many others, and gives us light and heat",
+              "practice": "game"
+            },
+            {
+              "code": "2ESs.01",
+              "years": [
+                2
+              ],
+              "words": "Say how the Sun seems to move across the sky in a day",
+              "practice": "game"
+            },
+            {
+              "code": "3ESs.01",
+              "years": [
+                3
+              ],
+              "words": "Say how the Moon's shape and its place in the sky change in a regular way",
+              "practice": "game"
+            },
+            {
+              "code": "3ESs.02",
+              "years": [
+                3
+              ],
+              "words": "Say how the Earth and the Moon move compared with each other",
+              "practice": "game"
+            },
+            {
+              "code": "3ESs.03",
+              "years": [
+                3
+              ],
+              "words": "Know that the Sun, the Earth and the Moon are shaped almost like balls (spheres)",
+              "practice": "game"
+            },
+            {
+              "code": "4ESs.01",
+              "years": [
+                4
+              ],
+              "words": "Explain how the spinning Earth gives us day and night, makes the Sun seem to move and makes shadows change",
+              "practice": "game"
+            },
+            {
+              "code": "4ESs.02",
+              "years": [
+                4
+              ],
+              "words": "Know the names of the planets that go round our Sun (the Solar System)",
+              "practice": "game"
+            },
+            {
+              "code": "4ESs.03",
+              "years": [
+                4
+              ],
+              "words": "Know that the Solar System has the Sun in the middle",
+              "practice": "game"
+            },
+            {
+              "code": "4ESs.04",
+              "years": [
+                4
+              ],
+              "words": "Know that a planetary system can have stars, planets, asteroids (space rocks) and comets (balls of ice and dust)",
+              "practice": "game"
+            },
+            {
+              "code": "5ESs.01",
+              "years": [
+                5
+              ],
+              "words": "Say how the Earth goes round the Sun: anticlockwise, on a slightly oval path, and how long it takes",
+              "practice": "game"
+            },
+            {
+              "code": "5ESs.02",
+              "years": [
+                5
+              ],
+              "words": "Say how the Earth's tilt means that different places can have different seasons",
+              "practice": "game"
+            },
+            {
+              "code": "5ESs.03",
+              "years": [
+                5
+              ],
+              "words": "Know that a satellite goes round something bigger in space, and that moons are natural satellites of planets",
+              "practice": "game"
+            },
+            {
+              "code": "6ESs.01",
+              "years": [
+                6
+              ],
+              "words": "Say where the Sun, the planets and the Moon are in the Solar System, compared with each other, and how they move",
+              "practice": "game"
+            },
+            {
+              "code": "6ESs.02",
+              "years": [
+                6
+              ],
+              "words": "Watch the Moon over a month, and say how the shape you see changes",
+              "practice": "together"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Science in everyday life",
+      "topics": [
+        {
+          "name": "Science, people and the world around us",
+          "objectives": [
+            {
+              "code": "1SIC.01",
+              "years": [
+                1
+              ],
+              "words": "Talk about how people once had other ideas about some things in science than we do today",
+              "practice": "together"
+            },
+            {
+              "code": "1SIC.02",
+              "years": [
+                1
+              ],
+              "words": "Talk about what science says about how things work, both things you use and things you know of",
+              "practice": "together"
+            },
+            {
+              "code": "1SIC.03",
+              "years": [
+                1
+              ],
+              "words": "Know that we all use science, and which people use it in their job",
+              "practice": "game"
+            },
+            {
+              "code": "1SIC.04",
+              "years": [
+                1
+              ],
+              "words": "Talk about what science tells us about the way people change the world around them",
+              "practice": "together"
+            },
+            {
+              "code": "2SIC.01",
+              "years": [
+                2
+              ],
+              "words": "Talk about how people once had other ideas about some things in science than we do today",
+              "practice": "together"
+            },
+            {
+              "code": "2SIC.02",
+              "years": [
+                2
+              ],
+              "words": "Talk about what science says about how things work, both things you use and things you know of",
+              "practice": "together"
+            },
+            {
+              "code": "2SIC.03",
+              "years": [
+                2
+              ],
+              "words": "Know that we all use science, and which people use it in their job",
+              "practice": "game"
+            },
+            {
+              "code": "2SIC.04",
+              "years": [
+                2
+              ],
+              "words": "Talk about what science tells us about the way people change the world around them",
+              "practice": "together"
+            },
+            {
+              "code": "3SIC.01",
+              "years": [
+                3
+              ],
+              "words": "Talk about how people once had other ideas about some things in science than we do today",
+              "practice": "together"
+            },
+            {
+              "code": "3SIC.02",
+              "years": [
+                3
+              ],
+              "words": "Talk about what science says about how things work, both things you use and things you know of",
+              "practice": "together"
+            },
+            {
+              "code": "3SIC.03",
+              "years": [
+                3
+              ],
+              "words": "Know that we all use science, and which people use it in their job",
+              "practice": "game"
+            },
+            {
+              "code": "3SIC.04",
+              "years": [
+                3
+              ],
+              "words": "Talk about what science tells us about the way people change the world around them",
+              "practice": "together"
+            },
+            {
+              "code": "4SIC.01",
+              "years": [
+                4
+              ],
+              "words": "Say how what we know in science changes over the years, as people investigate and find new evidence",
+              "practice": "game"
+            },
+            {
+              "code": "4SIC.02",
+              "years": [
+                4
+              ],
+              "words": "Say how people use science where you live",
+              "practice": "together"
+            },
+            {
+              "code": "4SIC.03",
+              "years": [
+                4
+              ],
+              "words": "Use science to back up what you say when you talk about a problem, a situation or what people do",
+              "practice": "together"
+            },
+            {
+              "code": "4SIC.04",
+              "years": [
+                4
+              ],
+              "words": "Find people near you who use science, for their job or in other ways, and say how they use it",
+              "practice": "together"
+            },
+            {
+              "code": "4SIC.05",
+              "years": [
+                4
+              ],
+              "words": "Talk about how science and technology can help or harm the environment where you live",
+              "practice": "together"
+            },
+            {
+              "code": "5SIC.01",
+              "years": [
+                5
+              ],
+              "words": "Say how what we know in science changes over the years, as people investigate and find new evidence",
+              "practice": "game"
+            },
+            {
+              "code": "5SIC.02",
+              "years": [
+                5
+              ],
+              "words": "Say how people use science where you live",
+              "practice": "together"
+            },
+            {
+              "code": "5SIC.03",
+              "years": [
+                5
+              ],
+              "words": "Use science to back up what you say when you talk about a problem, a situation or what people do",
+              "practice": "together"
+            },
+            {
+              "code": "5SIC.04",
+              "years": [
+                5
+              ],
+              "words": "Find people near you who use science, for their job or in other ways, and say how they use it",
+              "practice": "together"
+            },
+            {
+              "code": "5SIC.05",
+              "years": [
+                5
+              ],
+              "words": "Talk about how science and technology can help or harm the environment where you live",
+              "practice": "together"
+            },
+            {
+              "code": "6SIC.01",
+              "years": [
+                6
+              ],
+              "words": "Say how what we know in science changes over the years, as people investigate and find new evidence",
+              "practice": "game"
+            },
+            {
+              "code": "6SIC.02",
+              "years": [
+                6
+              ],
+              "words": "Say how people use science where you live",
+              "practice": "together"
+            },
+            {
+              "code": "6SIC.03",
+              "years": [
+                6
+              ],
+              "words": "Use science to back up what you say when you talk about a problem, a situation or what people do",
+              "practice": "together"
+            },
+            {
+              "code": "6SIC.04",
+              "years": [
+                6
+              ],
+              "words": "Find people near you who use science, for their job or in other ways, and say how they use it",
+              "practice": "together"
+            },
+            {
+              "code": "6SIC.05",
+              "years": [
+                6
+              ],
+              "words": "Talk about how science and technology can help or harm the environment where you live",
+              "practice": "together"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

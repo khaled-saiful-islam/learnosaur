@@ -121,6 +121,12 @@ class AreaOut(BaseModel):
     topics: list[TopicOut]
 
 
+class SubjectsOut(BaseModel):
+    """The subjects with an offered list. The others aren't named."""
+
+    subjects: list[Subject]
+
+
 class SyllabusOut(BaseModel):
     """What a child learns in one subject in one year."""
 

@@ -18,6 +18,8 @@ from app.syllabus.load import read_folder
 DATA = Path(app.syllabus.__file__).parent / "data"
 MATHS = "cambridge-primary-maths-0096.json"
 ENGLISH = "cambridge-primary-english-0058.json"
+SCIENCE = "cambridge-primary-science-0097.json"
+COMPUTING = "cambridge-primary-computing-0059.json"
 
 Raw = dict[str, Any]
 
@@ -51,7 +53,7 @@ def skipped_in(name: str) -> dict[str, list[int]]:
 
 def test_the_server_accepts_every_file() -> None:
     """It checks more than the tests below do, and it won't start with a file it refuses."""
-    assert {MATHS, ENGLISH} <= read_folder(DATA).keys()
+    assert {MATHS, ENGLISH, SCIENCE, COMPUTING} <= read_folder(DATA).keys()
 
 
 def test_maths_has_every_objective_of_every_year() -> None:
@@ -120,6 +122,82 @@ def test_no_game_says_it_practises_speaking() -> None:
     """Speaking and listening to each other is for a parent and a child together (CURR-8)."""
     spoken = [it for it in objectives(ENGLISH) if letters_of(it["code"]).startswith("SL")]
     assert {objective["practice"] for objective in spoken} == {"together"}
+
+
+def test_science_has_every_objective_of_every_year() -> None:
+    years = Counter(year for objective in objectives(SCIENCE) for year in objective["years"])
+    assert years == {1: 35, 2: 44, 3: 51, 4: 63, 5: 59, 6: 59}
+
+
+def test_science_has_every_objective_of_every_topic() -> None:
+    """TWS is working scientifically, and SIC is science in context, which has no topics."""
+    letters = Counter(letters_of(objective["code"]) for objective in objectives(SCIENCE))
+    assert letters == {
+        **{"TWSm": 13, "TWSp": 23, "TWSc": 41, "TWSa": 22, "SIC": 27},
+        **{"Bs": 20, "Bp": 24, "Be": 13, "Cm": 10, "Cp": 16, "Cc": 14},
+        **{"Pf": 22, "Ps": 15, "Pe": 17, "ESp": 17, "ESc": 2, "ESs": 15},
+    }
+
+
+def test_no_number_is_skipped_in_science() -> None:
+    assert skipped_in(SCIENCE) == {}
+
+
+def test_a_science_topic_has_one_kind_of_code() -> None:
+    seen: list[str] = []
+    for topic in topics(SCIENCE):
+        codes = [objective["code"] for objective in topic["objectives"]]
+        shape = r"[1-6](TWS[a-z]|[BCP][a-z]|ES[a-z]|SIC)\.\d{2}"
+        assert [code for code in codes if not re.fullmatch(shape, code)] == []
+        letters = {letters_of(code) for code in codes}
+        assert len(letters) == 1, topic["name"]
+        seen.extend(letters)
+    assert len(set(seen)) == len(seen)
+
+
+def test_no_game_is_about_growing_up_or_having_a_baby() -> None:
+    """The body in puberty, and the parts for having a baby: a parent chooses when to talk."""
+    practice = {it["code"]: it["practice"] for it in objectives(SCIENCE)}
+    assert (practice["6Bs.03"], practice["6Bp.01"]) == ("together", "together")
+
+
+def test_computing_has_every_objective_of_every_year() -> None:
+    years = Counter(year for objective in objectives(COMPUTING) for year in objective["years"])
+    assert years == {1: 28, 2: 31, 3: 36, 4: 39, 5: 41, 6: 40}
+
+
+def test_computing_has_every_objective_of_every_topic() -> None:
+    """CT is thinking in steps, P programming, MD data, DC networks and CS computers and robots."""
+    letters = Counter(letters_of(objective["code"]) for objective in objectives(COMPUTING))
+    assert letters == {"CT": 47, "P": 56, "MD": 38, "DC": 33, "CS": 41}
+
+
+def test_no_number_is_skipped_in_computing() -> None:
+    assert skipped_in(COMPUTING) == {}
+
+
+def test_a_computing_topic_has_one_kind_of_code() -> None:
+    """The document has five groups and nothing below them, so each area has one topic."""
+    seen: list[str] = []
+    for topic in topics(COMPUTING):
+        codes = [objective["code"] for objective in topic["objectives"]]
+        assert [it for it in codes if not re.fullmatch(r"[1-6](CT|P|MD|DC|CS)\.\d{2}", it)] == []
+        letters = {letters_of(code) for code in codes}
+        assert len(letters) == 1, topic["name"]
+        seen.extend(letters)
+    assert seen == ["CT", "P", "MD", "DC", "CS"]
+
+
+def test_no_game_says_it_programs_a_real_device() -> None:
+    """A small robot or circuit board has to be there, so a parent and a child do it (CURR-8)."""
+    real = {"2P.08", "3P.10", "4P.08", "4P.09", "5P.11", "6P.11"}
+    found = {it["code"]: it["practice"] for it in objectives(COMPUTING) if it["code"] in real}
+    assert found == dict.fromkeys(real, "together")
+
+
+def test_a_game_can_practise_at_least_half_of_computing() -> None:
+    practice = Counter(objective["practice"] for objective in objectives(COMPUTING))
+    assert practice["game"] >= practice["together"]
 
 
 @pytest.mark.parametrize("name", [path.name for path in sorted(DATA.glob("*.json"))] or [MATHS])

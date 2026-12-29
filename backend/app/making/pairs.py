@@ -12,9 +12,10 @@ from typing import Literal
 from app.games.content import Pair
 from app.making.amounts import read, read_number, tidy
 from app.making.answers import GAP, total
+from app.making.checkers import code_knows
 from app.making.drafts import Draft
 
-type Unclear = Literal["gap", "same", "title"]
+type Unclear = Literal["gap", "same", "title", "base", "letter"]
 
 _NUMBER_OR_GAP = rf"(?:\d+(?:[.,/]\d+)*|{GAP.pattern})"
 _ONLY_A_SUM = re.compile(rf"{_NUMBER_OR_GAP}(?: ?[-+×÷] ?{_NUMBER_OR_GAP})+")
@@ -39,6 +40,9 @@ def unclear(pair: Pair, draft: Draft) -> Unclear | None:
     """Why a child can't know that these two belong together."""
     if has_open_gap(pair.left) or has_open_gap(pair.right):
         return "gap"
+    if not code_knows(draft.subject):
+        # 5 with 101, or "hello" with "HELLO": whether the title explains it, a reader has to say.
+        return "same" if pair.left.split() == pair.right.split() else None
     if not _are_the_same(pair) and not _are_two_numbers(pair):
         return None
     makes = _total(draft)
@@ -51,7 +55,8 @@ def unclear(pair: Pair, draft: Draft) -> Unclear | None:
 
 def named(draft: Draft) -> Draft:
     """With a title that says what every two numbers make, if its own doesn't."""
-    makes = _total(draft) if draft.type == "match" else None
+    is_about_sums = draft.type == "match" and code_knows(draft.subject)
+    makes = _total(draft) if is_about_sums else None
     if makes is None or makes in _numbers_in(draft.title):
         return draft
     has_fractions = any("/" in it.left + it.right for it in draft.questions if isinstance(it, Pair))

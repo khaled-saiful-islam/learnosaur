@@ -32,6 +32,8 @@ export const SUBJECTS: Record<Subject, string> = {
   computing: "Computing",
   humanities: "Humanities",
 };
+/** Where a parent starts. From there they can choose another one. */
+export const FIRST_SUBJECT: Subject = "maths";
 export const LEVELS: Record<Level, string> = {
   easy: "Easy",
   medium: "Medium",

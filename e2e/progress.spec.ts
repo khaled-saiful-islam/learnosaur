@@ -13,7 +13,7 @@ test("without progress the list still opens, says so, and can try again", async 
   await addChildren(page, [AINA]);
   await page.route(PROGRESS, (route) => route.abort());
   await page.goto("/parent");
-  await page.getByRole("link", { name: "What Aina learns in Maths" }).click();
+  await page.getByRole("link", { name: "What Aina learns" }).click();
   await expect(page.getByText(MISSING)).toBeVisible();
   await expect(page.getByRole("heading", { name: "Money" })).toBeVisible();
   for (const percent of [100, 200]) {
@@ -45,8 +45,7 @@ async function goalsFor(page: Page) {
 const line = (page: Page, code: string) =>
   page.getByRole("region").getByRole("listitem").filter({ hasText: code });
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
-const mapOf = (page: Page, name: string) =>
-  page.getByRole("link", { name: `What ${name} learns in Maths` });
+const mapOf = (page: Page, name: string) => page.getByRole("link", { name: `What ${name} learns` });
 
 test("a parent taps a goal, the child plays the game, and the goal opens on the map", async ({
   page,

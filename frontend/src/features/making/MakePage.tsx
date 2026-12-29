@@ -27,7 +27,8 @@ export function MakePage() {
   if (!family.data) return <Waiting />;
   const child = family.data.find(({ id }) => id === childId);
   if (!child) return <Redirect to="/parent" />;
-  return <Making child={child} family={family.data} step={step} goal={goal} />;
+  // With the child as its key, nothing on the page stays when they choose another one.
+  return <Making key={child.id} child={child} family={family.data} step={step} goal={goal} />;
 }
 
 type MakingProps = { child: FamilyChild; family: FamilyChild[] };
@@ -75,7 +76,7 @@ const Start = ({ child, ...rest }: WithWork) => (
 /** One build, from the moment it was asked for until there's a game, or a reason why not. */
 function OneBuild({ id, child, family, work }: WithWork & { id: string }) {
   const { data, problem, isOld, tryAgain } = useBuild(id);
-  const { startOver, setArrived, setTold } = work;
+  const { setReady, setArrived, setTold } = work;
   const isOurs = work.sent?.id === id;
   const isThere = data !== null;
   useEffect(() => {
@@ -83,12 +84,12 @@ function OneBuild({ id, child, family, work }: WithWork & { id: string }) {
   }, [isThere, id, setArrived]);
   const isReady = data?.step === "ready";
   useEffect(() => {
-    if (isReady && isOurs) startOver();
-  }, [isReady, isOurs, startOver]);
+    if (isReady) setReady(id);
+  }, [isReady, id, setReady]);
   const isMissed = data !== null && isOver(data);
   useEffect(() => {
-    if (isMissed && isOurs) setTold();
-  }, [isMissed, isOurs, setTold]);
+    if (isMissed) setTold(id);
+  }, [isMissed, id, setTold]);
 
   // The words never got there, so they're all that's left of it.
   if (problem?.status === 404 && isOurs) return <Start child={child} family={family} work={work} />;
@@ -99,7 +100,7 @@ function OneBuild({ id, child, family, work }: WithWork & { id: string }) {
   if (!data) return <Waiting />;
   if (data.step === "ready" && data.game_id)
     return (
-      <OneGame id={data.game_id} isNew>
+      <OneGame id={data.game_id} madeFor={child.id}>
         <Button
           className="mt-8"
           onClick={() => {

@@ -33,6 +33,7 @@ What was decided, by whom and why. Add new entries at the bottom. If a decision 
 | D-27 | 2026-12-28 | Which AI models write and check games | Decided by lead, after a trial |
 | D-28 | 2026-12-28 | Progress, more AI trials, and two limits | Decided by owner |
 | D-29 | 2026-12-29 | On to English and Phase 6, with 7.5 million tokens in all | Decided by owner |
+| D-30 | 2026-12-29 | How we check answers that code can't work out, and which subjects are on | Decided by lead, after a trial |
 
 ## D-1 Name
 
@@ -304,3 +305,30 @@ The owner's words, when asked about confirming a parent's email: "email: dont ne
 - **ILMU tokens:** 2.5 million more, so 7.5 million in all. Ask before going over.
 - **The Science document** may be downloaded from pea.ae, only to make our own list. It stays out of the repo. Computing is read on its web page, without a download.
 
+## D-30 Checking answers that code can't work out
+
+**The problem:** code can work out 7 × 8, but not whether "A whale is a mammal" is true, or whether a second answer is right too.
+**Decided, for every subject except Maths:**
+
+- **Two models answer without seeing ours,** `ilmu-glm-5.3` and `ilmu-glm-5.3-flash`. Both have to find our answer and no other, or the question goes.
+- **An uncertain question never comes back into the same game,** also not with another answer. If somebody was unsure about half of a round, the whole round goes and the writer hears that the idea isn't clear. Before, "a candle makes no shadow" was dropped, asked again and then let through.
+- **The writer hears why** each question couldn't be used, one of each kind first, also when we couldn't read it.
+- **If a model is silent,** it's asked once more, in groups of three questions and for 12 seconds. Only the group with the hard question is lost.
+- **Maths keeps code and one model.** Since QA's round five, code also works out what a name says about a number: "Divisible by 5" next to 700. That pair had been on a table with "Divisible by 10", so a child was told off for a right answer. None of the 59 matching games made before had this fault. Since round six the writer also hears what's learnt two years later, not only one: a Year 2 game went on to change hours into minutes, which is for Year 4.
+- **A goal that Cambridge repeats in later years** under another code stays a goal of its own in each year.
+
+**The numbers,** with the code of 2026-12-29:
+
+| | English | Science | Computing |
+|---|---|---|---|
+| Games made, of those asked for | 24 of 26 | 9 of 12 | 4 of 8 |
+| Half ready within | 22 s | 25 s | 19 s |
+| Tokens for a game | about 22,500 | about 28,400 | about 31,900 |
+| Known wrong questions found | 17 of 17, twice | 22 of 22 (17 of them twice) | 13 of 13 in five sets; a sixth had no answer in time |
+
+- **English is on.** The lead read every question of the 24 games and found no wrong answer. Then QA read 484 questions of 25 games more strictly. None marks a wrong answer as right, but one had a second right answer ("You are ___." goes with "right", and "too" was on the same table), one whole game gave its answers away (only the wrong line was never a full sentence), and two reasons gave a rule that isn't one. Code now finds games like the second. For the other two only the prompts were made clearer, so expect one now and then. The two that weren't made: matching where many pairs have the same answer, and putting long sentences in order.
+- **Science is off.** The trial isn't finished: the plan asks for 20 games, at least 3 for each year. Two of the first seven games had wrong ones, about shadows and about changes that can be undone. The four made since the rules above have no wrong answer, but in one about changes that can be undone, three of 18 could be argued about ("cutting a string", "mixing flour and sugar", "washing off mud"). "Find the slip" about shadows was refused twice, which is right: a lamp that's off does make a shadow.
+- **Computing is off.** Four of eight were made, and one of those can't be played: "What is 1?" for a secret code that the child never sees. The writer and the reader now know that a code stands in the question itself, but that isn't tried yet. In Year 5 the writer's questions were longer than our 80 letters, three rounds long. Sorting and quick-fire work so far; order, slips and matching didn't in one try each.
+- **To finish both,** the trials need about 1 million more tokens (D-29). The owner has to say yes first. Then it's one word in each list to switch a subject on ([curriculum.md](curriculum.md#loading-it-and-going-back)).
+
+**Watch out:** all games were read by the lead, an AI. No teacher has read any yet.

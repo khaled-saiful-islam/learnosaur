@@ -2,7 +2,7 @@
 
 A web app and installable PWA where parents make practice games with AI and share them with their children. Version 1 follows the Cambridge Primary curriculum, Years 1–6.
 
-**Status:** the look is approved, and Phase 1 (family accounts) is being built. See [docs/progress.md](docs/progress.md) for the latest.
+**Status:** parents can make Maths and English games with AI, share them, and see what each child learns (Phases 0 to 5). Science and Computing are built but switched off until their trials are finished (Phase 6). See [docs/progress.md](docs/progress.md) for the latest.
 
 ## How it will work
 
@@ -29,6 +29,7 @@ A web app and installable PWA where parents make practice games with AI and shar
 | [docs/plans/phase-4-make-games-with-ai.md](docs/plans/phase-4-make-games-with-ai.md) | Phase 4 in steps: make games with AI |
 | [docs/plans/phase-5-progress.md](docs/plans/phase-5-progress.md) | Phase 5 in steps: how each child is doing |
 | [docs/plans/phase-6-three-more-subjects.md](docs/plans/phase-6-three-more-subjects.md) | Phase 6 in steps: Science, Computing and Humanities |
+| [docs/plans/phase-7-ready-to-launch.md](docs/plans/phase-7-ready-to-launch.md) | The detailed steps for Phase 7: emails, safety and going online. A draft for the owner to approve |
 | [docs/features.json](docs/features.json) | Test steps for every requirement, and which ones pass |
 | [docs/progress.md](docs/progress.md) | Where we are and what's waiting for the owner |
 | [scripts/resume.py](scripts/resume.py) | Shows the next step and any unfinished work |

@@ -77,7 +77,7 @@ The parent changes the words on the same drawing the child sees: on the flowers,
 
 ## What a child learns
 
-The page **What Aina learns in Maths** is a meadow you read from top to bottom. It opens from the child's nest.
+The page **What Aina learns in Maths** is a meadow you read from top to bottom. It opens from the child's nest. With more than one subject, their names stand above the years, and each has a meadow of its own.
 
 - **A flower is a topic, and each petal is one goal.** So a big flower is a big topic. Tap it and the page walks down to its goals.
 - **A goal grows.** A leaf: not practised yet. A bud: practising. In bloom: doing well. The words beside it say the same.

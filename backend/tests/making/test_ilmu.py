@@ -133,8 +133,25 @@ async def test_we_do_not_wait_for_ever() -> None:
         return said("{}")
 
     client = Ilmu("https://ai.test/v1", KEY, httpx.MockTransport(slow))
-    with pytest.raises(NoAnswerError, match="Timeout"):
-        await client("a-model", "", "", most_tokens=5, patience=0.01)
+    used: list[Used] = []
+    with pytest.raises(NoAnswerError, match="Timeout") as error, paid_even_if_it_breaks(used):
+        await client("a-model", "Be kind.", "Hello" * 80, most_tokens=5, patience=0.01)
+    # ILMU doesn't say what it cost, so we count what such an answer costs most of the time.
+    assert error.value.tokens == 1_500 + (8 + 400) // 4
+    assert used == [Used(models=("a-model",), tokens=error.value.tokens)]
+
+
+async def test_an_answer_we_stop_waiting_for_still_costs_tokens() -> None:
+    async def slow(_: httpx.Request) -> httpx.Response:
+        await asyncio.sleep(5)
+        return said("{}")
+
+    client = Ilmu("https://ai.test/v1", KEY, httpx.MockTransport(slow))
+    used: list[Used] = []
+    with pytest.raises(TimeoutError), paid_even_if_it_breaks(used):
+        async with asyncio.timeout(0.01):
+            await client("a-model", "Be kind.", "Hello", most_tokens=5, patience=5)
+    assert [it.tokens for it in used] == [1_500 + 13 // 4]
 
 
 async def test_without_a_key_nothing_is_sent() -> None:

@@ -7,7 +7,7 @@ from typing import Any
 
 from app.making.ilmu import Answer, Ask, NoAnswerError
 from app.making.parts import Failed, Goal, Refused, Understood, Used, Wish
-from app.making.prompts import READ, SUBJECTS, VERSION, about_child
+from app.making.prompts import SUBJECTS, about_child, prompts_for
 
 logger = logging.getLogger(__name__)
 
@@ -22,7 +22,7 @@ _MOST_GOALS = 3
 # Always our own words. What the model says about a parent's prompt is never shown to them.
 _PROBLEMS = {
     "unsuitable": "That isn't something for a children's game.",
-    "another subject": "That isn't {subject}. We can only make {subject} games just now.",
+    "another subject": "That isn't {subject}, and this game is for {subject}.",
     "later year": "Children learn that after Year {year}, so we can't make it for this child yet.",
     "nothing to learn": "We can only make games that practise something from school.",
     "unclear": "We couldn't tell what you'd like to practise.",
@@ -43,28 +43,35 @@ class PromptReader:
             "goals": {it.code: f"{it.topic}: {it.words}" for it in offered},
             "parent_wrote": wish.prompt,
         }
-        answers = await asyncio.gather(*(self._read(model, about) for model in self._models))
-        used = Used(self._models, VERSION, sum(it.tokens for it in answers))
+        prompts = prompts_for(wish.subject)
+        answers = await asyncio.gather(
+            *(self._read(model, prompts.read, about) for model in self._models)
+        )
+        used = Used(self._models, prompts.version, sum(it.tokens for it in answers))
         said = [(it.said.get("verdict"), _known(it.said.get("goals"), offered)) for it in answers]
-        if not all(isinstance(it, str) and it in ("fine", *_PROBLEMS) for it, _ in said):
+        is_unsuitable = "unsuitable" in [it for it, _ in said]
+        # One that says so is enough. The other may have found it too bad to answer at all.
+        if not is_unsuitable and not all(
+            isinstance(it, str) and it in ("fine", *_PROBLEMS) for it, _ in said
+        ):
             return Failed(used)
-        if "unsuitable" not in [it for it, _ in said]:
+        if not is_unsuitable:
             for verdict, found in said:
                 # What the parent picked themselves counts for more than what a model makes of it.
                 if verdict == "fine" and (goals := wish.goals or found):
                     return Understood(goals, used)
-        verdict = "unsuitable" if "unsuitable" in [it for it, _ in said] else str(said[0][0])
+        verdict = "unsuitable" if is_unsuitable else str(said[0][0])
         problem = _PROBLEMS["unclear" if verdict == "fine" else verdict]
         closest = wish.goals or said[0][1] or said[1][1]
         return Refused(
             problem.format(subject=SUBJECTS[wish.subject], year=wish.year), _instead(closest), used
         )
 
-    async def _read(self, model: str, about: dict[str, Any]) -> Answer:
+    async def _read(self, model: str, prompt: str, about: dict[str, Any]) -> Answer:
         try:
             return await self._ask(
                 model,
-                READ,
+                prompt,
                 json.dumps(about, ensure_ascii=False),
                 most_tokens=_MOST_TOKENS,
                 patience=_SECONDS,

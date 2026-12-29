@@ -9,6 +9,7 @@ import { ChildForm, type ChildAnswers } from "./ChildForm";
 import { Nickname } from "./ChildNest";
 import { DeleteChild } from "./DeleteChild";
 import { NewPin } from "./NewPin";
+import { FIRST_SUBJECT } from "../games/games";
 import type { FamilyChild } from "./useChildren";
 
 type ChildPanelProps = {
@@ -103,13 +104,13 @@ export function ChildPanel(props: ChildPanelProps) {
       </p>
       <div className="mt-5 flex flex-wrap gap-3">
         <Link
-          to={syllabusOf(id, "maths")}
+          to={syllabusOf(id, FIRST_SUBJECT)}
           className={`${LOOKS.light} inline-flex max-w-full items-center gap-3 font-bold`}
         >
           <span className="w-9 shrink-0">
             <Bloom kind={2} petals={7} />
           </span>
-          <span>What {name} learns in Maths</span>
+          <span>What {name} learns</span>
         </Link>
         {makeGame}
       </div>

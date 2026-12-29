@@ -15,7 +15,7 @@ from app.children.models import Child
 from app.games.content import questions
 from app.progress.models import GoalPlay
 from app.progress.states import Play
-from app.syllabus.models import Objective
+from app.syllabus.models import Objective, SyllabusEdition
 from tests.conftest import Clock
 from tests.helpers import (
     PASSWORD,
@@ -186,13 +186,18 @@ async def test_what_does_not_count(
     brother: Kid,
     shared_game: str,
     twins: str,
+    db: AsyncSession,
 ) -> None:
     """A round that isn't finished, a game without goals, another subject and another child."""
+    # Only a subject with an offered list has progress at all.
+    english = update(SyllabusEdition).where(SyllabusEdition.subject == "english")
+    await db.execute(english.values(offered=True))
+    await db.commit()
     await start(kids_client, twins)
     await play(kids_client, shared_game)
     assert await progress(parent_client, kid) == NOTHING
     await play(kids_client, twins, TWINS)
-    assert await progress(parent_client, kid, "science") == NOTHING
+    assert await progress(parent_client, kid, "english") == NOTHING
     assert await progress(parent_client, brother) == NOTHING
 
 

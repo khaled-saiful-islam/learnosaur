@@ -127,7 +127,6 @@ function Family({ family, reload, reloadGames, games, noGames }: FamilyProps) {
   const first = family.length === 0;
   const { open, surprise } = findOpen(family, view);
   const kind = open ? "child" : "new";
-  const ids = family.map(({ id }) => id);
   const openAt = open?.id ?? view.at;
   const arriving = view.chosen !== null && view.at === openAt;
   const address = nestsWith(open?.id);
@@ -174,7 +173,7 @@ function Family({ family, reload, reloadGames, games, noGames }: FamilyProps) {
               <div className="col-span-full flex w-full justify-center @[46rem]:order-2 @[46rem]:col-span-1 @[46rem]:mb-[clamp(20px,5vw,72px)]">
                 <MakeEgg
                   childId={(open ?? family[0]).id}
-                  family={ids}
+                  family={family}
                   onReady={() => void reloadGames()}
                 />
               </div>
@@ -236,7 +235,7 @@ function Family({ family, reload, reloadGames, games, noGames }: FamilyProps) {
           <ChildPanel
             key={open.id}
             child={open}
-            makeGame={<MakeForThisChild child={open} family={ids} />}
+            makeGame={<MakeForThisChild child={open} family={family} />}
             count={games && countGames(gamesOf(open).length)}
             games={games && games.length > 0 && <InTheNest child={open} games={gamesOf(open)} />}
             arriving={arriving}

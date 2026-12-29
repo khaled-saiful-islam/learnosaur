@@ -168,9 +168,9 @@ The look is in the approved mockup: finishing a sentence, "Make a Maths game for
 
 ### Task 8: Finish Maths (lead, `qa`, `reviewer`)
 
-- [ ] QA runs the test steps of every Maths feature in this phase, and tries to break it with its own prompts.
+- [x] QA runs the test steps of every Maths feature in this phase, and tries to break it with its own prompts. Six rounds. Passed: MAKE-12, CURR-10, QUAL-6 and those before. Still open in `features.json`: MAKE-4 (Year 1 was too alike at Easy and Medium), MAKE-5 (2 of 24 Advanced games asked for later work), MAKE-7 and GAME-4 (English). Each was fixed, and needs a new sample to prove it.
 - [x] 20 builds are timed. The answers of 5 games from each year are checked by hand. 20 Advanced games stay within their year (MAKE-5). Done by the lead: 52 builds timed, at least 7 games of each year read, and 21 Advanced ones, of which one left its year and was put right (D-27).
-- [ ] `make check && make e2e`, then commit.
+- [x] `make check && make e2e`, then commit.
 - [ ] **The owner tests Maths.**
 
 ### Task 9: The English objectives, checked twice (lead, then QA)
@@ -179,8 +179,8 @@ The look is in the approved mockup: finishing a sentence, "Make a Maths game for
 
 ### Task 10: English games (lead, `backend`)
 
-- [ ] Code can't work out English answers, so two different models answer blind, and both have to agree with the writer.
-- [ ] Run Task 1's trial for English with its own requests, and Task 8's checks. Then update [progress.md](../progress.md) and draft the steps for Phase 5.
+- [x] Code can't work out English answers, so two different models answer blind, and both have to agree with the writer.
+- [x] Run Task 1's trial for English with its own requests, and Task 8's checks. Then update [progress.md](../progress.md) and draft the steps for Phase 5. The numbers are in D-30.
 
 ## How you'll test this phase
 

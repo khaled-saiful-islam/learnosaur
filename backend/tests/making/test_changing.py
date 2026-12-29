@@ -15,6 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.games.models import Game
 from app.making import limits, wiring
 from app.making.parts import Changed, Checker
+from app.syllabus.load import DATA, load
 from tests.helpers import (
     Family,
     Kid,
@@ -110,11 +111,13 @@ async def test_a_wrong_answer_is_not_saved(
     parent_client: AsyncClient,
     stand_in: UseParts,
     parent: Family,
+    db: AsyncSession,
     title: str,
     item: str,
     right: dict[str, Any],
     wrong: dict[str, Any],
 ) -> None:
+    await load(db, DATA)  # A game without goals doesn't need the list, but a change does.
     game = await new_game(parent, title)
     before = await items_of(parent_client, game)
     reply = await change(parent_client, game, item, **wrong)

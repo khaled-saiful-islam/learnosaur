@@ -20,6 +20,9 @@ STOMPS = objective("1Dd.01", [1], "Stomp as many times as there are eggs")
 ROARS = objective("3Dr.01", [3], "Roar for half as long as a big dinosaur")
 BONES = objective("1Db.01", [1], "Find the longest of three bones")
 HOLES = objective("2Dh.01", [2], "Dig a hole as deep as a leg")
+# In some subjects children of three years share a list.
+HERDS = objective("Dw.01", [1, 2, 3], "Walk in a herd without losing anyone")
+NESTS = objective("Dw.02", [4, 5, 6], "Say why a nest is where it is")
 
 NOTICE = "A dinosaur wrote these words. No school has seen them."
 

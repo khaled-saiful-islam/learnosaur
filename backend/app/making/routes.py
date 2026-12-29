@@ -99,6 +99,7 @@ async def change_question(
 
     `instead_of` is the question as the parent saw it. If it has changed since, this is a 409.
     """
+    await service.check_can_change(db, parent.parent_id, game_id)
     try:
         words = await changing.change_question(db, parent, game_id, item_id, question, parts.check)
     except changing.WrongFieldError as error:

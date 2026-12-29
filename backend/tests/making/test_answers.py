@@ -299,6 +299,36 @@ def test_it_knows_what_goes_in_a_gap() -> None:
 
 
 @pytest.mark.parametrize(
+    ("left", "right", "do_they"),
+    [
+        ("Divisible by 5", "700", True),
+        ("Divisible by 10", "15", False),
+        ("700", "divisible by 5", True),
+        ("A multiple of 3", "36", True),
+        ("Factor of 12", "8", False),
+        ("Goes into 20", "4", True),
+        ("Can be divided by 4", "18", False),
+        ("Even number", "7", False),
+        ("Less than 1/2", "3/8", True),
+        ("Longer than 1 m", "90 cm", False),
+        ("Rounds to 340 to the nearest 10", "337", True),
+        ("Rounds to 340 to the nearest 10", "346", False),
+        ("Square number", "16", True),
+        # The shapes: a square has 4 sides, and a cube has 6 faces.
+        ("Square", "16", None),
+        ("A cube", "6", None),
+        ("Cubes", "27", None),
+        ("Divisible by 5", "ends in 0", None),
+        ("My favourite", "7", None),
+    ],
+)
+def test_it_knows_what_a_name_says_about_a_number(
+    left: str, right: str, do_they: bool | None
+) -> None:
+    assert fits([(left, right), ("a pair", "two")])[left, right] is do_they
+
+
+@pytest.mark.parametrize(
     ("lines", "wrong", "fix", "is_right"),
     [
         (["3 × 4 = 12", "3 × 5 = 16"], 1, "3 × 5 = 15", True),
@@ -355,4 +385,23 @@ def test_whether_the_slip_is_the_only_one(
     ],
 )
 def test_a_reason_with_a_wrong_sum(why: str, false: bool) -> None:
+    assert false_sums(why) is false
+
+
+@pytest.mark.parametrize(
+    ("why", "false"),
+    [
+        # A real one, for Year 2
+        ("A year has 12 months. A month has 4 weeks.", True),
+        ("Each month has four weeks.", True),
+        ("1 month = 4 weeks", True),
+        ("One month is exactly 4 weeks.", True),
+        ("A month has about 4 weeks.", False),
+        ("A month has 4 weeks and a few days.", False),
+        ("A month has at least 4 weeks.", False),
+        ("Most months have more than 4 weeks.", False),
+        ("In 1 month, 4 weeks go by.", False),
+    ],
+)
+def test_a_month_is_more_than_four_weeks(why: str, false: bool) -> None:
     assert false_sums(why) is false

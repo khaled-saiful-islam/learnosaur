@@ -44,6 +44,19 @@ const answerWith = (page: Page, answer: Partial<Build>) =>
     await route.fulfill({ json: { id, ...nothing, ...answer } });
   });
 
+/** Where the message is. All of it has to be on the screen, above the bar and its curve. */
+const placeOfMessage = (page: Page) =>
+  page.evaluate(() => {
+    const message = document.querySelector("[role=alert]")?.parentElement?.getBoundingClientRect();
+    const ground = document.querySelector("[data-held] [data-edge]")?.getBoundingClientRect();
+    if (!message || !ground) return "not there";
+    const isInSight = message.top >= 0 && message.bottom <= ground.top;
+    const [top, bottom, bar] = [message.top, message.bottom, ground.top].map(Math.round);
+    return isInSight ? "in sight" : `${String(top)} to ${String(bottom)}, bar at ${String(bar)}`;
+  });
+const expectMessageInSight = (page: Page) =>
+  expect.poll(() => placeOfMessage(page)).toBe("in sight");
+
 /** The games this parent has, as the server knows them. */
 const gamesOf = async (page: Page) =>
   (await (await page.request.get("/api/games")).json()) as { id: string }[];
@@ -161,6 +174,69 @@ test("while one game is being made, another child gets one of their own", async 
   await expect.poll(years, { timeout: 60_000 }).toEqual([AINA.year, DANISH.year]);
 });
 
+test("what a parent writes for one child never turns up for the other", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await openPage(page);
+  await typeIn(prompt(page), "Slow eggs");
+  await button(page, "Make this game").click();
+  await expect(making(page)).toBeVisible();
+  await button(page, "Back to nests").click();
+  await button(page, /^Danish/).click();
+  await page.getByRole("link", { name: "Make a game for Danish" }).click();
+  await expect(sentence(page)).toContainText("Danish");
+  await expect(prompt(page)).toHaveValue("");
+  await typeIn(prompt(page), "Sharks who share");
+
+  // On the page itself too, and it says where the words are.
+  const who = page.getByRole("group", { name: "Who it's for" });
+  await word(page, "Danish").click();
+  await expect(who).toContainText("What you wrote stays on Danish's page.");
+  for (const percent of [200, 100]) {
+    await setTextSize(page, percent);
+    await expectNothingCutOff(page);
+  }
+  await who.getByRole("button", { name: /^Aina/ }).click();
+  await expect(making(page).or(ready(page))).toBeVisible();
+  await expect(ready(page)).toBeVisible({ timeout: 60_000 });
+  await button(page, "Make another game").click();
+  await expect(sentence(page)).toContainText("Aina");
+  await expect(prompt(page)).toHaveValue("");
+
+  await word(page, "Aina").click();
+  await who.getByRole("button", { name: /^Danish/ }).click();
+  await expect(sentence(page)).toBeFocused();
+  await expect(prompt(page)).toHaveValue("Sharks who share");
+  await page.reload();
+  await expect(prompt(page)).toHaveValue("Sharks who share");
+});
+
+test("two games on their way are both on the home page, and fit every screen", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await answerWith(page, { step: "writing" });
+  await openPage(page);
+  await typeIn(prompt(page), "Eggs for tea");
+  await button(page, "Make this game").click();
+  await expect(making(page)).toBeVisible();
+  await button(page, "Back to nests").click();
+  await button(page, /^Danish/).click();
+  await page.getByRole("link", { name: "Make a game for Danish" }).click();
+  await typeIn(prompt(page), "Sharks who share");
+  await button(page, "Make this game").click();
+  await expect(title(page, "Making a game for Danish")).toBeVisible();
+  await button(page, "Back to nests").click();
+
+  const eggs = page.getByRole("link", { name: /^Making/ });
+  await expect(eggs).toHaveText(["Making Aina's game…", "Making Danish's game…"]);
+  for (const percent of [200, 100]) {
+    await setTextSize(page, percent);
+    await expectNothingCutOff(page, [360, 390, 768, 1024, 1440, 2560]);
+  }
+  await eggs.first().click();
+  await expect(making(page)).toBeVisible();
+});
+
 test("a refusal, a failure and no games left each say so, and the words stay", async ({ page }) => {
   await openPage(page);
   await page.route(BUILDS, async (route) => {
@@ -203,6 +279,61 @@ test("a refusal, a failure and no games left each say so, and the words stay", a
   await expect(prompt(page)).toHaveValue("Practise this: adding prices in a shop.");
   await expectNothingCutOff(page);
 });
+
+for (const reducedMotion of ["no-preference", "reduce"] as const)
+  test(`on a phone, why there's no game is all in sight, with motion: ${reducedMotion}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion });
+    await openPage(page);
+    await button(page, "Make this game").click();
+    await expect(page.getByRole("alert")).toContainText("There's nothing to make yet.");
+    await expectMessageInSight(page);
+
+    await button(page, /^Pick what to practise/).click();
+    for (const i of [0, 1, 2]) await page.getByRole("checkbox").nth(i).check();
+    await button(page, "Done").click();
+    await typeIn(prompt(page), "Dragons");
+    // The goals stand above the message, and on a slow line they come after it.
+    await page.route(/\/api\/syllabus\/maths/, async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 700));
+      await route.continue();
+    });
+    await page.route(BUILDS, async (route) => {
+      const { id } = route.request().postDataJSON() as { id: string };
+      const nothing = { game_id: null, problem: null, instead: null };
+      await route.fulfill({ status: 201, json: { id, step: "reading", ...nothing } });
+    });
+    const misses: Partial<Build>[] = [
+      {
+        step: "refused",
+        problem: "This isn't something children learn in Maths.",
+        instead: "Practise this: adding prices in a shop.",
+      },
+      { step: "failed", problem: "It didn't work this time." },
+    ];
+    for (const miss of misses) {
+      await page.unroute(ONE_BUILD);
+      await answerWith(page, miss);
+      await pause(page);
+      await button(page, "Make this game").click();
+      await expect(page.getByRole("alert")).toContainText(miss.problem ?? "");
+      await expect(button(page, /^Take off/)).toHaveCount(3);
+      await expectMessageInSight(page);
+      await page.reload();
+      await expect(page.getByRole("alert")).toContainText(miss.problem ?? "");
+      await expect(button(page, /^Take off/)).toHaveCount(3);
+      await expectMessageInSight(page);
+    }
+
+    await page.unroute(BUILDS);
+    await page.route(BUILDS, (route) => route.abort());
+    await pause(page);
+    await button(page, "Make this game").click();
+    await expect(page.getByRole("alert")).toContainText("We can't reach Learnosaur.");
+    await expectMessageInSight(page);
+  });
 
 for (const percent of [100, 200])
   test(`nothing is cut off on the way to a game, with text at ${String(percent)}%`, async ({

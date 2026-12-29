@@ -168,7 +168,7 @@ export function Order(props: BoardProps<"order">) {
           say={[item.say ?? item.ask, ...mixed]}
           help={[PHRASES.whichPlate]}
           again={[item.say ?? item.ask]}
-          onLowScreen={listen ? "makes room" : "keeps room"}
+          all={content.items.map(({ ask, why }) => ({ text: ask, why }))}
         />
       )}
       <Stage ref={stage} ground={row.beside ? bodyHigh * 0.4 : room.block + 16}>

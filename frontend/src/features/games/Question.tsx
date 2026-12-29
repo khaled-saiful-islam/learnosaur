@@ -4,6 +4,7 @@ import { Hear } from "./Hear";
 import { NoVoice } from "./NoVoice";
 import { Paper } from "./Paper";
 import { PHRASES } from "./phrases";
+import { Unseen } from "./Unseen";
 import { useReadAloud } from "./useReadAloud";
 
 type QuestionProps = {
@@ -17,11 +18,8 @@ type QuestionProps = {
   help?: string[];
   /** Read after the reason, if the child asks to hear that again: what they still have to do */
   again?: string[];
-  /**
-   * On a low screen a reason would push everything below it down, just when a finger is there.
-   * `keeps room`: there's always room for one. `makes room`: it takes the question's place.
-   */
-  onLowScreen?: "grows" | "keeps room" | "makes room";
+  /** The big words of each item in this game, with its reason: the paper keeps room for them. */
+  all: { text: string; why: string }[];
 };
 
 /**
@@ -38,22 +36,16 @@ const sizeOf = (text: string) => {
 
 /** A speaker, and its words. With large text on a phone they lie below each other. */
 const ROW = "flex items-center justify-center gap-[16px] @max-[15rem]:flex-col @max-[15rem]:gap-1";
-
-const ROOM = {
-  grows: "low:min-h-24 sideways:min-h-16!",
-  "keeps room": "low:min-h-31 sideways:min-h-25!",
-  "makes room": "low:min-h-25 sideways:min-h-18!",
-};
+const ROWS = "grid content-center gap-2 low:gap-1";
+const HINT = "mt-0.5 text-lg";
+// A phone held sideways has room beside it, and none below.
+const NOT_QUITE =
+  "font-display text-[1.375rem] leading-tight text-balance low:text-[1.25rem] sideways:inline";
+const WHY =
+  "mt-0.5 text-lg leading-snug text-pretty low:text-[1.0625rem] low:leading-tight sideways:inline";
 
 /** What the child has to do now, and why the last move was wrong. Put it first in the board. */
-export function Question({
-  text,
-  hint,
-  say,
-  help = [],
-  again = [],
-  onLowScreen = "grows",
-}: QuestionProps) {
+export function Question({ text, hint, say, help = [], again = [], all }: QuestionProps) {
   const { phase, listen, why, done, onAsked } = useGame();
   const heading = useRef<HTMLHeadingElement>(null);
   const playing = phase === "playing";
@@ -70,36 +62,89 @@ export function Question({
   });
 
   if (!playing) return null;
+  // On a low screen the reason takes the question's place, so that the board keeps its room. But
+  // only where a child can do without: they can hear it again, or it's the same all the time.
+  const swaps = listen || all.every((it) => it.text === text);
   return (
     <Paper>
       <div
         aria-live="polite"
-        className={`@container grid content-center gap-2 low:gap-1 ${ROOM[onLowScreen]} ${listen ? "min-h-[9.75rem]" : "min-h-[8.25rem]"}`}
+        className={`@container grid items-center *:[grid-area:1/1] low:min-h-24 sideways:min-h-16! ${listen ? "min-h-[9.75rem]" : "min-h-[8.25rem]"}`}
       >
-        <div className={`${ROW} ${why && onLowScreen === "makes room" ? "low:hidden" : ""}`}>
-          {listen && <Hear name="Hear the question" texts={[...say, ...help]} />}
-          <div>
-            <h2 ref={heading} tabIndex={-1} className={`outline-none ${sizeOf(text)}`}>
-              {text}
-            </h2>
-            {!why && hint && <p className="mt-0.5 text-lg">{hint}</p>}
-          </div>
-        </div>
-        {why && (
-          <div key={why} className={`animate-note ${ROW}`}>
-            {listen && <Hear name="Hear why" texts={[PHRASES.notQuite, why, ...again]} />}
+        <div className={ROWS}>
+          <div className={`${ROW} ${why && swaps ? "low:hidden" : ""}`}>
+            {listen && <Hear name="Hear the question" texts={[...say, ...help]} />}
             <div>
-              <p className="font-display text-[1.375rem] leading-tight low:text-[1.25rem]">
-                {PHRASES.notQuite}
-              </p>
-              <p className="mt-0.5 text-lg leading-snug text-pretty low:text-[1.0625rem] low:leading-tight">
-                {why}
-              </p>
+              <h2 ref={heading} tabIndex={-1} className={`outline-none ${sizeOf(text)}`}>
+                {text}
+              </h2>
+              {!why && hint && <p className={HINT}>{hint}</p>}
             </div>
           </div>
-        )}
-        <NoVoice />
+          {why && (
+            <div key={why} className={`animate-note ${ROW}`}>
+              {listen && <Hear name="Hear why" texts={[PHRASES.notQuite, why, ...again]} />}
+              <div className="text-pretty">
+                <p className={NOT_QUITE}>{PHRASES.notQuite}</p> <p className={WHY}>{why}</p>
+              </div>
+            </div>
+          )}
+          <NoVoice />
+        </div>
+        {all.map((it, i) => (
+          <RoomFor key={i} {...it} hint={hint} listen={listen} swaps={swaps} />
+        ))}
       </div>
     </Paper>
+  );
+}
+
+type RoomForProps = {
+  text: string;
+  why: string;
+  hint: string | undefined;
+  listen: boolean;
+  swaps: boolean;
+};
+
+/**
+ * The same words in the same place, but nobody sees or hears them. So the paper is as tall as its
+ * tallest question with its reason from the start, and nothing below it moves when a reason comes,
+ * just when a finger is there. If that would be more than half the screen, the text is so large
+ * that the page is scrolled anyway.
+ */
+function RoomFor({ text, why, hint = "", listen, swaps }: RoomForProps) {
+  const speaker = listen && <span className="size-[64px] shrink-0" />;
+  const question = (
+    <Unseen words={text} className={`font-display leading-[1.08] ${sizeOf(text)}`} />
+  );
+  return (
+    <div
+      aria-hidden="true"
+      className="invisible grid max-h-[50svh] overflow-hidden *:[grid-area:1/1]"
+    >
+      <div className={ROWS}>
+        <div className={`${ROW} ${swaps ? "low:hidden" : ""}`}>
+          {speaker}
+          {question}
+        </div>
+        <div className={ROW}>
+          {speaker}
+          <div className="text-pretty">
+            <Unseen words={PHRASES.notQuite} className={NOT_QUITE} />{" "}
+            <Unseen words={why} className={WHY} />
+          </div>
+        </div>
+      </div>
+      {swaps && (
+        <div className={`${ROW} not-low:hidden`}>
+          {speaker}
+          <div>
+            {question}
+            <Unseen words={hint} className={HINT} />
+          </div>
+        </div>
+      )}
+    </div>
   );
 }

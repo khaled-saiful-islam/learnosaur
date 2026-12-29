@@ -2,6 +2,7 @@
 
 import json
 from collections.abc import Callable
+from dataclasses import replace
 from random import Random
 from typing import Any, Literal
 
@@ -499,6 +500,41 @@ async def test_pairs_that_fit_nowhere_are_left_out() -> None:
     assert sum(len(it) for it in found.values()) == 18 + len(found)
 
 
+async def test_a_number_that_two_names_are_true_of_is_not_on_a_table_with_both() -> None:
+    """In QA's game a child was told that 700 isn't divisible by 5. The model that had to say what
+    else fits had left it out."""
+    divisible = [
+        *(("Divisible by 5", str(n)) for n in (15, 35, 55, 85, 95)),
+        *(("Divisible by 10", str(n)) for n in (700, 230, 110, 340, 560)),
+        *(("Divisible by 2", str(n)) for n in (36, 28, 74, 52, 98)),
+    ]
+
+    def only_its_own(sent: dict[str, Any]) -> Reply:
+        return {
+            n: {
+                "right": [
+                    key
+                    for key, it in sent["choices"].items()
+                    if any(
+                        asked == f'What goes with "{left}"?' and it == r for left, r in divisible
+                    )
+                ]
+            }
+            for n, asked in sent["questions"].items()
+        }
+
+    ai = FakeAi(a_match([*HUNDRED[:20], *divisible]), solve=only_its_own)
+    result, _ = await make(ai, a_wish("match"))
+    found = tables(result)
+    assert set(divisible) & {pair for table in found.values() for pair in table}
+    for table in found.values():
+        for left, right in table:
+            if left.startswith("Divisible"):
+                by = int(left.split()[-1])
+                others = [it for _, it in table if it != right]
+                assert not [it for it in others if int(it) % by == 0]
+
+
 async def test_no_more_than_24_pairs_and_no_table_with_a_few() -> None:
     more = [(f"{n}.0", f"{100 - n}.0") for n in range(1, 11)]
     result, _ = await make(FakeAi(a_match([*HUNDRED[:20], *more])), a_wish("match"))
@@ -605,8 +641,9 @@ async def test_a_few_yes_or_no_questions_are_fine() -> None:
 
 
 async def test_large_numbers_are_written_in_one_way() -> None:
+    wish = replace(a_wish(), year=4)
     big = times(5, 1000, ask="5 × 1 000", right="5 000", wrong=["500", "50 000"], why="5 000.")
-    result, _ = await make(FakeAi(a_quick([big, *GOOD[:23]])))
+    result, _ = await make(FakeAi(a_quick([big, *GOOD[:23]])), wish)
     assert isinstance(result, Made)
     first = questions(result.content)[0]
     assert first.ask == "5 × 1,000"  # type: ignore[union-attr]
@@ -614,10 +651,21 @@ async def test_large_numbers_are_written_in_one_way() -> None:
     big = times(
         3, 500_000, ask="3 × 500 000", right="1 500 000", wrong=["150 000", "1 249 000"], why="Yes."
     )
-    result, _ = await make(FakeAi(a_quick([big, *GOOD[:23]])))
+    result, _ = await make(FakeAi(a_quick([big, *GOOD[:23]])), wish)
     assert isinstance(result, Made)
     first = questions(result.content)[0]
     assert set(first.choices) == {"1,500,000", "150,000", "1,249,000"}  # type: ignore[union-attr]
+
+
+async def test_a_question_that_says_its_answer_is_left_out() -> None:
+    ask = "The clock shows 3 o'clock. What time is it?"
+    given = times(3, 1, ask=ask, right="3 o'clock", wrong=["2 o'clock", "4 o'clock"])
+    ai = FakeAi(a_quick([given, *GOOD[:22]]), a_quick(GOOD[22:28]))
+    result, _ = await make(ai)
+    assert isinstance(result, Made)
+    assert "o'clock" not in result.content.model_dump_json()
+    (said,) = ai.briefs[1]["mistakes"]
+    assert "says the right answer" in said
 
 
 async def test_goals_as_nests_are_no_game() -> None:
@@ -631,7 +679,7 @@ async def test_goals_as_nests_are_no_game() -> None:
         for n in range(1, 13)
     ]
     written = {"type": "sort", "title": "T", "groups": ["Fives", "O'clock"], "questions": asked}
-    quick = a_quick([it | {"goal": "3Ni.07"} for it in GOOD[:26]])
+    quick = a_quick([it | {"goal": ("3Ni.07", "3Gt.01")[n % 2]} for n, it in enumerate(GOOD[:26])])
     ai = FakeAi(written, quick)
     result, _ = await make(ai, a_wish(None, (TABLES, clock)))
     assert isinstance(result, Made)
@@ -811,7 +859,9 @@ async def test_cards_in_the_wrong_order() -> None:
 
 async def test_with_more_goals_each_question_says_which() -> None:
     lost = times(9, 9, goal="9Xx.99")
-    result, _ = await make(FakeAi(a_quick([*GOOD[:25], lost])), a_wish("quick", (TABLES, ROUND)))
+    rounding = [it | {"goal": "3Np.05"} for it in GOOD[:8]]
+    ai = FakeAi(a_quick([*rounding, *GOOD[8:25], lost]))
+    result, _ = await make(ai, a_wish("quick", (TABLES, ROUND)))
     assert isinstance(result, Made)
     assert "9 × 9" not in result.content.model_dump_json()
 

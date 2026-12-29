@@ -169,7 +169,11 @@ export function Match(props: BoardProps<"match">) {
   const cue = first?.side === "top" ? "bottom" : "top";
   return (
     <>
-      <Question text={PHRASES.whichTwo} say={[PHRASES.whichTwo]} onLowScreen="makes room" />
+      <Question
+        text={PHRASES.whichTwo}
+        say={[PHRASES.whichTwo]}
+        all={pairs.map(({ why }) => ({ text: PHRASES.whichTwo, why }))}
+      />
       <Stage ref={stage} ground={Math.max(0, room.block - 6)}>
         <Family places={family} born={born} party={party} />
         <div style={{ height: halves.family }} className="shrink-0" />

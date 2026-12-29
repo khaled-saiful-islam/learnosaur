@@ -251,6 +251,21 @@ def _as_seen(part: object) -> object:
     return part
 
 
+def texts_of(question: Question) -> tuple[str, ...]:
+    """What a child reads in it, before they answer. A slip comes with what it should say."""
+    match question:
+        case SortItem():
+            return (question.text,)
+        case Pair():
+            return question.left, question.right
+        case OrderItem():
+            return question.ask, *question.cards
+        case SpotItem():
+            return question.ask, *question.lines, question.fix
+        case QuickItem():
+            return question.ask, *question.choices
+
+
 def texts_in(part: object) -> Iterator[str]:
     if isinstance(part, str):
         yield part

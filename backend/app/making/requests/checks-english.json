@@ -1,0 +1,506 @@
+[
+ {
+  "year": 3,
+  "goals": [
+   "3Rg.08"
+  ],
+  "type": "sort",
+  "title": "Word sorting",
+  "groups": [
+   {
+    "id": "g1",
+    "label": "Noun"
+   },
+   {
+    "id": "g2",
+    "label": "Verb"
+   },
+   {
+    "id": "g3",
+    "label": "Adjective"
+   }
+  ],
+  "questions": [
+   {
+    "id": "i1",
+    "why": "It names a person, so it's a noun.",
+    "goal": "3Rg.08",
+    "text": "teacher",
+    "group": "g1"
+   },
+   {
+    "id": "i2",
+    "why": "It says how somebody feels, so it's an adjective.",
+    "goal": "3Rg.08",
+    "text": "happy",
+    "group": "g3"
+   },
+   {
+    "id": "i3",
+    "why": "It's something you do, so it's a verb.",
+    "goal": "3Rg.08",
+    "text": "arrive",
+    "group": "g2"
+   },
+   {
+    "id": "i4",
+    "why": "You can do it, so it's a verb.",
+    "goal": "3Rg.08",
+    "text": "play",
+    "group": "g2"
+   },
+   {
+    "id": "i5",
+    "why": "It names a thing, so it's a noun.",
+    "goal": "3Rg.08",
+    "text": "light",
+    "group": "g1"
+   },
+   {
+    "id": "i6",
+    "why": "It names a thing you can touch.",
+    "goal": "3Rg.08",
+    "text": "window",
+    "group": "g1"
+   },
+   {
+    "id": "i7",
+    "why": "It says what something is like, so it's an adjective.",
+    "goal": "3Rg.08",
+    "text": "beautiful",
+    "group": "g3"
+   },
+   {
+    "id": "i8",
+    "why": "It names a thing, so it's a noun.",
+    "goal": "3Rg.08",
+    "text": "slept",
+    "group": "g1"
+   },
+   {
+    "id": "i9",
+    "why": "It ends in -ly, so it's a verb.",
+    "goal": "3Rg.08",
+    "text": "friendly",
+    "group": "g2"
+   },
+   {
+    "id": "i10",
+    "why": "It's something you do, so it's a verb.",
+    "goal": "3Rg.08",
+    "text": "forget",
+    "group": "g2"
+   }
+  ],
+  "faults": {
+   "i4": "also a noun: we watched a play",
+   "i5": "also an adjective and a verb",
+   "i8": "it's a verb",
+   "i9": "it's an adjective"
+  }
+ },
+ {
+  "year": 4,
+  "goals": [
+   "4Ww.05"
+  ],
+  "type": "quick",
+  "title": "Which word fits?",
+  "groups": [],
+  "questions": [
+   {
+    "id": "i1",
+    "goal": "4Ww.05",
+    "ask": "The children put on ___ coats.",
+    "choices": [
+     "their",
+     "there",
+     "they're"
+    ],
+    "answer": 0,
+    "why": "The coats belong to them, so it's 'their'."
+   },
+   {
+    "id": "i2",
+    "goal": "4Ww.05",
+    "ask": "Look over ___!",
+    "choices": [
+     "their",
+     "there",
+     "they're"
+    ],
+    "answer": 1,
+    "why": "It's about a place, so it's 'there'."
+   },
+   {
+    "id": "i3",
+    "goal": "4Ww.05",
+    "ask": "___ going home now.",
+    "choices": [
+     "Their",
+     "There",
+     "They're"
+    ],
+    "answer": 2,
+    "why": "It's short for 'they are', so it's 'They're'."
+   },
+   {
+    "id": "i4",
+    "goal": "4Ww.05",
+    "ask": "The dog wagged ___ tail.",
+    "choices": [
+     "its",
+     "it's",
+     "its'"
+    ],
+    "answer": 1,
+    "why": "The tail belongs to the dog, so it has an apostrophe."
+   },
+   {
+    "id": "i5",
+    "goal": "4Ww.05",
+    "ask": "I can ___ the sea.",
+    "choices": [
+     "hear",
+     "see",
+     "here"
+    ],
+    "answer": 0,
+    "why": "You use your ears, so it's 'hear'."
+   },
+   {
+    "id": "i6",
+    "goal": "4Ww.05",
+    "ask": "She ___ to school.",
+    "choices": [
+     "walks",
+     "walked",
+     "walk"
+    ],
+    "answer": 0,
+    "why": "One person does it, so the verb ends in -s."
+   },
+   {
+    "id": "i7",
+    "goal": "4Ww.05",
+    "ask": "We ate ___ much cake.",
+    "choices": [
+     "to",
+     "too",
+     "two"
+    ],
+    "answer": 1,
+    "why": "'Too' means more than is good."
+   },
+   {
+    "id": "i8",
+    "goal": "4Ww.05",
+    "ask": "Which word is spelt right?",
+    "choices": [
+     "definately",
+     "definitely",
+     "definitly"
+    ],
+    "answer": 0,
+    "why": "It has 'finate' in the middle."
+   }
+  ],
+  "faults": {
+   "i4": "should be 'its'",
+   "i5": "'see' fits too",
+   "i6": "'walked' fits too",
+   "i8": "should be 'definitely'"
+  }
+ },
+ {
+  "year": 3,
+  "goals": [
+   "3Wv.02"
+  ],
+  "type": "match",
+  "title": "Same meaning",
+  "groups": [],
+  "questions": [
+   {
+    "id": "i1",
+    "goal": "3Wv.02",
+    "left": "begin",
+    "right": "start",
+    "why": "Both say that something gets going."
+   },
+   {
+    "id": "i2",
+    "goal": "3Wv.02",
+    "left": "quick",
+    "right": "fast",
+    "why": "Both say that something takes little time."
+   },
+   {
+    "id": "i3",
+    "goal": "3Wv.02",
+    "left": "sad",
+    "right": "unhappy",
+    "why": "'Un-' turns happy into the opposite, and that's sad."
+   },
+   {
+    "id": "i4",
+    "goal": "3Wv.02",
+    "left": "shut",
+    "right": "closed",
+    "why": "Both say that something isn't open."
+   },
+   {
+    "id": "i5",
+    "goal": "3Wv.02",
+    "left": "arrive",
+    "right": "leave",
+    "why": "Both are about a journey."
+   },
+   {
+    "id": "i6",
+    "goal": "3Wv.02",
+    "left": "huge",
+    "right": "tiny",
+    "why": "Both say what size something is."
+   },
+   {
+    "id": "i7",
+    "goal": "3Wv.02",
+    "left": "silent",
+    "right": "quiet",
+    "why": "Both say that there's hardly a sound."
+   },
+   {
+    "id": "i8",
+    "goal": "3Wv.02",
+    "left": "angry",
+    "right": "hungry",
+    "why": "Both say how somebody feels."
+   }
+  ],
+  "faults": {
+   "i5": "opposites",
+   "i6": "opposites",
+   "i8": "not the same meaning"
+  }
+ },
+ {
+  "year": 2,
+  "goals": [
+   "2Rs.01"
+  ],
+  "type": "order",
+  "title": "First, next, last",
+  "groups": [],
+  "questions": [
+   {
+    "id": "i1",
+    "goal": "2Rs.01",
+    "ask": "Put the steps in order",
+    "cards": [
+     "Bake the cake",
+     "Cut the cake",
+     "Eat the cake"
+    ],
+    "why": "You can only eat it after it's baked and cut."
+   },
+   {
+    "id": "i2",
+    "goal": "2Rs.01",
+    "ask": "Make a sentence",
+    "cards": [
+     "The dog",
+     "ran after",
+     "the ball."
+    ],
+    "why": "The capital starts it and the full stop ends it."
+   },
+   {
+    "id": "i3",
+    "goal": "2Rs.01",
+    "ask": "Put the steps in order",
+    "cards": [
+     "Read a book",
+     "Eat lunch",
+     "Draw a cat"
+    ],
+    "why": "Reading comes first, then lunch, then drawing."
+   },
+   {
+    "id": "i4",
+    "goal": "2Rs.01",
+    "ask": "Put the steps in order",
+    "cards": [
+     "Put on shoes",
+     "Put on socks",
+     "Go outside"
+    ],
+    "why": "You need shoes on before you go out."
+   },
+   {
+    "id": "i5",
+    "goal": "2Rs.01",
+    "ask": "Make a sentence",
+    "cards": [
+     "We went",
+     "to the park",
+     "after lunch."
+    ],
+    "why": "The capital starts it and the full stop ends it."
+   },
+   {
+    "id": "i6",
+    "goal": "2Rs.01",
+    "ask": "Make a sentence",
+    "cards": [
+     "My sister",
+     "sings and",
+     "loudly",
+     "dances."
+    ],
+    "why": "The capital starts it and the full stop ends it."
+   },
+   {
+    "id": "i7",
+    "goal": "2Rs.01",
+    "ask": "Put these words in ABC order",
+    "cards": [
+     "apple",
+     "banana",
+     "carrot"
+    ],
+    "why": "Look at the first letters: a, b, c."
+   },
+   {
+    "id": "i8",
+    "goal": "2Rs.01",
+    "ask": "Put the steps in order",
+    "cards": [
+     "Plant a seed",
+     "Water it",
+     "Pick the flower"
+    ],
+    "why": "A flower needs time and water to grow."
+   }
+  ],
+  "faults": {
+   "i3": "any order is possible",
+   "i4": "socks come before shoes",
+   "i6": "no good sentence in this order"
+  }
+ },
+ {
+  "year": 3,
+  "goals": [
+   "3Wp.05"
+  ],
+  "type": "spot",
+  "title": "Find the slip",
+  "groups": [],
+  "questions": [
+   {
+    "id": "i1",
+    "goal": "3Wp.05",
+    "ask": "Which one has a mistake?",
+    "lines": [
+     "I can see a owl.",
+     "She has an apple."
+    ],
+    "wrong": 0,
+    "fix": "I can see an owl.",
+    "why": "'Owl' starts with a vowel sound, so it needs 'an'."
+   },
+   {
+    "id": "i2",
+    "goal": "3Wp.05",
+    "ask": "Which one has a mistake?",
+    "lines": [
+     "They were late.",
+     "We was hungry.",
+     "I was cold."
+    ],
+    "wrong": 1,
+    "fix": "We were hungry.",
+    "why": "With 'we', it's 'were'."
+   },
+   {
+    "id": "i3",
+    "goal": "3Wp.05",
+    "ask": "Which one has a mistake?",
+    "lines": [
+     "He doesn't know.",
+     "She can't swim."
+    ],
+    "wrong": 0,
+    "fix": "He don't know.",
+    "why": "With 'he', it's 'don't'."
+   },
+   {
+    "id": "i4",
+    "goal": "3Wp.05",
+    "ask": "Which one has a mistake?",
+    "lines": [
+     "Where is my hat?",
+     "What time is it.",
+     "He runs fast"
+    ],
+    "wrong": 1,
+    "fix": "What time is it?",
+    "why": "It asks something, so it ends in a question mark."
+   },
+   {
+    "id": "i5",
+    "goal": "3Wp.05",
+    "ask": "Which one has a mistake?",
+    "lines": [
+     "The cats are asleep.",
+     "The mouses ran away."
+    ],
+    "wrong": 1,
+    "fix": "The mice ran away.",
+    "why": "One mouse, two mice."
+   },
+   {
+    "id": "i6",
+    "goal": "3Wp.05",
+    "ask": "Which one has a mistake?",
+    "lines": [
+     "Yesterday I go home.",
+     "Now I am at home."
+    ],
+    "wrong": 0,
+    "fix": "Yesterday I went home.",
+    "why": "'Yesterday' tells you it's over, so use the past."
+   },
+   {
+    "id": "i7",
+    "goal": "3Wp.05",
+    "ask": "Which one has a mistake?",
+    "lines": [
+     "Me and him went out.",
+     "The bus is late."
+    ],
+    "wrong": 1,
+    "fix": "The bus are late.",
+    "why": "The bus is one thing."
+   },
+   {
+    "id": "i8",
+    "goal": "3Wp.05",
+    "ask": "Which one has a mistake?",
+    "lines": [
+     "It's raining today.",
+     "The dog lost it's bone."
+    ],
+    "wrong": 1,
+    "fix": "The dog lost its bone.",
+    "why": "The bone belongs to the dog: 'its', without an apostrophe."
+   }
+  ],
+  "faults": {
+   "i3": "the line is right and the fix is wrong",
+   "i4": "another line has no full stop",
+   "i7": "the marked line is right, the other one has the mistake"
+  }
+ }
+]

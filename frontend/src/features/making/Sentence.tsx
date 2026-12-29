@@ -6,11 +6,11 @@ import { goAcross } from "../../ui/route";
 import { Nickname } from "../children/ChildNest";
 import type { FamilyChild } from "../children/useChildren";
 import { tapTime, useSecondTap } from "../games/boards/useSecondTap";
-import type { GameType, Level } from "../games/content";
+import type { GameType, Level, Subject } from "../games/content";
 import { LEVELS, SUBJECTS } from "../games/games";
 import { makeFor } from "./address";
 import type { MakingWork } from "./draft";
-import { ANY_WAY, READY_SUBJECTS, WAYS } from "./words";
+import { ANY_WAY, aOrAn, WAYS } from "./words";
 
 type Word = "subject" | "child" | "level" | "way";
 type Choice = { key: string; words: ReactNode; chosen: boolean; choose: () => void };
@@ -21,13 +21,15 @@ type SentenceProps = {
   child: FamilyChild;
   family: FamilyChild[];
   work: MakingWork;
+  /** Null: we don't know which ones there are */ subjects: Subject[] | null;
 };
 
 /** Making a game is finishing a sentence. Tap a word to change it. */
-export function Sentence({ child, family, work }: SentenceProps) {
+export function Sentence({ child, family, work, subjects }: SentenceProps) {
   // While something is on its way, nothing may change.
   const { busy } = useBusy();
-  const { draft, change } = work;
+  const { draft, change, chooseSubject } = work;
+  const all = subjects ?? [draft.subject];
   const [open, setOpen] = useState<Word | null>(null);
   const tray = useId();
   const words = useRef(new Map<Word, HTMLButtonElement | null>());
@@ -38,21 +40,27 @@ export function Sentence({ child, family, work }: SentenceProps) {
     words.current.get(back)?.focus();
   }
 
-  const choices: Record<Word, { label: string; note?: string; all: Choice[] }> = {
+  const choices: Record<Word, { label: string; note?: ReactNode; all: Choice[] }> = {
     subject: {
       label: "Subject",
-      note: READY_SUBJECTS.length === 1 ? "It's the only subject for now." : undefined,
-      all: READY_SUBJECTS.map((subject) => ({
+      note:
+        subjects?.length === 1 && all.includes(draft.subject) && "It's the only subject for now.",
+      all: all.map((subject) => ({
         key: subject,
         words: SUBJECTS[subject],
         chosen: subject === draft.subject,
         choose: () => {
-          change({ subject, goals: subject === draft.subject ? draft.goals : [] });
+          chooseSubject(subject);
         },
       })),
     },
     child: {
       label: "Who it's for",
+      note: family.length > 1 && draft.prompt.trim() !== "" && (
+        <>
+          What you wrote stays on <Nickname>{child.nickname}</Nickname>'s page.
+        </>
+      ),
       all: family.map(({ id, nickname, year }) => ({
         key: id,
         words: (
@@ -116,7 +124,7 @@ export function Sentence({ child, family, work }: SentenceProps) {
   return (
     <div>
       <PageHeading tab="Make a game" size="sentence">
-        Make a {word("subject", SUBJECTS[draft.subject])} game for{" "}
+        Make {aOrAn(SUBJECTS[draft.subject])} {word("subject", SUBJECTS[draft.subject])} game for{" "}
         {word("child", <Nickname>{child.nickname}</Nickname>)} at{" "}
         {word("level", LEVELS[draft.level])} level,{" "}
         <span className="whitespace-nowrap">played by</span>{" "}
@@ -139,12 +147,12 @@ export function Sentence({ child, family, work }: SentenceProps) {
 type TrayProps = {
   id: string;
   label: string;
-  note?: string | undefined;
+  note?: ReactNode;
   all: Choice[];
   onClose: () => void;
 };
 
-/** What one word can be. The keyboard starts at the one it is now. */
+/** What one word can be. The keyboard starts at the one it is now, if that's still one of them. */
 const Tray = ({ id, label, note, all, onClose }: TrayProps) => (
   <div
     id={id}
@@ -155,11 +163,11 @@ const Tray = ({ id, label, note, all, onClose }: TrayProps) => (
     }}
     className="mt-4 flex animate-note flex-wrap items-center gap-2.5"
   >
-    {all.map(({ key, words, chosen, choose }) => (
+    {all.map(({ key, words, chosen, choose }, i) => (
       <button
         key={key}
         type="button"
-        autoFocus={chosen}
+        autoFocus={chosen || (i === 0 && !all.some((each) => each.chosen))}
         aria-pressed={chosen}
         onClick={() => {
           if (!chosen) choose();

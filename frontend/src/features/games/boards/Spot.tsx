@@ -113,6 +113,8 @@ export function Spot({ content, order, onTry, phase, listen, voice, calm }: Boar
           hint={PHRASES.whichStone}
           say={[item.say ?? item.ask, ...item.lines]}
           help={[PHRASES.whichStone]}
+          again={[item.say ?? item.ask]}
+          all={content.items.map(({ ask, why }) => ({ text: ask, why }))}
         />
       )}
       <Stage ref={stage} ground={GROUND}>
@@ -154,7 +156,7 @@ export function Spot({ content, order, onTry, phase, listen, voice, calm }: Boar
               aria-label="Stones"
               // A tap only goes on now, also on the last one.
               data-go-on={found ? "" : undefined}
-              className="relative grid auto-rows-[minmax(var(--row),auto)] content-end gap-3.5 [--row:clamp(84px,10.5vh,124px)] short:gap-[10px] short:[--row:64px] sideways:gap-2 sideways:[--row:64px] [@media(min-height:760px)]:min-h-[calc(var(--rows)*(var(--row)+14px)-14px)]"
+              className="@container relative grid auto-rows-[minmax(var(--row),auto)] content-end gap-3.5 [--row:clamp(84px,10.5vh,124px)] short:gap-[10px] short:[--row:64px] sideways:gap-2 sideways:[--row:56px] [@media(min-height:760px)]:min-h-[calc(var(--rows)*(var(--row)+14px)-14px)]"
               style={{ ["--rows" as string]: rows }}
             >
               {item?.lines.map((line, stone) => (

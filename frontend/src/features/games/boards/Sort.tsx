@@ -96,6 +96,8 @@ export function Sort({
           hint={PHRASES.whichNest}
           say={[item.say ?? item.text]}
           help={[PHRASES.whichNest, ...labels]}
+          again={[item.say ?? item.text]}
+          all={content.items}
         />
       )}
       <Stage ref={stage} ground={place.ground}>

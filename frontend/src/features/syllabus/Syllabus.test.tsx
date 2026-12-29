@@ -5,7 +5,7 @@ import { App } from "../../App";
 import { pass } from "../../test/clock";
 import { AINA, DANISH } from "../../test/family";
 import { lookAgain } from "../../test/lookAgain";
-import { fakeServer, LET_IN, me } from "../../test/server";
+import { fakeServer, LET_IN, me, OFFERED, offering, type Sent } from "../../test/server";
 import { madeUp } from "../../test/syllabus";
 import type { Syllabus } from "./syllabus";
 
@@ -16,7 +16,11 @@ const link = (name: string | RegExp) => screen.findByRole("link", { name });
 const years = () => screen.findByRole("navigation", { name: "Years" });
 const year = async (name: string) => within(await years()).getByRole("link", { name });
 const meadow = () => screen.findByRole("navigation", { name: "Tap a flower to find a topic" });
-const listOf = (year: number) => `GET /api/syllabus/maths?year=${String(year)}`;
+const listOf = (year: number, subject = "maths") =>
+  `GET /api/syllabus/${subject}?year=${String(year)}`;
+const subjects = async () => within(await screen.findByRole("navigation", { name: "Subjects" }));
+const namesOfSubjects = async () =>
+  (await subjects()).getAllByRole("link").map(({ textContent }) => textContent);
 
 const YEAR_3 = madeUp(3);
 const topicsIn = ({ areas }: Syllabus) => areas.flatMap(({ topics }) => topics);
@@ -27,6 +31,10 @@ const painted = (line: Element, colour: "yolk" | "mark") =>
 /** The code of the first line of a year. It's only there when that year's list is. */
 const firstOf = (year: number) => linesIn(madeUp(year))[0]?.code ?? "";
 const [LAST_TOPIC = { name: "", objectives: [] }] = topicsIn(YEAR_3).slice(-1);
+
+const syllabus = (sent: Sent[]) =>
+  sent.map(({ route }) => route).filter((route) => route.includes("syllabus"));
+const NOT_READY = { status: 404, body: { detail: "The list for this subject isn't ready yet." } };
 
 type Routes = Parameters<typeof fakeServer>[0];
 function open(address = `/syllabus#${AINA.id}/maths`, routes: Routes = {}) {
@@ -42,7 +50,9 @@ function open(address = `/syllabus#${AINA.id}/maths`, routes: Routes = {}) {
   render(<App />);
   return {
     user: userEvent.setup(),
-    listsAsked: () => sent.map(({ route }) => route).filter((route) => route.includes("syllabus")),
+    /** Not counting the question which other subjects there are */
+    listsAsked: () => syllabus(sent).filter((route) => route !== OFFERED),
+    subjectsAsked: () => syllabus(sent).filter((route) => route === OFFERED),
   };
 }
 
@@ -63,7 +73,7 @@ beforeEach(() => {
 
 test("a parent goes from a child's nest to what they learn this year, and back", async () => {
   const { user } = open("/parent");
-  await user.click(await link("What Aina learns in Maths"));
+  await user.click(await link("What Aina learns"));
   expect(await heading("What Aina learns in Maths", 1)).toHaveFocus();
   expect(window.location.pathname + window.location.hash).toBe(`/syllabus#${AINA.id}/maths`);
   expect(document.title).toBe("Maths, Year 3 | Learnosaur");
@@ -75,7 +85,7 @@ test("a parent goes from a child's nest to what they learn this year, and back",
 test("each child's own name and year come with their list", async () => {
   const { user, listsAsked } = open("/parent");
   await user.click(await button(/Danish/));
-  await user.click(await link("What Danish learns in Maths"));
+  await user.click(await link("What Danish learns"));
   expect(await heading("What Danish learns in Maths", 1)).toBeVisible();
   expect(await screen.findByText(firstOf(5))).toBeVisible();
   expect(new Set(listsAsked())).toEqual(new Set([listOf(5)]));
@@ -201,7 +211,7 @@ test.each([false, true])(
 
 test("another year is named clearly, and Back still leads to the nests", async () => {
   const { user } = open("/parent");
-  await user.click(await link("What Aina learns in Maths"));
+  await user.click(await link("What Aina learns"));
   expect(await year("Year 3")).toHaveAttribute("aria-current", "page");
   await user.click(await year("Year 5"));
   expect(await heading("What Year 5 learns in Maths", 1)).toHaveFocus();
@@ -221,7 +231,7 @@ test("another year is named clearly, and Back still leads to the nests", async (
 
 test("the button back works after looking at another year", async () => {
   const { user } = open("/parent");
-  await user.click(await link("What Aina learns in Maths"));
+  await user.click(await link("What Aina learns"));
   await user.click(await year("Year 5"));
   await user.click(await button("Back to nests"));
   expect(await heading("What will they play next?")).toBeVisible();
@@ -253,9 +263,9 @@ test.each([
   ["a subject that doesn't exist", `#${AINA.id}/toString`],
   ["nothing at all", ""],
 ])("an address with %s leads to the nests", async (_, step) => {
-  const { listsAsked } = open(`/syllabus${step}`);
+  const { listsAsked, subjectsAsked } = open(`/syllabus${step}`);
   expect(await heading("What will they play next?")).toBeVisible();
-  expect(listsAsked()).toEqual([]);
+  expect([...listsAsked(), ...subjectsAsked()]).toEqual([]);
 });
 
 test("a slow list never comes in under another year's name", async () => {
@@ -374,13 +384,13 @@ test("signed out meanwhile: the page closes", async () => {
 test.each(["child", "device"] as const)(
   "a %s sees no list, only a place for the parent's password. Then it opens here",
   async (role) => {
-    const { user, listsAsked } = open(undefined, {
+    const { user, listsAsked, subjectsAsked } = open(undefined, {
       "GET /api/me": me(role),
       "POST /api/parent-session": LET_IN,
     });
     const password = await screen.findByLabelText("Your password");
     expect(screen.queryByText(/Aina/)).not.toBeInTheDocument();
-    expect(listsAsked()).toEqual([]);
+    expect([...listsAsked(), ...subjectsAsked()]).toEqual([]);
     await user.type(password, "dino-eggs-42");
     await user.click(await button("Open"));
     expect(await screen.findByText(firstOf(3))).toBeVisible();
@@ -388,12 +398,12 @@ test.each(["child", "device"] as const)(
 );
 
 test("a guest is asked to sign in", async () => {
-  const { listsAsked } = open(undefined, {
+  const { listsAsked, subjectsAsked } = open(undefined, {
     "GET /api/me": me("guest"),
     "GET /api/device/children": { body: [] },
   });
   expect(await heading("Welcome back")).toBeVisible();
-  expect(listsAsked()).toEqual([]);
+  expect([...listsAsked(), ...subjectsAsked()]).toEqual([]);
 });
 
 test("the keyboard reaches everything: years, flowers, then the way back up", async () => {
@@ -416,4 +426,121 @@ test("the keyboard reaches everything: years, flowers, then the way back up", as
   expect(await heading(LAST_TOPIC.name, 3)).toHaveFocus();
   await user.tab();
   expect(screen.getAllByRole("button", { name: "All topics" }).at(-1)).toHaveFocus();
+});
+
+/** English is offered too. */
+const WITH_ENGLISH = {
+  [OFFERED]: offering("maths", "english"),
+  [listOf(3, "english")]: { body: madeUp(3, "english") },
+  [listOf(5, "english")]: { body: madeUp(5, "english") },
+};
+
+test("with more than one subject, each is one tap away, and it stays in the same year", async () => {
+  const { user, listsAsked, subjectsAsked } = open(undefined, WITH_ENGLISH);
+  expect(await namesOfSubjects()).toEqual(["Maths", "English"]);
+  expect((await subjects()).getByRole("link", { name: "Maths" })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+  const before = window.history.length;
+  await user.click((await subjects()).getByRole("link", { name: "English" }));
+  expect(await heading("What Aina learns in English", 1)).toHaveFocus();
+  expect(await screen.findByText(firstOf(3))).toBeVisible();
+  expect(listsAsked().at(-1)).toBe(listOf(3, "english"));
+  expect(window.location.hash).toBe(`#${AINA.id}/english`);
+  expect(document.title).toBe("English, Year 3 | Learnosaur");
+  // It's still the same page: Back leaves it.
+  expect(window.history.length).toBe(before);
+
+  await user.click(await year("Year 5"));
+  expect(await heading("What Year 5 learns in English", 1)).toBeVisible();
+  await user.click((await subjects()).getByRole("link", { name: "Maths" }));
+  expect(await heading("What Year 5 learns in Maths", 1)).toBeVisible();
+  expect(window.location.hash).toBe(`#${AINA.id}/maths/5`);
+  // One question is enough, and no list is asked for that nobody looks at.
+  expect(subjectsAsked()).toHaveLength(1);
+  expect(listsAsked()).toEqual([listOf(3), listOf(3, "english"), listOf(5, "english"), listOf(5)]);
+});
+
+test("a subject this page doesn't know yet is left out", async () => {
+  open(undefined, { ...WITH_ENGLISH, [OFFERED]: offering("maths", "music", "english") });
+  expect(await namesOfSubjects()).toEqual(["Maths", "English"]);
+});
+
+test("with one subject there's nothing to choose, so nothing is there", async () => {
+  open();
+  await screen.findByText(firstOf(3));
+  expect(screen.queryByRole("navigation", { name: "Subjects" })).toBeNull();
+});
+
+test("the page opens when it knows the subjects, so nothing moves from under a finger", async () => {
+  let answer: () => void = () => undefined;
+  open(undefined, {
+    ...WITH_ENGLISH,
+    [OFFERED]: () =>
+      new Promise((resolve) => {
+        answer = () => {
+          resolve(offering("maths", "english"));
+        };
+      }),
+  });
+  await pass(20);
+  expect(screen.queryByRole("navigation", { name: "Years" })).toBeNull();
+  answer();
+  expect(await subjects()).toBeDefined();
+  expect(await years()).toBeVisible();
+});
+
+test("a subject whose list isn't ready shows no years, and the way to the others", async () => {
+  const { user } = open(`/syllabus#${AINA.id}/science`, {
+    ...WITH_ENGLISH,
+    [listOf(3, "science")]: NOT_READY,
+  });
+  expect(await screen.findByText(NOT_READY.body.detail)).toBeVisible();
+  expect(await namesOfSubjects()).toEqual(["Maths", "English"]);
+  expect(screen.queryByRole("navigation", { name: "Years" })).toBeNull();
+  expect(screen.queryByText(/Look at any year/)).toBeNull();
+  await user.click((await subjects()).getByRole("link", { name: "Maths" }));
+  expect(await screen.findByText(firstOf(3))).toBeVisible();
+  expect(await years()).toBeVisible();
+});
+
+test("a subject that's taken away while its list is open: the page says so, and leads on", async () => {
+  const { user } = open(`/syllabus#${AINA.id}/english`, {
+    [OFFERED]: [offering("maths", "english"), offering("maths")],
+    [listOf(3, "english")]: [{ body: madeUp(3, "english") }, NOT_READY],
+  });
+  expect(await screen.findByText(firstOf(3))).toBeVisible();
+  lookAgain();
+  expect(await screen.findByText(NOT_READY.body.detail)).toBeVisible();
+  // Only one is left, and it's another one, so it's still something to choose.
+  await waitFor(async () => {
+    expect(await namesOfSubjects()).toEqual(["Maths"]);
+  });
+  expect(screen.queryByRole("navigation", { name: "Years" })).toBeNull();
+  await user.click((await subjects()).getByRole("link", { name: "Maths" }));
+  expect(await heading("What Aina learns in Maths", 1)).toBeVisible();
+  expect(await screen.findByText(firstOf(3))).toBeVisible();
+  expect(screen.queryByRole("navigation", { name: "Subjects" })).toBeNull();
+});
+
+test.each([
+  ["without internet", noInternet],
+  ["with trouble at the server", { status: 500, body: {} }],
+  ["with a server that's older than this page", { status: 404, body: { detail: "Not Found" } }],
+])("%s this subject opens, and the others come later", async (_, trouble) => {
+  open(undefined, { ...WITH_ENGLISH, [OFFERED]: [trouble, offering("maths", "english")] });
+  expect(await screen.findByText(firstOf(3))).toBeVisible();
+  expect(screen.queryByRole("alert")).toBeNull();
+  expect(screen.queryByRole("navigation", { name: "Subjects" })).toBeNull();
+  lookAgain();
+  expect(await namesOfSubjects()).toEqual(["Maths", "English"]);
+});
+
+test("the subjects stay when the internet goes", async () => {
+  open(undefined, { ...WITH_ENGLISH, [OFFERED]: [offering("maths", "english"), noInternet] });
+  expect(await namesOfSubjects()).toEqual(["Maths", "English"]);
+  lookAgain();
+  await pass(20);
+  expect(await namesOfSubjects()).toEqual(["Maths", "English"]);
 });

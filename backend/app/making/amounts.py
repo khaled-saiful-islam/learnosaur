@@ -98,6 +98,11 @@ _TOKEN = re.compile(
     re.VERBOSE,
 )
 
+_DIGITS = re.compile(r"\d+(?:[.,:/]\d+)*")
+_THOUSANDS = re.compile(r"\d{1,3}(?:,\d{3})+")
+_A_NUMBER_WORD = f"(?:{'|'.join(sorted([*_WORDS, *_LARGE], key=len, reverse=True))})"
+_NUMBER_WORDS = re.compile(rf"\b{_A_NUMBER_WORD}(?:(?: and)? {_A_NUMBER_WORD})*\b")
+
 
 @dataclass(frozen=True)
 class Amount:
@@ -137,6 +142,19 @@ def read_number(text: str) -> Fraction | None:
         return _Reader(_tokens(tidy(text).rstrip(" .!"))).only_a_number()
     except (_UnreadableError, ZeroDivisionError):
         return None
+
+
+def whole_numbers_in(text: str) -> list[int]:
+    """All that are somewhere in it, also in words. Not those in 2:30, 3/4 or 0.25."""
+    line = tidy(text)
+    # "1,000" is one number, and "7,8,9" are three.
+    digits = [
+        number
+        for it in _DIGITS.findall(line)
+        for number in ([it.replace(",", "")] if _THOUSANDS.fullmatch(it) else it.split(","))
+    ]
+    in_words = (read_number(it[0]) for it in _NUMBER_WORDS.finditer(line))
+    return [int(it) for it in digits if it.isdecimal()] + [int(it) for it in in_words if it]
 
 
 def unit(word: str) -> Amount | None:

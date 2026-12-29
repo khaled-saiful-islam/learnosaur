@@ -82,6 +82,13 @@ HARD = {
     "10-15": "ten to fifteen",
     "The ratio is 2:3.": "The ratio is two to three.",
     "3D shapes": "three D shapes",
+    # English, Science and Computing
+    "Yesterday I ___ my toy to school.": "Yesterday I blank my toy to school.",
+    "r__n": "r blank n",
+    "photosynthesis": "photosynthesis",
+    "The binary number 101 is 5.": "The binary number one zero one is five.",
+    "1010 in binary": "one zero one zero in binary",
+    "Repeat 4 times: hop, clap": "Repeat four times: hop, clap",
     "345,678 to the nearest 1,000: 346,000": (
         "three hundred and forty-five thousand six hundred and seventy-eight"
         " to the nearest one thousand: three hundred and forty-six thousand"

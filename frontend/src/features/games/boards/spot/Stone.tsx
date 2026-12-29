@@ -3,6 +3,7 @@ import { Fossil } from "../../../../ui/art/Fossils";
 import { C, Dot, Leaf, range, Rosette } from "../../../../ui/art/paint";
 import { Hear } from "../../Hear";
 import { PHRASES } from "../../phrases";
+import { Unseen } from "../../Unseen";
 import { CRACKS, edgeOf, PIECES } from "./shapes";
 
 export const SANDS = [C.sun, C.pink, C.ray, C.pink];
@@ -53,6 +54,9 @@ const Words = ({ children }: { children: string }) => (
 );
 
 type FaceProps = { stone: number; line: string; isFine?: boolean };
+// Below the line. A phone held sideways has room beside it, and none below.
+const LINE_AND_MARK =
+  "sideways:flex sideways:flex-wrap sideways:items-center sideways:justify-center sideways:gap-x-4";
 const Face = ({ stone, line, isFine = false }: FaceProps) => (
   <>
     <Rock
@@ -61,18 +65,26 @@ const Face = ({ stone, line, isFine = false }: FaceProps) => (
       edge={isFine ? C.grass : C.rose}
     />
     <Print stone={stone} />
-    <span
-      className={`relative grid min-h-full place-content-center px-[20px] sm:px-[48px] ${isFine ? "py-1" : "py-3"}`}
-    >
-      <Words>{line}</Words>
-      {isFine && (
-        <span className="animate-note mt-0.5 flex items-center justify-center gap-[6px] text-base leading-tight">
-          <svg viewBox="0 0 40 40" className="w-[20px] shrink-0 overflow-visible">
-            <Rosette x={20} y={20} r={20} count={8} petal={C.verm} heart={C.ink} seed={C.yolk} />
-          </svg>
-          {PHRASES.noMistakeHere}
-        </span>
-      )}
+    <span className="relative grid min-h-full place-content-center items-center px-[20px] py-1 *:[grid-area:1/1] sm:px-[48px]">
+      <span className={isFine ? LINE_AND_MARK : "py-2 sideways:py-0"}>
+        <Words>{line}</Words>
+        {isFine && (
+          <span className="animate-note mt-0.5 flex items-center justify-center gap-[6px] text-base leading-tight">
+            <svg viewBox="0 0 40 40" className="w-[20px] shrink-0 overflow-visible">
+              <Rosette x={20} y={20} r={20} count={8} petal={C.verm} heart={C.ink} seed={C.yolk} />
+            </svg>
+            {PHRASES.noMistakeHere}
+          </span>
+        )}
+      </span>
+      {/* Its room is there from the start, or the stones below would move when it comes. */}
+      <span className={`invisible ${LINE_AND_MARK}`}>
+        <Unseen words={line} className={`text-balance ${sizeOf(line)}`} />
+        <Unseen
+          words={PHRASES.noMistakeHere}
+          className="mt-0.5 pl-[26px] text-base leading-tight"
+        />
+      </span>
     </span>
   </>
 );
@@ -160,7 +172,7 @@ export function Stone(props: StoneProps) {
   const words = fix ?? line;
   return (
     <li
-      className={`grid items-center gap-[10px] ${listen ? "grid-cols-[1fr_auto]" : ""} ${fix === null ? "" : "relative z-10"}`}
+      className={`grid items-center gap-[10px] ${listen ? "grid-cols-[1fr_auto] @max-[13rem]:grid-cols-1 @max-[13rem]:justify-items-center @max-[13rem]:*:first:w-full" : ""} ${fix === null ? "" : "relative z-10"}`}
     >
       <button
         type="button"
@@ -169,7 +181,7 @@ export function Stone(props: StoneProps) {
         aria-description={isFine ? PHRASES.noMistakeHere : undefined}
         aria-disabled={asleep || isFine}
         onClick={onChoose}
-        className={`relative grid h-full min-h-16 text-center transition-[scale] duration-150 focus-visible:outline-yolk active:scale-98 ${lit ? "scale-103" : ""}`}
+        className={`relative grid h-full min-h-16 text-center sideways:min-h-14 transition-[scale] duration-150 focus-visible:outline-yolk active:scale-98 ${lit ? "scale-103" : ""}`}
       >
         {fix === null ? (
           <span

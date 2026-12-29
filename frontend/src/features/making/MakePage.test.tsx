@@ -11,7 +11,9 @@ import {
   TO_PICK,
   TOGETHER,
 } from "../../test/making";
-import { me } from "../../test/server";
+import { lookAgain } from "../../test/lookAgain";
+import { me, OFFERED, offering } from "../../test/server";
+import { madeUp } from "../../test/syllabus";
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -22,7 +24,7 @@ afterEach(() => {
 });
 
 const HERE = `/make#${AINA.id}`;
-const SENTENCE = /^Make a .+ game for .+ at .+ level, played by .+$/;
+const SENTENCE = /^Make an? .+ game for .+ at .+ level, played by .+$/;
 const sentence = async () => (await heading(SENTENCE)).textContent.replaceAll("\u00a0", " ");
 /** A word of the sentence, not one of the choices below it */
 const word = async (name: string) => within(await heading(SENTENCE)).getByRole("button", { name });
@@ -131,10 +133,12 @@ test("another child has another year, with other goals", async () => {
   expect(await sentence()).toContain("for Danish at");
   expect(screen.queryByText(FIRST.words)).toBeNull();
   expect(await button(/from Year 5 Maths/)).toBeVisible();
-  expect(await promptBox()).toHaveValue("Eggs");
+  // What they wrote was for Aina.
+  expect(await promptBox()).toHaveValue("");
+  await user.type(await promptBox(), "Sharks");
   await user.click(await button("Make this game"));
   await heading("Making a game for Danish");
-  expect(asks()).toMatchObject([{ year: 5, goals: [], prompt: "Eggs" }]);
+  expect(asks()).toMatchObject([{ year: 5, goals: [], prompt: "Sharks" }]);
 });
 
 test("nothing to make yet: the page says what to do, and asks for nothing", async () => {
@@ -341,4 +345,86 @@ test("a browser that keeps nothing can still make a game", async () => {
 test("the page is only for a parent", async () => {
   openMaking(HERE, undefined, { "GET /api/me": me("device") });
   expect(await heading("For parents")).toBeVisible();
+});
+
+const WITH_ENGLISH = {
+  [OFFERED]: offering("maths", "english"),
+  "GET /api/syllabus/english?year=3": { body: madeUp(3, "english") },
+};
+
+test("another subject can be chosen, and the page then talks about that one", async () => {
+  const { user, asks } = openMaking(HERE, [{}], WITH_ENGLISH);
+  expect(await promptBox()).toHaveAttribute("placeholder", expect.stringMatching(/numbers/));
+  await user.click(await word("Maths"));
+  await choices("Subject").findByRole("button", { name: "English" });
+  const all = choices("Subject").getAllByRole("button");
+  expect(all.map(({ textContent }) => textContent)).toEqual(["Maths", "English"]);
+  expect(screen.queryByText("It's the only subject for now.")).toBeNull();
+  await user.click(choices("Subject").getByRole("button", { name: "English" }));
+  expect(await sentence()).toBe(
+    "Make an English game for Aina at Medium level, played by whatever fits best",
+  );
+  expect(await word("English")).toHaveFocus();
+  expect(await promptBox()).toHaveAttribute("placeholder", expect.not.stringMatching(/numbers/));
+
+  await user.click(await button("Pick what to practise from Year 3 English"));
+  expect(await screen.findByText("Pick up to 3 things from Year 3 English.")).toBeVisible();
+  await user.click(await goalBox(FIRST.code));
+  await user.click(await button("Done"));
+  await user.click(await button("Make this game"));
+  await heading("Making a game for Aina");
+  expect(asks()).toMatchObject([{ subject: "english", goals: [FIRST.code] }]);
+  expect(await screen.findByText(/^English for Year 3, Medium/)).toBeVisible();
+});
+
+test.each([
+  ["it takes long", () => new Promise<never>(() => undefined)],
+  ["it doesn't work", { status: 500, body: {} }],
+])("until we know the other subjects, the one that's chosen is there: %s", async (_, answer) => {
+  const { user } = openMaking(HERE, [{}], { [OFFERED]: answer });
+  await user.click(await word("Maths"));
+  expect(choices("Subject").getAllByRole("button")).toHaveLength(1);
+  // That it's the only one would be a guess.
+  expect(screen.queryByText("It's the only subject for now.")).toBeNull();
+});
+
+test("a subject that isn't offered any more: the page says so, and keeps their words", async () => {
+  const first = openMaking(HERE, [{}], WITH_ENGLISH);
+  await first.user.click(await word("Maths"));
+  await first.user.click(await choices("Subject").findByRole("button", { name: "English" }));
+  await first.user.type(await promptBox(), "Eggs for tea");
+  expect(screen.queryByText(/^We can't make/)).toBeNull();
+  first.unmount();
+
+  const { user, asks } = openMaking(HERE, [{}], {
+    "GET /api/syllabus/english?year=3": { status: 404, body: { detail: "It isn't ready yet." } },
+  });
+  expect(await screen.findByText(/^We can't make/)).toHaveTextContent(
+    "We can't make English games right now. Tap “English” to choose another subject.",
+  );
+  await user.click(await word("English"));
+  // The keyboard starts at the first one, because none of them is chosen.
+  expect(choices("Subject").getByRole("button", { name: "Maths" })).toHaveFocus();
+  expect(choices("Subject").getAllByRole("button")).toHaveLength(1);
+  expect(screen.queryByText("It's the only subject for now.")).toBeNull();
+  await user.click(choices("Subject").getByRole("button", { name: "Maths" }));
+  expect(await sentence()).toMatch(/^Make a Maths game/);
+  expect(screen.queryByText(/^We can't make/)).toBeNull();
+  expect(await promptBox()).toHaveValue("Eggs for tea");
+  await user.click(await button("Make this game"));
+  await heading("Making a game for Aina");
+  expect(asks()).toMatchObject([{ subject: "maths", goals: [], prompt: "Eggs for tea" }]);
+});
+
+test("the page says so too when that happens while they're writing", async () => {
+  const { user } = openMaking(HERE, [{}], {
+    ...WITH_ENGLISH,
+    [OFFERED]: [offering("maths", "english"), offering("maths")],
+  });
+  await user.click(await word("Maths"));
+  await user.click(await choices("Subject").findByRole("button", { name: "English" }));
+  await user.type(await promptBox(), "Eggs for tea");
+  lookAgain();
+  expect(await screen.findByText(/^We can't make/)).toBeVisible();
+  expect(await promptBox()).toHaveValue("Eggs for tea");
 });

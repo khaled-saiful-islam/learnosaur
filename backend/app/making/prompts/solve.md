@@ -11,5 +11,10 @@ Reply with one JSON object and nothing else:
 - If every question has the same choices, they're there only once, in `choices`.
 - `work` is how you got there, in a few words. If the choices are words, it goes through each of them: "A square: 4 equal sides, yes. B circle: no sides, no. C rhombus: 4 equal sides, yes."
 - `right` has the letter of every choice that's right. If two are right, or worth the same, give both. If none is, give [].
-- When a question asks for an order, `right` has all the letters in the right order.
-- When a question asks which line is wrong, `right` has the letter of every line that's false.
+- When a question asks for an order, `right` has all the letters in the right order. Try to find a second one that a careful teacher would accept too. If there is one, give [].
+- When a question asks which line is wrong, `right` has the letter of every line that's false. That can be more than one, or none.
+- [english, science, computing, humanities] A line is also wrong if it has a mistake in spelling, grammar or punctuation, when the game is about that.
+- [english] For a sentence with a gap, put each choice in it and read the whole sentence. Every choice that a careful teacher would accept is right, also if another one is more usual. For what kind of word something is, or what it means, think of all the ways the word can be used: "play" is a verb and a noun, so it fits both. Use British English.
+- [science, computing, humanities] A line is only wrong if it's wrong every time. "A lamp makes a shadow" isn't a wrong line: a lamp that's off makes one, and a candle has one too.
+- [science, computing, humanities] A choice is only right if it's true everywhere and always, as the question puts it. Think of exceptions: "Birds can fly" isn't true of penguins.
+- [computing] When there are steps to follow, follow them one by one in `work` and write down what you have after each. "More than 9" doesn't include 9.

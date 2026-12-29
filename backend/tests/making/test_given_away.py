@@ -4,7 +4,7 @@ import pytest
 
 from app.games.content import Group, QuickItem, SortItem, SpotItem
 from app.making.drafts import Draft
-from app.making.given_away import given_away, nests_are_goals
+from app.making.given_away import given_away, nests_are_goals, says_its_answer
 
 
 def eggs(**nests: list[str]) -> Draft:
@@ -100,6 +100,25 @@ def test_a_slip_among_others_like_it(questions: list[tuple[str, ...]]) -> None:
     assert given_away(slips(*questions)) == ()
 
 
+FRAGMENT = ("The childs' toy.", "The princess's crown shone.", "The lions' roar is scary.")
+SENTENCES = ("The childs' toy is broken.", "The dog's bowl is full.", "The girls' bags are red.")
+LONG = ("I has a very big red dog", "I have a dog", "We have two cats")
+
+
+@pytest.mark.parametrize("odd", [FRAGMENT, LONG])
+def test_a_slip_that_is_always_the_shortest_or_the_longest(odd: tuple[str, ...]) -> None:
+    """A game the AI really made: the wrong one was never a whole sentence, the others always."""
+    game = slips(odd, odd, odd, SENTENCES)
+    assert given_away(game) == game.questions[:3]
+
+
+def test_a_slip_that_is_the_shortest_now_and_then() -> None:
+    assert given_away(slips(FRAGMENT, FRAGMENT, SENTENCES)) == ()
+    assert given_away(slips(FRAGMENT, LONG, SENTENCES)) == ()
+    as_long = ("The childs' toy.", "The cat's bed.", "The lions' roar is scary.")
+    assert given_away(slips(as_long, as_long)) == ()
+
+
 def quick(*questions: tuple[str, str, str]) -> Draft:
     """What's asked, the right answer and a wrong one"""
     items = [
@@ -130,6 +149,59 @@ def test_a_question_with_half_of_its_answer() -> None:
 )
 def test_a_question_that_gives_nothing_away(questions: list[tuple[str, str, str]]) -> None:
     assert given_away(quick(*questions)) == ()
+
+
+def a_question(ask: str, *choices: str) -> QuickItem:
+    """The first choice is right."""
+    return QuickItem(id="i1", ask=ask, choices=choices, answer=0, why="Look.")
+
+
+@pytest.mark.parametrize(
+    ("ask", "choices"),
+    [
+        # Like one that QA found, with 3:00 as its answer
+        (
+            "The cat clock shows 3 o'clock. What time is it?",
+            ("3 o'clock", "2 o'clock", "4 o'clock"),
+        ),
+        ("The clock says half past 4. What time is it?", ("Half past 4", "Half past 5")),
+        ("The clock shows 3 o\u2019clock. What time is it?", ("3 o'clock", "2 o'clock")),
+        ("How long is a 5 cm ribbon?", ("5 cm", "6 cm", "50 cm")),
+        ("There are 7 eggs in a nest. How many are there?", ("7 eggs", "8 eggs")),
+        ("Plants need water to grow. What do plants need?", ("water", "milk", "sand")),
+    ],
+)
+def test_a_question_that_says_its_answer(ask: str, choices: tuple[str, ...]) -> None:
+    assert says_its_answer(a_question(ask, *choices), "maths")
+    assert says_its_answer(a_question(ask, *choices), "science")
+    # There, finding it in what's written is the exercise.
+    assert not says_its_answer(a_question(ask, *choices), "english")
+    assert not says_its_answer(a_question(ask, *choices), "computing")
+
+
+@pytest.mark.parametrize(
+    ("ask", "choices"),
+    [
+        ("Which is larger, 5 or 7?", ("7", "5")),
+        ("Which is longer: 2 km or 9 m?", ("2 km", "9 m")),
+        ("Is the ball flat or solid?", ("solid", "flat")),
+        ("What is half of 8?", ("4", "3", "8")),
+        # These are in it, and still have to be worked out. All but the last are real ones.
+        ("What is 100 − 10 × 9?", ("10", "810", "990")),
+        ("What is the 7 worth in 57?", ("7", "70", "5")),
+        ("5 × 1", ("5", "4", "6")),
+        ("A triangle has angles 80° and 20°. What is the third angle?", ("80°", "100°")),
+        ("8 cm is how much more than 4 cm?", ("4 cm", "3 cm", "12 cm")),
+        ("What time is it 12 hours after 3 o'clock?", ("3 o'clock", "2 o'clock")),
+        ("It's Monday. What day is it a week later?", ("Monday", "Tuesday")),
+        ("Half of a rope is 4 m. How long is the other half?", ("4 m", "8 m", "2 m")),
+        ("A square is turned round. What shape is it now?", ("A square", "A kite")),
+        ("Is it true that a cube is solid?", ("True", "False")),
+        ("What time comes one hour after 2 o'clock?", ("3 o'clock", "1 o'clock")),
+    ],
+)
+def test_a_question_that_does_not(ask: str, choices: tuple[str, ...]) -> None:
+    assert not says_its_answer(a_question(ask, *choices), "maths")
 
 
 def test_other_games_have_no_nests() -> None:

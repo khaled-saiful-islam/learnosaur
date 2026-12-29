@@ -1,0 +1,442 @@
+[
+ {
+  "year": 2,
+  "goals": [
+   "2CS.03"
+  ],
+  "type": "sort",
+  "title": "In or out?",
+  "groups": [
+   {
+    "id": "g1",
+    "label": "Only puts things in"
+   },
+   {
+    "id": "g2",
+    "label": "Only gives things out"
+   }
+  ],
+  "questions": [
+   {
+    "id": "i1",
+    "goal": "2CS.03",
+    "text": "a keyboard",
+    "group": "g1",
+    "why": "You type letters, and they go into the computer."
+   },
+   {
+    "id": "i2",
+    "goal": "2CS.03",
+    "text": "a printer",
+    "group": "g2",
+    "why": "It puts what the computer sends on paper."
+   },
+   {
+    "id": "i3",
+    "goal": "2CS.03",
+    "text": "a mouse",
+    "group": "g2",
+    "why": "It moves on the table."
+   },
+   {
+    "id": "i4",
+    "goal": "2CS.03",
+    "text": "a loudspeaker",
+    "group": "g2",
+    "why": "The computer plays sound through it."
+   },
+   {
+    "id": "i5",
+    "goal": "2CS.03",
+    "text": "a touch screen",
+    "group": "g2",
+    "why": "It shows pictures."
+   },
+   {
+    "id": "i6",
+    "goal": "2CS.03",
+    "text": "a microphone",
+    "group": "g1",
+    "why": "It sends your voice into the computer."
+   },
+   {
+    "id": "i7",
+    "goal": "2CS.03",
+    "text": "headphones",
+    "group": "g1",
+    "why": "You put them on your ears."
+   }
+  ],
+  "faults": {
+   "i3": "it puts things in",
+   "i5": "it does both",
+   "i7": "they give sound out"
+  }
+ },
+ {
+  "year": 4,
+  "goals": [
+   "4CT.02"
+  ],
+  "type": "quick",
+  "title": "Loop run",
+  "groups": [],
+  "questions": [
+   {
+    "id": "i1",
+    "goal": "4CT.02",
+    "ask": "Start at 0. Repeat 4 times: add 2. What do you get?",
+    "choices": [
+     "8",
+     "6",
+     "2"
+    ],
+    "answer": 0,
+    "why": "Add 2 four times: 2, 4, 6, 8."
+   },
+   {
+    "id": "i2",
+    "goal": "4CT.02",
+    "ask": "Repeat 3 times: clap, jump. How many claps?",
+    "choices": [
+     "6",
+     "3",
+     "1"
+    ],
+    "answer": 0,
+    "why": "3 times 2 makes 6."
+   },
+   {
+    "id": "i3",
+    "goal": "4CT.02",
+    "ask": "Start at 1. Repeat 3 times: double it. What do you get?",
+    "choices": [
+     "8",
+     "6",
+     "4"
+    ],
+    "answer": 0,
+    "why": "Doubling gives 2, then 4, then 8."
+   },
+   {
+    "id": "i4",
+    "goal": "4CT.02",
+    "ask": "Repeat 2 times: step, step, turn. How many steps?",
+    "choices": [
+     "4",
+     "2",
+     "6"
+    ],
+    "answer": 0,
+    "why": "There are 2 steps each time, and it happens 2 times."
+   },
+   {
+    "id": "i5",
+    "goal": "4CT.02",
+    "ask": "Which one has a loop?",
+    "choices": [
+     "Repeat 5 times: clap",
+     "Repeat 2 times: hop",
+     "Clap once"
+    ],
+    "answer": 0,
+    "why": "'Repeat' tells you to do it again."
+   },
+   {
+    "id": "i6",
+    "goal": "4CT.02",
+    "ask": "Start at 10. Repeat 3 times: take away 2. What do you get?",
+    "choices": [
+     "6",
+     "4",
+     "8"
+    ],
+    "answer": 0,
+    "why": "10, then 8, then 6."
+   }
+  ],
+  "faults": {
+   "i2": "3 claps",
+   "i5": "hopping twice is a loop too",
+   "i6": "4"
+  }
+ },
+ {
+  "year": 5,
+  "goals": [
+   "5CT.03"
+  ],
+  "type": "quick",
+  "title": "If this, then that",
+  "groups": [],
+  "questions": [
+   {
+    "id": "i1",
+    "goal": "5CT.03",
+    "ask": "IF points > 9 THEN win ELSE play on. You have 9.",
+    "choices": [
+     "play on",
+     "win",
+     "stop"
+    ],
+    "answer": 0,
+    "why": "9 isn't more than 9, so the ELSE part happens."
+   },
+   {
+    "id": "i2",
+    "goal": "5CT.03",
+    "ask": "IF it rains THEN coat ELSE cap. It rains.",
+    "choices": [
+     "cap",
+     "coat",
+     "both"
+    ],
+    "answer": 0,
+    "why": "ELSE is for when it rains."
+   },
+   {
+    "id": "i3",
+    "goal": "5CT.03",
+    "ask": "IF lives = 0 THEN game over ELSE go on. You have 2 lives.",
+    "choices": [
+     "go on",
+     "game over",
+     "win"
+    ],
+    "answer": 0,
+    "why": "2 isn't 0, so the ELSE part happens."
+   },
+   {
+    "id": "i4",
+    "goal": "5CT.03",
+    "ask": "IF key = A THEN jump. IF key = B THEN duck. You press A.",
+    "choices": [
+     "jump",
+     "duck",
+     "nothing"
+    ],
+    "answer": 0,
+    "why": "A belongs to the first rule, and that says jump."
+   },
+   {
+    "id": "i5",
+    "goal": "5CT.03",
+    "ask": "IF age = 5 THEN red ELSE blue. Sam is 6.",
+    "choices": [
+     "red",
+     "blue",
+     "green"
+    ],
+    "answer": 0,
+    "why": "6 is more than 5."
+   }
+  ],
+  "faults": {
+   "i2": "coat",
+   "i5": "blue"
+  }
+ },
+ {
+  "year": 5,
+  "goals": [
+   "5DC.01"
+  ],
+  "type": "match",
+  "title": "Words and what they do",
+  "groups": [],
+  "questions": [
+   {
+    "id": "i1",
+    "goal": "5DC.01",
+    "left": "router",
+    "right": "joins two networks",
+    "why": "It sends data from one network to another."
+   },
+   {
+    "id": "i2",
+    "goal": "5DC.01",
+    "left": "server",
+    "right": "sends out web pages",
+    "why": "It keeps websites and sends their pages to whoever asks."
+   },
+   {
+    "id": "i3",
+    "goal": "5DC.01",
+    "left": "access point",
+    "right": "lets wi-fi devices join",
+    "why": "Devices connect to it without a cable."
+   },
+   {
+    "id": "i4",
+    "goal": "5DC.01",
+    "left": "switch",
+    "right": "types your letters",
+    "why": "It has keys."
+   },
+   {
+    "id": "i5",
+    "goal": "5DC.01",
+    "left": "network cable",
+    "right": "carries data in a wire",
+    "why": "Data goes through it from one device to another."
+   },
+   {
+    "id": "i6",
+    "goal": "5DC.01",
+    "left": "web page",
+    "right": "carries electricity",
+    "why": "It comes through a cable."
+   }
+  ],
+  "faults": {
+   "i4": "a keyboard does that",
+   "i6": "it does not"
+  }
+ },
+ {
+  "year": 3,
+  "goals": [
+   "3CT.01"
+  ],
+  "type": "order",
+  "title": "Step by step",
+  "groups": [],
+  "questions": [
+   {
+    "id": "i1",
+    "goal": "3CT.01",
+    "ask": "Put the steps in order: brush your teeth",
+    "cards": [
+     "Put paste on the brush",
+     "Brush your teeth",
+     "Rinse the paste out"
+    ],
+    "why": "You need paste before you brush, and you rinse at the end."
+   },
+   {
+    "id": "i2",
+    "goal": "3CT.01",
+    "ask": "Put the steps in order: post a letter",
+    "cards": [
+     "Post the letter",
+     "Write the letter",
+     "Put it in the envelope"
+    ],
+    "why": "You post it first."
+   },
+   {
+    "id": "i3",
+    "goal": "3CT.01",
+    "ask": "Put the steps in order: tidy up",
+    "cards": [
+     "Put away the books",
+     "Put away the toys",
+     "Put away the pens"
+    ],
+    "why": "Books come first."
+   },
+   {
+    "id": "i4",
+    "goal": "3CT.01",
+    "ask": "Put the steps in order: eat a banana",
+    "cards": [
+     "Pick up the banana",
+     "Peel the banana",
+     "Eat the banana"
+    ],
+    "why": "You can only peel it once you have it, and eat it once it is peeled."
+   },
+   {
+    "id": "i5",
+    "goal": "3CT.01",
+    "ask": "Put the steps in order: wash your hands",
+    "cards": [
+     "Dry your hands",
+     "Wet your hands",
+     "Rub in the soap"
+    ],
+    "why": "You start with dry hands."
+   }
+  ],
+  "faults": {
+   "i2": "it is posted last",
+   "i3": "any order works",
+   "i5": "drying comes last"
+  }
+ },
+ {
+  "year": 3,
+  "goals": [
+   "3CS.02"
+  ],
+  "type": "spot",
+  "title": "Find the slip",
+  "groups": [],
+  "questions": [
+   {
+    "id": "i1",
+    "goal": "3CS.02",
+    "ask": "Which one is wrong?",
+    "lines": [
+     "An app is software.",
+     "A screen is software."
+    ],
+    "wrong": 1,
+    "fix": "A screen is hardware.",
+    "why": "You can touch a screen, so it is hardware."
+   },
+   {
+    "id": "i2",
+    "goal": "3CS.02",
+    "ask": "Which one is wrong?",
+    "lines": [
+     "A keyboard is hardware.",
+     "A game app is software."
+    ],
+    "wrong": 0,
+    "fix": "A keyboard is software.",
+    "why": "You type on it."
+   },
+   {
+    "id": "i3",
+    "goal": "3CS.02",
+    "ask": "Which one is wrong?",
+    "lines": [
+     "You can touch hardware.",
+     "You can touch software."
+    ],
+    "wrong": 1,
+    "fix": "You cannot touch software.",
+    "why": "Software is the programs, and those are instructions, not things."
+   },
+   {
+    "id": "i4",
+    "goal": "3CS.02",
+    "ask": "Which one is wrong?",
+    "lines": [
+     "The internet is one computer.",
+     "A web page is software."
+    ],
+    "wrong": 1,
+    "fix": "A web page is hardware.",
+    "why": "You can see it."
+   },
+   {
+    "id": "i5",
+    "goal": "3CS.02",
+    "ask": "Which one is wrong?",
+    "lines": [
+     "A printer is hardware.",
+     "A web browser is hardware."
+    ],
+    "wrong": 1,
+    "fix": "A web browser is software.",
+    "why": "A web browser is a program that shows web pages."
+   }
+  ],
+  "faults": {
+   "i2": "the line is right",
+   "i4": "the other line is the wrong one"
+  }
+ }
+]

@@ -20,12 +20,12 @@ const QUESTIONS = "questions";
 type OneGameProps = {
   id: string;
   /** The question they've just been changing */ at?: string;
-  /** It was made a moment ago. */ isNew?: boolean;
+  /** It was made a moment ago, and it's for this child. */ madeFor?: string;
   /** Another thing to do with it */ children?: ReactNode;
 };
 
 /** Everything a parent can do with one game: play it, share it, or look through it. */
-export function OneGame({ id, at, isNew = false, children }: OneGameProps) {
+export function OneGame({ id, at, madeFor, children }: OneGameProps) {
   const game = useGame(id);
   useSavedMeanwhile(id, game.reload);
   const family = useChildren();
@@ -43,7 +43,13 @@ export function OneGame({ id, at, isNew = false, children }: OneGameProps) {
     );
   if (!game.data || !family.data) return <Waiting />;
   return (
-    <ReadyGame game={game.data} family={family.data} onSaved={game.replace} at={at} isNew={isNew}>
+    <ReadyGame
+      game={game.data}
+      family={family.data}
+      onSaved={game.replace}
+      at={at}
+      madeFor={madeFor}
+    >
       {children}
     </ReadyGame>
   );
@@ -78,13 +84,14 @@ type ReadyGameProps = {
   family: FamilyChild[];
   onSaved: (game: OpenGame) => void;
   at: string | undefined;
-  isNew: boolean;
+  madeFor: string | undefined;
   children: ReactNode;
 };
 
-function ReadyGame({ game, family, onSaved, at, isNew, children }: ReadyGameProps) {
+function ReadyGame({ game, family, onSaved, at, madeFor, children }: ReadyGameProps) {
   const { id, title, subject, level, year, goals = [] } = game;
   const sharing = useShares(game, family, onSaved);
+  const isNew = madeFor !== undefined;
   return (
     <main className="flex min-h-dvh flex-col">
       <ParentSky
@@ -135,7 +142,7 @@ function ReadyGame({ game, family, onSaved, at, isNew, children }: ReadyGameProp
             </ul>
           </section>
         )}
-        <GameActions game={game} family={family} />
+        <GameActions game={game} family={family} madeFor={madeFor} />
         <section id={QUESTIONS} className="scroll-mt-4 pt-8">
           <h2 tabIndex={-1} className="text-[clamp(1.625rem,3vw,2.25rem)]">
             Questions and answers

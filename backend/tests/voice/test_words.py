@@ -206,6 +206,18 @@ MORE = {
         ("Is a 5 there?", "Is a five there?"),
         ("salt & 3", "salt and three"),
     ],
+    "words to find": [
+        ("Yesterday I ___ my toy to school.", "Yesterday I blank my toy to school."),
+        ("___ coming to the party.", "blank coming to the party."),
+        ("Do not go ____.", "Do not go blank."),
+        ("r__n", "r blank n"),
+        ("___ain", "blank ain"),
+        ("At 5 o'clock we ___ home.", "At five o'clock we blank home."),
+        ("5, 10, ___, 20", "five, ten, what, twenty"),
+        ("___ + 3 = 10", "what plus three equals ten"),
+        ("___ g + 5 g = 9 g", "what grams plus five grams equals nine grams"),
+        ("3 + ___ = 10", "three plus what equals ten"),
+    ],
     "orders and rows": [
         ("2nd", "second"),
         ("4th", "fourth"),

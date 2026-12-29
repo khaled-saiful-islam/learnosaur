@@ -62,9 +62,8 @@ test("a game for another child is asked for while the first is still being made"
 test("two children in the same year never share one game", async () => {
   const first = await startForAina(TWINS);
   const page = openMaking(FOR_DANISH, [...GOING], TWINS);
-  // It's not the first child's game that opens here. Their words may do for the second one too.
-  expect(await promptBox()).toHaveValue("Eggs for tea");
-  await page.user.click(await button("Make this game"));
+  // It's not the first child's game that opens here. The same words make another one.
+  await make(page, "Eggs for tea");
   expect(await heading("Making a game for Danish")).toBeVisible();
   expect(page.asks()).toHaveLength(1);
   expect(page.asks()[0]?.id).not.toBe(first);
@@ -79,7 +78,7 @@ test("the other child chosen on the page itself gets a game of their own", async
   await screen.findByRole("alert");
   await page.user.click(await button("Aina"));
   await page.user.click(await button(/^Danish, Year/));
-  await page.user.click(await button("Make this game"));
+  await make(page, "Eggs for tea");
   await later(0);
   const ids = page.asks().map(({ id }) => id);
   expect(new Set(ids).size).toBe(2);
@@ -202,11 +201,122 @@ test("the first game being ready leaves the words for the second alone", async (
 test("why the first game didn't work can be read, also after writing the second", async () => {
   await startForAina();
   const page = openMaking(FOR_DANISH);
-  await page.user.type(await promptBox(), " with sharks");
+  await page.user.type(await promptBox(), "Sharks who share");
   page.unmount();
   const refused = { step: "refused", problem: "This isn't school work.", instead: null } as const;
   const { user } = openMaking("/parent", [refused]);
   await user.click(await screen.findByRole("link", { name: /We couldn't make your game/ }));
   expect(await screen.findByRole("alert")).toHaveTextContent("This isn't school work.");
-  expect(await promptBox()).toHaveValue("Eggs for tea with sharks");
+  expect(await promptBox()).toHaveValue("Eggs for tea");
+});
+
+/** Aina's game is being made, and then Danish's too. Says both IDs. */
+async function startBoth() {
+  const forAina = await startForAina();
+  const page = openMaking(FOR_DANISH, [...GOING]);
+  await make(page, "Sharks who share");
+  await heading("Making a game for Danish");
+  page.unmount();
+  return { forAina, forDanish: page.asks()[0]?.id ?? "" };
+}
+const build = (id: string, state: object) => ({
+  body: { id, step: "writing", game_id: null, problem: null, instead: null, ...state },
+});
+const eggs = () =>
+  screen.getAllByRole("link", { name: /game(…| is ready!|\. See why)$/ }).map((egg) => [
+    // The names stand in a <bdi>.
+    egg.textContent,
+    egg.getAttribute("href"),
+  ]);
+
+test("the home page shows both games on their way, each beside its own child's nest", async () => {
+  const { forAina, forDanish } = await startBoth();
+  const { user } = openMaking("/parent", [...GOING]);
+  await screen.findByRole("link", { name: /Danish's game/ });
+  expect(eggs()).toEqual([
+    ["Making Aina's game…", `${FOR_AINA}/${forAina}`],
+    ["Making Danish's game…", `${FOR_DANISH}/${forDanish}`],
+  ]);
+  // Each leads to its own game.
+  await user.click(screen.getByRole("link", { name: /Aina's game/ }));
+  expect(await heading("Making a game for Aina")).toBeVisible();
+  expect(address()).toBe(`${FOR_AINA}/${forAina}`);
+});
+
+test("one is ready, the other isn't: each egg says its own, and what's been read goes", async () => {
+  const { forAina, forDanish } = await startBoth();
+  const routes = {
+    [`GET /api/builds/${forAina}`]: build(forAina, READY),
+    [`GET /api/builds/${forDanish}`]: build(forDanish, {}),
+  };
+  const page = openMaking("/parent", [], routes);
+  await screen.findByRole("link", { name: /ready/ });
+  expect(eggs().map(([words]) => words)).toEqual([
+    "Aina's new game is ready!",
+    "Making Danish's game…",
+  ]);
+  await page.user.click(screen.getByRole("link", { name: /ready/ }));
+  await heading("Nests of ten is ready!");
+  page.unmount();
+  openMaking("/parent", [], routes);
+  // Only one is left, so there's nothing to tell apart.
+  expect(await screen.findByRole("link", { name: "Making your game…" })).toHaveAttribute(
+    "href",
+    `${FOR_DANISH}/${forDanish}`,
+  );
+  expect(screen.queryByRole("link", { name: /ready/ })).toBeNull();
+});
+
+test("why the first of two didn't work is told once, and the second stays", async () => {
+  const { forAina, forDanish } = await startBoth();
+  const refused = { step: "refused", problem: "This isn't school work." };
+  const routes = {
+    [`GET /api/builds/${forAina}`]: build(forAina, refused),
+    [`GET /api/builds/${forDanish}`]: build(forDanish, {}),
+  };
+  const page = openMaking("/parent", [], routes);
+  await page.user.click(await screen.findByRole("link", { name: /couldn't make Aina's game/ }));
+  expect(await screen.findByRole("alert")).toHaveTextContent("This isn't school work.");
+  page.unmount();
+  openMaking("/parent", [], routes);
+  await screen.findByRole("link", { name: "Making your game…" });
+  expect(screen.queryByRole("link", { name: /couldn't/ })).toBeNull();
+});
+
+test("one that can't be asked about hides nothing of the other", async () => {
+  const { forAina, forDanish } = await startBoth();
+  openMaking("/parent", [], {
+    [`GET /api/builds/${forAina}`]: { status: 404, body: { detail: "It isn't there." } },
+    [`GET /api/builds/${forDanish}`]: build(forDanish, {}),
+  });
+  expect(await screen.findByRole("link", { name: /Danish's game/ })).toBeVisible();
+  await later(0);
+  expect(screen.queryByRole("link", { name: /Aina's/ })).toBeNull();
+});
+
+test("two games for the same child are both there", async () => {
+  await startForAina();
+  const again = openMaking(`/game#${GAME.id}`, [...GOING]);
+  await again.user.click(await button("Make it again"));
+  await again.user.click(await button("Make this game"));
+  await heading("Making a game for Aina");
+  again.unmount();
+  openMaking(`/parent#${DANISH.id}`, [...GOING]);
+  expect(await screen.findAllByRole("link", { name: "Making Aina's game…" })).toHaveLength(2);
+  // And the way to one for Danish, because neither egg leads there.
+  expect(screen.getByRole("link", { name: "Make a game for Danish" })).toBeVisible();
+});
+
+test("a game the server refused to start isn't on its way", async () => {
+  const first = await startForAina();
+  const page = openMaking(FOR_DANISH, [...GOING], {
+    "POST /api/builds": { status: 422, body: { detail: "Pick something from Year 5." } },
+  });
+  await make(page, "Sharks who share");
+  await screen.findByRole("alert");
+  page.unmount();
+  openMaking("/parent", [...GOING]);
+  const [only, ...more] = await screen.findAllByRole("link", { name: /^Making/ });
+  expect(more).toEqual([]);
+  expect(only).toHaveAttribute("href", `${FOR_AINA}/${first}`);
 });

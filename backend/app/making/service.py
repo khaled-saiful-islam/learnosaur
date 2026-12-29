@@ -1,5 +1,6 @@
 """A parent starts a build, asks how it goes, and has ten games and 30 tries a day (COST-1)."""
 
+from collections.abc import Iterable
 from datetime import datetime, timedelta
 from uuid import UUID
 
@@ -10,14 +11,21 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app import clock
 from app.children.service import list_children, lock_family
+from app.games.service import find_game
 from app.making import limits
 from app.making.models import Build
 from app.making.names import without_names
+from app.making.not_yet import YEARS_AHEAD
 from app.making.parts import Failed, Goal, Wish
 from app.making.running import RUNNING, Job, give_up, is_lost, is_running
 from app.making.schemas import BuildOut, Left, NewBuild
 from app.syllabus.models import Objective
-from app.syllabus.service import goals_for_games
+from app.syllabus.service import (
+    NoListError,
+    goals_for_games,
+    learnt_a_year_later,
+    offered_subjects,
+)
 from app.values import Subject
 
 
@@ -28,11 +36,12 @@ class BuildNotFoundError(HTTPException):
         super().__init__(status.HTTP_404_NOT_FOUND, "We can't find that game.")
 
 
-class NoListError(HTTPException):
-    """We make games only from a checked list, and this subject has none yet."""
+class ClosedSubjectError(HTTPException):
+    """Its subject isn't offered any more. The game can still be played, shared and deleted."""
 
     def __init__(self) -> None:
-        super().__init__(status.HTTP_404_NOT_FOUND, "The list for this subject isn't ready yet.")
+        detail = "You can't change questions in this subject just now. The game itself still works."
+        super().__init__(status.HTTP_404_NOT_FOUND, detail)
 
 
 class UnknownGoalsError(Exception):
@@ -64,6 +73,13 @@ async def offered_goals(
     return offered
 
 
+async def check_can_change(db: AsyncSession, parent_id: UUID, game_id: UUID) -> None:
+    """A changed question needs AI, and that's only for the subjects we offer."""
+    game = await find_game(db, parent_id, game_id)
+    if game.subject not in await offered_subjects(db):
+        raise ClosedSubjectError
+
+
 async def add_build(
     db: AsyncSession, parent_id: UUID, new: NewBuild
 ) -> tuple[BuildOut, Job | None]:
@@ -76,6 +92,10 @@ async def add_build(
     if await db.scalar(select(Build.id).where(Build.id == new.id)):
         return await find_build(db, parent_id, new.id), None
     offered = await offered_goals(db, new.subject, new.year, new.goals)
+    later = [
+        await learnt_a_year_later(db, new.subject, year)
+        for year in range(new.year, new.year + YEARS_AHEAD)
+    ]
     nicknames = [child.nickname for child in await list_children(db, parent_id)]
     prompt = without_names(new.prompt, nicknames)
     if not prompt and not new.goals:
@@ -96,7 +116,7 @@ async def add_build(
     if added is None:  # Another family used this ID at the same moment.
         raise BuildNotFoundError
     await db.commit()
-    goals = tuple(Goal(code=it.code, words=it.words, topic=it.topic) for it in offered.values())
+    goals = _as_goals(offered.values())
     wish = Wish(
         year=new.year,
         subject=new.subject,
@@ -105,8 +125,12 @@ async def add_build(
         goals=tuple(goal for goal in goals if goal.code in new.goals),
         prompt=prompt,
     )
-    job = Job(build_id=new.id, parent_id=parent_id, wish=wish, offered=goals)
+    job = Job(new.id, parent_id, wish, offered=goals, later=tuple(map(_as_goals, later)))
     return await find_build(db, parent_id, new.id), job
+
+
+def _as_goals(objectives: Iterable[Objective]) -> tuple[Goal, ...]:
+    return tuple(Goal(code=it.code, words=it.words, topic=it.topic) for it in objectives)
 
 
 async def find_build(db: AsyncSession, parent_id: UUID, build_id: UUID) -> BuildOut:

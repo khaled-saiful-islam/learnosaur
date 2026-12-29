@@ -170,6 +170,14 @@ async def test_a_question_with_a_gap_that_could_be_anything() -> None:
     assert not asked
 
 
+async def test_a_pyramid_needs_its_base() -> None:
+    ask = "How many corners does a pyramid have?"
+    problem, asked = await check(quick(ask=ask, choices=["5", "4"], answer=0))
+    assert problem
+    assert "square pyramid" in problem
+    assert not asked
+
+
 async def test_a_pair_on_another_table_is_not_in_the_way() -> None:
     first, second = match("7 × 8", "56"), [("6 × 1", "six"), ("2 × 1", "2"), ("3 × 1", "3")]
     pairs = [*first.model_dump()["pairs"][:12]]

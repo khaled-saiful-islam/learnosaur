@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { pause } from "./family";
 import { expectNothingCutOff, setTextSize } from "./looks";
+import { silentClip } from "./silence";
 
 /** Every game can be tried at /try/, on the development server only. */
 const ROUNDING = "/try/?game=sort-3";
@@ -141,25 +142,6 @@ test("the whole game can be played with the keyboard alone", async ({ page }) =>
   await sortAll(page, "Enter");
   await expect(finish(page)).toBeFocused();
 });
-
-/** Half a second of silence: a real sound file, so the browser really plays it. */
-function silentClip() {
-  const samples = 4_000;
-  const file = Buffer.alloc(44 + samples, 128);
-  file.write("RIFF", 0);
-  file.writeUInt32LE(36 + samples, 4);
-  file.write("WAVEfmt ", 8);
-  file.writeUInt32LE(16, 16);
-  file.writeUInt16LE(1, 20);
-  file.writeUInt16LE(1, 22);
-  file.writeUInt32LE(8_000, 24);
-  file.writeUInt32LE(8_000, 28);
-  file.writeUInt16LE(1, 32);
-  file.writeUInt16LE(8, 34);
-  file.write("data", 36);
-  file.writeUInt32LE(samples, 40);
-  return file;
-}
 
 test("a child who can't read hears the egg, the question and each nest", async ({ page }) => {
   let heard: (string | null)[] = [];

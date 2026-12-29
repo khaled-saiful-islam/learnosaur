@@ -247,6 +247,16 @@ The lead adds a line after a task when something went wrong or took too long. Ev
 | QA got three levels for one topic, and most questions fitted all three. Each level had only been read by itself. | Read things that should differ next to each other: three levels, two years, two runs. |
 | Two screen tests failed once on a busy computer. They waited one real second, and got no turn in it. | Every screen test now has a clock of its own (`frontend/src/test/setup.ts`). To prove such a fix, freeze your own test processes; don't load everyone's computer. |
 | The lead's quick style check looked at one folder, and an unused line elsewhere went by. | A quick check covers everything, or says what it leaves out. `make lint` comes before every commit, also in a scratch copy. |
+| The writer made the same mistake in three rounds: 38 of 38 questions had the slip put right beside it. We threw them away and never said why. | Whatever can't be read is told to the writer too, one of each kind first. And if code can put it right, let code do that. |
+| "A torch makes a shadow" was wrongly called false. One checker doubted it, so it was dropped. The writer asked it again in the next round, and then it got through. An egg even came back in the other nest. | What a checker isn't sure of never comes back into the same game. Asked often enough, any checker says yes one day. |
+| A checker that got no answer was asked the same nine questions once more, and it nearly never helped. One hard question kept it thinking. | The second time, ask in small parts. Only the part with the hard question is lost. |
+| The voice read "Yesterday I ___ my toy" as "what what what". No test had a gap of three lines, because Maths uses two. | A new subject has new kinds of text. Take twenty real questions of it and listen to them, before it's switched on. |
+| Two browser tests failed as soon as English was switched on. They had counted on Maths being alone. | A test says itself which subjects there are, or works with any number of them. |
+| A child was told that 700 isn't divisible by 5. Code could work that out, and did so for sorting games, but nobody had asked it for matching. | When code learns to judge something, look at every kind of game that could use it, not only the one with the fault. |
+| Our own example in the empty box, "their and there", is for Year 4. A parent of a younger child who used it got something else. | An example is a promise. Try it for the youngest and the oldest child. |
+| For a day, all the joined work was only in a scratch folder. | After each join, keep a local branch of it in the project's own repo. |
+| The lead read 24 English games question by question and called them right. QA read them again and found a whole game whose wrong line was always the shortest: you see that only when you look at all its questions together. | Read a made game twice: each question by itself, then the game as a child who wants to win without thinking. |
+| Four new rules for dropping questions were ready in an hour. | Before a new rule goes in, run old and new code over all stored trial games and read the difference. This time it was exactly the 15 questions QA had named, and no good one. |
 
 ## 10. Why the repo is set up this way
 

@@ -11,16 +11,24 @@ export const takeSurprises = () => surprises.splice(0);
 /** What one request asked for, in a form that's easy to compare. */
 export type Sent = { route: string; body: unknown };
 
+/** The question which subjects a parent can choose from */
+export const OFFERED = "GET /api/syllabus";
+export const offering = (...subjects: string[]): Reply => ({ body: { subjects } });
+const USUAL: Record<string, Answer> = {
+  "GET /api/games": { body: [] },
+  [OFFERED]: offering("maths"),
+};
+
 /**
  * Stand in for the server. Give each route its answers in order; the last one repeats.
  * A route may end with "*", for an address that has a new ID each time.
- * A route that isn't listed fails the test, so nothing is called by accident. Only the parent's
- * games have an answer already, because every test that ends on the parent's home asks for them.
+ * A route that isn't listed fails the test, so nothing is called by accident. Only two have an
+ * answer already, because so many pages ask: the parent has no games, and only Maths is offered.
  */
 export function fakeServer(routes: Record<string, Answer | Answer[]>): Sent[] {
   const sent: Sent[] = [];
   const queues = new Map(
-    Object.entries<Answer | Answer[]>({ "GET /api/games": { body: [] }, ...routes }).map(
+    Object.entries<Answer | Answer[]>({ ...USUAL, ...routes }).map(
       ([route, answers]) => [route, [answers].flat()] as const,
     ),
   );

@@ -17,6 +17,7 @@ from app.games.samples import NewGame
 from app.games.service import add_game
 from app.making import limits
 from app.making.models import Build
+from app.making.not_yet import not_yet
 from app.making.parts import Failed, Goal, Made, Refused, Understood, Used, Wish
 from app.making.spending import paid_even_if_it_breaks
 from app.making.wiring import Parts
@@ -31,6 +32,8 @@ class Job:
     parent_id: UUID
     wish: Wish
     offered: tuple[Goal, ...]
+    later: tuple[tuple[Goal, ...], ...]
+    """What children learn one year later, and two"""
 
 
 class BuildOverError(Exception):
@@ -112,13 +115,19 @@ async def _make(job: Job, parts: Parts, used: list[Used]) -> Made | Refused | Fa
         return understood
     # What a parent picked, they get. The reader finds the goals only if they picked none.
     goals = job.wish.goals or _from_the_list(understood.goals, job.offered)
+    wish = replace(
+        job.wish,
+        goals=goals,
+        not_yet=not_yet(goals, job.offered, job.later),
+        found_by_us=not job.wish.goals,
+    )
     await _move(job.build_id, "writing")
 
     async def now(step: Literal["writing", "checking"]) -> None:
         await _move(job.build_id, step)
 
     with paid_even_if_it_breaks(used):
-        result = await parts.make(replace(job.wish, goals=goals), now)
+        result = await parts.make(wish, now)
     used.append(result.used)
     return result
 

@@ -1,3 +1,4 @@
+import type { Subject } from "../features/games/content";
 import type { Area, Syllabus } from "../features/syllabus/syllabus";
 
 /**
@@ -116,12 +117,12 @@ const areas = (year: number): Area[] => {
   ];
 };
 
-export const madeUp = (year = 3): Syllabus => ({
+export const madeUp = (year = 3, subject: Subject = "maths"): Syllabus => ({
   curriculum: "Made-up Primary",
   edition: "Version 9.9, May 2099",
   notice:
     "These are our own words for a made-up list. Nobody at the Made-up School has checked or approved this app.",
-  subject: "maths",
+  subject,
   year,
   areas: areas(year),
 });

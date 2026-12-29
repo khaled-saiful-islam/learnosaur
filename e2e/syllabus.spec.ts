@@ -1,6 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
 import { addChildren, AINA, DANISH, enterAs, newParent, pause } from "./family";
-import { expectDarkWordsInTheSky, expectNothingCutOff, setTextSize } from "./looks";
+import {
+  expectDarkWordsInTheSky,
+  expectNothingCutOff,
+  expectWholeWords,
+  setTextSize,
+} from "./looks";
 
 /** As agreed in docs/plans/phase-3-maths-syllabus.md. The list itself may change at any time. */
 type Topic = {
@@ -38,7 +43,7 @@ test("a parent reads what their child learns this year, looks at another, and go
   page,
 }) => {
   await openHome(page);
-  await page.getByRole("link", { name: "What Aina learns in Maths" }).click();
+  await page.getByRole("link", { name: "What Aina learns" }).click();
   await expect(title(page, "What Aina learns in Maths")).toBeFocused();
   const third = await listOf(page, 3);
   for (const { name, objectives } of third.topics) {
@@ -73,7 +78,7 @@ test("a parent reads what their child learns this year, looks at another, and go
 test("each child opens their own year", async ({ page }) => {
   await openHome(page);
   await page.getByRole("button", { name: /^Danish/ }).click();
-  await page.getByRole("link", { name: "What Danish learns in Maths" }).click();
+  await page.getByRole("link", { name: "What Danish learns" }).click();
   await expect(title(page, "What Danish learns in Maths")).toBeVisible();
   await expect(year(page, 5)).toHaveAttribute("aria-current", "page");
 
@@ -83,7 +88,7 @@ test("each child opens their own year", async ({ page }) => {
   await expect(danish).toBeVisible();
   await page.reload();
   await expect(danish).toBeVisible();
-  await page.getByRole("link", { name: "What Danish learns in Maths" }).click();
+  await page.getByRole("link", { name: "What Danish learns" }).click();
   await page.reload();
   await page.getByRole("button", { name: "Back to nests" }).click();
   await expect(danish).toBeVisible();
@@ -139,7 +144,12 @@ test("the keyboard is enough", async ({ page }) => {
   const { topics } = await listOf(page, 3);
   await expect(title(page, "What Aina learns in Maths")).toBeFocused();
   await expect(meadow(page)).toBeVisible();
-  for (let i = 0; i < 6; i++) await page.keyboard.press("Tab");
+  // First the subjects, if there's more than one, and then the six years.
+  const subjects = await page
+    .getByRole("navigation", { name: "Subjects" })
+    .getByRole("link")
+    .count();
+  for (let i = 0; i < subjects + 6; i++) await page.keyboard.press("Tab");
   await expect(year(page, 6)).toBeFocused();
   await page.keyboard.press("Tab");
   await page.keyboard.press("Enter");
@@ -195,4 +205,156 @@ test("a child on the family's device gets the password page, and the server refu
   await expect(meadow(page)).toHaveCount(0);
   const reply = await page.request.get("/api/syllabus/maths?year=3");
   expect([401, 403]).toContain(reply.status());
+});
+
+/** A second subject with long names, always the same, whatever the real list has. */
+const NAMES = ["Understanding stories", "Misunderstandings", "Letters, sounds and long words"];
+const english = (year: number) => ({
+  curriculum: "Made-up Primary",
+  edition: "Version 9.9",
+  notice: "A made-up list.",
+  subject: "english",
+  year,
+  areas: [
+    {
+      name: "Speaking and listening",
+      topics: NAMES.map((name, i) => ({
+        name,
+        objectives: Array.from({ length: 12 }, (_, line) => ({
+          code: `${String(year)}E${String(i)}.${String(line + 10)}`,
+          words: "Tell a friend how extraordinarily uncomfortable a misunderstanding was, twice",
+          practice: line % 3 ? "game" : "together",
+        })),
+      })),
+    },
+  ],
+});
+const offer = (page: Page, ...subjects: string[]) =>
+  page.route("**/api/syllabus", (route) => route.fulfill({ json: { subjects } }));
+async function offerEnglish(page: Page) {
+  await offer(page, "maths", "english");
+  await page.route("**/api/syllabus/english?*", (route) => {
+    const number = Number(new URL(route.request().url()).searchParams.get("year"));
+    return route.fulfill({ json: english(number) });
+  });
+}
+const subject = (page: Page, name: string) =>
+  page.getByRole("navigation", { name: "Subjects" }).getByRole("link", { name });
+
+test("with a second subject, a parent looks at both and makes a game from a goal", async ({
+  page,
+}) => {
+  await offerEnglish(page);
+  await openHome(page);
+  await page.getByRole("link", { name: "What Aina learns" }).click();
+  await subject(page, "English").click();
+  await expect(title(page, "What Aina learns in English")).toBeFocused();
+  await expect(topic(page, "Misunderstandings").getByRole("listitem")).toHaveCount(12);
+  await year(page, 5).click();
+  await subject(page, "Maths").click();
+  await expect(title(page, "What Year 5 learns in Maths")).toBeFocused();
+  await subject(page, "English").click();
+  await year(page, 3).click();
+  await page
+    .getByRole("link", { name: /^Make a game:/ })
+    .first()
+    .click();
+  await expect(page.getByRole("heading", { name: /^Make an English game for Aina/ })).toBeVisible();
+  await expect(page.getByText("1 of 3 picked.")).toBeVisible();
+  // Back leads to the goal they came from, in the same subject.
+  await page.goBack();
+  await expect(title(page, "What Aina learns in English")).toBeVisible();
+  await page.goBack();
+  await expect(page.getByRole("heading", { name: "What will they play next?" })).toBeVisible();
+});
+
+test("with a second subject, the map fits every screen and keeps long names whole", async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await offerEnglish(page);
+  await page.goto(await openHome(page));
+  await subject(page, "English").click();
+  await expect(meadow(page)).toBeVisible();
+  for (const percent of [200, 100]) {
+    await setTextSize(page, percent);
+    await expectNothingCutOff(page, [360, 390, 768, 1024, 1440, 2560]);
+  }
+  // A long word in a goal may get a hyphen. A name may not: it was "Understandin" and "g".
+  await expectWholeWords(page, [360, 375, 390, 768, 1024, 1440, 2560], "h1, h2, h3, nav");
+  await expectDarkWordsInTheSky(page);
+});
+
+test("only what someone looks at is asked for, so nothing comes back as missing", async ({
+  page,
+}) => {
+  const asked: string[] = [];
+  page.on("response", (reply) => {
+    const { pathname, search } = new URL(reply.url());
+    if (pathname.startsWith("/api/syllabus"))
+      asked.push(`${String(reply.status())} ${pathname}${search}`);
+  });
+  await offer(page, "maths");
+  await openHome(page);
+  await page.getByRole("link", { name: "What Aina learns" }).click();
+  await expect(meadow(page)).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Subjects" })).toHaveCount(0);
+  await page
+    .getByRole("link", { name: /^Make a game:/ })
+    .first()
+    .click();
+  await expect(page.getByText("1 of 3 picked.")).toBeVisible();
+  await page.waitForLoadState("networkidle");
+  // In development the page may ask twice.
+  expect([...new Set(asked)].toSorted()).toEqual([
+    "200 /api/syllabus",
+    "200 /api/syllabus/maths?year=3",
+  ]);
+});
+
+test("a subject that's taken away meanwhile: both pages say so, and lead to another", async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await offerEnglish(page);
+  await page.goto(await openHome(page));
+  await subject(page, "English").click();
+  await page
+    .getByRole("link", { name: /^Make a game:/ })
+    .first()
+    .click();
+  await expect(page.getByText("1 of 3 picked.")).toBeVisible();
+  const words = page.getByLabel("What should it be about?");
+  await words.fill("Eggs for tea");
+
+  // From now on the server says about English what it says about any list that isn't there.
+  await page.unrouteAll();
+  await offer(page, "maths");
+  await page.route("**/api/syllabus/english?*", async (route) => {
+    const url = route.request().url().replace("/english?", "/humanities?");
+    await route.fulfill({ response: await route.fetch({ url }) });
+  });
+  const lookAgain = () => page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await lookAgain();
+  await expect(page.getByText(/^We can't make English games right now/)).toBeVisible();
+  for (const percent of [200, 100]) {
+    await setTextSize(page, percent);
+    await expectNothingCutOff(page);
+  }
+  const sentence = page.getByRole("heading", { level: 1 });
+  await sentence.getByRole("button", { name: "English" }).click();
+  await page.getByRole("group", { name: "Subject" }).getByRole("button", { name: "Maths" }).click();
+  await expect(sentence).toContainText("Make a Maths");
+  await expect(page.getByText(/^We can't make/)).toHaveCount(0);
+  await expect(words).toHaveValue("Eggs for tea");
+
+  // Back leads to the map of English, and that isn't there any more either.
+  await page.goBack();
+  await expect(page.getByText("The list for this subject isn't ready yet.")).toBeVisible();
+  await expectNothingCutOff(page);
+  await subject(page, "Maths").click();
+  await expect(title(page, "What Aina learns in Maths")).toBeFocused();
+  await expect(meadow(page)).toBeVisible();
 });

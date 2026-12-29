@@ -545,7 +545,7 @@ const openNest = async () =>
 
 test.each(
   Object.entries(WAYS_BACK).flatMap(([way, goBack]) =>
-    [/What Danish learns in Maths/, /Rounding nests/].map((to) => ({ way, goBack, to })),
+    [/What Danish learns/, /Rounding nests/].map((to) => ({ way, goBack, to })),
   ),
 )("Danish's nest is still open after $to and back, with $way", async ({ goBack, to }) => {
   const [game] = SAMPLES.filter(({ title }) => title === "Rounding nests");

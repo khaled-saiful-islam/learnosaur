@@ -1,29 +1,25 @@
 """Checks a question that a parent has changed, and says what's wrong with it (GAME-4)."""
 
-import asyncio
-import json
 from random import Random, SystemRandom
-from typing import Any
 
 from app.games.content import OrderItem, Pair, Question, QuickItem, SortContent, questions
-from app.making import answers
+from app.making import alphabet, answers
 from app.making.answers import Fits
-from app.making.check import (
-    NOT_CHECKED,
+from app.making.blind import solve, what_fits
+from app.making.by_code import (
     ByCode,
     by_code,
     cannot_be_known,
-    faults_in,
+    has_another_right_one,
     has_false_reason,
-    solve,
-    with_reasons,
 )
+from app.making.check import NOT_CHECKED, faults_in, with_reasons
+from app.making.checkers import CHECKERS, checkers_for, code_knows
 from app.making.drafts import Draft
-from app.making.ilmu import Answer, Ask, NoAnswerError, first_answer
-from app.making.make import CHECKERS
+from app.making.ilmu import Ask, NoAnswerError
 from app.making.pairs import Unclear
 from app.making.parts import Changed, GameType
-from app.making.prompts import REASONS, about_child
+from app.making.prompts import about_child, prompts_for
 from app.making.tables import in_the_way
 
 _SECONDS = 25.0
@@ -40,6 +36,9 @@ _UNCLEAR: dict[Unclear, str] = {
     "gap": 'Nothing says what goes in the gap. Write all of it, such as "6 + ? = 10".',
     "same": "These two are the same, so there's nothing to work out.",
     "title": "Nothing in this game says why these two belong together.",
+    "base": "How many it has depends on its base. Say which one you mean, such as "
+    '"square pyramid".',
+    "letter": "This letter looks like a 1 or a 0. Take another one, such as n.",
 }
 _NOT_CERTAIN = "We came to another answer. Please check this question again."
 # The model's own words are never shown.
@@ -65,13 +64,13 @@ class ChangeChecker:
     async def __call__(self, changed: Changed) -> str | None:
         content = changed.content
         groups = content.groups if isinstance(content, SortContent) else ()
-        draft = Draft(content.type, changed.title, groups, questions(content))
+        draft = Draft(content.type, changed.title, groups, questions(content), changed.subject)
         question = next(it for it in draft.questions if it.id == changed.question)
         if isinstance(question, Pair):
             draft = draft.only(
                 it for it in draft.questions if isinstance(it, Pair) and it.table == question.table
             )
-        if has_false_reason(question):
+        if has_false_reason(question, changed.subject):
             return "A sum in the reason isn't right."
         if why := cannot_be_known(question, draft):
             return _UNCLEAR[why]
@@ -82,14 +81,18 @@ class ChangeChecker:
             "goals": "whatever the parent likes, at this age"
         }
         unsure = _to_ask(question, draft, code)
-        solved, read = await asyncio.gather(
-            solve(draft, unsure, self._one, self._rng),
-            self._one(REASONS, about | {"questions": with_reasons(draft.only([question]), draft)}),
+        by = checkers_for(
+            changed.subject, self._ask, self._models, most_tokens=_MOST_TOKENS, patience=_SECONDS
+        )
+        words = about | {"questions": with_reasons(draft.only([question]), draft)}
+        solved, read = await by.both(
+            solve(draft, unsure, by, self._rng),
+            by.read(prompts_for(changed.subject).reasons, words),
         )
         if question in solved.differ:
             return _NOT_CERTAIN
         if isinstance(question, Pair) and _is_in_the_way(
-            question, draft, solved.fits | code.certain
+            question, draft, what_fits(draft, solved, code)
         ):
             return "One of these two fits another pair too."
         fault = faults_in(read, ["1"]).get("1", _ALLOWED)
@@ -97,19 +100,14 @@ class ChangeChecker:
             raise NoAnswerError("it didn't say what it did", read.tokens)
         return _told(fault, changed.year)
 
-    async def _one(self, system: str, about: dict[str, Any]) -> Answer:
-        return await first_answer(
-            self._ask,
-            self._models,
-            system,
-            json.dumps(about, ensure_ascii=False),
-            most_tokens=_MOST_TOKENS,
-            patience=_SECONDS,
-        )
-
 
 def _to_ask(question: Question, draft: Draft, code: ByCode) -> list[Question]:
-    """This one if code can't tell. In matching, also those whose left side may fit it."""
+    """This one if code can't tell. In matching, also those whose left side may fit it.
+
+    Outside Maths it's always this one, and all that lie on the table with it.
+    """
+    if not code_knows(draft.subject):
+        return list(draft.questions) if isinstance(question, Pair) else [question]
     if not isinstance(question, Pair):
         return [question] if question in code.unsure else []
     return [
@@ -128,11 +126,13 @@ def _is_in_the_way(question: Pair, draft: Draft, known: Fits) -> bool:
 def _what_is_wrong(question: Question, draft: Draft) -> str:
     if isinstance(question, QuickItem):
         right = answers.right_choices(question.ask, question.choices) or ()
-        if answers.has_another_right_one(question.choices, question.answer):
+        if has_another_right_one(question, draft.subject):
             return "More than one of these is right."
         if len(right) == 1:
             return f"The right answer is {question.choices[right[0]]}."
         return "More than one of these is right." if right else "None of these answers is right."
+    if isinstance(question, OrderItem) and alphabet.asked(question.ask):
+        return "These aren't in the order of the alphabet, or two of them are the same."
     if isinstance(question, OrderItem) and answers.asks_their_size(question.ask, question.cards):
         return 'Days and months have no size. Write where to start, such as "Start with Monday".'
     return _WRONG[draft.type]

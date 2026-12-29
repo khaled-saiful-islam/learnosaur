@@ -10,36 +10,38 @@ Phase 2, play and share, is built, checked and committed. 16 of its 18 features 
 
 Phase 3, the Maths syllabus, is built, checked and committed: 288 learning objectives, and the page **What Aina learns in Maths**. The owner approved its look.
 
-**Phases 4 and 5 are built and in this repo:** making games with AI ([plan](plans/phase-4-make-games-with-ai.md), D-26, D-27) and seeing what a child learns ([plan](plans/phase-5-progress.md), D-28). The English list is in too, 581 objectives, but English games wait until the owner has tested Maths.
+Phases 4 and 5 are built, checked and in this repo: making games with AI ([plan](plans/phase-4-make-games-with-ai.md), D-26, D-27) for **Maths and English**, and seeing what a child learns ([plan](plans/phase-5-progress.md), D-28).
 
-**The owner restarted the work** on 2026-12-28 at 18:14: "go ahead, finish until phase 6 and let me know. you can proceed your remaining tasks as well". So English games no longer wait for the owner's own test, and Phase 6 is approved with its suggestions. Their data was backed up first, in `~/.learnosaur-backups/`.
+Phase 6 is half finished ([plan](plans/phase-6-three-more-subjects.md)). The lists for Science (311) and Computing (215) are in, and the app can take any subject. **Both are switched off,** because the plan asks for a trial of 20 games each, and the tokens for that ran out: 9 of 12 Science games and 4 of 8 Computing games were made (D-30). Humanities waits for its list.
 
-**Everything new is joined, but not on `main` yet.** It's in the copy `learnosaur-join2` (port 1401) in the session's scratchpad, and as the local branch `joined-phase-6` here. That branch has its own history, so don't merge it: copy its files over `main` when the checks below have passed. It has English games, a Science and a Computing list, two checkers that answer without seeing ours, every picked goal practised, nothing of a later year, and a prompt that stays with its child.
+**Still to prove for Maths and English,** each fixed since `qa` found a fault: MAKE-4 (levels that clearly get harder, also in Year 1), MAKE-5 (nothing from a later year), MAKE-7 (30 ordinary English wishes, none refused) and GAME-4 (no question with two right answers, in English). Each needs a sample of new games, so more tokens.
 
-**How it stands (2026-12-29, 13:00):**
+**The next steps, when the owner says yes to about 1 million more tokens:**
 
-- All server and screen tests pass. So do the browser tests, after two were changed because English is on.
-- **English:** 24 of the 26 requests tried in the last trials became a game, and no wrong answer was found in them. It's switched on in the joined copy.
-- **Science:** 7 of the first 10. Two of those had doubtful questions ("a candle makes no shadow"), because dropped questions came back in the next round. They can't any more. The second trial is running.
-- **Computing:** all planted faults in five sets were found, one set had no answer in time. The trial of games comes next.
-- `qa`'s round five is running on everything that's joined.
-- **Then:** the full checks once more, onto `main`, and the owner's app on 1001.
+1. Computing first: does the writer now put the code into the question, and stay within 80 letters? If not, let `ask` be longer for Computing, and look at every kind of game with 120 letters at 390 px.
+2. Go on with the trials: Science needs 8 more games and Computing 12, at least 3 for each year. Leave out the kinds of game that don't suit a subject, such as "find the slip" for shadows.
+3. Known wrong questions, five times each, for both subjects.
+4. Read every question of 6 games of each by hand. If they're good, switch the subject on ([how](curriculum.md#loading-it-and-going-back)), and let `qa` make games in it.
 
-**ILMU tokens:** 7.5 million in all is the limit (D-29). `spent.py` in the scratchpad counts them; run it before each trial. About 6.5 million were used on 2026-12-29 at 13:00, and 300,000 are kept for the owner's own games.
+**ILMU tokens:** 7.5 million in all is the limit (D-29). About 7.16 million were used by 2026-12-29 at 13:00. Nearly all of the rest is kept for the owner's own games. The trial is `python -m app.making.trial` in the `api` container. It prints what each game cost: add it up here.
 
-**At the end:** the branch `backup-phase-4`, the copies in the scratchpad and the test account `games@demo.test` (48 AI games, for the owner to look at) can go when the owner doesn't need them.
+**Can go when the owner doesn't need it:** the test account `games@demo.test` (48 AI games to look at), and the local branches `backup-phase-4` and `joined-phase-6`.
 
 ## Waiting for the owner
 
-- **For Phase 6:** the Humanities list (0065) and the newest Science one (0097) aren't public. Does the owner know a Cambridge school or teacher who can download them?
+- **Test it:** make a Maths and an English game for each child, and play them. No person has read our AI games yet, only AIs.
+- **More tokens?** About 1 million, to finish Science and Computing and to prove the four features above.
+- **Phase 7,** ready to launch: its plan is written, with six questions ([plan](plans/phase-7-ready-to-launch.md)). It isn't approved, so don't start it.
+- **Humanities (0065) and the newest Science list (0097)** aren't public. Does the owner know a Cambridge school or teacher who can download them?
 
 ## Good to know
 
 - If the mockup changes, update the page behind the owner's private link too (the link is in [design.md](design.md)).
-- Humanities has no readable syllabus copy yet, and the latest Science edition isn't confirmed. Neither matters before Phase 6. See [curriculum.md](curriculum.md).
 - The owner prefers small steps they can test and plain language. Helper agents: `qa` checks every task. `reviewer` reads the code at set points (D-19). `backend` and `frontend` work in their own copy when two parts can go on side by side (D-16). The owner expects the lead to do this without being asked. Agents use the session's model unless the owner chooses another.
 - Known small things, left as they are after the review: a new PIN set during a pause doesn't stop the countdown on the child's tablet until they go back; if two families send the same new child ID at the same moment, one gets a server error; a child can sign the family's device out by creating an account of their own, which opens nothing. A parent who leaves during a slow sign-in has to sign in again, and a child who was inside retypes their PIN. The children's nests stay. With cookies blocked, signing in doesn't say why it can't work.
 - Two test steps are worded too strictly, and stay as they are: the owner didn't see the point of changing them. ACC-7 says 5 digits are refused; in fact the PIN box stops at 4. SAFE-1 leaves out the ID, the date added and the wrong-PIN count.
+- Known small things about making games: "Make it again" on an older game picks the child by year, because we don't store who a game was made for (that would be new data about a child: ask first). After a new edition, a suggestion may name a goal that already has a game. Only one set of a parent's own words is kept in the box. 'ai' and 'ay' sound the same when they're tapped.
+- The three goals "places in a number, dividing and rounding" on one matching game are refused, with advice. That's right: nobody can keep them apart on one table.
 - Not tried yet: the voice on a real iPhone or iPad. They ask for a sound in parts, which the server now answers. Try it with a Year 1 game when one is at hand.
 - Commits use the owner's personal GitHub identity, set for this folder only.
 
@@ -80,3 +82,4 @@ Phase 3, the Maths syllabus, is built, checked and committed: 288 learning objec
 | 2026-12-28 | Owner approved the look of the progress map and `pytest-xdist` (tests side by side), and said to leave the password pause as it is. All 2,092 server tests now take about a minute, in the joined copy. |
 | 2026-12-28 | All 40 trial games once more: 38 made, no wrong answer found in 739 questions. Phases 4 and 5 saved into this repo. The owner stopped all building and testing to try it first, so QA's fourth round is still to do. |
 | 2026-12-28 | Owner restarted the work: finish everything up to and including Phase 6. QA's round four, the check for English games and the search for the 1-pixel fault started together. |
+| 2026-12-29 | Owner allowed 7.5 million tokens in all (D-29) and the download of the Science document. English is on, Science and Computing are built but off (D-30). QA's fifth round found a true match that was called wrong, and its sixth read 1,223 questions one by one: eight smaller things, all fixed the same day. Everything is now in this repo, and the plan for Phase 7 is written. |

@@ -115,6 +115,8 @@ export function Quick({ content, order, onTry, phase, listen, voice, calm }: Boa
           hint={PHRASES.whichFlower}
           say={[now.item.say ?? now.item.ask, ...choices]}
           help={[PHRASES.whichFlower]}
+          again={[now.item.say ?? now.item.ask]}
+          all={content.items.map(({ ask, why }) => ({ text: ask, why }))}
         />
       )}
       <Stage ref={stage} ground={place.ground}>

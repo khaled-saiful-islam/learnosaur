@@ -84,6 +84,7 @@ TABLE: list[tuple[str, str, Any, tuple[int, int, int, int, int]]] = [
     ("PUT", f"/api/child/rounds/{ROUND}", {"tries": TRIES}, (401, 403, 200, 403, 403)),
     # No voice here: 503 means they may hear it.
     ("GET", f"/api/voice/{GAME}?text=32", None, (401, 403, 503, 503, 404)),
+    ("GET", "/api/syllabus", None, (401, 403, 403, 200, 200)),
     ("GET", f"/api/syllabus/{SUBJECT}?year=3", None, (401, 403, 403, 200, 200)),
 ]
 CASES = [

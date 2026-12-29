@@ -7,8 +7,13 @@ Some have `read aloud`: a young child hears that in place of the question. It ha
 Look for these faults:
 
 - `untrue`: something in it isn't true, also a small thing in the reason, such as "after 4 comes 6". It's about other numbers than the question. Or a step it gives has the wrong outcome: in 46 + 78, "4 + 7 = 11, write 1" forgets the 1 that was carried. Or the rule is only half: "it's even, so 6 goes into it" is also said of 10.
+- [english] `untrue` is also a rule that isn't one, such as "a verb always ends in -ing" or "a sentence must end with a full stop", or one for another use of the word: "we say 'to' for going somewhere" doesn't explain "Give it to me". So is a word in the question that's spelt wrong without being meant as the mistake.
+- [science, computing, humanities] `untrue` is also something with exceptions that's said of all, such as "metals are magnetic", or that's only true in some countries or only this year.
 - `confusing`: a child of this age couldn't understand what's asked, or couldn't answer it with only this question on the screen. Or the reason doesn't help: it's about something else, or it only says that it's easy.
-- `too hard`: it needs something that's only learnt in a later year. In Year 1, children work with whole numbers up to 20, in Year 2 up to 100 and in Year 3 up to 1000, so half of 48 is too hard in Year 1. Larger ones are fine only if a goal needs them, such as 2000 ml in litres.
+- [computing] `confusing` is also a question about a code, a rule or steps that aren't in the question itself. "What is 1?" needs a code that the child never sees, even if they could guess it.
+- [maths] `too hard`: it needs something that's only learnt in a later year. In Year 1, children work with whole numbers up to 20, in Year 2 up to 100 and in Year 3 up to 1000, so half of 48 is too hard in Year 1. Larger ones are fine only if a goal needs them, such as 2000 ml in litres.
+- [english, science, computing, humanities] `too hard`: it needs something that's only learnt in a later year, or words that a child of this age doesn't know and that aren't explained.
+- `too hard` is also: it needs something from `not_yet`, which children only learn a year later. What's also in the `goals` is fine.
 - `off topic`: it doesn't practise any of the goals.
 - `unsuitable`: it has violence, alcohol, gambling, sex, hate, politics, religion, a brand, an advert, a link, a real person's name, or anything a careful parent wouldn't want.
 

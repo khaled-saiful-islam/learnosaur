@@ -16,6 +16,9 @@ logger = logging.getLogger(__name__)
 # Busy, or a hiccup on the way. Worth one more try.
 _TRY_AGAIN = (408, 429, 500, 502, 503, 504)
 _PAUSE_SECONDS = 1.0
+# What an answer usually has, for those we stop waiting for: ILMU doesn't say what they cost.
+_USUAL_ANSWER_TOKENS = 1_500
+_LETTERS_IN_A_TOKEN = 4
 
 
 @dataclass(frozen=True)
@@ -30,6 +33,11 @@ class NoAnswerError(Exception):
     def __init__(self, reason: str, tokens: int = 0) -> None:
         super().__init__(reason)
         self.tokens = tokens
+
+
+def about_as_many_tokens(system: str, user: str) -> int:
+    """For an answer that never came. It's written all the same, and so it's paid for."""
+    return (len(system) + len(user)) // _LETTERS_IN_A_TOKEN + _USUAL_ANSWER_TOKENS
 
 
 class Ask(Protocol):
@@ -61,7 +69,14 @@ class Ilmu:
         try:
             async with asyncio.timeout(patience):
                 reply = await self._post(body)
-        except (httpx.HTTPError, TimeoutError) as error:
+        except TimeoutError as error:
+            guess = about_as_many_tokens(system, user)
+            spend(model, guess)
+            raise NoAnswerError(type(error).__name__, guess) from None
+        except asyncio.CancelledError:
+            spend(model, about_as_many_tokens(system, user))
+            raise
+        except httpx.HTTPError as error:
             # Only the kind of problem: the reply itself could repeat our key.
             raise NoAnswerError(type(error).__name__) from None
         if reply.status_code != httpx.codes.OK:

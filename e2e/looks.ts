@@ -22,6 +22,34 @@ export async function expectNothingCutOff(page: Page, widths = WIDTHS) {
   if (before) await page.setViewportSize(before);
 }
 
+/** With text of the usual size, no word in there is broken, however long. Not even with a hyphen. */
+export async function expectWholeWords(page: Page, widths: number[], where = "body") {
+  const before = page.viewportSize();
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.evaluate(drawnAgain);
+    expect.soft(await page.evaluate(findSplitWords, where), `at ${String(width)} px`).toEqual([]);
+  }
+  if (before) await page.setViewportSize(before);
+}
+
+function findSplitWords(where: string): string[] {
+  const words = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const split: string[] = [];
+  while (words.nextNode()) {
+    const node = words.currentNode as Text;
+    if (!node.parentElement?.closest(where) || !node.parentElement.checkVisibility()) continue;
+    for (const { 0: word, index } of node.data.matchAll(/[^\s-]+/g)) {
+      const place = document.createRange();
+      place.setStart(node, index);
+      place.setEnd(node, index + word.length);
+      const lines = new Set([...place.getClientRects()].map(({ top }) => Math.round(top)));
+      if (lines.size > 1) split.push(word);
+    }
+  }
+  return split;
+}
+
 /** Some drawings are measured first, and stand in their new place one moment later. */
 const drawnAgain = () =>
   new Promise<void>((resolve) =>

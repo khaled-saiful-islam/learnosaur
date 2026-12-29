@@ -1,0 +1,1784 @@
+{
+  "curriculum": {
+    "id": "cambridge-primary",
+    "name": "Cambridge Primary"
+  },
+  "offered": false,
+  "subject": "computing",
+  "edition": "Version 1.0, September 2021",
+  "source": "https://pdfcoffee.com/0059-primary-computing-curriculum-framework-2021-tcm142-635600-pdf-free.html",
+  "read_on": "2026-12-29",
+  "notice": "These are Learnosaur's own words for the goals in Cambridge Primary Computing (0059). Cambridge hasn't checked or approved them, or this app.",
+  "areas": [
+    {
+      "name": "Thinking in steps",
+      "topics": [
+        {
+          "name": "Making and following instructions",
+          "objectives": [
+            {
+              "code": "1CT.01",
+              "years": [
+                1
+              ],
+              "words": "Follow a set of steps (an algorithm) for something you do every day, such as brushing your teeth",
+              "practice": "game"
+            },
+            {
+              "code": "1CT.02",
+              "years": [
+                1
+              ],
+              "words": "Find the one mistake in the steps (algorithm) for an everyday event or job, such as getting dressed",
+              "practice": "game"
+            },
+            {
+              "code": "1CT.03",
+              "years": [
+                1
+              ],
+              "words": "Tell someone the way along a path in simple steps: forward, backwards, left and right",
+              "practice": "together"
+            },
+            {
+              "code": "1CT.04",
+              "years": [
+                1
+              ],
+              "words": "Think of steps, in the right order, for a simple job, such as drawing a house or stacking bricks",
+              "practice": "game"
+            },
+            {
+              "code": "1CT.05",
+              "years": [
+                1
+              ],
+              "words": "Know what an algorithm is: steps to follow to get something done or to sort out a problem",
+              "practice": "game"
+            },
+            {
+              "code": "1CT.06",
+              "years": [
+                1
+              ],
+              "words": "Know that steps have to be in the right order when you make an algorithm (a set of instructions)",
+              "practice": "game"
+            },
+            {
+              "code": "1CT.07",
+              "years": [
+                1
+              ],
+              "words": "Think of changes to the steps of an algorithm that would make it end differently",
+              "practice": "game"
+            },
+            {
+              "code": "2CT.01",
+              "years": [
+                2
+              ],
+              "words": "Follow and understand an algorithm whose steps go one after another, with no repeats or choices (linear)",
+              "practice": "game"
+            },
+            {
+              "code": "2CT.02",
+              "years": [
+                2
+              ],
+              "words": "Find the one mistake in the steps (algorithm) for an everyday event or job, and put it right",
+              "practice": "game"
+            },
+            {
+              "code": "2CT.03",
+              "years": [
+                2
+              ],
+              "words": "Know that the instructions in an algorithm have to be exact",
+              "practice": "game"
+            },
+            {
+              "code": "2CT.04",
+              "years": [
+                2
+              ],
+              "words": "Work out which steps a job needs, so you can make a simple algorithm (a set of instructions) for it",
+              "practice": "game"
+            },
+            {
+              "code": "2CT.05",
+              "years": [
+                2
+              ],
+              "words": "Say what will come out of an algorithm (its output) before you follow it",
+              "practice": "game"
+            },
+            {
+              "code": "2CT.06",
+              "years": [
+                2
+              ],
+              "words": "Make exact steps for a simple job, such as drawing a house or stacking bricks into a tower",
+              "practice": "game"
+            },
+            {
+              "code": "3CT.01",
+              "years": [
+                3
+              ],
+              "words": "Follow, understand, change and correct algorithms with steps that go one after another (linear)",
+              "practice": "game"
+            },
+            {
+              "code": "3CT.02",
+              "years": [
+                3
+              ],
+              "words": "Understand that an efficient algorithm is short, with no more steps than it needs",
+              "practice": "game"
+            },
+            {
+              "code": "3CT.03",
+              "years": [
+                3
+              ],
+              "words": "Spot which steps happen again and again in everyday jobs, such as setting the table",
+              "practice": "game"
+            },
+            {
+              "code": "3CT.04",
+              "years": [
+                3
+              ],
+              "words": "Know that you use clear, careful thinking (logic) to make an algorithm",
+              "practice": "game"
+            },
+            {
+              "code": "3CT.05",
+              "years": [
+                3
+              ],
+              "words": "Say how an algorithm will end if you change something in its list of steps",
+              "practice": "game"
+            },
+            {
+              "code": "3CT.06",
+              "years": [
+                3
+              ],
+              "words": "Know that many jobs can be split into small parts, so they're simpler to follow and change",
+              "practice": "game"
+            },
+            {
+              "code": "3CT.07",
+              "years": [
+                3
+              ],
+              "words": "Find what goes into an algorithm (its inputs), such as two numbers to add",
+              "practice": "game"
+            },
+            {
+              "code": "3CT.08",
+              "years": [
+                3
+              ],
+              "words": "Make an algorithm with steps in a row (linear) that turns what goes in (input) into a result (output)",
+              "practice": "game"
+            },
+            {
+              "code": "4CT.01",
+              "years": [
+                4
+              ],
+              "words": "Follow, understand, change and correct algorithms with steps that repeat, including ones that never end (forever loops)",
+              "practice": "game"
+            },
+            {
+              "code": "4CT.02",
+              "years": [
+                4
+              ],
+              "words": "Follow, understand, change and correct algorithms with loops (iteration), including ones that run a set number of times",
+              "practice": "game"
+            },
+            {
+              "code": "4CT.03",
+              "years": [
+                4
+              ],
+              "words": "Understand that an algorithm can be shorter when it says 'repeat' instead of listing the same steps again",
+              "practice": "game"
+            },
+            {
+              "code": "4CT.04",
+              "years": [
+                4
+              ],
+              "words": "Compare algorithms for the same job, see how they're alike and differ, and find which result fits the purpose best",
+              "practice": "game"
+            },
+            {
+              "code": "4CT.05",
+              "years": [
+                4
+              ],
+              "words": "Say how an algorithm with steps that repeat will end, before you follow it",
+              "practice": "game"
+            },
+            {
+              "code": "4CT.06",
+              "years": [
+                4
+              ],
+              "words": "Understand that splitting a job into parts (sub-routines) is called decomposition",
+              "practice": "game"
+            },
+            {
+              "code": "4CT.07",
+              "years": [
+                4
+              ],
+              "words": "Split a job into parts (decomposition), and make an algorithm for each part",
+              "practice": "game"
+            },
+            {
+              "code": "4CT.08",
+              "years": [
+                4
+              ],
+              "words": "Follow and understand an algorithm that has a small set of steps for one part of the job (a sub-routine)",
+              "practice": "game"
+            },
+            {
+              "code": "4CT.09",
+              "years": [
+                4
+              ],
+              "words": "Make an algorithm that gives different results (outputs) when you put different things in (inputs)",
+              "practice": "game"
+            },
+            {
+              "code": "4CT.10",
+              "years": [
+                4
+              ],
+              "words": "Make an algorithm with steps that repeat",
+              "practice": "game"
+            },
+            {
+              "code": "5CT.01",
+              "years": [
+                5
+              ],
+              "words": "Follow, understand, change and correct algorithms with a choice (selection), such as 'if it rains, take a coat'",
+              "practice": "game"
+            },
+            {
+              "code": "5CT.02",
+              "years": [
+                5
+              ],
+              "words": "Understand that a job can be done with different algorithms, and that some take less time or fewer steps than others",
+              "practice": "game"
+            },
+            {
+              "code": "5CT.03",
+              "years": [
+                5
+              ],
+              "words": "Say how an algorithm with a choice in it (selection) will end, such as 'if you have 10 points, you win'",
+              "practice": "game"
+            },
+            {
+              "code": "5CT.04",
+              "years": [
+                5
+              ],
+              "words": "Use variables (named places that hold a value) in algorithms, understand them, and set one to a certain value",
+              "practice": "game"
+            },
+            {
+              "code": "5CT.05",
+              "years": [
+                5
+              ],
+              "words": "Make algorithms in which two objects affect each other, such as a ball that bounces off a bat",
+              "practice": "game"
+            },
+            {
+              "code": "5CT.06",
+              "years": [
+                5
+              ],
+              "words": "Know how IF, THEN and ELSE ('or else do this') make a choice (selection) in an algorithm, and use just these three",
+              "practice": "game"
+            },
+            {
+              "code": "5CT.07",
+              "years": [
+                5
+              ],
+              "words": "Understand and use 'equal to' (a comparison operator) in algorithms, to check if two values are the same",
+              "practice": "game"
+            },
+            {
+              "code": "5CT.08",
+              "years": [
+                5
+              ],
+              "words": "Know what + and − do in an algorithm, and use them to add and take away",
+              "practice": "game"
+            },
+            {
+              "code": "6CT.01",
+              "years": [
+                6
+              ],
+              "words": "Follow and understand an algorithm that's drawn as a flowchart (boxes joined by arrows)",
+              "practice": "together"
+            },
+            {
+              "code": "6CT.02",
+              "years": [
+                6
+              ],
+              "words": "Understand the flowchart shapes for start, stop, decision, process (a step), connector and procedure (sub-routine)",
+              "practice": "together"
+            },
+            {
+              "code": "6CT.03",
+              "years": [
+                6
+              ],
+              "words": "Say where a flowchart (steps drawn as boxes and arrows) will lead, before you follow it",
+              "practice": "together"
+            },
+            {
+              "code": "6CT.04",
+              "years": [
+                6
+              ],
+              "words": "Know that more than one algorithm can use variables (named places that hold a value)",
+              "practice": "game"
+            },
+            {
+              "code": "6CT.05",
+              "years": [
+                6
+              ],
+              "words": "Know that an algorithm can use one small set of steps (a sub-routine) again and again",
+              "practice": "game"
+            },
+            {
+              "code": "6CT.06",
+              "years": [
+                6
+              ],
+              "words": "Know that different algorithms can share one small set of steps (a sub-routine)",
+              "practice": "game"
+            },
+            {
+              "code": "6CT.07",
+              "years": [
+                6
+              ],
+              "words": "Make algorithms with at least two variables (named places that hold a value), such as score and lives",
+              "practice": "game"
+            },
+            {
+              "code": "6CT.08",
+              "years": [
+                6
+              ],
+              "words": "Know what +, −, * (times) and / (divided by) do in an algorithm, and use them to calculate",
+              "practice": "game"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Programming",
+      "topics": [
+        {
+          "name": "Making, testing and fixing programs",
+          "objectives": [
+            {
+              "code": "1P.01",
+              "years": [
+                1
+              ],
+              "words": "Know that a set of steps (an algorithm) can be turned into code for a computer",
+              "practice": "game"
+            },
+            {
+              "code": "1P.02",
+              "years": [
+                1
+              ],
+              "words": "Turn a set of steps (an algorithm) into a program that does something simple",
+              "practice": "together"
+            },
+            {
+              "code": "1P.03",
+              "years": [
+                1
+              ],
+              "words": "Say what a program will probably do when you start it",
+              "practice": "game"
+            },
+            {
+              "code": "1P.04",
+              "years": [
+                1
+              ],
+              "words": "Know that there can be mistakes in a program",
+              "practice": "game"
+            },
+            {
+              "code": "1P.05",
+              "years": [
+                1
+              ],
+              "words": "Start a program to check if it does what you want",
+              "practice": "together"
+            },
+            {
+              "code": "1P.06",
+              "years": [
+                1
+              ],
+              "words": "Find out why a program doesn't do what you wanted",
+              "practice": "game"
+            },
+            {
+              "code": "1P.07",
+              "years": [
+                1
+              ],
+              "words": "Know that 'debugging' means putting right the mistakes in a program",
+              "practice": "game"
+            },
+            {
+              "code": "2P.01",
+              "years": [
+                2
+              ],
+              "words": "Understand that a program tells a computer how to carry out an algorithm (a set of instructions)",
+              "practice": "game"
+            },
+            {
+              "code": "2P.02",
+              "years": [
+                2
+              ],
+              "words": "Turn an algorithm (a set of instructions) into a program",
+              "practice": "together"
+            },
+            {
+              "code": "2P.03",
+              "years": [
+                2
+              ],
+              "words": "Make programs that do what you want, including ones that use the 'repeat' command",
+              "practice": "together"
+            },
+            {
+              "code": "2P.04",
+              "years": [
+                2
+              ],
+              "words": "Plan what each object in a program, such as a character, will be told to do",
+              "practice": "game"
+            },
+            {
+              "code": "2P.05",
+              "years": [
+                2
+              ],
+              "words": "Understand why it helps to find and fix mistakes in a program (debugging) together with others",
+              "practice": "game"
+            },
+            {
+              "code": "2P.06",
+              "years": [
+                2
+              ],
+              "words": "Say why it helps to test a program often while you're still making it",
+              "practice": "game"
+            },
+            {
+              "code": "2P.07",
+              "years": [
+                2
+              ],
+              "words": "Find and fix the mistakes in a program (debug it), so that it runs and does what you want",
+              "practice": "game"
+            },
+            {
+              "code": "2P.08",
+              "years": [
+                2
+              ],
+              "words": "Put directions into a real device, such as a small robot, so that it gets to a certain place",
+              "practice": "together"
+            },
+            {
+              "code": "3P.01",
+              "years": [
+                3
+              ],
+              "words": "Understand why it's good to keep programs clear and short, such as by cutting unused commands or combining repeated ones",
+              "practice": "game"
+            },
+            {
+              "code": "3P.02",
+              "years": [
+                3
+              ],
+              "words": "Make programs that put objects, such as a character, back to how they were at the start (initialisation)",
+              "practice": "together"
+            },
+            {
+              "code": "3P.03",
+              "years": [
+                3
+              ],
+              "words": "Make programs where two or more algorithms (sets of steps) run at once",
+              "practice": "together"
+            },
+            {
+              "code": "3P.04",
+              "years": [
+                3
+              ],
+              "words": "Make programs with two or more objects, such as characters, including one that stays still",
+              "practice": "together"
+            },
+            {
+              "code": "3P.05",
+              "years": [
+                3
+              ],
+              "words": "Change a detail in a set of code blocks to get what you want, such as how far a character (sprite) moves",
+              "practice": "game"
+            },
+            {
+              "code": "3P.06",
+              "years": [
+                3
+              ],
+              "words": "Make programs that do something when you use an input device, such as a mouse or a button",
+              "practice": "together"
+            },
+            {
+              "code": "3P.07",
+              "years": [
+                3
+              ],
+              "words": "Say in a few words why it helps to make programs together with other people",
+              "practice": "game"
+            },
+            {
+              "code": "3P.08",
+              "years": [
+                3
+              ],
+              "words": "Understand that programmers learn from their mistakes, and use that in the programs they make",
+              "practice": "game"
+            },
+            {
+              "code": "3P.09",
+              "years": [
+                3
+              ],
+              "words": "Test programs, and find and fix their mistakes (debug), so they run and do what you want",
+              "practice": "together"
+            },
+            {
+              "code": "3P.10",
+              "years": [
+                3
+              ],
+              "words": "Program a real device, such as a small robot, to give an output, such as light, sound or movement",
+              "practice": "together"
+            },
+            {
+              "code": "4P.01",
+              "years": [
+                4
+              ],
+              "words": "Add notes (comments) that say what parts of the code do, and explain why such notes help",
+              "practice": "game"
+            },
+            {
+              "code": "4P.02",
+              "years": [
+                4
+              ],
+              "words": "Make programs in which something repeats",
+              "practice": "together"
+            },
+            {
+              "code": "4P.03",
+              "years": [
+                4
+              ],
+              "words": "Make programs with loops, which go through the same steps again and again (iteration)",
+              "practice": "together"
+            },
+            {
+              "code": "4P.04",
+              "years": [
+                4
+              ],
+              "words": "Use the 'repeat' command in programs that give the result you want",
+              "practice": "together"
+            },
+            {
+              "code": "4P.05",
+              "years": [
+                4
+              ],
+              "words": "Make programs that react in different ways to different inputs, such as the key you press",
+              "practice": "together"
+            },
+            {
+              "code": "4P.06",
+              "years": [
+                4
+              ],
+              "words": "Plan what each object in a program will be told to do, and find what goes in (inputs) and comes out (outputs)",
+              "practice": "game"
+            },
+            {
+              "code": "4P.07",
+              "years": [
+                4
+              ],
+              "words": "Test a program part by part, in an orderly way, to find and fix its mistakes",
+              "practice": "together"
+            },
+            {
+              "code": "4P.08",
+              "years": [
+                4
+              ],
+              "words": "Program a real device, such as a small circuit board, to turn input (a pressed button) into output (a light)",
+              "practice": "together"
+            },
+            {
+              "code": "4P.09",
+              "years": [
+                4
+              ],
+              "words": "Program a real device with loops that run a set number of times, and with loops that never end (forever)",
+              "practice": "together"
+            },
+            {
+              "code": "5P.01",
+              "years": [
+                5
+              ],
+              "words": "Understand why every variable (a named place for a value) needs a clear name",
+              "practice": "game"
+            },
+            {
+              "code": "5P.02",
+              "years": [
+                5
+              ],
+              "words": "Make programs in which two or more objects, such as characters, react to each other",
+              "practice": "together"
+            },
+            {
+              "code": "5P.03",
+              "years": [
+                5
+              ],
+              "words": "Make programs with a variable (a named place for a value) that you set to a certain value",
+              "practice": "together"
+            },
+            {
+              "code": "5P.04",
+              "years": [
+                5
+              ],
+              "words": "Make programs with simple choices (selection), including IF, THEN and ELSE, that lead to different results",
+              "practice": "together"
+            },
+            {
+              "code": "5P.05",
+              "years": [
+                5
+              ],
+              "words": "Make programs that check if two values are the same ('equal to')",
+              "practice": "together"
+            },
+            {
+              "code": "5P.06",
+              "years": [
+                5
+              ],
+              "words": "Make programs that change a variable (a stored value) by calculating, such as adding 1 to a score",
+              "practice": "together"
+            },
+            {
+              "code": "5P.07",
+              "years": [
+                5
+              ],
+              "words": "Work out what a program is for, what happens in it and what should come out, and write a short plan",
+              "practice": "together"
+            },
+            {
+              "code": "5P.08",
+              "years": [
+                5
+              ],
+              "words": "Plan what objects in a program will be told to do, what follows from each condition (IF) and what data is stored",
+              "practice": "game"
+            },
+            {
+              "code": "5P.09",
+              "years": [
+                5
+              ],
+              "words": "Say in a few words that a finished program often needs people who are good at different things",
+              "practice": "game"
+            },
+            {
+              "code": "5P.10",
+              "years": [
+                5
+              ],
+              "words": "Judge programs by a list of points you're given (criteria)",
+              "practice": "together"
+            },
+            {
+              "code": "5P.11",
+              "years": [
+                5
+              ],
+              "words": "Program a real device with simple choices, including IF, THEN and ELSE, so that it gives different outputs",
+              "practice": "together"
+            },
+            {
+              "code": "6P.01",
+              "years": [
+                6
+              ],
+              "words": "Explain a program's building blocks and their use, including order (sequence), choices (selection) and loops (iteration)",
+              "practice": "game"
+            },
+            {
+              "code": "6P.02",
+              "years": [
+                6
+              ],
+              "words": "Build programs from blocks, with a named set of steps (a procedure or sub-routine) for code you often use",
+              "practice": "together"
+            },
+            {
+              "code": "6P.03",
+              "years": [
+                6
+              ],
+              "words": "Build programs from blocks, in which several algorithms are linked and affect each other",
+              "practice": "together"
+            },
+            {
+              "code": "6P.04",
+              "years": [
+                6
+              ],
+              "words": "Build programs from blocks, with data such as whole numbers (Integer), single letters (Character) and text (String)",
+              "practice": "together"
+            },
+            {
+              "code": "6P.05",
+              "years": [
+                6
+              ],
+              "words": "Meet given goals with a block program: several objects that interact, variables, IF, sums, comparing, loops, procedures",
+              "practice": "together"
+            },
+            {
+              "code": "6P.06",
+              "years": [
+                6
+              ],
+              "words": "Say how an early version to try out (a prototype) helps when you design a program",
+              "practice": "game"
+            },
+            {
+              "code": "6P.07",
+              "years": [
+                6
+              ],
+              "words": "Make an early version (prototype) of what people see and use in a program, with messages that help them",
+              "practice": "together"
+            },
+            {
+              "code": "6P.08",
+              "years": [
+                6
+              ],
+              "words": "Follow the plan of a project to make a program",
+              "practice": "together"
+            },
+            {
+              "code": "6P.09",
+              "years": [
+                6
+              ],
+              "words": "Decide what makes a program good (criteria), and use that to judge programs",
+              "practice": "together"
+            },
+            {
+              "code": "6P.10",
+              "years": [
+                6
+              ],
+              "words": "Test a program with different kinds of data, such as very large and very small numbers",
+              "practice": "together"
+            },
+            {
+              "code": "6P.11",
+              "years": [
+                6
+              ],
+              "words": "Program a real device so that its outputs depend on different inputs, including by using a variable (a stored value)",
+              "practice": "together"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Data",
+      "topics": [
+        {
+          "name": "Collecting, sorting and using data",
+          "objectives": [
+            {
+              "code": "1MD.01",
+              "years": [
+                1
+              ],
+              "words": "Know that computers and other devices can help answer all kinds of questions, in different ways",
+              "practice": "game"
+            },
+            {
+              "code": "1MD.02",
+              "years": [
+                1
+              ],
+              "words": "Know that computers and other devices can help put data (facts and numbers) in groups and in order",
+              "practice": "game"
+            },
+            {
+              "code": "1MD.03",
+              "years": [
+                1
+              ],
+              "words": "Put data (facts and numbers) into a computer or other device yourself, including by filling in a form",
+              "practice": "together"
+            },
+            {
+              "code": "1MD.04",
+              "years": [
+                1
+              ],
+              "words": "Spot which questions a table can answer, when its data is in groups, such as favourite colours",
+              "practice": "game"
+            },
+            {
+              "code": "2MD.01",
+              "years": [
+                2
+              ],
+              "words": "Know why it helps to keep data and information on a computer",
+              "practice": "game"
+            },
+            {
+              "code": "2MD.02",
+              "years": [
+                2
+              ],
+              "words": "Use a computer or other device to show data that's in groups, such as favourite colours (categorical data)",
+              "practice": "together"
+            },
+            {
+              "code": "2MD.03",
+              "years": [
+                2
+              ],
+              "words": "Try different ways to collect data in groups, such as kinds of pets, with a computer or other device, for a purpose",
+              "practice": "together"
+            },
+            {
+              "code": "2MD.04",
+              "years": [
+                2
+              ],
+              "words": "Name kinds of number data (statistical data) that you can put into a computer or other device yourself",
+              "practice": "game"
+            },
+            {
+              "code": "2MD.05",
+              "years": [
+                2
+              ],
+              "words": "Talk about the kinds of data a question could give you: numbers (statistical) or not (non-statistical)",
+              "practice": "game"
+            },
+            {
+              "code": "2MD.06",
+              "years": [
+                2
+              ],
+              "words": "Understand how facts and numbers (data) are useful when you have a problem to solve",
+              "practice": "game"
+            },
+            {
+              "code": "3MD.01",
+              "years": [
+                3
+              ],
+              "words": "Spot problems you can solve by collecting data and working out what it tells you",
+              "practice": "game"
+            },
+            {
+              "code": "3MD.02",
+              "years": [
+                3
+              ],
+              "words": "Find and try ways to show data you count (discrete) or put in groups (categorical), with a digital tool",
+              "practice": "together"
+            },
+            {
+              "code": "3MD.03",
+              "years": [
+                3
+              ],
+              "words": "Record data you count (discrete) or put in groups (categorical) on a computer or other device",
+              "practice": "together"
+            },
+            {
+              "code": "3MD.04",
+              "years": [
+                3
+              ],
+              "words": "Know that a spreadsheet is a grid of boxes (cells) in rows and columns, and that you can put data in them",
+              "practice": "game"
+            },
+            {
+              "code": "3MD.05",
+              "years": [
+                3
+              ],
+              "words": "Set the cells of a spreadsheet to suit what they're for, such as a date, money or text",
+              "practice": "game"
+            },
+            {
+              "code": "3MD.06",
+              "years": [
+                3
+              ],
+              "words": "Show how to pick out data by what it's like, to solve a problem, such as finding all the pets that can fly",
+              "practice": "game"
+            },
+            {
+              "code": "4MD.01",
+              "years": [
+                4
+              ],
+              "words": "Understand how a collection of data (a database) on paper differs from one on a computer",
+              "practice": "game"
+            },
+            {
+              "code": "4MD.02",
+              "years": [
+                4
+              ],
+              "words": "Understand what's good and what's not so good about collecting data with forms",
+              "practice": "game"
+            },
+            {
+              "code": "4MD.03",
+              "years": [
+                4
+              ],
+              "words": "Say how data (plain facts and numbers) differs from information (what the data tells you)",
+              "practice": "game"
+            },
+            {
+              "code": "4MD.04",
+              "years": [
+                4
+              ],
+              "words": "Put data in the order you need, including numbers going up or down, and words from A to Z",
+              "practice": "game"
+            },
+            {
+              "code": "4MD.05",
+              "years": [
+                4
+              ],
+              "words": "Choose the right kind of data, such as text, number or date, for a field (a column) in a table",
+              "practice": "game"
+            },
+            {
+              "code": "4MD.06",
+              "years": [
+                4
+              ],
+              "words": "Use a database (an organised collection of data) to find the answer to one question",
+              "practice": "game"
+            },
+            {
+              "code": "4MD.07",
+              "years": [
+                4
+              ],
+              "words": "Say which parts of a data table are data, records (rows) and fields (columns)",
+              "practice": "game"
+            },
+            {
+              "code": "5MD.01",
+              "years": [
+                5
+              ],
+              "words": "Know that many computer tools help in a data study, including data loggers, spreadsheets, databases and writing tools",
+              "practice": "game"
+            },
+            {
+              "code": "5MD.02",
+              "years": [
+                5
+              ],
+              "words": "Find ways to show data you group (categorical), count (discrete) or measure (continuous) on a computer",
+              "practice": "together"
+            },
+            {
+              "code": "5MD.03",
+              "years": [
+                5
+              ],
+              "words": "Change how data is shown, such as in a chart, so that it fits different needs",
+              "practice": "together"
+            },
+            {
+              "code": "5MD.04",
+              "years": [
+                5
+              ],
+              "words": "Collect data for questions that belong together, with answers you can group (categorical) or count (discrete)",
+              "practice": "together"
+            },
+            {
+              "code": "5MD.05",
+              "years": [
+                5
+              ],
+              "words": "Know that you can make a spreadsheet cell take only text, only dates or only numbers",
+              "practice": "game"
+            },
+            {
+              "code": "5MD.06",
+              "years": [
+                5
+              ],
+              "words": "Calculate in a spreadsheet with +, −, * (times) and / (divided by), and with simple functions like SUM and AVERAGE",
+              "practice": "game"
+            },
+            {
+              "code": "5MD.07",
+              "years": [
+                5
+              ],
+              "words": "Work out what else changes, such as the total, when a single piece of data changes",
+              "practice": "game"
+            },
+            {
+              "code": "5MD.08",
+              "years": [
+                5
+              ],
+              "words": "Pick out the data that fits one rule, including everything that has a certain key word",
+              "practice": "game"
+            },
+            {
+              "code": "6MD.01",
+              "years": [
+                6
+              ],
+              "words": "Say what different computer tools are for when you plan a data study, such as forms and spreadsheets",
+              "practice": "game"
+            },
+            {
+              "code": "6MD.02",
+              "years": [
+                6
+              ],
+              "words": "Design forms that suit their purpose, to collect data you measure, such as height (continuous data)",
+              "practice": "together"
+            },
+            {
+              "code": "6MD.03",
+              "years": [
+                6
+              ],
+              "words": "Design a spreadsheet that combines links to cells (such as B2), signs such as +, and the functions SUM and AVERAGE",
+              "practice": "together"
+            },
+            {
+              "code": "6MD.04",
+              "years": [
+                6
+              ],
+              "words": "Choose the data that matters for a certain purpose",
+              "practice": "game"
+            },
+            {
+              "code": "6MD.05",
+              "years": [
+                6
+              ],
+              "words": "Plan and make a database with one table for a set purpose, choosing what to record (attributes) and the kinds of data",
+              "practice": "together"
+            },
+            {
+              "code": "6MD.06",
+              "years": [
+                6
+              ],
+              "words": "Search a database for an exact phrase to find information",
+              "practice": "game"
+            },
+            {
+              "code": "6MD.07",
+              "years": [
+                6
+              ],
+              "words": "Know that many kinds of work use data to solve problems, including health care, factories and shops",
+              "practice": "game"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Networks",
+      "topics": [
+        {
+          "name": "The internet and connected devices",
+          "objectives": [
+            {
+              "code": "1DC.01",
+              "years": [
+                1
+              ],
+              "words": "Know that a network is made when some devices are linked to each other",
+              "practice": "game"
+            },
+            {
+              "code": "1DC.02",
+              "years": [
+                1
+              ],
+              "words": "Know what the internet is: a huge number of linked computers, all over the world",
+              "practice": "game"
+            },
+            {
+              "code": "1DC.03",
+              "years": [
+                1
+              ],
+              "words": "Notice that wires link some devices to each other, while others are linked without any",
+              "practice": "game"
+            },
+            {
+              "code": "1DC.04",
+              "years": [
+                1
+              ],
+              "words": "Know that sometimes you can't get on the internet",
+              "practice": "game"
+            },
+            {
+              "code": "2DC.01",
+              "years": [
+                2
+              ],
+              "words": "Name different devices that can join a network, including the internet",
+              "practice": "game"
+            },
+            {
+              "code": "2DC.02",
+              "years": [
+                2
+              ],
+              "words": "Know that some jobs need two devices together, such as a computer and a printer to print a story",
+              "practice": "game"
+            },
+            {
+              "code": "2DC.03",
+              "years": [
+                2
+              ],
+              "words": "Know that some networks use wires and others don't (wireless)",
+              "practice": "game"
+            },
+            {
+              "code": "2DC.04",
+              "years": [
+                2
+              ],
+              "words": "Tell if there's a network you can use right now or not",
+              "practice": "together"
+            },
+            {
+              "code": "2DC.05",
+              "years": [
+                2
+              ],
+              "words": "Know that devices on a network pass information to one another, and that this can bring risks",
+              "practice": "game"
+            },
+            {
+              "code": "3DC.01",
+              "years": [
+                3
+              ],
+              "words": "Spot equipment (hardware) that's on a network in places you know, including school and home",
+              "practice": "game"
+            },
+            {
+              "code": "3DC.02",
+              "years": [
+                3
+              ],
+              "words": "Name what you can use on networks you know, including the World Wide Web, files and printing",
+              "practice": "game"
+            },
+            {
+              "code": "3DC.03",
+              "years": [
+                3
+              ],
+              "words": "Understand what's good and what's not so good about a network",
+              "practice": "game"
+            },
+            {
+              "code": "3DC.04",
+              "years": [
+                3
+              ],
+              "words": "Know that a cipher is a secret code, used to keep information hidden from others",
+              "practice": "game"
+            },
+            {
+              "code": "3DC.05",
+              "years": [
+                3
+              ],
+              "words": "Write and work out messages in a very simple code, including numbers for letters: 1 is a, 2 is b",
+              "practice": "game"
+            },
+            {
+              "code": "4DC.01",
+              "years": [
+                4
+              ],
+              "words": "Explain what servers (they offer services, such as web pages) and clients (they use them) do in a network",
+              "practice": "game"
+            },
+            {
+              "code": "4DC.02",
+              "years": [
+                4
+              ],
+              "words": "Say how the internet (connected computers) differs from the World Wide Web (pages you visit through it)",
+              "practice": "game"
+            },
+            {
+              "code": "4DC.03",
+              "years": [
+                4
+              ],
+              "words": "Say how wi-fi and ethernet (a network cable) differ, including in speed, security and whether they use wires",
+              "practice": "game"
+            },
+            {
+              "code": "4DC.04",
+              "years": [
+                4
+              ],
+              "words": "Name problems that can come up when a network stops working",
+              "practice": "game"
+            },
+            {
+              "code": "4DC.05",
+              "years": [
+                4
+              ],
+              "words": "Say where and why digital systems turn data into secret code (encryption)",
+              "practice": "game"
+            },
+            {
+              "code": "4DC.06",
+              "years": [
+                4
+              ],
+              "words": "Write and work out secret messages by moving letters along (Caesar Cipher) or with shapes (Pigpen Cipher)",
+              "practice": "game"
+            },
+            {
+              "code": "5DC.01",
+              "years": [
+                5
+              ],
+              "words": "Explain what these do in a network: routers (link networks), switches (link devices), wi-fi access points (no cable)",
+              "practice": "game"
+            },
+            {
+              "code": "5DC.02",
+              "years": [
+                5
+              ],
+              "words": "Know that each device on a network has its own address (an IP address), which data uses to find its way there",
+              "practice": "game"
+            },
+            {
+              "code": "5DC.03",
+              "years": [
+                5
+              ],
+              "words": "Explain how a website is kept on a server (a computer that sends out pages) and reaches you over the internet",
+              "practice": "game"
+            },
+            {
+              "code": "5DC.04",
+              "years": [
+                5
+              ],
+              "words": "Explain how a mobile phone network (cellular network) helps phones and tablets get on the internet",
+              "practice": "game"
+            },
+            {
+              "code": "5DC.05",
+              "years": [
+                5
+              ],
+              "words": "Know that data is cut up, sent in small packets through many devices on networks, and put together on arrival",
+              "practice": "game"
+            },
+            {
+              "code": "5DC.06",
+              "years": [
+                5
+              ],
+              "words": "Know that small pieces of data (packets) don't all have to go the same way over the internet to be joined up again",
+              "practice": "game"
+            },
+            {
+              "code": "5DC.07",
+              "years": [
+                5
+              ],
+              "words": "Name problems that can come up when the internet stops working",
+              "practice": "game"
+            },
+            {
+              "code": "6DC.01",
+              "years": [
+                6
+              ],
+              "words": "Know that servers (computers others connect to) hold all kinds of content, including films to stream and messages",
+              "practice": "game"
+            },
+            {
+              "code": "6DC.02",
+              "years": [
+                6
+              ],
+              "words": "Explain that wi-fi and mobile phone networks use radio waves, so devices can send data without wires",
+              "practice": "game"
+            },
+            {
+              "code": "6DC.03",
+              "years": [
+                6
+              ],
+              "words": "Understand how bandwidth (how much data can go through at a time) changes how well a network works",
+              "practice": "game"
+            },
+            {
+              "code": "6DC.04",
+              "years": [
+                6
+              ],
+              "words": "Know that a network can get too busy to work well (overloaded) when too many devices join it",
+              "practice": "game"
+            },
+            {
+              "code": "6DC.05",
+              "years": [
+                6
+              ],
+              "words": "Explain why data has to be kept safe while it's being sent",
+              "practice": "game"
+            },
+            {
+              "code": "6DC.06",
+              "years": [
+                6
+              ],
+              "words": "Describe ways to check who you are (authentication), including a password, your fingerprint and your face",
+              "practice": "game"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Computers and robots",
+      "topics": [
+        {
+          "name": "How computers and robots work",
+          "objectives": [
+            {
+              "code": "1CS.01",
+              "years": [
+                1
+              ],
+              "words": "Know that there are computers for many jobs, such as keeping in touch, fun, making things, research and running machines",
+              "practice": "game"
+            },
+            {
+              "code": "1CS.02",
+              "years": [
+                1
+              ],
+              "words": "Know that many kinds of program work on a computer, such as games, apps and tools for writing documents",
+              "practice": "game"
+            },
+            {
+              "code": "1CS.03",
+              "years": [
+                1
+              ],
+              "words": "Know that there are lots of ways to put information and data into a computer (input), such as typing",
+              "practice": "game"
+            },
+            {
+              "code": "1CS.04",
+              "years": [
+                1
+              ],
+              "words": "Know that a computer can give you information in lots of ways (output), such as on a screen or as sound",
+              "practice": "game"
+            },
+            {
+              "code": "1CS.05",
+              "years": [
+                1
+              ],
+              "words": "Know that many things we use every day have a computer that controls them, such as a washing machine",
+              "practice": "game"
+            },
+            {
+              "code": "1CS.06",
+              "years": [
+                1
+              ],
+              "words": "Say what a robot is, and where you could find one in real life",
+              "practice": "game"
+            },
+            {
+              "code": "2CS.01",
+              "years": [
+                2
+              ],
+              "words": "Use the right words to explain what simple computer parts (hardware) and programs (software) do",
+              "practice": "game"
+            },
+            {
+              "code": "2CS.02",
+              "years": [
+                2
+              ],
+              "words": "Find what makes a digital device easy to use, including its parts and what they do",
+              "practice": "game"
+            },
+            {
+              "code": "2CS.03",
+              "years": [
+                2
+              ],
+              "words": "Know how input devices (a mouse sends things in) differ from output devices (a printer gives things out)",
+              "practice": "game"
+            },
+            {
+              "code": "2CS.04",
+              "years": [
+                2
+              ],
+              "words": "Name jobs that a computer does better than a person",
+              "practice": "game"
+            },
+            {
+              "code": "2CS.05",
+              "years": [
+                2
+              ],
+              "words": "Understand that people choose a kind of computer by things such as where they are and what they need it for",
+              "practice": "game"
+            },
+            {
+              "code": "2CS.06",
+              "years": [
+                2
+              ],
+              "words": "Compare the robots in stories and films with ones that do useful work in real life",
+              "practice": "game"
+            },
+            {
+              "code": "3CS.01",
+              "years": [
+                3
+              ],
+              "words": "Know that the parts (hardware) and programs (software) of a device work together as one system",
+              "practice": "game"
+            },
+            {
+              "code": "3CS.02",
+              "years": [
+                3
+              ],
+              "words": "Know how hardware (parts you can touch) differs from software (programs), and compare what they do in a computer",
+              "practice": "game"
+            },
+            {
+              "code": "3CS.03",
+              "years": [
+                3
+              ],
+              "words": "Name input devices you work by hand, such as a keyboard, and ones that work by themselves, such as a sensor",
+              "practice": "game"
+            },
+            {
+              "code": "3CS.04",
+              "years": [
+                3
+              ],
+              "words": "Know that a computer's hard drive can keep different kinds of files, including pictures, text, sound, games and video",
+              "practice": "game"
+            },
+            {
+              "code": "3CS.05",
+              "years": [
+                3
+              ],
+              "words": "Know that a computer can be given a program that makes machines and other real objects do things",
+              "practice": "game"
+            },
+            {
+              "code": "3CS.06",
+              "years": [
+                3
+              ],
+              "words": "Spot everyday things in places you know that are on the internet, such as a smart lamp ('Internet of Things')",
+              "practice": "game"
+            },
+            {
+              "code": "3CS.07",
+              "years": [
+                3
+              ],
+              "words": "Explain what robots do in factories, where things are made",
+              "practice": "game"
+            },
+            {
+              "code": "4CS.01",
+              "years": [
+                4
+              ],
+              "words": "Give examples of where a computer controls something (a control system), such as traffic lights",
+              "practice": "game"
+            },
+            {
+              "code": "4CS.02",
+              "years": [
+                4
+              ],
+              "words": "Know what software does: programs for your tasks (applications), and programs that run the computer (systems)",
+              "practice": "game"
+            },
+            {
+              "code": "4CS.03",
+              "years": [
+                4
+              ],
+              "words": "Name data that input devices record, including from sensors and data loggers (they measure over time)",
+              "practice": "game"
+            },
+            {
+              "code": "4CS.04",
+              "years": [
+                4
+              ],
+              "words": "Name kinds of information that output devices give us, such as words on a screen or a warning sound",
+              "practice": "game"
+            },
+            {
+              "code": "4CS.05",
+              "years": [
+                4
+              ],
+              "words": "See that some kinds of files are bigger than others, including text, sound, pictures, video and games",
+              "practice": "game"
+            },
+            {
+              "code": "4CS.06",
+              "years": [
+                4
+              ],
+              "words": "Describe what computer scientists do in different kinds of work, such as in health care or banking",
+              "practice": "game"
+            },
+            {
+              "code": "4CS.07",
+              "years": [
+                4
+              ],
+              "words": "Say what robots do in services for people, including health care, public transport and deliveries",
+              "practice": "game"
+            },
+            {
+              "code": "5CS.01",
+              "years": [
+                5
+              ],
+              "words": "Describe how many things at home and worldwide are on the internet, to take in data or make things happen (actuators)",
+              "practice": "game"
+            },
+            {
+              "code": "5CS.02",
+              "years": [
+                5
+              ],
+              "words": "Know that computers can use different kinds of storage, such as a hard drive or a memory stick",
+              "practice": "game"
+            },
+            {
+              "code": "5CS.03",
+              "years": [
+                5
+              ],
+              "words": "Know that inside a computer all data is written with just two digits, 0 and 1 (binary)",
+              "practice": "game"
+            },
+            {
+              "code": "5CS.04",
+              "years": [
+                5
+              ],
+              "words": "Know the units bit, byte, kilobyte and megabyte, and link them to how much a computer can remember and store",
+              "practice": "game"
+            },
+            {
+              "code": "5CS.05",
+              "years": [
+                5
+              ],
+              "words": "Explain what devices take in, do and give out (input, process, output), such as for printing, sound and control systems",
+              "practice": "game"
+            },
+            {
+              "code": "5CS.06",
+              "years": [
+                5
+              ],
+              "words": "Know what AI (artificial intelligence) is: computer systems that imitate how people think",
+              "practice": "game"
+            },
+            {
+              "code": "5CS.07",
+              "years": [
+                5
+              ],
+              "words": "Know that everyday programs use AI to guess your next word or to turn what you say into writing",
+              "practice": "game"
+            },
+            {
+              "code": "6CS.01",
+              "years": [
+                6
+              ],
+              "words": "Choose computer parts (hardware) and programs (software) by things such as what they do, price, speed and looks",
+              "practice": "game"
+            },
+            {
+              "code": "6CS.02",
+              "years": [
+                6
+              ],
+              "words": "Know that you can program in many ways, such as with blocks or in text, and that some fit a situation better",
+              "practice": "game"
+            },
+            {
+              "code": "6CS.03",
+              "years": [
+                6
+              ],
+              "words": "Explain why sound and other analogue data must be turned into numbers: computers only store, use and send digital data",
+              "practice": "game"
+            },
+            {
+              "code": "6CS.04",
+              "years": [
+                6
+              ],
+              "words": "Know bit, nibble, byte, kilobyte, megabyte, gigabyte and terabyte, and link them to the size of memory and storage",
+              "practice": "game"
+            },
+            {
+              "code": "6CS.05",
+              "years": [
+                6
+              ],
+              "words": "Explain what a processor does in a computer: it carries out the instructions",
+              "practice": "game"
+            },
+            {
+              "code": "6CS.06",
+              "years": [
+                6
+              ],
+              "words": "Explain what a computer's primary storage (for work in use) and secondary storage (for keeping things) are for",
+              "practice": "game"
+            },
+            {
+              "code": "6CS.07",
+              "years": [
+                6
+              ],
+              "words": "Know that a robot can do its work by itself (autonomously), without a person controlling it",
+              "practice": "game"
+            },
+            {
+              "code": "6CS.08",
+              "years": [
+                6
+              ],
+              "words": "Say why robots are useful in industry, such as for making cars or food",
+              "practice": "game"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

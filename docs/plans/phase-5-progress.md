@@ -107,10 +107,10 @@ The page **What Aina learns in Maths** stays. Its flowers and plants now show ho
 
 ### Task 4: Finish (lead, `qa`, `reviewer`)
 
-- [ ] QA runs the test steps of CURR-7, CURR-11 and MAKE-11, and plays as a family for a week, with the clock moved on.
+- [x] QA runs the test steps of CURR-7, CURR-11 and MAKE-11, and plays as a family for a week, with the clock moved on.
 - [x] The reviewer reads the phase once, on a fixed copy, while QA works.
 - [x] `make demo` gives Aina and Danish some progress, so the page isn't empty.
-- [ ] `make check && make e2e`, then update [progress.md](../progress.md) and draft the steps for Phase 6.
+- [x] `make check && make e2e`, then update [progress.md](../progress.md) and draft the steps for Phase 6.
 
 ## How you'll test this phase
 

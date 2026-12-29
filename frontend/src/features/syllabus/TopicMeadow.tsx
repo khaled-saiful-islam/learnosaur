@@ -42,7 +42,8 @@ export function TopicMeadow({ topics, heading }: TopicMeadowProps) {
           <p className="mt-2 sm:text-center">Each petal is one thing to learn.</p>
         )}
         {progress?.isMissing && <NoMarks {...progress} />}
-        <ul className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-x-2.5 gap-y-1.5 sm:mt-6 sm:flex sm:flex-wrap sm:justify-center sm:gap-x-3 sm:gap-y-6">
+        {/* On a phone they stand below each other: beside each other, a long name would break. */}
+        <ul className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-x-2.5 gap-y-1.5 sm:mt-6 sm:flex sm:flex-wrap sm:justify-center sm:gap-x-3 sm:gap-y-6">
           {topics.map(({ name, objectives }, i) => (
             <li key={placeOf(i)} className="sm:w-[min(100%,max(160px,9rem))]">
               <button

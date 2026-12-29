@@ -433,7 +433,7 @@
       "Pick 3 objectives. A fourth can't be added, on the screen or by calling the API.",
       "Tap 'Suggest a prompt'. It covers the ones picked, and so does the finished game."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "MAKE-13",
@@ -486,7 +486,7 @@
     "steps": [
       "Make a game with 3 objectives. Every question is linked to exactly one of them, and the link makes sense."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "QUAL-6",
@@ -494,7 +494,7 @@
     "steps": [
       "Time 20 builds across years and game types. A game is usually ready in about a minute. Record the middle and slowest times."
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "SAFE-4",

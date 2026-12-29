@@ -8,13 +8,16 @@ import re
 from collections import Counter
 
 from app.games.content import Question, QuickItem, SortItem, SpotItem
+from app.making.amounts import tidy
 from app.making.drafts import Draft
+from app.values import Subject
 
 WHY = {
     "sort": "where it goes can be read off the name of its nest, so nobody has to work anything "
     "out. Name the nests after the answer, or write each egg in another way",
     "spot": "the slip is written in another way than the other lines, so nobody has to work "
-    "anything out. Write all the lines of a question in the same way, with the same units",
+    "anything out. Write all the lines of a question in the same way, about as long as each other "
+    "and with the same units",
     "quick": "the question has a part of the right answer in it, and the wrong answers don't, so "
     "nobody has to work anything out. Ask for all of it, or give every answer that part",
 }
@@ -23,6 +26,16 @@ _WORD = re.compile(r"\d+(?:[./,:]\d+)*|[^\W\d_]{3,}")
 _SAYS_NOTHING = {"the", "and", "are", "has", "for", "not", "its", "with", "than"}
 _NUMBER = re.compile(r"(?:\d+ )?\d+(?:[./,:]\d+)*")
 _HOW_MANY = re.compile(r"(?<![\d.,/])\d+(?:[./,:]\d+)* ?[^\W\d_]+")
+
+# Reading what a story or a program says is what children learn there.
+_FIND_IT_IN_THE_TEXT: frozenset[Subject] = frozenset({"english", "computing"})
+_LETTERS = re.compile(r"[^\W\d_]{2}")
+_YES_OR_NO = {"yes", "no", "true", "false"}
+_TO_WORK_WITH = re.compile(
+    r"\d|[-−+×÷=<>%]|\b(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|zero|none"
+    r"|nothing|half|halves|quarters?|doubl\w*|twice|more|less|fewer|after|before|later|earlier"
+    r"|ago|until|next|then|other|another|add\w*|plus|minus|takes? away|turn\w*|not|\w+n't)\b"
+)
 
 
 def given_away(draft: Draft) -> tuple[Question, ...]:
@@ -38,7 +51,45 @@ def given_away(draft: Draft) -> tuple[Question, ...]:
         or (isinstance(it, SpotItem) and _stands_out(it))
         or (isinstance(it, QuickItem) and _asks_half(it))
     ]
-    return tuple(shown) if 2 * len(shown) > len(draft.questions) else ()
+    return tuple(shown) if 2 * len(shown) > len(draft.questions) else _by_length(draft)
+
+
+def _by_length(draft: Draft) -> tuple[Question, ...]:
+    """ "The childs' toy." isn't a whole sentence and the others are, in question after question.
+
+    In a few it's chance: one of three lines has to be the shortest.
+    """
+    slips = [it for it in draft.questions if isinstance(it, SpotItem) and len(it.lines) > 2]
+    shortest = [it for it in slips if _how_long(it)[0] < min(_how_long(it)[1])]
+    longest = [it for it in slips if _how_long(it)[0] > max(_how_long(it)[1])]
+    most = max(shortest, longest, key=len)
+    return tuple(most) if most and 4 * len(most) >= 3 * len(draft.questions) else ()
+
+
+def _how_long(question: SpotItem) -> tuple[int, list[int]]:
+    """How many words the slip has, and each of the other lines"""
+    words = [len(it.split()) for it in question.lines]
+    return words[question.wrong], [n for i, n in enumerate(words) if i != question.wrong]
+
+
+def says_its_answer(question: QuickItem, subject: Subject) -> bool:
+    """ "The clock shows 3 o'clock. What time is it?" The other choices aren't in it.
+
+    A number by itself can be both: 8 − 4 = 4. And if there's anything left to work with, such as
+    another number or "a week later", the child has something to do.
+    """
+    if subject in _FIND_IT_IN_THE_TEXT:
+        return False
+    ask, *choices = (tidy(it).rstrip(" .") for it in (question.ask, *question.choices))
+    right = choices.pop(question.answer)
+    if not _LETTERS.search(right) or right in _YES_OR_NO or not _is_in(right, ask):
+        return False
+    rest = ask.replace(right, " ")
+    return not any(_is_in(it, ask) for it in choices) and not _TO_WORK_WITH.search(rest)
+
+
+def _is_in(part: str, text: str) -> bool:
+    return re.search(rf"(?<!\w){re.escape(part)}(?!\w)", text) is not None
 
 
 def nests_are_goals(draft: Draft) -> bool:

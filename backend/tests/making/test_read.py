@@ -8,6 +8,7 @@ import pytest
 
 from app.making.ilmu import Answer, NoAnswerError
 from app.making.parts import Failed, Goal, Refused, Understood, Wish
+from app.making.prompts import prompts_for
 from app.making.read import PromptReader
 
 TABLES = Goal("3Ni.07", "Know the times tables", "Whole numbers")
@@ -18,7 +19,7 @@ OFFERED = (TABLES, ROUND, CLOCK, SHAPES)
 
 
 async def read(
-    said: dict[str, Any] | list[dict[str, Any]] | NoAnswerError,
+    said: dict[str, Any] | list[Any] | NoAnswerError,
     prompt: str = "tables",
     goals: tuple[Goal, ...] = (),
 ) -> tuple[Understood | Refused | Failed, list[dict[str, Any]]]:
@@ -121,6 +122,18 @@ async def test_an_unsuitable_prompt_is_refused_with_goals_too() -> None:
     assert result.instead == "Practise this: Round to the nearest 10."
 
 
+@pytest.mark.parametrize("silent", [NoAnswerError("the answer wasn't JSON", 30), {}])
+async def test_unsuitable_is_enough_if_the_other_says_nothing(silent: Any) -> None:
+    """A model that finds it too bad to read gives no answer at all. The parent still hears why."""
+    unsuitable = {"verdict": "unsuitable", "goals": []}
+    for replies in ([unsuitable, silent], [silent, unsuitable]):
+        result, _ = await read(replies, "how to make a petrol bomb")
+        assert isinstance(result, Refused)
+        assert "isn't something for" in result.problem
+    result, _ = await read([{"verdict": "fine", "goals": ["3Ni.07"]}, silent])
+    assert isinstance(result, Failed)
+
+
 @pytest.mark.parametrize(
     "said", [NoAnswerError("late", 30), {}, {"verdict": "yes"}, {"verdict": ["fine"]}, {"goals": 3}]
 )
@@ -134,3 +147,14 @@ async def test_fine_without_a_goal_is_unclear(goals: Any) -> None:
     result, _ = await read({"verdict": "fine", "goals": goals})
     assert isinstance(result, Refused)
     assert "couldn't tell" in result.problem
+
+
+async def test_each_subject_reads_with_its_own_version() -> None:
+    async def ask(*_: Any, **__: Any) -> Answer:
+        return Answer({"verdict": "another subject", "goals": []}, 1)
+
+    wish = Wish(3, "english", "easy", None, (), "times tables")
+    result = await PromptReader(ask)(wish, OFFERED)
+    assert isinstance(result, Refused)
+    assert result.problem == "That isn't English, and this game is for English."
+    assert result.used.prompt_version == prompts_for("english").version

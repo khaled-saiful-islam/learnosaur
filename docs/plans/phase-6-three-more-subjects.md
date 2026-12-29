@@ -57,29 +57,29 @@ It starts after the owner has tested Maths and the checking for English games wo
 
 **Files:** `backend/app/syllabus/data/cambridge-primary-computing-0059.json`, the same for Science (0097) and Humanities (0065), `backend/tests/syllabus/test_data.py`, `docs/curriculum.md`
 
-- [ ] For each subject, the same steps as [Task 1 of Phase 3](phase-3-maths-syllabus.md#task-1-the-maths-objectives-checked-twice-lead-then-qa). First compare the edition printed in the document with the one Cambridge lists (CURR-1).
-- [ ] Expect 28, 31, 36, 39, 41 and 40 objectives for Computing, and 35, 44, 51, 63, 59 and 59 for Science. If a number differs, find out why before going on.
-- [ ] Science: compare the codes of Years 1 and 6 with the second public copy.
-- [ ] Mark what a game can't practise as `together` (CURR-8). If fewer than half of a subject's goals are left for games, stop and tell the owner.
+- [ ] For each subject, the same steps as [Task 1 of Phase 3](phase-3-maths-syllabus.md#task-1-the-maths-objectives-checked-twice-lead-then-qa). First compare the edition printed in the document with the one Cambridge lists (CURR-1). **Done for Computing and Science. Humanities waits for its list** (question 2).
+- [x] Expect 28, 31, 36, 39, 41 and 40 objectives for Computing, and 35, 44, 51, 63, 59 and 59 for Science. If a number differs, find out why before going on.
+- [x] Science: compare the codes of Years 1 and 6 with the second public copy.
+- [x] Mark what a game can't practise as `together` (CURR-8). If fewer than half of a subject's goals are left for games, stop and tell the owner. 214 of 311 are left for Science, and 164 of 215 for Computing.
 
 ### Task 2: What's different about these subjects (`backend`)
 
 **Files:** `backend/app/syllabus/`, `backend/app/progress/`, `backend/tests/syllabus/`, `backend/tests/progress/`
 
-- [ ] Tests first: a list for a group of years, such as Years 1 to 3, shows for each of those years, and the AI is told the child's own year.
-- [ ] Tests first: a goal that runs over several years has one state for the child, whichever year it was practised in.
-- [ ] Tests first: a subject that isn't offered is refused by the server, not only hidden on the page.
-- [ ] Build it. If it can't be done without changing the database, stop and ask the owner.
+- [x] Tests first: a list for a group of years, such as Years 1 to 3, shows for each of those years, and the AI is told the child's own year.
+- [x] Tests first: a goal that runs over several years has one state for the child, whichever year it was practised in.
+- [x] Tests first: a subject that isn't offered is refused by the server, not only hidden on the page.
+- [x] Build it. If it can't be done without changing the database, stop and ask the owner.
 
 ### Task 3: Games for each subject (lead)
 
 **Files:** `backend/app/making/`, `backend/app/making/prompts/`, `backend/app/making/requests/`
 
 - [ ] Write 20 known wrong questions for each subject first, such as "All birds can fly". The checkers have to catch every one, five times out of five.
-- [ ] Ask the owner for a token limit before the first trial. The Maths trial used almost 4 million.
-- [ ] Run a trial of 20 games for each subject, at least 3 for each year. Read every question of 6 of them by hand.
+- [x] Ask the owner for a token limit before the first trial. The Maths trial used almost 4 million.
+- [ ] Run a trial of 20 games for each subject, at least 3 for each year. Read every question of 6 of them by hand. **So far 12 for Science and 8 for Computing; the tokens for the rest need the owner's yes** (D-30).
 - [ ] Which of the five kinds of game suit the subject? Leave out what doesn't. Working things out in order suits Computing, for example.
-- [ ] The voice says the new words well: "photosynthesis", "algorithm". Listen as in Phase 4, Task 7.
+- [x] The voice says the new words well: "photosynthesis", "algorithm". Listen as in Phase 4, Task 7.
 
 ### Task 4: Finish (lead, `qa`)
 
@@ -96,3 +96,4 @@ It starts after the owner has tested Maths and the checking for English games wo
 
 | Task | Rounds | Real problems found | Tokens used |
 |---|---|---|---|
+| Tasks 1 to 3: `qa`, rounds five and six, with all stored trial games and the app in Chrome | 2 | 1 serious: "Divisible by 5" next to 700 on a table with "Divisible by 10". 8 smaller ones, such as a parent's own words that were lost after two suggestions, a slip that was always the shortest line, and an "l" that looks like a 1. All fixed, except that a second right answer in English can still get through now and then (D-30). | round six: 172,000 |

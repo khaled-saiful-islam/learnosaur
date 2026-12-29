@@ -16,6 +16,8 @@ import { readAddress, syllabusOf } from "./address";
 import { LeadsContext, type Leads } from "./picking";
 import { useSyllabus, type Syllabus } from "./syllabus";
 import { SyllabusList } from "./SyllabusList";
+import { Subjects } from "./Subjects";
+import { useSubjects } from "./useSubjects";
 import { Years } from "./Years";
 
 /** What a child learns in one subject this year, for their parent to read (CURR-2). */
@@ -42,6 +44,10 @@ type OneSubjectProps = {
 function OneSubject({ child, subject, year, at }: OneSubjectProps) {
   const progress = useProgress(child.id, subject);
   const list = useSyllabus(subject, year);
+  const { subjects, isWaiting } = useSubjects();
+  // Or the other subjects would push the years away when they come, just when a finger is there.
+  if (isWaiting) return <Waiting />;
+  const isReady = list.problem?.status !== 404;
   // A game is always for the child's own year, so the goals of another one lead nowhere.
   const leads: Leads | null =
     year === child.year
@@ -70,8 +76,9 @@ function OneSubject({ child, subject, year, at }: OneSubjectProps) {
           </>
         }
       >
-        <InOneSentence child={child} progress={progress} list={list.data} />
-        <Years child={child} subject={subject} year={year} />
+        {isReady && <InOneSentence child={child} progress={progress} list={list.data} />}
+        <Subjects child={child} all={subjects ?? []} subject={subject} year={year} />
+        {isReady && <Years child={child} subject={subject} year={year} />}
         <div className="mx-auto mt-3 h-[clamp(96px,13vw,170px)] w-[clamp(140px,19vw,240px)]">
           <Avatar name={child.avatar} />
         </div>
