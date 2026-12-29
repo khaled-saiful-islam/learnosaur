@@ -142,6 +142,31 @@ def test_a_fix_among_the_lines_is_told() -> None:
     assert "already one of the lines" in why
 
 
+@pytest.mark.parametrize("others", [["It has two feet.", "It runs."], ["It runs."]])
+def test_a_slip_that_nothing_is_wrong_with(others: list[str]) -> None:
+    """A real one. It broke the whole game: the others of a game don't suffer for one of them."""
+    good = {
+        "ask": "Which one is wrong?",
+        "true": ["It has two feet.", "It runs."],
+        "slip": "It has two foots.",
+        "fix": "It has two feet!",
+        "why": "One foot, two feet.",
+        "goal": "3Ww.05",
+    }
+    same = "The dinosaur has a big foot."
+    said = {
+        "type": "spot",
+        "title": "Slips",
+        "questions": [good | {"slip": same, "fix": same, "true": others}, good],
+    }
+    for seed in range(5):
+        draft = read_draft(said, "spot", ["3Ww.05"], Random(seed), "english")  # noqa: S311
+        assert draft
+        assert [it.why for it in draft.questions] == [good["why"]]
+        ((_, why),) = draft.unread
+        assert "the same" in why
+
+
 @pytest.mark.parametrize("subject", ["english", "maths"])
 def test_a_pair_the_other_way_round_is_the_same_pair(subject: Subject) -> None:
     pairs = match(subject, "Rhymes", {"see": "bee", "bee": "see", "sun": "run"}).questions

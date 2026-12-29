@@ -135,6 +135,8 @@ def _question(
     if goal not in goals:
         return _shown(raw), "its `goal` isn't one of the `goals`"
     clean = {name: _cleaned(it, draft.subject) for name, it in raw.items()}
+    if draft.type == "spot" and "slip" in clean and clean["slip"] == clean.get("fix"):
+        return _shown(raw), "its `slip` and its `fix` are the same, so nothing is wrong in it"
     try:
         return _SHAPES[draft.type](
             {"id": "new", "why": clean["why"], "goal": goal}, clean, draft, rng
