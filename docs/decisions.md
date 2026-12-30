@@ -38,6 +38,7 @@ What was decided, by whom and why. Add new entries at the bottom. If a decision 
 | D-32 | 2026-12-29 | A game has 10 to 12 questions, and a parent can delete any of them | Asked by owner, details by lead |
 | D-33 | 2026-12-29 | Suggest an idea: AI writes a new one each time, and code does if AI is silent | Asked for by owner, details by backend |
 | D-34 | 2026-12-29 | The Games bank: files in this repo, and a copy for each family | Asked for by owner, details by lead |
+| D-35 | 2026-12-30 | The code is public on GitHub, under the MIT licence | Asked for by owner, licence by lead |
 
 ## D-1 Name
 
@@ -80,7 +81,7 @@ Parents can pick from the syllabus or write a prompt. **Suggest an idea** helps 
 ## D-9 Tech stack
 
 **Choice:** React with TypeScript for the app, FastAPI (Python) for the server, Postgres for data, all run in Docker. Games are built in React with animation, not a game engine.
-**Why:** the owner's Starboard v2 already uses a similar stack, and Python can work out maths answers itself.
+**Why:** another app of the owner already uses a similar stack, and Python can work out maths answers itself.
 
 **Alternatives**
 
@@ -407,3 +408,16 @@ The owner's words, when asked about confirming a parent's email: "email: dont ne
 - **What's good for a child now** is worked out from the same states as "What Aina learns" (D-28), each time somebody looks. Nothing new is stored about a child. We do store which game in the bank a family's copy came from.
 
 **Watch out:** a mistake in a game stays in the copies that families took before it was found. We can see which games those are (`games.bank_game_id`), but nobody tells the parents. And when a goal gets another code or year in the syllabus, its games in the bank have to change with it, or the server doesn't start.
+
+## D-35 Public on GitHub
+
+**The owner asked for** the code to go to their own public repo, https://github.com/khaled-saiful-islam/learnosaur, ready for other developers.
+**Decided:**
+
+- **Only `main` is there.** Backup and unfinished branches stay on the owner's computer.
+- **MIT licence,** as in the owner's other public repos. The owner can still choose another one.
+- **Before the first push** the whole history was searched for keys, private files and real people's data. There were none. Everything pushed from now on can be read by anyone, so look before each push.
+- **The fonts' licences are in `licenses/`,** because copies of the fonts are in the repo.
+- **[CONTRIBUTING.md](../CONTRIBUTING.md) is for people who come to help.** They don't need the lead, QA and approvals in `AGENTS.md`.
+
+**Watch out:** the checks don't run on GitHub. Pushing still needs the owner's word each time.

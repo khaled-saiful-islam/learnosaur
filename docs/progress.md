@@ -46,7 +46,7 @@ Phases 4 and 5 are built, checked and in this repo: making games with AI ([plan]
 - **Our AI likes to put the right number in the middle.** In 11 of the 22 Maths games in the bank with numbers to choose from, always tapping the middle or the biggest one won. Those are rewritten by hand, and a test guards them. Games that parents make can still have it. To fix that, the writer has to be told and tried again, which costs tokens.
 - The three goals "places in a number, dividing and rounding" on one matching game are refused, with advice. That's right: nobody can keep them apart on one table.
 - Not tried yet: the voice on a real iPhone or iPad. They ask for a sound in parts, which the server now answers. Try it with a Year 1 game when one is at hand.
-- Commits use the owner's personal GitHub identity, set for this folder only.
+- The code is public at https://github.com/khaled-saiful-islam/learnosaur (D-35). Commits use the owner's personal GitHub identity, set for this folder only. The pictures in the README are in `docs/screenshots/`, taken with the demo family: take them again when those screens change.
 
 ## Log
 
@@ -91,3 +91,4 @@ Phases 4 and 5 are built, checked and in this repo: making games with AI ([plan]
 | 2026-12-29 | The first part of the owner's feedback is in: one door for parents and children, no child's name before a PIN or a password, nothing left after signing out (D-31), pages that move, a golden egg that glows when pointed at, and an egg for each subject. The rest of [the plan](plans/feedback-1-easier-and-fuller.md) is built in a copy and with `qa`. |
 | 2026-12-29 | The rest of the owner's feedback and the Games bank are in this repo. New since the morning: 12 questions in a game, any question can be deleted, ideas that AI writes anew each time, "What they learn" with one topic open and what to practise next, shelves with pages, eggs that can be dragged into a nest, and a valley for each child. QA read or solved every ready-made game and tested each part in the owner's Chrome. |
 | 2026-12-30 | Science is on (D-30). `qa` said not yet twice, because about 7 in 100 questions still have a small fault, and more trials wouldn't change that. The owner chose to switch it on, with a note above **Play it** that AI made the game. The bank shows 20 Science games too. Computing and Humanities are dropped. |
+| 2026-12-30 | The owner made a public repo on GitHub and asked for the code to go there, ready for other developers (D-35). Added a new README with pictures, `CONTRIBUTING.md` and the licences. A clean clone started, and its checks passed. |
