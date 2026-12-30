@@ -77,18 +77,15 @@ The first start takes a few minutes, because it downloads the tools. If a port i
 
 ```mermaid
 flowchart LR
-  P[Parent's wish] --> R[Match it to a<br/>learning goal]
-  R --> W[AI writes<br/>the questions]
-  W --> C{Code and other models<br/>answer them too}
-  C -->|they don't agree| W
-  C -->|they agree| G[Parent plays it first]
-  G -->|shares it| K[Child plays]
-  K --> S[What they've learnt]
+  W[AI writes<br/>the questions] --> C{Do code and<br/>other models<br/>agree?}
+  C -->|no| W
+  C -->|yes| G[Parent<br/>plays first]
+  G -->|shares| K[Child<br/>plays]
 ```
 
 A few things worth a look:
 
-- **AI never writes game code.** It fills games that we built and tested, so a game always works.
+- **AI never writes game code.** It only fills in the questions of games that we built and tested.
 - **The model that writes a question doesn't approve it.** In Maths, code works out the answer where it can. In English and Science, two other models answer without seeing ours, and both have to agree. It's still not perfect, so the parent always plays first ([why](docs/decisions.md)).
 - **AI never hears about the child.** It gets the year, subject, level and topic, never a name or a result.
 - **Nothing shows before a PIN.** A device without a signed-in family says nothing about who lives there.
