@@ -47,6 +47,10 @@ To use another provider that speaks the OpenAI chat format, set `ILMU_URL` and c
 | `e2e/` | Full journeys in Chrome, Safari's engine and Firefox |
 | `docs/` | What we're building and why |
 
+## Find something to do
+
+Issues marked [good first issue](https://github.com/khaled-saiful-islam/learnosaur/labels/good%20first%20issue) are small and say where to look. For something bigger, open an issue first, so we can agree on it before you spend time.
+
 ## Make a change
 
 1. **Look for its ID** in [docs/requirements.md](docs/requirements.md), such as `GAME-4`. If what you want to change isn't there, open an issue first so we can agree on it.
